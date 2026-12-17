@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--soft:light-dark(#f6f3ee,#1f1d1a);--soft2:light-dark(#efe9df,#2a2723);--ink:light-dark(#1d1a16,#f5f0e8);--mut:light-dark(#7a7266,#a9a194);--line:light-dark(#ebe4d8,#2f2b26);--sun:#ffc83d;--cor:#ff5a3c;--grn:#2f8f5b;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--soft:light-dark(#f6f3ee,#1f1d1a);--soft2:light-dark(#efe9df,#2a2723);--ink:light-dark(#1d1a16,#f5f0e8);--mut:light-dark(#7a7266,#a9a194);--line:light-dark(#ebe4d8,#2f2b26);--sun:#ffc83d;--cor:#ff5a3c;--grn:#2f8f5b;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--g:max(20px,env(safe-area-inset-left,0px))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:120px}
@@ -24,7 +24,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-
 h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--g)}
 svg{display:block}
 /* header */
 .hd{background:var(--sun);color:#1d1a16;padding:calc(18px + var(--sat)) 0 18px;border-radius:0 0 28px 28px}
@@ -42,9 +42,10 @@ svg{display:block}
 .srch{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:0 14px;margin-top:12px;min-height:46px;color:#1d1a16}
 .srch input{border:0;outline:0;flex:1;font:inherit;font-size:16px;background:transparent;color:#1d1a16;min-height:44px}
 /* chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 2px;margin:0 -16px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px var(--g) 4px;margin:0 calc(var(--g)*-1);scrollbar-width:none;scroll-padding-inline:var(--g)}
+.chips::after{content:'';flex:0 0 1px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;min-height:38px;font-weight:700;font-size:14px;white-space:nowrap;scroll-snap-align:start}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;min-height:38px;font-weight:700;font-size:14px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .lab{font-size:12px;font-weight:800;color:var(--mut);align-self:center;flex:none;text-transform:none}
 /* hero */
@@ -59,7 +60,7 @@ svg{display:block}
 .hero .ov p{margin:4px 0 0;font-size:14px;opacity:.9}
 .dice{position:absolute;top:12px;right:12px;display:flex;gap:6px}.dice button{background:rgba(255,255,255,.94);color:#1d1a16;border-radius:999px;padding:0 13px;min-height:40px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 /* zapper */
-.zap{position:fixed;inset:0;z-index:60;background:#1d1a16;color:#fff;display:none;flex-direction:column;padding:calc(14px + var(--sat)) 16px calc(18px + var(--sab))}
+.zap{position:fixed;inset:0;z-index:60;background:#1d1a16;color:#fff;display:none;flex-direction:column;padding:calc(14px + var(--sat)) var(--g) calc(18px + var(--sab))}
 .zap.on{display:flex}
 .zh{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:520px;width:100%;margin:0 auto}
 .zh b{font-family:Fredoka;font-weight:600;font-size:22px}
@@ -96,7 +97,7 @@ svg{display:block}
 .tm1.done{background:var(--cor)}
 @media(prefers-reduced-motion:no-preference){.tm1.done{animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.03)}}}
 /* grid */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{position:relative;text-align:left;display:block}
@@ -111,8 +112,8 @@ svg{display:block}
 .empty{grid-column:1/-1;padding:36px 20px;text-align:center;color:var(--mut);background:var(--soft);border-radius:20px}
 .hid{color:var(--mut);font-size:13px;margin-top:14px;text-align:center}
 /* tab bar */
-.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sab));width:min(480px,calc(100% - 20px));display:grid;grid-template-columns:repeat(5,1fr);background:light-dark(rgba(255,255,255,.88),rgba(30,28,25,.88));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.14);z-index:20}
-.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;min-height:52px;justify-content:center;border-radius:20px;color:var(--mut);position:relative}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sab));width:min(480px,calc(100% - 2*var(--g) + 8px));display:grid;grid-template-columns:repeat(5,1fr);background:light-dark(rgba(255,255,255,.88),rgba(30,28,25,.88));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.14);z-index:20}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;min-height:48px;justify-content:center;border-radius:20px;color:var(--mut);position:relative}
 .tabs button[aria-current=page]{color:var(--ink);background:var(--soft2)}
 .tabs svg{width:24px;height:24px}
 .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--cor);color:#fff;font-size:10px;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
@@ -125,8 +126,8 @@ svg{display:block}
 @media(min-width:760px){.sh-ph{border-radius:0 0 28px 28px}}
 .sh-ph svg,.sh-ph img{width:100%;height:100%;object-fit:cover}
 .rb{position:absolute;top:calc(12px + var(--sat));width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);color:#1d1a16;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.rb.l{left:14px}.rb.r{right:14px}.rb[aria-pressed=true]{color:var(--cor)}
-.sh-bd{background:var(--bg);border-radius:26px 26px 0 0;margin-top:-26px;position:relative;padding:22px 18px 0}
+.rb.l{left:var(--g)}.rb.r{right:var(--g)}.rb[aria-pressed=true]{color:var(--cor)}
+.sh-bd{background:var(--bg);border-radius:26px 26px 0 0;margin-top:-26px;position:relative;padding:22px var(--g) 0}
 .pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--soft2)}
 .pill.l1{background:#ffe7a3;color:#5a4300}.pill.l2{background:#ffd6cc;color:#7a1f10}.pill.l3{background:#1d1a16;color:#fff}
 .sh-bd h2{font-size:clamp(26px,6.5vw,34px);margin:10px 0 8px}
@@ -142,7 +143,7 @@ svg{display:block}
 .step button{width:44px;height:44px;border-radius:50%;background:var(--bg);font-size:22px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .step button:disabled{opacity:.35}
 .step b{min-width:92px;text-align:center;font-size:16px}
-.tg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;min-height:44px}
+.tg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;min-height:44px;text-align:left;width:100%}
 .sw{width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;flex:none}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 @media(prefers-reduced-motion:no-preference){.sw::after{transition:left .2s}}
@@ -159,7 +160,7 @@ svg{display:block}
 .sl li{background:var(--soft);border-radius:18px;padding:14px 14px 14px 56px;position:relative;font-size:16px}
 .sl li::before{content:attr(data-n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#1d1a16;display:grid;place-items:center;font-weight:800;font-size:14px}
 .tip{border:2px dashed var(--sun);border-radius:18px;padding:12px 14px;margin-top:14px;font-size:15px}
-.cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + var(--sab));background:linear-gradient(transparent,var(--bg) 30%);z-index:66;display:none}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:12px var(--g) calc(12px + var(--sab));background:linear-gradient(transparent,var(--bg) 30%);z-index:66;display:none}
 .sheet.on+.cta{display:block}
 .cta button{display:block;width:min(728px,100%);margin:0 auto;min-height:54px;border-radius:18px;background:var(--cor);color:#fff;font-weight:800;font-size:17px;box-shadow:0 6px 20px rgba(255,90,60,.35)}
 .cta button.ok{background:var(--grn);box-shadow:none}
@@ -173,7 +174,7 @@ svg{display:block}
 .ck i{width:24px;height:24px;border-radius:8px;border:2px solid var(--mut);flex:none;display:grid;place-items:center}
 .ck[aria-checked=true] i{background:var(--grn);border-color:var(--grn)}
 .ck[aria-checked=true] span{text-decoration:line-through;color:var(--mut)}
-.btn{min-height:46px;border-radius:14px;padding:0 18px;font-weight:800;background:var(--ink);color:var(--bg)}
+.btn{min-height:44px;border-radius:14px;padding:0 15px;font-size:15px;font-weight:800;background:var(--ink);color:var(--bg)}
 .btn.s{background:var(--soft2);color:var(--ink)}
 .rw{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
 .x{width:36px;height:36px;border-radius:50%;background:var(--bg);font-size:18px}
@@ -182,6 +183,7 @@ svg{display:block}
 .ex{display:flex;flex-wrap:wrap;gap:6px}
 .ex button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:0 12px;min-height:38px;font-size:14px;font-weight:700}
 .ex button[aria-pressed=true]{background:var(--cor);border-color:var(--cor);color:#fff;text-decoration:line-through}
+.inst{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:10px 10px 10px 14px;margin:14px 0 0;font-size:14px;font-weight:700}.inst span{flex:1}.inst button{width:36px;height:36px;border-radius:50%;background:var(--bg);flex:none}
 .cred{font-size:12px;color:var(--mut);margin-top:16px}
 .cred a{color:inherit}
 .sm{font-size:13px;color:var(--mut)}
@@ -618,16 +620,104 @@ R.push(
  s:['Échalote, vin, réduis de moitié. Crème, 3 min.','Fruits de mer et poisson en morceaux dans un plat.','Sauce, fromage.','Four 200 °C, 20 min. Avec riz ou purée.'],tip:'Crème sans lactose pour Rayane.'},
 {id:'poulet-roti',t:'Poulet rôti au beurre d\'herbes, légumes du dimanche',l:3,a:['four'],cu:'fr',tm:100,bx:1,d:'Beurre d\'herbes sous la peau, légumes confits dans le jus.',x:['lactose'],img:{b:'',m:[['roast','#cf8a3a',0,0]],g:['#ef8a3b','#e8b04b','#3a7d44']},
  i:[[1,'pc','poulet fermier (1,5 kg)'],[60,'g','beurre mou'],[2,'cs','herbes (persil, estragon, thym)'],[2,'pc','gousses d\'ail'],[600,'g','pommes de terre, carottes'],[1,'pc','citron']],
- s:['Beurre, herbes, ail, sel : glisse-le sous la peau.','Citron dans le ventre, légumes autour.','Four 200 °C, 1 h 15, arrose toutes les 20 min.','Repos 10 min.'],tip:'Les restes : wraps et salade pour les gamelles.',fixed:1},
-{id:'osso-buco',t:'Osso buco à la milanaise, gremolata',l:3,a:['four'],cu:'it',tm:150,bx:1,d:'Jarret de veau mijoté tomate-agrumes, gremolata citron-persil, risotto ou pâtes.',x:['alcool'],img:{b:'#c4562c',m:[['stew','#7a3b22',0,0]],g:['#f6d365','#3a7d44']},
- i:[[4,'pc','tranches d\'osso buco de veau'],[400,'g','tomates concassées'],[2,'pc','carottes'],[15,'cl','vin blanc ou bouillon'],[1,'cs','farine',1],[1,'pc','citron + persil + ail (gremolata)']],
- s:['Farine les tranches, dore-les.','Carottes, tomates, vin, sel. Couvre, four 160 °C, 2 h.','Gremolata : zeste, persil, ail hachés.','Parsème au service.'],tip:'Tendre et fondant, même pour celle qui n\'aime pas les grosses pièces.'}
+ s:['Beurre, herbes, ail, sel : glisse-le sous la peau.','Citron dans le ventre, légumes autour.','Four 200 °C, 1 h 15, arrose toutes les 20 min.','Repos 10 min.'],tip:'Les restes : wraps et salade pour les gamelles.',fixed:1}
+);
+
+R.push(
+// ===== FLEMME (lot 4) =====
+{id:'tortellini-air',t:'Tortellinis croustillants au air fryer, sauce tomate à tremper',l:1,a:['air'],cu:'it',tm:12,d:'Tortellinis frais du rayon frais, dorés comme des chips, sauce tomate-basilic chaude.',x:['gluten','fromage'],img:{b:'',m:[['gnocchi','#e8b04b',0,0]],g:['#e2402c','#3a7d44']},
+ i:[[500,'g','tortellinis frais (jambon ou fromage)'],[2,'cs','huile d\'olive',1],[30,'g','parmesan râpé'],[250,'g','sauce tomate basilic'],[1,'cc','origan',1]],
+ s:['Tortellinis crus + huile + parmesan + origan, mélange.','Air fryer 200 °C, 8 min, secoue à mi-cuisson.','Chauffe la sauce 2 min au micro-ondes.','On trempe et on croque.'],tip:'Ajoute des aiguillettes de poulet dans le panier pour un vrai repas protéiné.'},
+{id:'pasta-bake',t:'Pasta bake jambon, mozza et tomate au air fryer',l:1,a:['air'],cu:'it',tm:20,bx:1,d:'Pâtes cuites, sauce tomate, jambon, mozza filante gratinée dans le panier.',x:['gluten','fromage','porc'],img:{b:'',m:[['gratin','#e2a23b',0,0]],g:['#e2402c','#3a7d44']},
+ i:[[250,'g','pâtes courtes (fusilli, penne)'],[400,'g','sauce tomate'],[4,'pc','tranches de jambon'],[1,'pc','boule de mozzarella'],[30,'g','parmesan'],[0,'','sel, poivre',1]],
+ s:['Cuis les pâtes 2 min de moins que le paquet.','Mélange pâtes, sauce, jambon en lanières dans un plat qui rentre dans le panier.','Mozza et parmesan dessus.','Air fryer 190 °C, 8 min, gratiné.'],tip:'La part restante fait une gamelle parfaite.'},
+{id:'puttanesca-thon',t:'Pâtes au thon, tomates cerises, olives et câpres',l:1,a:['poele'],cu:'it',tm:12,bx:1,d:'Une puttanesca express au thon : salée, parfumée, prête avant les pâtes.',x:['gluten','poisson'],img:{b:'',m:[['pasta','#e8c27a',0,0],['tuna','#c9a27a',20,10]],g:['#e2402c','#1d1a16','#3a7d44']},
+ i:[[250,'g','spaghetti'],[2,'pc','boîtes de thon au naturel'],[200,'g','tomates cerises'],[50,'g','olives noires'],[1,'cs','câpres'],[2,'cs','huile d\'olive',1],[1,'cc','ail semoule',1]],
+ s:['Lance les pâtes.','Poêle : huile, ail, tomates coupées en deux, 4 min.','Olives, câpres, thon émietté, 2 min.','Pâtes + un peu d\'eau de cuisson, on mélange.'],tip:'Un filet d\'huile d\'olive et du parmesan au service.'},
+{id:'croquettes-saumon',t:'Croquettes de saumon au air fryer, riz et sauce Maggi-citron',l:1,a:['air'],cu:'asie',tm:20,bx:1,d:'Saumon du congélo écrasé avec purée en flocons, panure dorée, sauce qui réveille.',x:['poisson','œufs','gluten'],img:{b:'#fbf8f0',m:[['balls','#e89a5c',0,0]],g:['#3a7d44','#f6d365']},
+ i:[[2,'pc','pavés de saumon (surgelé Picard)'],[40,'g','purée en flocons'],[1,'pc','œuf'],[40,'g','chapelure ou panko'],[150,'g','riz'],[2,'cs','sauce Maggi + citron',1]],
+ s:['Saumon décongelé 3 min au micro-ondes, émiette-le.','Mélange avec flocons, œuf, sel. Forme 8 galettes, roule dans la chapelure.','Air fryer 200 °C, 10 min, retourne à mi-cuisson.','Riz à côté, sauce Maggi-citron pour tremper.'],tip:'Elles se réchauffent très bien pour la gamelle.'},
+{id:'poulet-miel-moutarde',t:'Poulet miel-moutarde et patates douces, tout au air fryer',l:1,a:['air'],cu:'fr',tm:25,fz:1,bx:1,d:'Aiguillettes laquées miel-moutarde et cubes de patate douce du congélo, un seul panier.',x:[],img:{b:'',m:[['tender','#d9963b',20,-10],['cubes','#e07a4a',-40,20]],g:['#3a7d44']},
+ i:[[300,'g','aiguillettes de poulet'],[400,'g','patate douce en cubes (surgelé Picard)'],[1,'cs','moutarde à l\'ancienne',1],[1,'cs','miel',1],[1,'cs','huile d\'olive',1]],
+ s:['Patate douce + huile + sel au panier, 200 °C, 10 min.','Poulet mélangé à miel et moutarde, ajoute-le au panier.','Encore 12 min à 200 °C.','Rien d\'autre à faire.'],tip:'Brocolis du congélo à côté pour le vert.'},
+{id:'riz-ananas-crevettes',t:'Riz frit à l\'ananas et aux crevettes',l:1,a:['poele'],cu:'asie',tm:15,bx:1,d:'Riz sauté sucré-salé, crevettes, ananas, œuf, sauce soja et Maggi.',x:['fruits de mer','œufs'],img:{b:'',m:[['cubes','#f6c443',0,0],['shrimp','#f08a5d',10,-10]],g:['#7fb069','#1d1a16']},
+ i:[[250,'g','riz cuit (sachet ou de la veille)'],[200,'g','crevettes décortiquées'],[150,'g','ananas en morceaux (boîte)'],[2,'pc','œufs'],[100,'g','petits pois (congélo)'],[2,'cs','sauce soja + Maggi',1]],
+ s:['Poêle très chaude, crevettes 2 min, réserve.','Œufs brouillés 1 min, puis riz et petits pois 4 min.','Ananas, crevettes, sauces, 2 min.','Sers bien chaud.'],tip:'Un trait de sriracha pour celle qui aime piquant.'},
+{id:'soupe-nouilles-express',t:'Soupe de nouilles express au poulet, bouillon gingembre-Maggi',l:1,a:['poele'],cu:'asie',tm:15,d:'Une soupe façon phở en 15 min : bouillon parfumé, nouilles de riz, poulet tranché fin.',x:[],img:{b:'',m:[['soup','#e8c27a',0,0],['noodles','#f2e2b8',0,0]],g:['#3a7d44','#e2402c']},
+ i:[[150,'g','nouilles de riz'],[250,'g','aiguillettes de poulet'],[1,'l','eau + 2 cubes de bouillon de volaille'],[1,'cc','gingembre en poudre',1],[2,'cs','sauce Maggi',1],[1,'pc','citron vert'],[0,'','coriandre ou basilic (facultatif)',1]],
+ s:['Bouillon, gingembre, Maggi : porte à frémissement.','Poulet tranché fin, 6 min dans le bouillon.','Nouilles 4 min dedans.','Citron vert et herbes au bol.'],tip:'Doublée, elle fait la soupe gamelle du lendemain (nouilles à part).'},
+{id:'tartines-burrata',t:'Tartines chaudes burrata, tomates cerises rôties et serrano',l:1,a:['air'],cu:'it',tm:10,d:'Pain grillé au air fryer, tomates cerises confites, burrata crémeuse et serrano.',x:['gluten','fromage','porc'],img:{b:'',m:[['toast','#d9a55a',0,0],['mozza','#fbf8f0',10,-5],['cherry','#e2402c',-30,15]],g:['#3a7d44']},
+ i:[[4,'pc','grandes tranches de pain de campagne'],[250,'g','tomates cerises'],[1,'pc','burrata'],[4,'pc','tranches de serrano'],[2,'cs','huile d\'olive + balsamique',1]],
+ s:['Tomates cerises + huile au panier, 200 °C, 6 min.','Ajoute le pain, encore 3 min.','Burrata déchirée, tomates, serrano sur les tartines.','Filet de balsamique.'],tip:'La burrata a peu de lactose, garde-la bien froide.'},
+{id:'tartines-sardines',t:'Tartines de sardines, citron et tomates cerises',l:1,a:['zero'],cu:'fr',tm:8,d:'Sardines à l\'huile écrasées au citron sur pain grillé, tomates cerises, ciboulette.',x:['poisson','gluten'],img:{b:'',m:[['toast','#d9a55a',0,0],['fish','#9aa7b0',0,-5]],g:['#e2402c','#3a7d44']},
+ i:[[2,'pc','boîtes de sardines à l\'huile'],[4,'pc','tranches de pain'],[1,'pc','citron'],[150,'g','tomates cerises'],[0,'','ciboulette, poivre',1]],
+ s:['Grille le pain (grille-pain ou 3 min au air fryer).','Écrase les sardines avec citron et poivre.','Tartine, tomates cerises coupées, ciboulette.'],tip:'Avec une salade de riz à côté pour caler.'},
+{id:'wedges-poulet-cajun',t:'Wedges de patate douce, poulet cajun et sauce skyr',l:1,a:['air'],cu:'mex',tm:25,bx:1,d:'Poulet épicé cajun, wedges caramélisées, sauce skyr-citron-ail.',x:['piquant'],img:{b:'',m:[['wedge','#e07a4a',-30,10],['tender','#b8642a',30,-10]],g:['#3a7d44']},
+ i:[[300,'g','aiguillettes de poulet'],[2,'pc','patates douces (ou wedges surgelées)'],[2,'cc','épices cajun',1],[150,'g','skyr nature'],[1,'pc','citron'],[2,'cs','huile d\'olive',1]],
+ s:['Wedges + huile + sel, air fryer 200 °C, 10 min.','Poulet + cajun + huile, ajoute au panier, 12 min.','Sauce : skyr, citron, ail, sel.'],tip:'Le cajun piquant se dose : 1 cc pour Rayane, 2 pour elle.'},
+{id:'one-pot-riz-poulet',t:'One pot riz au poulet, sauce Maggi et petits pois',l:1,a:['poele'],cu:'asie',tm:25,bx:1,d:'Tout cuit dans une seule sauteuse : le riz boit le jus du poulet et la sauce Maggi.',x:[],img:{b:'',m:[['chunks','#c98a4a',0,0],['peas','#7fb069',0,0]],g:['#f6d365']},
+ i:[[300,'g','aiguillettes de poulet'],[180,'g','riz long'],[45,'cl','eau + 1 cube volaille'],[150,'g','petits pois-carottes (congélo)'],[3,'cs','sauce Maggi',1],[1,'cs','oignon haché surgelé',1]],
+ s:['Dore poulet et oignon haché 4 min.','Riz, 1 min pour l\'enrober.','Bouillon, légumes, Maggi. Couvre, feu doux 15 min.','Repos 3 min couvert.'],tip:'Une seule casserole à laver.'},
+{id:'poulet-pane-curry',t:'Poulet pané au air fryer, riz et sauce curry-coco minute',l:1,a:['air'],cu:'asie',tm:20,bx:1,d:'L\'esprit katsu curry sans friture : panure croustillante, sauce curry onctueuse.',x:['gluten','œufs'],img:{b:'',m:[['tender','#e8a63b',20,-10]],g:['#e8b04b','#3a7d44']},
+ i:[[2,'pc','escalopes de poulet'],[50,'g','panko'],[1,'pc','œuf'],[150,'g','riz'],[20,'cl','lait de coco'],[2,'cc','curry',1],[1,'cs','sauce soja + miel',1]],
+ s:['Escalopes dans l\'œuf puis le panko, un filet d\'huile.','Air fryer 200 °C, 12 min, retourne à mi-cuisson.','Sauce : coco, curry, soja, miel, 3 min à frémir.','Tranche le poulet sur le riz, nappe.'],tip:'Le reste de sauce se garde 3 jours.'},
+// ===== INTERMÉDIAIRE (lot 4) =====
+{id:'poulet-satay',t:'Brochettes de poulet satay, sauce cacahuète et riz',l:2,a:['air','poele'],cu:'asie',tm:30,bx:1,d:'Poulet mariné curry-coco, sauce cacahuète onctueuse, concombre frais.',x:['arachides'],img:{b:'',m:[['tender','#c98a4a',0,0]],g:['#f6d365','#3a7d44']},
+ i:[[400,'g','blancs de poulet'],[20,'cl','lait de coco'],[3,'cs','beurre de cacahuète'],[2,'cs','sauce soja',1],[1,'cs','miel',1],[1,'cc','curry',1],[150,'g','riz'],[1,'pc','concombre']],
+ s:['Poulet en lanières, mariné 10 min avec la moitié du coco, curry et soja.','Pique sur brochettes, air fryer 200 °C, 12 min.','Sauce : beurre de cacahuète, reste du coco, miel, soja, 3 min.','Riz, concombre, brochettes nappées.'],tip:'Elle peut ajouter un trait de sriracha dans la sauce.'},
+{id:'katsu-curry',t:'Katsu curry japonais, poulet croustillant et riz',l:2,a:['air','poele'],cu:'asie',tm:40,bx:1,d:'La vraie sauce curry japonaise mijotée, carottes et pommes de terre fondantes.',x:['gluten','œufs'],img:{b:'',m:[['stew','#a8541f',-20,15],['tender','#e8a63b',25,-15]],g:['#e8b04b']},
+ i:[[2,'pc','escalopes de poulet'],[60,'g','panko'],[1,'pc','œuf'],[100,'g','tablettes de curry japonais (épicerie asiatique)'],[2,'pc','carottes'],[2,'pc','pommes de terre'],[1,'cs','oignon haché surgelé',1],[200,'g','riz japonais']],
+ s:['Oignon, carottes et pommes de terre en petits dés, 5 min à la poêle.','50 cl d\'eau, 15 min, puis les tablettes de curry, 5 min.','Poulet pané au air fryer 200 °C, 12 min.','Riz, poulet tranché, sauce à côté.'],tip:'La sauce est encore meilleure le lendemain : parfaite en gamelle.'},
+{id:'saltimbocca-poulet',t:'Saltimbocca de poulet au serrano et sauge, purée',l:2,a:['poele'],cu:'it',tm:30,d:'Escalopes fines enroulées de serrano et sauge, déglacées au citron.',x:['porc'],img:{b:'',m:[['fillet','#d9a06a',0,0],['ham','#d9707a',10,-10]],g:['#3a7d44']},
+ i:[[4,'pc','escalopes de poulet fines'],[4,'pc','tranches de serrano'],[8,'pc','feuilles de sauge'],[1,'pc','citron'],[600,'g','pommes de terre pour purée'],[20,'cl','lait sans lactose',1],[2,'cs','huile d\'olive',1]],
+ s:['Purée : pommes de terre 20 min à l\'eau, écrase avec lait et huile.','Serrano et sauge sur chaque escalope, pique avec un cure-dent.','Poêle 3 min côté serrano, 3 min de l\'autre.','Citron + 3 cs d\'eau dans la poêle, nappe.'],tip:'Rapide pour un intermédiaire, effet restaurant.'},
+{id:'nasi-goreng',t:'Nasi goreng au poulet, œuf au plat et cacahuètes',l:2,a:['poele'],cu:'asie',tm:25,bx:1,d:'Riz frit indonésien sucré-salé au kecap manis, œuf coulant dessus.',x:['œufs','arachides'],img:{b:'',m:[['chunks','#a8541f',0,10],['eggs','#ffffff',0,-20]],g:['#7fb069','#e2402c']},
+ i:[[300,'g','riz cuit froid'],[250,'g','blanc de poulet'],[2,'pc','œufs'],[3,'cs','kecap manis (ou soja + miel)',1],[1,'cs','oignon haché surgelé',1],[100,'g','haricots verts (congélo)'],[30,'g','cacahuètes concassées']],
+ s:['Poulet en dés, 5 min avec l\'oignon.','Haricots verts 3 min, puis le riz 5 min à feu vif.','Kecap manis, mélange.','Œuf au plat sur chaque assiette, cacahuètes.'],tip:'Sans les cacahuètes si invités allergiques.'},
+{id:'general-tao',t:'Poulet du Général Tao, riz et brocolis',l:2,a:['air','poele'],cu:'asie',tm:35,bx:1,d:'Morceaux croustillants au air fryer, sauce sucrée-piquante brillante.',x:['piquant','gluten'],img:{b:'',m:[['chunks','#b8501f',0,0],['florets','#3a7d44',-40,20]],g:['#e2402c','#f6d365']},
+ i:[[400,'g','hauts de cuisse désossés'],[3,'cs','fécule de maïs',1],[3,'cs','sauce soja',1],[2,'cs','sucre roux',1],[1,'cs','vinaigre de riz',1],[1,'cc','piment, ail, gingembre',1],[150,'g','riz'],[250,'g','brocolis (congélo)']],
+ s:['Poulet en morceaux, fécule, sel. Air fryer 200 °C, 14 min.','Sauce : soja, sucre, vinaigre, épices, 1 cs de fécule, 10 cl d\'eau, 2 min à épaissir.','Brocolis 6 min au micro-ondes.','Poulet dans la sauce, sésame.'],tip:'Piment en option à table pour garder Rayane tranquille.'},
+{id:'fajitas-poulet',t:'Fajitas de poulet, oignons fondus et maïs, sans poivron',l:2,a:['poele'],cu:'mex',tm:25,bx:1,d:'Poulet mariné citron vert-cumin, oignons confits fondants, guacamole maison.',x:['gluten'],img:{b:'',m:[['taco','#e8c27a',0,0],['tender','#b8642a',0,-5]],g:['#7fb069','#f6c443']},
+ i:[[400,'g','blancs de poulet'],[8,'pc','tortillas'],[2,'cs','oignon émincé surgelé',1],[150,'g','maïs'],[1,'pc','avocat'],[1,'pc','citron vert'],[2,'cc','cumin, paprika',1],[100,'g','skyr']],
+ s:['Poulet en lanières mariné citron, épices, huile, 10 min.','Oignons 8 min à feu doux, bien fondants.','Poulet 6 min à feu vif, maïs 2 min.','Guacamole minute, tortillas chaudes, skyr.'],tip:'Oignons cuits longtemps : ils deviennent invisibles et sucrés.'},
+{id:'dorade-four',t:'Dorade rôtie, pommes de terre fondantes et citron',l:2,a:['four'],cu:'fr',tm:45,d:'Dorades entières sur lit de pommes de terre au thym, citron et huile d\'olive.',x:['poisson'],img:{b:'',m:[['fish','#b8c2c8',0,-5],['pota','#e8b04b',-40,25]],g:['#f6d365','#3a7d44']},
+ i:[[2,'pc','dorades vidées (poissonnier)'],[600,'g','pommes de terre'],[1,'pc','citron'],[3,'cs','huile d\'olive',1],[0,'','thym, sel, poivre',1]],
+ s:['Pommes de terre en rondelles fines, huile, thym, four 200 °C, 20 min.','Dorades dessus, citron dans le ventre et en rondelles.','Encore 20 min.','Filet d\'huile d\'olive au service.'],tip:'Demande au poissonnier de les écailler.'},
+{id:'sardines-grillees',t:'Sardines grillées, salade tiède de pommes de terre',l:2,a:['air','four'],cu:'fr',tm:30,d:'Sardines fraîches rôties au citron, pommes de terre tièdes à l\'huile et persil.',x:['poisson'],img:{b:'',m:[['fish','#9aa7b0',0,-10],['pota','#e8b04b',-30,25]],g:['#3a7d44','#f6d365']},
+ i:[[12,'pc','sardines fraîches vidées'],[500,'g','grenailles'],[1,'pc','citron'],[3,'cs','huile d\'olive',1],[1,'cs','persil haché',1]],
+ s:['Grenailles 18 min à l\'eau.','Sardines huilées, salées, air fryer 200 °C, 8 min.','Pommes de terre coupées en deux, huile, persil, sel.','Citron sur tout.'],tip:'Un goût d\'été, même en hiver.'},
+// ===== ÉLABORÉ (lot 4) =====
+{id:'biryani-poulet',t:'Biryani de poulet au safran',l:3,a:['four','poele'],cu:'inde',tm:90,bx:1,d:'Poulet mariné au yaourt et épices, riz basmati parfumé, cuit en couches à l\'étouffée.',x:['lactose'],img:{b:'',m:[['chunks','#c9782a',0,10]],g:['#f6c443','#3a7d44','#e2402c']},
+ i:[[500,'g','hauts de cuisse désossés'],[150,'g','yaourt sans lactose'],[2,'cs','garam masala + curcuma',1],[250,'g','riz basmati'],[1,'','pincée de safran',1],[3,'cs','oignon frit (pot)',1],[1,'cs','ail et gingembre',1],[0,'','coriandre, menthe',1]],
+ s:['Marine le poulet 30 min dans yaourt, épices, ail, gingembre.','Riz basmati 6 min à l\'eau salée, égoutte.','Cocotte : poulet en bas, riz dessus, safran infusé, oignon frit.','Couvre, four 180 °C, 40 min.'],tip:'Le meilleur plat gamelle qui soit.'},
+{id:'pastilla-poulet',t:'Pastilla au poulet, amandes et cannelle',l:3,a:['four'],cu:'orient',tm:100,d:'Feuilles de brick croustillantes, poulet effiloché aux épices, amandes, sucre glace.',x:['gluten','œufs'],img:{b:'',m:[['gratin','#d9a55a',0,0]],g:['#fbf8f0','#7a3b22']},
+ i:[[600,'g','hauts de cuisse'],[8,'pc','feuilles de brick'],[100,'g','amandes effilées'],[2,'pc','œufs'],[2,'cs','oignon haché surgelé',1],[2,'cc','cannelle, ras el hanout',1],[1,'cs','sucre glace',1],[4,'cs','huile d\'olive',1]],
+ s:['Poulet, oignon, épices, 40 cl d\'eau : mijote 40 min, effiloche.','Réduis le jus, ajoute les œufs battus pour lier.','Amandes grillées concassées avec un peu de sucre.','Moule huilé, 5 bricks, farce, amandes, referme. Four 180 °C, 25 min. Cannelle et sucre glace.'],tip:'Sucré-salé : on aime ou on adore.'},
+{id:'banh-xeo',t:'Bánh xèo : crêpes vietnamiennes aux crevettes',l:3,a:['poele'],cu:'asie',tm:60,d:'Crêpes croustillantes au curcuma et coco, crevettes, pousses de soja, sauce nuoc-mâm.',x:['fruits de mer'],img:{b:'',m:[['omelet','#f6c443',0,0],['shrimp','#f08a5d',10,-5]],g:['#7fb069','#3a7d44']},
+ i:[[150,'g','farine de riz'],[20,'cl','lait de coco'],[1,'cc','curcuma',1],[250,'g','crevettes'],[150,'g','pousses de soja'],[1,'pc','salade, menthe, basilic'],[3,'cs','nuoc-mâm, citron vert, sucre',1]],
+ s:['Pâte : farine, coco, curcuma, 20 cl d\'eau, sel. Repos 30 min.','Poêle très chaude huilée, crevettes 1 min, louche de pâte fine.','Pousses de soja sur la moitié, couvre 2 min, plie.','On enroule dans la salade avec les herbes et on trempe dans la sauce.'],tip:'Un repas à faire ensemble à la poêle.'},
+{id:'koulibiac-saumon',t:'Saumon en croûte feuilletée, épinards et riz',l:3,a:['four'],cu:'fr',tm:75,d:'Un koulibiac simplifié : saumon, riz, épinards et œuf dur dans une pâte feuilletée dorée.',x:['poisson','gluten','œufs','lactose'],img:{b:'',m:[['lasagna','#e0a24a',0,0]],g:['#3a7d44','#f08a5d']},
+ i:[[2,'pc','pâtes feuilletées'],[500,'g','filet de saumon frais'],[150,'g','riz cuit'],[200,'g','épinards (congélo)'],[2,'pc','œufs durs'],[1,'pc','jaune d\'œuf (dorure)'],[1,'pc','citron, aneth',1]],
+ s:['Épinards bien essorés, riz, citron, sel.','Sur une pâte : riz-épinards, saumon, œufs en tranches, reste du riz.','Couvre de la 2e pâte, soude, dore, fais une cheminée.','Four 200 °C, 35 min. Repos 10 min.'],tip:'Sert 4 : la moitié pour les gamelles.'},
+{id:'coq-au-vin',t:'Coq au vin, lardons de volaille et tagliatelles',l:3,a:['four','poele'],cu:'fr',tm:150,bx:1,d:'Cuisses de poulet mijotées au vin rouge, champignons, sauce profonde et brillante.',x:['alcool','champignons'],img:{b:'#7a2a2a',m:[['stew','#6b2a1f',0,0]],g:['#e8c27a','#3a7d44']},
+ i:[[4,'pc','cuisses de poulet'],[50,'cl','vin rouge'],[150,'g','lardons de volaille'],[250,'g','champignons'],[2,'pc','carottes'],[1,'cs','oignon haché surgelé',1],[1,'cs','farine',1],[250,'g','tagliatelles']],
+ s:['Dore les cuisses, réserve. Lardons, oignon, carottes 5 min.','Farine, vin, bouillon à hauteur, cuisses.','Couvre, four 160 °C, 2 h. Champignons poêlés à la fin.','Tagliatelles, sauce réduite.'],tip:'De la volaille seulement : pas de grosse pièce rouge.'},
+{id:'magret-orange',t:'Magret à l\'orange, purée de patate douce',l:3,a:['poele','four'],cu:'fr',tm:50,d:'Magret rosé, sauce orange-miel brillante, purée soyeuse à l\'huile d\'olive.',x:['canard'],img:{b:'',m:[['slices','#9a3b2a',0,0]],g:['#f08a3b','#3a7d44']},
+ i:[[1,'pc','gros magret'],[2,'pc','oranges'],[1,'cs','miel',1],[1,'cs','vinaigre balsamique',1],[600,'g','patates douces'],[2,'cs','huile d\'olive',1]],
+ s:['Patates douces 20 min à l\'eau, écrase avec huile et sel.','Quadrille le gras, poêle froide côté peau 8 min, retourne 4 min, repos.','Jus d\'orange, miel, balsamique dans la poêle dégraissée, réduis 5 min.','Tranche, nappe, zestes.'],tip:'Rayane fond pour le magret, elle prend les tranches les plus fines.'},
+// ===== DESSERTS (lot 4) =====
+{id:'fondant-coulant',t:'Fondants au chocolat cœur coulant',l:2,a:['four','air'],cu:'dessert',tm:20,d:'Croûte fine, cœur liquide. Avec du beurre sans lactose, personne ne voit la différence.',x:['œufs','gluten','lactose'],img:{b:'',m:[['choco','#4a2a1a',0,0]],g:['#d9707a']},
+ i:[[100,'g','chocolat noir'],[60,'g','beurre sans lactose'],[2,'pc','œufs'],[50,'g','sucre'],[20,'g','farine']],
+ s:['Fonds chocolat et beurre 1 min au micro-ondes.','Œufs, sucre, farine, mélange.','Ramequins beurrés aux 3/4.','Air fryer 180 °C, 8 min (four 200 °C, 9 min). Démoule tiède.'],tip:'Pour elle, le dessert chocolat du soir.'},
+{id:'crumble-fruits-rouges',t:'Crumble aux fruits rouges au air fryer',l:1,a:['air'],cu:'dessert',tm:20,d:'Fruits rouges du congélo, pâte sablée croustillante, skyr froid à côté.',x:['gluten','lactose'],img:{b:'',m:[['berries','#a8243a',0,0],['crumble','#d9a55a',0,0]],g:['#fbf8f0']},
+ i:[[300,'g','fruits rouges (surgelé Picard)'],[60,'g','farine'],[40,'g','sucre'],[40,'g','beurre sans lactose'],[30,'g','flocons d\'avoine'],[100,'g','skyr']],
+ s:['Fruits encore surgelés dans un petit plat.','Sable du bout des doigts farine, sucre, beurre, avoine.','Sur les fruits, air fryer 180 °C, 15 min.','Skyr froid dessus.'],tip:'Pour lui : fruits rouges, sans prise de tête.'}
 );
 
 const LV={1:{n:'Flemme',d:"Avec ce qu'il y a dans le congélo ou au G20 d'en bas, prêt en 25 min max."},2:{n:'Intermédiaire',d:'Poisson ou viande frais, un peu plus de cuisine. 25 à 45 min.'},3:{n:'Élaboré',d:"Les plats qui prennent du temps et qui font plaisir."}};
 const AP={air:'Air fryer',four:'Four',poele:'Poêle / wok',zero:'Sans cuisson'};
 const CU={asie:'Asiatique',fr:'Française',it:'Italienne',orient:'Orient & Maghreb',inde:'Indienne',mex:'Mexicaine',street:'Street food',dessert:'Desserts'};
-const EXCL=['poivron','grosse pièce rouge','porc','agneau','canard','alcool','poisson','fruits de mer','champignons','fromage','lactose','gluten','œufs','piquant','coriandre'];
+const EXCL=['poivron','grosse pièce rouge','porc','agneau','canard','alcool','poisson','fruits de mer','champignons','fromage','lactose','gluten','œufs','piquant','coriandre','arachides'];
 const STOCK=[['Toujours au congélo (Picard)',['Pavés de saumon','Steaks hachés bio','Frites à la graisse de canard','Chou-fleur','Brocolis','Mélange de légumes','Gratin dauphinois','Filets de bar']],['À ajouter au congélo (idées)',['Oignons émincés','Échalotes','Ail et herbes (coriandre, basilic, persil)','Aiguillettes de poulet','Dos de cabillaud','Crevettes décortiquées','Épinards','Petits pois','Haricots verts','Poêlée de champignons ou cèpes','Patate douce en cubes','Pommes de terre rissolées','Mélange wok','Edamame','Fruits rouges','Mangue en dés']],['Placard (G20)',['Riz et riz express','Pâtes et pâtes aux épinards','Nouilles','Lait de coco','Sauce soja','Sauce Maggi','Ketchup','Miel','Curry en poudre','Cumin, paprika fumé','Pois chiches','Haricots rouges','Maïs','Thon','Coulis / tomates concassées','Tortillas','Pesto','Parmesan','Œufs','Skyr']]];
 const FZ=new Set(['repas-flemme','gratin-bar-flemme','gnocchis-tomates','patate-douce-feta','chou-fleur-curry-poischiches','crevettes-ail','salade-riz-thon-mais','cabillaud-chorizo','saumon-miel-soja','fromage-blanc-coulis']);
 const PH={"boulettes-tomate": "jeffreyw, CC BY 2.0", "bowl-riz-steak": "Andrew Semansco, CC BY 2.0", "brunch-soir": "Jami430, CC BY-SA 4.0", "butter-chicken": "stu_spivack, CC BY-SA 2.0", "crevettes-ail": "Javier Lastras from España/Spain, CC BY 2.0", "magret-miel": "No machine-readable author provided. Chensiyuan as, CC BY-SA 3.0", "ojja-merguez": "Kaouther Bedoui, CC BY-SA 4.0", "poulet-teriyaki-air": "Flickr.com user \"Blue Lotus\", CC BY 2.0", "repas-flemme": "Ludovic Péron, CC BY-SA 3.0", "saumon-miel-soja": "Famartin, CC BY-SA 4.0", "smash-burger": "Ruth Hartnup from Vancouver, Canada, CC BY 2.0"};
@@ -760,6 +850,7 @@ function dayPick(L){if(!L.length)return null;const d=new Date();const k=d.getFul
 
 function card(r){const f=favs.includes(r.id);return`<div class="card"><button data-o="${r.id}" style="display:block;width:100%;text-align:left" aria-label="${esc(r.t)}"><div class="ph">${pic(r)}<span class="tm">${fmtT(r.tm)}</span>${r.bx?'<span class="bx">Gamelle ok</span>':''}</div><h3>${esc(r.t)}</h3><div class="mt">${r.a.map(a=>AP[a]).join(' · ')}</div></button><button class="fav" data-f="${r.id}" aria-pressed="${f}" aria-label="Favori">${IC.heart(f)}</button></div>`}
 
+function showInst(){return /iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches&&!LS.get('instX',0)}
 function vRec(){
  const L=list(),hid=R.filter(r=>(S.q||r.l===S.lv)&&!visible(r)).length,h=S.q?null:dayPick(L);
  const now=new Date(),jour=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
@@ -769,25 +860,26 @@ ${S.lv===1&&!S.q?`<div class="seg2" role="group" aria-label="Niveau de flemme">$
  <label class="srch">${IC.srch}<input id="q" type="search" placeholder="Saumon, pâtes, teriyaki…" value="${esc(S.q)}" aria-label="Chercher une recette" autocomplete="off"></label></div></header>
  <div class="wrap"><div class="chips" role="group" aria-label="Appareil"><span class="lab">Appareil</span>${[['','Tous'],['quick','≤ 15 min'],...Object.entries(AP)].map(([k,n])=>`<button class="chip" data-a="${k}" aria-pressed="${S.ap===k}">${n}</button>`).join('')}</div>
  <div class="chips" role="group" aria-label="Cuisine"><span class="lab">Cuisine</span>${[['','Toutes'],...Object.entries(CU)].map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${S.cu===k}">${n}</button>`).join('')}</div>
+ ${showInst()?`<div class="inst"><span>Pour l'avoir comme une vraie app, en plein écran : bouton Partager, puis « Sur l'écran d'accueil ».</span><button id="instX" aria-label="Masquer">×</button></div>`:''}
  ${h?`<div class="sec"><h2>L'idée du soir</h2></div><div style="position:relative"><button class="hero" data-o="${h.id}"><div class="ph">${pic(h)}</div><div class="ov"><small>${fmtT(h.tm)} · ${h.a.map(a=>AP[a]).join(' · ')}</small><h3>${esc(h.t)}</h3></div></button><div class="dice"><button id="reroll">↻ Autre idée</button><button id="zapGo">${IC.zap} Zapper</button></div></div>`:''}
  <div class="sec"><h2>${S.q?'Résultats':'Toutes les recettes'}</h2><span>${L.length} recette${L.length>1?'s':''}</span></div>
  <div class="grid">${L.length?L.map(card).join(''):`<div class="empty">Rien avec ces filtres. Essaie un autre appareil ou une autre cuisine.</div>`}</div>
  ${hid?`<p class="hid">${hid} recette${hid>1?'s':''} masquée${hid>1?'s':''} selon vos goûts (onglet Goûts)</p>`:''}</div>`}
 
 function vFav(){const L=R.filter(r=>favs.includes(r.id));
- return`<div class="wrap pg"><h1>Favoris</h1><p>Les recettes que vous voulez refaire.</p><div class="grid">${L.length?L.map(card).join(''):'<div class="empty">Touchez le ♥ sur une recette pour la retrouver ici.</div>'}</div></div>`}
+ return`<div class="wrap pg"><h1>Favoris</h1><div class="grid">${L.length?L.map(card).join(''):'<div class="empty">Touchez le ♥ sur une recette pour la retrouver ici.</div>'}</div></div>`}
 
 function lines(c){const r=R.find(x=>x.id===c.id);if(!r)return[];const p=c.p;return r.i.filter(x=>!x[3]).map((x,k)=>({k:c.id+':'+k,t:`${qty(x[0],x[1],p,r.fixed)} ${nm(x[2])}`.trim()}))}
 function vCart(){
  const C=cart.filter(c=>R.some(r=>r.id===c.id));
- return`<div class="wrap pg"><h1>Courses</h1><p>${C.length?'Coche au fur et à mesure dans le magasin.':'Ajoute une recette avec le bouton « Ajouter aux courses », ou coche ce qui manque au congélo.'}</p>
+ return`<div class="wrap pg"><h1>Courses</h1>${C.length?'':'<p>Ajoute une recette avec « Ajouter aux courses », ou coche ce qui manque au congélo.</p>'}
  ${C.length||Object.keys(need).length?`<div class="rw"><button class="btn" id="copyAll">Copier la liste</button><button class="btn s" id="clrChk">Décocher tout</button><button class="btn s" id="clrAll">Vider</button><span id="cpd" class="sm" aria-live="polite" style="align-self:center"></span></div>`:''}
  ${C.map(c=>{const r=R.find(x=>x.id===c.id);return`<div class="box"><h3><span>${esc(r.t)} <span class="sm">· ${c.p} pers.</span></span><button class="x" data-rm="${c.id}" aria-label="Retirer">×</button></h3>${lines(c).map(l=>`<button class="ck" data-k="${l.k}" role="checkbox" aria-checked="${!!chk[l.k]}"><i>${chk[l.k]?IC.check:''}</i><span>${esc(l.t)}</span></button>`).join('')}</div>`}).join('')}
  <h2 style="font-size:24px;margin:26px 0 4px">Congélo et placard</h2><p class="sm" style="margin:0 0 12px">Coche ce qui manque : ça s'ajoute à la liste copiée. Avec ce stock et le G20 d'en bas, toutes les recettes Flemme sont faisables.</p>
  ${STOCK.map(([g,L],gi)=>`<div class="box"><h3>${g}</h3>${L.map((s,k)=>{const key=gi+':'+k;return`<button class="ck" data-n="${key}" role="checkbox" aria-checked="${!!need[key]}"><i>${need[key]?IC.check:''}</i><span style="${need[key]?'text-decoration:none;color:var(--cor);font-weight:800':''}">${esc(s)}${need[key]?' · à racheter':''}</span></button>`}).join('')}</div>`).join('')}</div>`}
 
 function vMe(){
- return`<div class="wrap pg"><h1>Nos goûts</h1><p>Ce que chacun ne mange pas est masqué. Les quantités et le sans-lactose s'adaptent.</p>
+ return`<div class="wrap pg"><h1>Nos goûts</h1><p>Ce que chacun ne mange pas est masqué.</p>
  ${pf.map((p,i)=>`<div class="box who"><label for="n${i}">Prénom</label><input id="n${i}" data-k="name" data-i="${i}" value="${esc(p.name)}">
  <button class="tg" data-lf="${i}" role="switch" aria-checked="${!!p.lf}" style="margin-top:8px"><span class="sw"></span>Sans lactose (crème, lait, beurre remplacés)</button>
  <label>Ne mange pas</label><div class="ex">${EXCL.map(t=>`<button data-x="${t}" data-i="${i}" aria-pressed="${p.excl.includes(t)}">${t}</button>`).join('')}</div>
@@ -861,6 +953,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.l){S.lv=+d.l;S.fz='';S.q='';S.reroll=0;render();return}
  if(d.a!==undefined){S.ap=d.a;render();return}
  if(d.c!==undefined){S.cu=d.c;render();return}
+ if(t.id==='instX'){LS.set('instX',1);render();return}
  if(t.id==='zapGo'){zapOpen();return}
  if(t.id==='zX'){zapClose();return}
  if(t.id==='zN'){zapDecide(false);return}
@@ -896,7 +989,7 @@ addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(R.some(r=>
 
 function start(d){d=d||{};Object.assign(S,{fz:d.fz||'',tab:d.tab||'rec',lv:d.lv||1,ap:d.ap||'',cu:d.cu||'',q:d.q||''});render();
  const id=d.open||location.hash.slice(1);if(R.some(r=>r.id===id)){openR(id);if(d.pp)S.pp=d.pp;S.box=!!d.box;S.view=d.view||'ing';renderSheet()}}
-window.__d={R,SH,get favs(){return favs},get cart(){return cart}};
+window.__d={R,SH,pic,get favs(){return favs},get cart(){return cart}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
