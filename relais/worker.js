@@ -1,4 +1,4 @@
-// Relais IA de « Ce soir on mange quoi » — Cloudflare Worker (gratuit).
+// Relais IA de « Ce soir on mange quoi » — Cloudflare Worker (gratuit). Déployé automatiquement depuis GitHub (dossier relais).
 // Les clés restent ici, dans les secrets Cloudflare : jamais sur GitHub ni dans les téléphones.
 // Secrets à créer (Settings > Variables and Secrets) : APP_TOKEN (obligatoire, un mot de passe au choix),
 // puis ceux que tu as : GROQ_KEY, GEMINI_KEY, NVIDIA_KEY, PEXELS_KEY (facultatif).
