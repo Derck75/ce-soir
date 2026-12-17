@@ -26,7 +26,7 @@ export default {
       if (url.pathname === '/status') return J({ providers: available(env) });
       if (url.pathname === '/test') return J(await testAll(env));
       if (url.pathname === '/ai') return J(await askChain(env, await req.json()));
-      if (url.pathname === '/link') return J(await readLink((await req.json()).url));
+      if (url.pathname === '/link') { const d = await readLink((await req.json()).url); if (d.video && (d.text.length < 300 || !/\d/.test(d.text))) d.transcript = await transcribe(env, d.video).catch(e => ''); delete d.video; return J(d); }
       if (url.pathname === '/img') return J(await findImages(env, url.searchParams.get('q') || ''));
       if (url.pathname === '/raw') return rawImage(url.searchParams.get('u'));
       return J({ error: 'Chemin inconnu.' }, 404);
@@ -120,7 +120,7 @@ const strip = h => dec(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/sty
 async function readLink(link) {
   if (!/^https?:\/\//i.test(link || '')) throw new Error('Lien invalide.');
   const u = new URL(link);
-  let title = '', text = '', image = '', recipe = null;
+  let title = '', text = '', image = '', recipe = null, video = '';
   if (/instagram\.com$/.test(u.hostname.replace(/^www\./, '')) || /instagram\.com/.test(u.hostname)) {
     const code = (u.pathname.match(/\/(?:p|reel|reels|tv)\/([^/?#]+)/) || [])[1];
     if (!code) throw new Error('Lien Instagram non reconnu.');
@@ -130,12 +130,14 @@ async function readLink(link) {
       const cap = (h.match(/<div class="Caption"[^>]*>([\s\S]*?)<div class="CaptionComments"/) || h.match(/<div class="Caption"[^>]*>([\s\S]*?)<\/div>/) || [])[1];
       if (cap) text = strip(cap.replace(/<a class="CaptionUsername"[\s\S]*?<\/a>/, ''));
       image = dec((h.match(/<img[^>]+class="[^"]*EmbeddedMediaImage[^"]*"[^>]+src="([^"]+)"/) || [])[1] || '');
+      video = jsonStr((h.match(/\\?"video_url\\?":\\?"((?:[^"\\]|\\.)*?)\\?"/) || [])[1]);
     } catch (e) { }
     if (!text || !image) {
       const h = await (await fetch(`https://www.instagram.com/${kind}/${code}/`, { headers: { 'user-agent': 'facebookexternalhit/1.1' } })).text();
       text = text || meta(h, 'og:description') || meta(h, 'description');
       image = image || meta(h, 'og:image');
       title = meta(h, 'og:title');
+      video = video || meta(h, 'og:video') || meta(h, 'og:video:secure_url');
     }
   } else if (/tiktok\.com/.test(u.hostname)) {
     const j = await (await fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(link))).json();
@@ -161,7 +163,34 @@ async function readLink(link) {
       const im = recipe.image; image = (typeof im === 'string' ? im : Array.isArray(im) ? (typeof im[0] === 'string' ? im[0] : im[0]?.url) : im?.url) || image;
     } else text = strip(h).slice(0, 9000);
   }
-  return { title: dec(title), text: (text || '').slice(0, 9000), image: image ? await toDataUrl(image) : '', source: link };
+  return { title: dec(title), text: (text || '').slice(0, 9000), image: image ? await toDataUrl(image) : '', source: link, video };
+}
+
+const jsonStr = s => { if (!s) return ''; try { return JSON.parse('"' + s.replace(/\\\\/g, '\\') + '"'); } catch (e) { return s.replace(/\\\//g, '/').replace(/\\u0026/g, '&'); } };
+
+// ---------- écoute de la vidéo (reels sans légende) : Whisper chez Groq, sinon Cloudflare ----------
+async function transcribe(env, videoUrl) {
+  const r = await fetch(videoUrl, { headers: { 'user-agent': UA } });
+  if (!r.ok) return '';
+  const buf = await r.arrayBuffer();
+  if (buf.byteLength > 24e6) return '';
+  if (env.GROQ_KEY) {
+    for (const model of ['whisper-large-v3-turbo', 'whisper-large-v3']) {
+      const f = new FormData();
+      f.append('file', new Blob([buf], { type: 'video/mp4' }), 'reel.mp4');
+      f.append('model', model); f.append('response_format', 'json'); f.append('language', 'fr');
+      const t = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { authorization: 'Bearer ' + env.GROQ_KEY }, body: f });
+      if (t.ok) { const j = await t.json(); if (j.text) return j.text.slice(0, 6000); }
+    }
+  }
+  if (env.AI) {
+    try {
+      const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
+      const o = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: btoa(s), language: 'fr' });
+      if (o?.text) return o.text.slice(0, 6000);
+    } catch (e) { }
+  }
+  return '';
 }
 
 async function toDataUrl(src) {
