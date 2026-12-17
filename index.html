@@ -1020,14 +1020,14 @@ let ai=LS.get('ai',{u:'',k:''})||{u:'',k:''};let aiLast=LS.get('aiLast','');
 if(ai.u&&!/^https?:\/\//i.test(ai.u))ai.u='https://'+ai.u.replace(/\s+/g,'');
 const aiOn=()=>!!((ai.u&&ai.k)||gk);
 const GMODELS=['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash','gemini-2.0-flash-lite'];
-async function relay(path,body){let r;try{r=await fetch(ai.u.replace(/\/+$/,'')+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined})}catch(e){throw netErr(e)}
- const j=await r.json().catch(()=>({error:'Réponse illisible du relais ('+r.status+').'}));if(!r.ok||j.error)throw new Error(j.error||('Relais : erreur '+r.status));return j}
+async function relay(path,body){let r;const base=ai.u.replace(/\/+$/,'');try{r=await fetch(base+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined})}catch(e){if(e instanceof TypeError&&navigator.onLine!==false){let h=base;try{h=new URL(base).host}catch(_){}throw new Error('Relais introuvable à l\'adresse « '+h+' ». Vérifie l\'adresse dans Réglages avancés (elle finit par .workers.dev).')}throw netErr(e)}
+ const j=await r.json().catch(()=>({error:'Réponse illisible du relais ('+r.status+').'}));if(r.status===401)throw new Error('Relais trouvé, mais code refusé : le secret APP_TOKEN manque sur Cloudflare ou ne correspond pas au code saisi.');if(!r.ok||j.error)throw new Error(j.error||('Relais : erreur '+r.status));return j}
 async function gemDirect(parts,json){const errs=[];const ms=gmodel?[gmodel,...GMODELS.filter(m=>m!==gmodel)]:GMODELS;
  for(const m of ms){let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':gk},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:json?{responseMimeType:'application/json',temperature:.6}:{temperature:.7}})})}catch(e){throw netErr(e)}
   const j=await r.json().catch(()=>({}));if(r.ok&&!j.error){gmodel=m;LS.set('gmodel',m);return j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||''}
   const msg=j.error?.message||('erreur '+r.status);errs.push(m+' : '+(/quota|limit: 0|exceeded/i.test(msg)?'quota épuisé':msg.slice(0,90)));if(r.status===400||r.status===401||r.status===403)break}
  throw new Error(errs.join(' · '))}
-async function gAsk(parts,json=true){if(!aiOn())throw new Error('Configure l\'IA dans Goûts > Intelligence artificielle.');if(!ONLINE_OK)throw new Error(OFFMSG);
+async function gAsk(parts,json=true){if(!aiOn())throw new Error('Configure l\'IA dans Réglages > Réglages avancés.');if(!ONLINE_OK)throw new Error(OFFMSG);
  const errs=[];const parse=t=>json?JSON.parse(String(t).trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'')):t;
  if(ai.u&&ai.k){try{const o=await relay('/ai',{parts,json});aiLast=o.provider+' · '+o.model;LS.set('aiLast',aiLast);return parse(o.text)}catch(e){errs.push('Relais : '+e.message)}}
  if(gk&&!/^sk-/.test(gk)){try{const t=await gemDirect(parts,json);aiLast='gemini · '+gmodel;LS.set('aiLast',aiLast);return parse(t)}catch(e){errs.push('Gemini : '+e.message)}}
@@ -1080,7 +1080,7 @@ function vEdit(){const e=S.edit||{};const v=k=>esc(e[k]??'');
  <label for="eU">Lien d'origine (Instagram…)</label><input id="eU" value="${v('src')}" inputmode="url">
  <div class="rw"><button class="btn" type="submit">Enregistrer</button>${e.id&&mine.find(m=>m.id===e.id)?`<button class="btn s" type="button" id="edDel">Supprimer</button>`:''}</div></form>`}</div></div>`}
 function fillEdit(o){S.edit=Object.assign({},S.edit||{},o);if(o.base)S.edit.base=2;renderSheetEdit()}
-function renderSheetEdit(){const sh=$('sheet');sh.classList.add('on');document.body.style.overflow='hidden';sh.innerHTML=vEdit();$('cta').innerHTML=''}
+function renderSheetEdit(){const sh=$('sheet');window.swipeReset&&swipeReset();sh.classList.add('on');document.body.style.overflow='hidden';sh.innerHTML=vEdit();$('cta').innerHTML=''}
 function saveEdit(){const e=S.edit||{};const base=+$('eN').value||2;
  const r={id:e.id||('perso-'+Date.now().toString(36)),t:$('eT').value.trim()||'Sans titre',d:$('eD').value.trim(),l:e.l||1,a:(e.a&&e.a.length)?e.a:['poele'],cu:e.cu||'perso',tm:+$('eM').value||20,bx:e.bx?1:0,x:e.x||[],img:DEFIMG,
   i:$('eI').value.split('\n').map(l=>parseIng(l,base)).filter(Boolean),s:$('eS').value.split('\n').map(s=>s.trim()).filter(Boolean),tip:$('eP').value.trim(),src:$('eU').value.trim(),ph:e.ph||'',est:e.est||[],own:1};
@@ -1097,7 +1097,7 @@ function vFridge(){const items=homeItems().filter(([n])=>home[n]).map(([n])=>n);
  ${near.length?`<h3 style="margin-top:18px">Recettes faisables avec ça</h3><div class="grid">${near.map(card).join('')}</div>`:''}
  ${aiOn()?`<div class="box"><h3>Inventer avec l'IA</h3><p class="sm">Même avec 2 ou 3 ingrédients : un classique, une variante et une création un peu folle.</p><button class="btn" id="vfAI" ${sel.length?'':'disabled'}>Proposer 3 recettes</button><div id="vfM" class="prog" aria-live="polite"></div>
  ${(S.ideas||[]).map((x,k)=>`<div class="idea"><span class="kd">${esc(x.kind||'idée')}</span><b>${esc(x.t)}</b><span class="sm">${esc(x.d||'')} · ${x.tm} min</span><button class="btn s" data-idea="${k}">Garder et ouvrir</button></div>`).join('')}</div>`:''}</div></div>`}
-function openFridge(){S.vfOn=true;S.vf=S.vf||[];const sh=$('sheet');sh.classList.add('on');document.body.style.overflow='hidden';sh.innerHTML=vFridge();$('cta').innerHTML=''}
+function openFridge(){S.vfOn=true;S.vf=S.vf||[];const sh=$('sheet');window.swipeReset&&swipeReset();sh.classList.add('on');document.body.style.overflow='hidden';sh.innerHTML=vFridge();$('cta').innerHTML=''}
 function vHidden(){const L=R.filter(isHidden);return L.length?`<div class="box"><h3>Recettes retirées (${L.length})</h3>${L.map(r=>`<div class="hr"><span style="flex:1;padding:10px 2px">${esc(r.t)}</span><button class="btn s" data-unh="${r.id}" style="min-height:36px">Remettre</button></div>`).join('')}</div>`:''}
 function vAI(){return`<div class="box who" id="aiBox"><h3>Intelligence artificielle</h3><p class="sm">L'IA importe les recettes (liens, captures, texte), invente des plats avec ce qui reste et répond aux questions. Si une IA est saturée, l'app passe toute seule à la suivante.</p>
  ${ONLINE_OK?'':'<p class="note warn">'+OFFMSG+'</p>'}
@@ -1108,6 +1108,7 @@ function vAI(){return`<div class="box who" id="aiBox"><h3>Intelligence artificie
  <div class="rw"><button class="btn" id="aiS">Enregistrer</button>${aiOn()?'<button class="btn s" id="aiT">Tester</button>':''}${gk||ai.u?'<button class="btn s" id="aiD">Effacer</button>':''}</div>
  <div id="aiM" class="sm" aria-live="polite">${aiLast?'Dernière IA utilisée : '+esc(aiLast):''}</div></div>`}
 async function aiTest(){const m=$('aiM');m.textContent='Test en cours…';const out=[];
+ if(ai.u){try{const r=await fetch(ai.u.replace(/\/+$/,'')+'/');const j=await r.json();const pv=j.providers||[];const miss=['groq','gemini','nvidia'].filter(x=>!pv.includes(x));out.push(`<div><b>Relais</b> : trouvé ✓ · IA actives : ${esc(pv.join(', ')||'aucune')}${miss.length?' · clés absentes sur Cloudflare : '+miss.map(x=>({groq:'GROQ_KEY',gemini:'GEMINI_KEY',nvidia:'NVIDIA_KEY'})[x]).join(', '):''}</div>`);if(j.token===false){out.push('<div><b>Code</b> : le secret APP_TOKEN n\'existe pas sur Cloudflare. Ajoute-le dans Settings > Variables and Secrets.</div>');m.innerHTML=out.join('');return}}catch(e){out.push('<div><b>Relais</b> : introuvable. Vérifie l\'adresse (elle finit par .workers.dev).</div>');m.innerHTML=out.join('');return}}
  if(ai.u&&ai.k){try{const j=await relay('/test');Object.entries(j).forEach(([p,v])=>out.push(`<div><b>${esc(p)}</b> : ${esc(v)}</div>`))}catch(e){out.push('<div><b>Relais</b> : '+esc(e.message)+'</div>')}}
  if(gk){try{await gemDirect([{text:'Réponds juste OK'}],false);out.push('<div><b>Gemini direct</b> : OK ('+esc(gmodel)+')</div>')}catch(e){out.push('<div><b>Gemini direct</b> : '+esc(e.message)+'</div>')}}
  m.innerHTML=out.join('')}
@@ -1123,7 +1124,7 @@ function vImport(){const on=aiOn(),rel=!!(ai.u&&ai.k);return`<div class="imp">
  <p class="sm">Colle le lien d'un post Instagram, d'un TikTok, d'une vidéo YouTube ou d'un site de recettes. L'IA remplit tout : temps, quantités pour 2, étapes et photo.</p>
  <button class="btn big" id="impPaste" ${rel?'':'disabled'}>Coller le lien copié</button>
  <div class="rw"><input id="impU" placeholder="https://www.instagram.com/reel/…" inputmode="url" autocomplete="off" style="flex:1"><button class="btn s" id="impLink" ${rel?'':'disabled'}>Importer</button></div>
- ${rel?'':`<p class="sm">${on?'Pour lire les liens, ajoute le relais IA dans Goûts (tuto dans la conversation). En attendant, utilise une capture ou le texte.':'Pour importer avec l\'IA, configure-la dans Goûts > Intelligence artificielle.'}</p>`}
+ ${rel?'':`<p class="sm">${on?'Pour lire les liens, ajoute le relais IA dans Réglages > Réglages avancés. En attendant, utilise une capture ou le texte.':'Pour importer avec l\'IA, configure-la dans Réglages > Réglages avancés.'}</p>`}
  <div class="or"><span>ou</span></div>
  <label class="btn s big" ${on?'':'aria-disabled="true"'}>Depuis des captures d'écran<input type="file" id="impImg" accept="image/*" multiple hidden ${on?'':'disabled'}></label>
  <div class="or"><span>ou</span></div>
@@ -1310,7 +1311,7 @@ ${S.lv===1&&!S.q?`<div class="seg2" role="group" aria-label="Niveau de flemme">$
  ${h?`<div class="sec"><h2>L'idée du soir</h2></div><div style="position:relative"><button class="hero" data-o="${h.id}"><div class="ph">${pic(h)}</div><div class="ov"><small>${fmtT(h.tm)} · ${h.a.map(a=>AP[a]).join(' · ')}</small><h3>${esc(h.t)}</h3></div></button><div class="dice"><button id="reroll">↻ Autre idée</button><button id="zapGo">${IC.zap} Zapper</button></div></div>`:''}
  <div class="sec"><h2>${S.q?'Résultats':'Toutes les recettes'}</h2><span>${L.length} recette${L.length>1?'s':''}</span></div>
  <div class="grid">${L.length?L.map(card).join(''):`<div class="empty">Rien avec ces filtres. Essaie un autre appareil ou une autre cuisine.</div>`}</div>
- ${hid?`<p class="hid">${hid} recette${hid>1?'s':''} masquée${hid>1?'s':''} selon vos goûts (onglet Goûts)</p>`:''}</div>`}
+ ${hid?`<p class="hid">${hid} recette${hid>1?'s':''} masquée${hid>1?'s':''} selon vos goûts (Réglages)</p>`:''}</div>`}
 
 function vFav(){const L=R.filter(r=>favs.includes(r.id));const seg=`<div class="mode" role="group" aria-label="Vue">${[['fav','Favoris'],['mine','Recettes perso']].map(([k,n])=>`<button data-fv="${k}" aria-pressed="${(S.fv||'fav')===k}">${n}</button>`).join('')}</div>`;
  if(S.fv==='mine')return`<div class="wrap pg"><h1>Recettes perso</h1>${seg}${vMine()}</div>`;
@@ -1399,7 +1400,7 @@ function render(){
 function renderSheet(){const sh=$('sheet'),on=!!S.open;wake(on&&S.view==='st');sh.classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';
  $('cta').innerHTML='';if(on){clearTimeout(sh._t);sh.innerHTML=vSheet()}else if(!S.edit&&!S.vfOn){clearTimeout(sh._t);sh._t=setTimeout(()=>{if(!sh.classList.contains('on'))sh.innerHTML=''},420)}}
 let wl=null;function wake(on){try{if(on&&!wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(x=>wl=x,()=>{});if(!on&&wl){wl.release();wl=null}}catch(e){}}
-function openR(id){S.planOn=false;S.open=id;S.pp=defP;S.box=false;S.view='ing';S.miss=new Set();S.mode=modes(R.find(r=>r.id===id)).base;renderSheet();$('sheet').scrollTop=0;try{history.replaceState(null,'','#'+id)}catch(e){}snap()}
+function openR(id){window.swipeReset&&swipeReset();S.planOn=false;S.open=id;S.pp=defP;S.box=false;S.view='ing';S.miss=new Set();S.mode=modes(R.find(r=>r.id===id)).base;renderSheet();$('sheet').scrollTop=0;try{history.replaceState(null,'','#'+id)}catch(e){}snap()}
 function closeR(){S.open='';S.edit=null;S.imp=false;S.vfOn=false;renderSheet();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}snap()}
 function snap(){window.claude?.hot?.snapshot?.(()=>({fz:S.fz,tab:S.tab,lv:S.lv,ap:S.ap,cu:S.cu,q:S.q,open:S.open,pp:S.pp,box:S.box,view:S.view}))}
 const togFav=id=>{favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];LS.set('favs',favs)};
@@ -1489,13 +1490,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 // ---------- glisser vers la droite pour revenir, glisser la proposition ----------
 (()=>{let sx=0,sy=0,dx=0,lock=0,mode='',moved=false;
  addEventListener('touchstart',e=>{const t=e.touches[0],sh=$('sheet');mode='';
-  if(sh.classList.contains('on')&&sh.contains(e.target)&&!e.target.closest('.chips,.plan,.ex,.mode,input,textarea,.phg,.ts'))mode='sheet';
+  const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='checkbox')return;
+  if(e.touches.length>1)return;
+  if(sh.classList.contains('on')&&sh.contains(e.target)&&!e.target.closest('.chips,.plan,.ex,.mode,input,textarea,select,.phg,.ts'))mode='sheet';
   else if(e.target.closest('#pcard'))mode='deck';
   if(!mode)return;sx=t.clientX;sy=t.clientY;dx=0;lock=0;moved=false},{passive:true});
  addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],x=t.clientX-sx,y=t.clientY-sy;
   if(!lock){if(Math.abs(x)<10&&Math.abs(y)<10)return;lock=Math.abs(x)>Math.abs(y)*1.2&&(mode==='deck'||x>0)?1:2}
   if(lock!==1)return;moved=true;dx=mode==='sheet'?Math.max(0,x):x;const el=mode==='sheet'?$('sheet'):$('pcard');if(!el)return;
   el.style.transition='none';el.style.transform=mode==='sheet'?`translateX(${dx}px)`:`translateX(${dx}px) rotate(${dx/30}deg)`},{passive:true});
+ const reset=()=>{const sh=$('sheet'),c=$('pcard');if(sh){sh.style.transition='';sh.style.transform=''}if(c){c.style.transition='';c.style.transform=''}};
+ window.swipeReset=reset;
+ addEventListener('touchcancel',()=>{mode='';lock=0;dx=0;reset()},{passive:true});
  addEventListener('touchend',()=>{if(!mode)return;const m=mode;mode='';if(lock!==1)return;
   if(m==='sheet'){const sh=$('sheet');sh.style.transition='';if(dx>Math.min(110,innerWidth*.27)){haptic();closeR();render()}sh.style.transform='';return}
   const c=$('pcard');if(!c)return;if(Math.abs(dx)>70){haptic();deckGo(dx<0?1:-1)}else{c.style.transition='transform .25s var(--ease)';c.style.transform=''}},{passive:true});
