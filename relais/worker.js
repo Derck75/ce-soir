@@ -26,7 +26,7 @@ export default {
       if (url.pathname === '/status') return J({ providers: available(env) });
       if (url.pathname === '/test') return J(await testAll(env));
       if (url.pathname === '/ai') return J(await askChain(env, await req.json()));
-      if (url.pathname === '/link') { const d = await readLink((await req.json()).url); if (d.video && (d.text.length < 300 || !/\d/.test(d.text))) d.transcript = await transcribe(env, d.video).catch(e => ''); delete d.video; return J(d); }
+      if (url.pathname === '/link') { const d = await readLink((await req.json()).url); if (d.video && (d.text.length < 300 || !/\d/.test(d.text))) d.transcript = await transcribe(env, d.video).catch(e => ''); return J(d); }
       if (url.pathname === '/img') return J(await findImages(env, url.searchParams.get('q') || ''));
       if (url.pathname === '/raw') return rawImage(url.searchParams.get('u'));
       if (url.pathname === '/vid') return rawVideo(url.searchParams.get('u'));
