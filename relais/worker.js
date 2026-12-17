@@ -29,6 +29,7 @@ export default {
       if (url.pathname === '/link') { const d = await readLink((await req.json()).url); if (d.video && (d.text.length < 300 || !/\d/.test(d.text))) d.transcript = await transcribe(env, d.video).catch(e => ''); delete d.video; return J(d); }
       if (url.pathname === '/img') return J(await findImages(env, url.searchParams.get('q') || ''));
       if (url.pathname === '/raw') return rawImage(url.searchParams.get('u'));
+      if (url.pathname === '/vid') return rawVideo(url.searchParams.get('u'));
       return J({ error: 'Chemin inconnu.' }, 404);
     } catch (e) { return J({ error: String(e.message || e) }, 500); }
   },
@@ -228,6 +229,16 @@ async function findImages(env, q) {
     } catch (e) { }
   }
   return { images: images.slice(0, 12) };
+}
+
+// Vidéo d'un post importé, pour en tirer plusieurs images dans l'app (max 60 Mo).
+async function rawVideo(u) {
+  if (!/^https:\/\//.test(u || '')) return J({ error: 'Lien invalide.' }, 400);
+  const r = await fetch(u, { headers: { 'user-agent': UA } });
+  const ct = r.headers.get('content-type') || '';
+  if (!r.ok || !/^(video\/|application\/octet-stream)/.test(ct)) return J({ error: 'Pas une vidéo.' }, 400);
+  if (+(r.headers.get('content-length') || 0) > 60e6) return J({ error: 'Vidéo trop lourde.' }, 413);
+  return new Response(r.body, { headers: { ...cors, 'content-type': 'video/mp4', 'cache-control': 'no-store' } });
 }
 
 async function rawImage(u) {
