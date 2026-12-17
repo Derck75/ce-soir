@@ -20,7 +20,7 @@ export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const url = new URL(req.url);
-    if (url.pathname === '/') return J({ ok: true, app: 'ce-soir', providers: available(env) });
+    if (url.pathname === '/') return J({ ok: true, app: 'ce-soir', token: !!env.APP_TOKEN, providers: available(env) });
     if (!env.APP_TOKEN || req.headers.get('x-app-token') !== env.APP_TOKEN) return J({ error: 'Code du relais incorrect.' }, 401);
     try {
       if (url.pathname === '/status') return J({ providers: available(env) });
