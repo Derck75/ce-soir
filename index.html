@@ -228,6 +228,81 @@ svg{display:block}
 .sm{font-size:13px;color:var(--mut)}
 .pg a,.sm a,.cred a{color:var(--acc)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== refonte navigation (façon app iPhone premium) ===== */
+:root{--serif:ui-serif,"New York","Iowan Old Style","Palatino",Georgia,serif}
+.ttl,.pg h1,.sht,.pcard h3,.bz h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em}
+.hd .ttl{font-size:clamp(32px,9vw,44px);line-height:1.05;margin:8px 0 18px}
+.rbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:var(--sh)}
+.sheet{display:block!important;visibility:hidden;transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .38s;will-change:transform;box-shadow:-20px 0 40px -20px rgba(0,0,0,.35)}
+.sheet.on{visibility:visible;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.cta{display:none!important}
+/* proposition du soir */
+.deck{position:relative;margin-top:16px}
+.pcard{position:relative;display:block;width:100%;aspect-ratio:4/4.6;max-height:60vh;border-radius:26px;overflow:hidden;background:var(--soft);box-shadow:var(--shr);text-align:left;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pcard .ph,.pcard .ph svg,.pcard .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pcard .ov{position:absolute;inset:auto 0 0 0;padding:90px 20px 20px;background:linear-gradient(transparent,rgba(8,12,18,.82));color:#fff}
+.pcard h3{font-size:clamp(26px,7vw,34px);line-height:1.08;margin:10px 0 4px;color:#fff}
+.pcard p{margin:0;font-size:14.5px;opacity:.88;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tg3{display:flex;flex-wrap:wrap;gap:6px}.tg3 span{font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:#0e1621;border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}.tg3 .ok{background:#2f9e6a;color:#fff}
+.dots{position:absolute;top:14px;right:14px;font-size:12px;font-weight:700;color:#fff;background:rgba(8,12,18,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.pact{display:grid;grid-template-columns:52px 1fr auto;gap:8px;margin-top:12px}.pact .btn{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px}.pact .ic{padding:0}
+.hint{text-align:center;font-size:12.5px;color:var(--ink3);margin:8px 0 0;font-weight:500}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 8px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:18px;padding:14px;min-height:96px}
+.tile svg{width:22px;height:22px;color:var(--acc);margin-bottom:6px}.tile b{font-size:15.5px;font-weight:700}.tile span{font-size:12.5px;color:var(--mut);font-weight:500;line-height:1.3}
+/* pages */
+.pgh{display:flex;align-items:center;justify-content:space-between;gap:12px}.pgh h1{margin-bottom:8px}
+.pg .srch{margin:6px 0 4px;background:var(--card);border:1px solid var(--line)}
+.backl{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:calc(10px + var(--sat));color:var(--acc);font-weight:600;font-size:16px}
+.backl+h1{margin-top:4px!important}
+h2.gh{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:18px 2px 6px}
+.advrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:18px;padding:14px 16px;margin:10px 0 14px;min-height:64px}
+.advrow span{display:flex;flex-direction:column;gap:2px}.advrow b{font-size:16px;font-weight:700}.advrow small{font-size:12.5px;color:var(--mut)}
+.advrow svg{color:var(--ink3);transition:transform .2s}.advrow[aria-expanded=true] svg{transform:rotate(90deg)}
+.acts{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:18px;overflow:hidden;margin:18px 0}
+.act{display:grid;grid-template-columns:40px 1fr 18px;align-items:center;gap:12px;text-align:left;padding:14px 16px;min-height:68px}.act+.act{border-top:1px solid var(--line)}
+.act i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accsoft);color:var(--acc)}
+.act span{display:flex;flex-direction:column;gap:2px}.act b{font-size:15.5px;font-weight:700}.act small{font-size:12.5px;color:var(--mut);line-height:1.3}.act>svg{color:var(--ink3)}
+.sugg{flex-wrap:wrap;overflow:visible;margin:4px 0 0;padding:6px 0}.sugg .chip{white-space:normal;text-align:left;min-height:38px;padding:8px 14px;line-height:1.25}
+/* fiche recette */
+.sht{text-align:center;font-size:clamp(28px,7.6vw,38px)!important;line-height:1.08;margin:14px 0 8px!important;font-weight:600!important}
+.shd{text-align:center;margin:0 auto!important;max-width:34em;color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.acts2{display:grid;grid-template-columns:1fr repeat(3,52px);gap:8px;margin:18px 0 6px}
+.acts2 .cook{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:16.5px}
+.ib{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--soft2);color:var(--ink);transition:background .15s,color .15s}
+.ib svg{width:22px;height:22px}.ib.on{background:var(--accsoft);color:var(--acc)}
+.planbox{background:var(--soft);border-radius:16px;padding:10px 12px;margin:8px 0}.planbox .sm{font-weight:700}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.stats div{background:var(--card)!important;border:1px solid var(--line);border-radius:16px;padding:12px 14px!important;text-align:left!important;display:flex;flex-direction:column;gap:2px}
+.stats span{order:-1;margin:0!important;font-size:12px!important;color:var(--mut)}.stats b{font-size:19px!important;font-weight:650!important}
+.ing li{display:grid!important;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;column-gap:12px}
+.ing b{min-width:0!important;color:var(--acc);font-weight:650}.ing .pa b{color:var(--ink3)}
+/* chargement premium */
+#busy{position:fixed;inset:0;z-index:90;background:rgba(8,12,18,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#busy.on{opacity:1;pointer-events:auto}
+.bz{width:min(560px,100%);background:var(--card);border-radius:28px 28px 0 0;padding:28px var(--g) calc(20px + var(--sab));text-align:center;transform:translateY(30px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#busy.on .bz{transform:none}
+.bz h3{font-size:26px;margin:14px 0 6px}.bz .sm{margin:0 0 16px}
+.ring{position:relative;width:72px;height:72px;margin:0 auto}.ring svg{width:72px;height:72px;animation:spin 1.1s linear infinite}
+.ring circle{fill:none;stroke:var(--soft2);stroke-width:4}.ring .arc{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:40 126}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;color:var(--acc);font-weight:800;font-size:22px}.ring span svg{width:26px;height:26px;animation:none}
+.ring.ko svg{animation:none}.ring.ko .arc{stroke:#c0392b;stroke-dasharray:126 0}.ring.ko span{color:#c0392b}
+.bar{height:6px;border-radius:3px;background:var(--soft2);overflow:hidden;margin:0 4px 16px}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bst{list-style:none;margin:0 0 18px;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px}
+.bst li{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink3);font-size:15px}
+.bst li::before{content:'';flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.bst li.on{color:var(--ink)}.bst li.on::before{border-color:var(--soft2);border-top-color:var(--acc);animation:spin .8s linear infinite}
+.bst li.ok{color:var(--ink)}.bst li.ok::before{border:0;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.bst li.ko{color:#c0392b}.bst li.ko::before{border-color:#c0392b}
+#toast{position:fixed;left:50%;bottom:calc(84px + var(--sab));transform:translate(-50%,20px);z-index:95;display:flex;align-items:center;gap:12px;background:light-dark(#0e1621,#e7ecf2);color:light-dark(#fff,#0b0f14);border-radius:16px;padding:12px 14px 12px 16px;font-weight:600;font-size:14.5px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{color:var(--acc);font-weight:700;min-height:36px;padding:0 6px}
+/* éditeur aligné */
+.who label.btn{display:inline-flex;align-items:center;justify-content:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:650;color:var(--ink);margin:0;min-height:48px}
+.sh-bd .backl{margin-top:0}.sh-bd>h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;font-size:32px;margin:6px 0 10px}
+.ctl{display:grid!important;grid-template-columns:1fr auto;align-items:center;row-gap:6px;padding:8px 14px!important}.ctlL{font-weight:650;font-size:16px}.ctl .tg{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;margin:0}
+.edph{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}.edph img{grid-column:1/-1;width:100%!important;height:180px!important;border-radius:16px!important}.edph .btn{width:100%;min-height:48px}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet.on,.bz,#toast{transition:none}}
 </style>
 </head>
 <body>
@@ -942,6 +1017,7 @@ async function compress(file,max=700){const url=URL.createObjectURL(file);const 
 const ONLINE_OK=/github\.io$|localhost|^$/.test(location.hostname);const OFFMSG='L\'IA et la synchro ne marchent que dans l\'app ouverte depuis derck75.github.io/ce-soir, pas dans l\'aperçu Claude.';
 const netErr=e=>e instanceof TypeError?new Error(ONLINE_OK?'Pas de connexion à Internet, réessaie.':OFFMSG):e;
 let ai=LS.get('ai',{u:'',k:''})||{u:'',k:''};let aiLast=LS.get('aiLast','');
+if(ai.u&&!/^https?:\/\//i.test(ai.u))ai.u='https://'+ai.u.replace(/\s+/g,'');
 const aiOn=()=>!!((ai.u&&ai.k)||gk);
 const GMODELS=['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash','gemini-2.0-flash-lite'];
 async function relay(path,body){let r;try{r=await fetch(ai.u.replace(/\/+$/,'')+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined})}catch(e){throw netErr(e)}
@@ -986,7 +1062,7 @@ function vfCompose(sel){const has=rx=>sel.some(n=>rx.test(n));
 function vMine(){return`<div class="rw"><button class="btn" id="newR">＋ Créer une recette</button><button class="btn s" id="impR">Importer (Instagram, texte, capture)</button></div>
  <div class="grid">${mine.length?mine.map(card).join(''):'<div class="empty">Vos recettes à vous : créez-en une, ou importez la légende d\'un post Instagram.</div>'}</div>`}
 function vEdit(){const e=S.edit||{};const v=k=>esc(e[k]??'');
- return`<div class="sh-in"><div class="sh-bd" style="margin-top:0;padding-top:calc(16px + var(--sat))"><button class="btn s" id="edX">← Annuler</button>
+ return`<div class="sh-in"><div class="sh-bd" style="margin-top:0;padding-top:calc(16px + var(--sat))"><button class="backl" id="edX">${IC.back} Annuler</button>
  <h2>${S.imp?'Importer une recette':e.id&&mine.find(m=>m.id===e.id)?'Modifier la recette':'Nouvelle recette'}</h2>
  ${!S.imp&&e.est&&e.est.length?`<p class="note">≈ Quantités estimées par l'IA : ${esc(e.est.join(', '))}. Vérifie-les avant d'enregistrer.</p>`:''}
  ${S.imp?vImport():''}
@@ -1014,7 +1090,7 @@ function saveEdit(){const e=S.edit||{};const base=+$('eN').value||2;
 function alertNo(){}
 function vFridge(){const items=homeItems().filter(([n])=>home[n]).map(([n])=>n);const sel=S.vf||[];const comp=sel.length?vfCompose(sel):null;
  const near=sel.length?R.filter(r=>!isHidden(r)&&visible(r)&&r.l===1).map(r=>[r,r.i.filter(x=>!x[3]).filter(x=>sel.some(n=>{const it=homeItems().find(([m])=>m===n);return it&&it[1].test(x[2])})).length/Math.max(1,r.i.filter(x=>!x[3]).length)]).filter(x=>x[1]>=.6).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]):[];
- return`<div class="sh-in"><div class="sh-bd" style="margin-top:0;padding-top:calc(16px + var(--sat))"><button class="btn s" id="vfX">← Retour</button><h2>J'ai que ça</h2><p>Touche ce qui reste. On compose un plat avec, réglages Cosori compris.</p>
+ return`<div class="sh-in"><div class="sh-bd" style="margin-top:0;padding-top:calc(16px + var(--sat))"><button class="backl" id="vfX">${IC.back} Retour</button><h2>J'ai que ça</h2><p>Touche ce qui reste. On compose un plat avec, réglages Cosori compris.</p>
  <form id="vfF" class="rw"><input id="vfIn" placeholder="Ajouter un ingrédient (ex. : feta)" autocomplete="off" style="flex:1"><button class="btn s">Ajouter</button></form>
  <div class="ex pick" style="margin:12px 0">${[...new Set([...items,...sel])].map(n=>`<button data-vf="${esc(n)}" aria-pressed="${sel.includes(n)}">${esc(n)}</button>`).join('')}</div>
  ${comp?`<div class="box"><h3>${esc(comp.t)}</h3><ol class="sl">${comp.s.map((s,k)=>`<li data-n="${k+1}">${esc(s)}</li>`).join('')}</ol>${comp.tip?`<p class="sm">${esc(comp.tip)}</p>`:''}<div class="rw"><button class="btn" id="vfSave">Garder dans mes recettes</button></div></div>`:sel.length?'<div class="empty">Ajoute une protéine ou un féculent.</div>':''}
@@ -1054,7 +1130,6 @@ function vImport(){const on=aiOn(),rel=!!(ai.u&&ai.k);return`<div class="imp">
  <textarea id="impT" rows="5" placeholder="Colle la légende ou le texte de la recette"></textarea>
  <div class="rw">${on?'<button class="btn" id="impAI">Importer ce texte</button>':''}<button class="btn s" id="impGo">Remplir sans IA</button></div>
  <div id="impM" class="prog" aria-live="polite"></div></div>`}
-function prog(steps,cur,err){const m=$('impM')||$('vfM');if(!m)return;m.innerHTML=steps.map((t,k)=>`<div class="${k<cur?'ok':k===cur?(err?'ko':'on'):''}">${k<cur?'✓':k===cur?(err?'!':'<i class="spin"></i>'):'·'} ${esc(t)}</div>`).join('')+(err?`<p class="sm">${esc(err)}</p>`:'')}
 async function importLink(u){u=(u||'').trim().match(/https?:\/\/\S+/)?.[0];if(!u){prog(['Lien'],0,'Colle un lien qui commence par https://');return}
  const st=['Lecture du post (et écoute de la vidéo)','L\'IA écrit la recette','Recherche de la photo'];let k=0;prog(st,0);
  try{const d=await relay('/link',{url:u});k=1;prog(st,1);
@@ -1066,12 +1141,12 @@ async function aiImport(parts,o={}){const st=o.st||['L\'IA lit la recette','Rech
   const src=o.src||S.edit.src;Object.assign(S.edit,fromAI(r),{est:(r.est||[]).map(String),q:r.q||'',src});
   prog(st,k0+1);
   if(o.image)S.edit.ph=await urlToPh(o.image);else if(r.q){try{const L=await findPhotos(r.q);S.phs=L;if(L[0])S.edit.ph=await urlToPh(L[0].full)}catch(e){}}
-  S.imp=false;renderSheetEdit()}catch(e){prog(st,k0,e.message)}}
+  S.imp=false;jobEnd(()=>renderSheetEdit())}catch(e){prog(st,k0,e.message)}}
 async function edFind(){keepEdit();const e=S.edit;S.phs=[];renderSheetEdit();try{let q=e.q;if(!q&&aiOn()){try{q=(await gAsk([{text:`Donne 3 à 5 mots en anglais pour chercher une photo du plat « ${e.t} ». JSON : {"q":"..."}`}])).q}catch(x){}}
  S.phs=await findPhotos(q||e.t||'dinner');if(!S.phs.length)$('phM').textContent='Aucune photo trouvée.';renderSheetEdit()}catch(x){S.phs=null;renderSheetEdit();$('phM').textContent='Erreur : '+x.message}}
-async function aiFridge(){const st=['L\'IA invente des plats'];prog(st,0);S.ideas=null;
- try{const o=await gAsk([{text:`Ingrédients que j'ai : ${S.vf.join(', ')}. Placard : sel, poivre, huile d'olive, épices courantes, sauce soja, sauce Maggi, miel, ketchup. Propose 3 recettes du soir qui utilisent surtout ces ingrédients et rien d'autre à acheter (au pire 1 produit du petit supermarché) : 1) un plat classique qui existe vraiment, 2) une variante maligne, 3) une création originale et un peu folle mais qui reste bonne et cohérente. Pour chacune ajoute "kind":"classique"|"variante"|"création". JSON : {"ideas":[recette,recette,recette]} où chaque recette suit ce format : ${RSCHEMA} ${ctxTastes()}.`}]);
-  S.ideas=(o.ideas||[]).map(x=>Object.assign(fromAI(x),{kind:x.kind||'',q:x.q||'',est:x.est||[]}));openFridge()}catch(e){prog(st,0,e.message)}}
+async function aiFridge(){const st=['L\'IA regarde tes ingrédients','Elle invente 3 recettes'];prog(st,0);S.ideas=null;
+ try{setTimeout(()=>S.job&&S.job.cur===0&&prog(st,1),1500);const o=await gAsk([{text:`Ingrédients que j'ai : ${S.vf.join(', ')}. Placard : sel, poivre, huile d'olive, épices courantes, sauce soja, sauce Maggi, miel, ketchup. Propose 3 recettes du soir qui utilisent surtout ces ingrédients et rien d'autre à acheter (au pire 1 produit du petit supermarché) : 1) un plat classique qui existe vraiment, 2) une variante maligne, 3) une création originale et un peu folle mais qui reste bonne et cohérente. Pour chacune ajoute "kind":"classique"|"variante"|"création". JSON : {"ideas":[recette,recette,recette]} où chaque recette suit ce format : ${RSCHEMA} ${ctxTastes()}.`}]);
+  S.ideas=(o.ideas||[]).map(x=>Object.assign(fromAI(x),{kind:x.kind||'',q:x.q||'',est:x.est||[]}));jobEnd(()=>openFridge())}catch(e){prog(st,0,e.message)}}
 async function keepIdea(k){const x=S.ideas[k];const r=Object.assign({},x,{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});delete r.kind;
  if(r.q){try{const L=await findPhotos(r.q);if(L[0])r.ph=await urlToPh(L[0].full)}catch(e){}}
  mine.push(r);R.push(r);LS.set('mine',mine);S.vfOn=false;openR(r.id)}
@@ -1099,7 +1174,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(t.id==='edFind'){edFind();return}
  if(t.dataset.php!=null){const x=S.phs[+t.dataset.php];keepEdit();$('phM').textContent='Chargement…';try{S.edit.ph=await urlToPh(x.full);renderSheetEdit()}catch(err){try{S.edit.ph=await urlToPh(x.thumb);renderSheetEdit()}catch(e2){$('phM').textContent='Cette photo ne se charge pas, choisis-en une autre.'}}return}
  if(t.dataset.idea!=null){t.disabled=true;t.textContent='…';keepIdea(+t.dataset.idea);return}
- if(t.id==='aiS'){ai={u:$('aiU').value.trim(),k:$('aiK').value.trim()};LS.set('ai',ai);gk=$('gkI').value.trim();gmodel='';LS.set('gk',gk);LS.set('gmodel','');render();setTimeout(()=>{$('aiBox')?.scrollIntoView({block:'center'});aiOn()&&aiTest()},60);return}
+ if(t.id==='aiS'){let u=$('aiU').value.trim().replace(/\s+/g,'').replace(/\/+$/,'');if(u&&!/^https?:\/\//i.test(u))u='https://'+u;ai={u,k:$('aiK').value.trim()};LS.set('ai',ai);gk=$('gkI').value.trim();gmodel='';LS.set('gk',gk);LS.set('gmodel','');render();setTimeout(()=>{$('aiBox')?.scrollIntoView({block:'center'});aiOn()&&aiTest()},60);return}
  if(t.id==='aiT'){aiTest();return}
  if(t.id==='aiD'){ai={u:'',k:''};gk='';LS.set('ai',ai);LS.set('gk','');render();return}
 });
@@ -1255,29 +1330,32 @@ function vCart(){
  ${Object.keys(need).length?`<div class="box"><h3>À racheter</h3>${Object.keys(need).map(n=>`<button class="ck" data-hv="${esc(n)}" role="checkbox" aria-checked="false"><i></i><span>${esc(n)}</span></button>`).join('')}<p class="sm">Coche quand c'est acheté : ça repasse « à la maison ».</p></div>`:''}</div>`}
 
 function vMe(){
- return`<div class="wrap pg"><h1>Nos goûts</h1><p>Ce que chacun ne mange pas est masqué.</p>
+ return`<div class="wrap pg"><button class="backl" id="setBack">${IC.back} Ce soir</button><h1>Réglages</h1><h2 class="gh">Nos goûts</h2><p>Ce que chacun ne mange pas est masqué.</p>
  ${pf.map((p,i)=>`<div class="box who"><label for="n${i}">Prénom</label><input id="n${i}" data-k="name" data-i="${i}" value="${esc(p.name)}">
  <button class="tg" data-lf="${i}" role="switch" aria-checked="${!!p.lf}" style="margin-top:8px"><span class="sw"></span>Sans lactose (crème, lait, beurre remplacés)</button>
  <label>Ne mange pas</label><div class="ex">${EXCL.map(t=>`<button data-x="${t}" data-i="${i}" aria-pressed="${p.excl.includes(t)}">${t}</button>`).join('')}</div>
  <label for="lo${i}">Adore</label><textarea id="lo${i}" rows="2" data-k="love" data-i="${i}">${esc(p.love)}</textarea>
  <label for="al${i}">Allergies, régime</label><input id="al${i}" data-k="allergy" data-i="${i}" value="${esc(p.allergy)}"></div>`).join('')}
  <div class="box"><h3>Portions par défaut</h3><div class="ex" style="margin-top:10px">${NP.map(n=>`<button data-dp="${n}" aria-pressed="${defP===n}" style="${defP===n?'background:var(--ink);color:var(--bg);text-decoration:none;border-color:var(--ink)':''}">${n} personnes</button>`).join('')}</div></div>
- ${vSync()}${vHidden()}${vAI()}${vBackup()}
+ ${typeof sy!=='undefined'&&sy&&sy.foyer?'<p class="sm" style="margin:4px 2px 14px">✓ Synchronisé avec vos autres téléphones</p>':''}
+ <button class="advrow" id="advT" aria-expanded="${!!S.adv}"><span><b>Réglages avancés</b><small>IA, synchronisation, sauvegarde, recettes retirées</small></span>${IC.chev}</button>
+ ${S.adv?`<div class="adv">${vAI()}${vSync()}${vBackup()}${vHidden()}</div>`:''}
  </div>`}
 
 function vSheet(){
  const r=R.find(x=>x.id===S.open);if(!r)return'';const f=favs.includes(r.id),p=S.pp,pp=p+(S.box&&r.bx?1:0);
  const ex=excluded(),warn=r.x.filter(t=>ex.includes(t));const hasLF=lf()&&r.i.some(x=>LFRX.test(x[2]));
  return`<div class="sh-in"><div class="sh-ph">${pic(r)}<button class="rb l" id="back" aria-label="Retour">${IC.back}</button><button class="rb r" data-f="${r.id}" aria-pressed="${f}" aria-label="Favori">${IC.heart(f)}</button></div>
- <div class="sh-bd"><span class="pill l${r.l}">${LV[r.l].n}</span> <span class="pill">${CU[r.cu]}</span>${r.bx?' <span class="pill" style="background:var(--grn);color:#fff">Gamelle ok</span>':''}${r.l===1&&(r.fz||FZ.has(r.id))?' <span class="pill" style="background:var(--ink);color:var(--bg)">Zéro effort</span>':''}
- <h2>${esc(r.t)}</h2><p>${esc(r.d)}</p>
- <div class="stats"><div><b>${ta(r)} min</b><span>de prépa · ${fmtT(r.tm)} au total</span></div><div><b>${esc(r.a.map(a=>AP[a]).join(' + '))}</b><span>Appareil</span></div><div><b>${vx(r)}</b><span>${vx(r)>1?'choses':'chose'} à laver</span></div></div>
+ <div class="sh-bd"><div class="pills"><span class="pill l${r.l}">${LV[r.l].n}</span> <span class="pill">${CU[r.cu]}</span>${r.bx?' <span class="pill" style="background:var(--grn);color:#fff">Gamelle ok</span>':''}${r.l===1&&(r.fz||FZ.has(r.id))?' <span class="pill" style="background:var(--ink);color:var(--bg)">Zéro effort</span>':''}</div>
+ <h2 class="sht">${esc(r.t)}</h2><p class="shd">${esc(r.d)}</p>
+ <div class="acts2"><button class="btn cook" data-v="st">${IC.play} Cuisiner</button><button class="ib${S.planOn?' on':''}" id="planT" aria-label="Planifier" aria-expanded="${!!S.planOn}">${IC.week}</button><button class="ib${cart.find(c=>c.id===r.id)?' on':''}" id="addC" aria-label="${cart.find(c=>c.id===r.id)?'Retirer des courses':'Ajouter aux courses'}">${IC.cart}</button><button class="ib" id="shareR" aria-label="Partager">${IC.share}</button></div>
+ ${S.planOn?`<div class="planbox"><span class="sm">Planifier pour</span><div class="plan">${DAYS.map((d,i)=>`<button data-pl="${i}" aria-pressed="${week[i]===r.id}">${d.slice(0,3)}</button>`).join('')}</div></div>`:''}
+ <div class="stats"><div><span>Total</span><b>${fmtT(r.tm)}</b></div><div><span>Prépa</span><b>${ta(r)} min</b></div><div><span>À laver</span><b>${vx(r)}</b></div></div>
  ${warn.length?`<div class="note warn">Contient : ${warn.join(', ')}</div>`:''}${hasLF?`<div class="note">Version sans lactose pour ${esc(pf.find(x=>x.lf)?.name||'')} : crème, lait et beurre sans lactose.</div>`:''}
- <div class="ctl"><div class="step"><button id="pm" aria-label="Moins" ${p===2?'disabled':''}>−</button><b>${p} pers.</b><button id="pp" aria-label="Plus" ${p===6?'disabled':''}>+</button></div>
+ <div class="ctl"><span class="ctlL">Portions</span><div class="step"><button id="pm" aria-label="Moins" ${p===2?'disabled':''}>−</button><b>${p} pers.</b><button id="pp" aria-label="Plus" ${p===6?'disabled':''}>+</button></div>
  ${r.bx?`<button class="tg" id="box" role="switch" aria-checked="${S.box}"><span class="sw"></span>+1 gamelle demain</button>`:''}</div>
- <div style="margin:4px 0 6px"><span class="sm" style="font-weight:800">Planifier pour</span><div class="plan">${DAYS.map((d,i)=>`<button data-pl="${i}" aria-pressed="${week[i]===r.id}">${d.slice(0,3)}</button>`).join('')}</div></div>
  ${r.fixed?'<p class="sm">Pièce entière : la quantité principale ne change pas.</p>':''}
- <div class="ts" role="tablist"><button role="tab" data-v="ing" aria-selected="${S.view==='ing'}">Ingrédients</button><button role="tab" data-v="st" aria-selected="${S.view==='st'}">Étapes</button></div>
+ <div class="ts" id="tsA" role="tablist"><button role="tab" data-v="ing" aria-selected="${S.view==='ing'}">Ingrédients</button><button role="tab" data-v="st" aria-selected="${S.view==='st'}">Étapes</button></div>
  ${S.view==='ing'?`<ul class="ing">${r.i.map(([q,u,n,pa],ix)=>{const sb=subOf(n,r),mi=S.miss.has(ix);return`<li class="${pa?'pa':''}${mi?' mi':''}"><b>${qty(q,u,pp,r.fixed&&!pa&&n===r.i[0][2])||'·'}</b><span>${esc(nm(n))}${pa?' <small>· placard</small>':(()=>{const hv=haveOf(n);return hv?(hv.have?' <small class="hv">✓ à la maison</small>':' <small class="nv">pas à la maison</small>'):''})()}${mi?`<em>Remplace par : ${esc(sb)}</em>`:''}</span>${sb?`<button class="nh" data-mi="${ix}" aria-pressed="${mi}" aria-label="Je n'en ai pas">${mi?'Je l\'ai':'Je n\'en ai pas'}</button>`:''}</li>`}).join('')}</ul>`:
  (()=>{const M=modes(r),md=S.mode||M.base,ST=stepsFor(r,md),miss=[...S.miss].map(ix=>r.i[ix]).filter(Boolean);return`${M.alt?`<div class="mode" role="group" aria-label="Cuisson">${[M.base,M.alt].map(m=>`<button data-md="${m}" aria-pressed="${md===m}">${m==='air'?'Air fryer':'Poêle'}<small>${m===M.base?'version de base':m==='poele'?'plus de goût, une poêle à laver':'zéro surveillance'}</small></button>`).join('')}</div>`:''}
  ${cosoriCard(r,md)}
@@ -1313,18 +1391,132 @@ function drawTimers(){const now=Date.now();$('tms').innerHTML=timers.map((t,i)=>
 setInterval(()=>{if(timers.length)drawTimers()},1000);
 function render(){
  const ae=document.activeElement,wasQ=ae&&ae.id==='q',pos=wasQ?ae.selectionStart:0;
- $('app').innerHTML=S.tab==='rec'?vRec():S.tab==='fav'?vFav():S.tab==='week'?vWeek():S.tab==='cart'?vCart():vMe();
+ $('app').innerHTML=S.tab==='home'?vHome():S.tab==='rec'?vRecipes():S.tab==='ai'?vAssistant():S.tab==='fav'?vFav():S.tab==='week'?vWeek():S.tab==='cart'?vCart():vMe();
  if(wasQ&&$('q')){$('q').focus();try{$('q').setSelectionRange(pos,pos)}catch(e){}}
  const n=cart.length;
- $('tabs').innerHTML=[['rec','Recettes'],['fav','Favoris'],['week','Semaine'],['cart','Courses'],['me','Goûts']].map(([k,l])=>`<button data-t="${k}" ${S.tab===k?'aria-current="page"':''}>${IC[k]}${l}${k==='cart'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('');
+ $('tabs').innerHTML=[['home','Ce soir'],['rec','Recettes'],['ai','Assistant'],['week','Semaine'],['cart','Courses']].map(([k,l])=>`<button data-t="${k}" ${S.tab===k||(k==='home'&&S.tab==='me')?'aria-current="page"':''}>${IC[k]}${l}${k==='cart'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('');
  renderSheet();snap()}
 function renderSheet(){const sh=$('sheet'),on=!!S.open;wake(on&&S.view==='st');sh.classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';
- if(on){sh.innerHTML=vSheet();const inC=cart.find(c=>c.id===S.open);$('cta').innerHTML=`<button id="addC" class="${inC?'ok':''}">${inC?`Dans les courses · ${inC.p} pers. ✓`:`Ajouter aux courses · ${S.pp+(S.box&&R.find(r=>r.id===S.open)?.bx?1:0)} pers.`}</button>`}else{sh.innerHTML='';$('cta').innerHTML=''}}
+ $('cta').innerHTML='';if(on){clearTimeout(sh._t);sh.innerHTML=vSheet()}else if(!S.edit&&!S.vfOn){clearTimeout(sh._t);sh._t=setTimeout(()=>{if(!sh.classList.contains('on'))sh.innerHTML=''},420)}}
 let wl=null;function wake(on){try{if(on&&!wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(x=>wl=x,()=>{});if(!on&&wl){wl.release();wl=null}}catch(e){}}
-function openR(id){S.open=id;S.pp=defP;S.box=false;S.view='ing';S.miss=new Set();S.mode=modes(R.find(r=>r.id===id)).base;renderSheet();$('sheet').scrollTop=0;try{history.replaceState(null,'','#'+id)}catch(e){}snap()}
+function openR(id){S.planOn=false;S.open=id;S.pp=defP;S.box=false;S.view='ing';S.miss=new Set();S.mode=modes(R.find(r=>r.id===id)).base;renderSheet();$('sheet').scrollTop=0;try{history.replaceState(null,'','#'+id)}catch(e){}snap()}
 function closeR(){S.open='';S.edit=null;S.imp=false;S.vfOn=false;renderSheet();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}snap()}
 function snap(){window.claude?.hot?.snapshot?.(()=>({fz:S.fz,tab:S.tab,lv:S.lv,ap:S.ap,cu:S.cu,q:S.q,open:S.open,pp:S.pp,box:S.box,view:S.view}))}
 const togFav=id=>{favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];LS.set('favs',favs)};
+
+// ---------- Navigation façon app iPhone : Ce soir · Recettes · Assistant · Semaine · Courses ----------
+Object.assign(IC,{
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.2 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.8 2.5-5 .3 1.6 1 2.6 2 3 0-3 .3-5.6.5-8z"/></svg>',
+ ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
+ gear:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+ play:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',
+ share:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+ link:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+ fridge:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 10h12M9 6v1.5M9 13v3"/></svg>',
+ pen:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+ chev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>'});
+
+// retour haptique (iPhone : astuce de l'interrupteur iOS 18, ailleurs vibrate)
+function haptic(){try{if(navigator.vibrate){navigator.vibrate(8);return}const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.append(i);l.style.cssText='position:fixed;left:-99px;opacity:0;pointer-events:none';document.body.append(l);l.click();l.remove()}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('.btn,.seg3 button,.tabs button,[data-f],#addC,.tile,.act,.pcard,.rb,.ib'))haptic()},true);
+
+// ---------- Ce soir : niveau puis une proposition à faire glisser ----------
+let deckK='',deck=[];
+function homeL(){const q=S.q,h=S.home;S.q='';S.home=false;const L=list().filter(r=>r.cu!=='dessert');S.q=q;S.home=h;return L}
+function getDeck(){const k=[S.lv,S.fz,today(),hidden.length,R.length,excluded().join()].join('|');
+ if(k!==deckK){const L=homeL(),f=dayPick(L);const sd=s=>{let h=7;for(const c of s+today())h=(h*31+c.charCodeAt(0))|0;return h};
+  deck=(f?[f]:[]).concat(L.filter(r=>r!==f).map(r=>[r,Math.min(stockScore(r).miss.length,2),sd(r.id)]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]));deckK=k;S.pi=0}
+ return deck}
+function vHome(){const D=getDeck(),n=D.length,i=((S.pi||0)%Math.max(n,1)+n)%Math.max(n,1),r=D[i];
+ const now=new Date(),jour=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ const miss=r?stockScore(r).miss.length:0;
+ return`<header class="hd"><div class="wrap"><div class="hello"><span>${jour.charAt(0).toUpperCase()+jour.slice(1)}</span><button class="rbtn" id="goSet" aria-label="Réglages">${IC.gear}</button></div>
+ <h1 class="ttl">Ce soir, on mange quoi&nbsp;?</h1>
+ <div class="seg3" role="group" aria-label="Niveau">${[1,2,3].map(l=>`<button data-l="${l}" aria-pressed="${S.lv===l}">${LV[l].n}</button>`).join('')}</div>
+ ${S.lv===1?`<div class="seg2" role="group" aria-label="Niveau de flemme">${[['','Toute la flemme'],['zero','Zéro effort'],['petit','Petit effort']].map(([k,nn])=>`<button data-z="${k}" aria-pressed="${S.fz===k}">${nn}</button>`).join('')}</div>`:''}</div></header>
+ <div class="wrap">
+ ${showInst()?`<div class="inst"><span>Pour l'avoir comme une vraie app : bouton Partager, puis « Sur l'écran d'accueil ».</span><button id="instX" aria-label="Masquer">×</button></div>`:''}
+ ${r?`<div class="deck"><button class="pcard" id="pcard" data-o="${r.id}" aria-label="${esc(r.t)}"><div class="ph">${pic(r)}</div>
+  <div class="ov"><div class="tg3"><span>${fmtT(r.tm)}</span><span>${esc(r.a.map(a=>AP[a]).join(' · '))}</span>${miss?'':'<span class="ok">✓ À la maison</span>'}</div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p></div></button>
+  <div class="dots" aria-hidden="true">${i+1} / ${n}</div></div>
+ <div class="pact"><button class="btn s ic" id="pPrev" aria-label="Idée précédente">${IC.back}</button><button class="btn" data-o="${r.id}">${IC.play} Cuisiner ça</button><button class="btn s" id="pNext">Autre idée</button></div>
+ <p class="hint">Fais glisser la photo pour changer d'idée</p>`:`<div class="empty">Aucune recette pour ce niveau avec vos goûts. Change de niveau ou regarde les réglages.</div>`}
+ <div class="tiles"><button class="tile" id="vfGo">${IC.fridge}<b>J'ai que ça</b><span>Un plat avec ce qui reste</span></button><button class="tile" id="zapGo">${IC.zap}<b>Zapper</b><span>Faire défiler les idées</span></button></div>
+ </div>`}
+function deckGo(dir){const c=$('pcard');S.pi=(S.pi||0)+dir;if(!c){render();return}c.style.transition='transform .22s var(--ease),opacity .22s';c.style.transform=`translateX(${dir>0?-110:110}%) rotate(${dir>0?-6:6}deg)`;c.style.opacity='0';
+ setTimeout(()=>{render();const n=$('pcard');if(!n)return;n.style.transition='none';n.style.transform=`translateX(${dir>0?40:-40}%)`;n.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{n.style.transition='transform .3s var(--ease),opacity .3s';n.style.transform='';n.style.opacity=''}))},200)}
+
+// ---------- Recettes : tout, avec recherche et un seul rang de filtres ----------
+const RF=[['all','Tout'],['fav','Favoris'],['mine','Mes recettes'],['l1','Flemme'],['l2','Intermédiaire'],['l3','Élaboré'],['quick','15 min max'],['home','Avec ce qu\'on a'],['dessert','Desserts']];
+function recList(){const Q=qParse(S.q.trim().toLowerCase()),f=S.rf||'all';
+ return R.filter(r=>visible(r)&&!isHidden(r)&&qMatch(r,Q)&&(f==='all'||f==='fav'&&favs.includes(r.id)||f==='mine'&&r.own||f==='l1'&&r.l===1&&r.cu!=='dessert'||f==='l2'&&r.l===2&&r.cu!=='dessert'||f==='l3'&&r.l===3&&r.cu!=='dessert'||f==='quick'&&r.tm<=15||f==='home'&&!stockScore(r).miss.length||f==='dessert'&&r.cu==='dessert'))}
+function vRecipes(){const L=recList(),f=S.rf||'all';
+ return`<div class="wrap pg"><div class="pgh"><h1>Recettes</h1><button class="hplus" id="impR">＋ Importer</button></div>
+ <label class="srch">${IC.srch}<input id="q" type="search" placeholder="« saumon 15 min », « riz poulet »…" value="${esc(S.q)}" aria-label="Chercher une recette" autocomplete="off"></label>
+ <div class="chips" role="group" aria-label="Filtrer">${RF.map(([k,nn])=>`<button class="chip" data-rf="${k}" aria-pressed="${f===k}">${nn}</button>`).join('')}</div>
+ <div class="sec"><h2>${esc(RF.find(x=>x[0]===f)[1])}</h2><span>${L.length} recette${L.length>1?'s':''}</span></div>
+ ${f==='mine'?`<div class="rw" style="margin-bottom:14px"><button class="btn" id="impR">Importer une recette</button><button class="btn s" id="newR">Écrire une recette</button></div>`:''}
+ <div class="grid">${L.length?L.map(card).join(''):`<div class="empty">${f==='fav'?'Touche le ♥ d\'une recette pour la retrouver ici.':f==='mine'?'Importe un post Instagram, un TikTok ou un site : l\'IA remplit tout.':'Rien ne correspond. Essaie un autre mot ou un autre filtre.'}</div>`}</div></div>`}
+
+// ---------- Assistant ----------
+const SUGG=['Propose-moi 3 plats pour ce soir','Remplis ma semaine','Que faire avec ce qu\'il reste ?','Un dessert au chocolat rapide'];
+function vAssistant(){return`<div class="wrap pg"><h1>Assistant</h1><p>Ton chef perso : il propose, importe et invente des recettes.</p>
+ ${aiOn()?`${vAsk()}${S.aiRes||S.aiBusy?'':`<div class="chips sugg">${SUGG.map(q=>`<button class="chip" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}`
+ :`<div class="box"><h3>Active l'IA</h3><p class="sm">Il suffit de brancher ton relais IA une fois. Ensuite tout marche aussi sur le téléphone de ta copine.</p><button class="btn" id="goAdv">Régler l'IA</button></div>`}
+ <div class="acts">
+ <button class="act" id="impR"><i>${IC.link}</i><span><b>Importer une recette</b><small>Lien Instagram, TikTok, site, capture ou texte</small></span>${IC.chev}</button>
+ <button class="act" id="vfGo"><i>${IC.fridge}</i><span><b>J'ai que ça</b><small>Un plat, même avec 2 ingrédients</small></span>${IC.chev}</button>
+ <button class="act" id="newR"><i>${IC.pen}</i><span><b>Écrire une recette</b><small>À la main, en 1 minute</small></span>${IC.chev}</button>
+ </div></div>`}
+
+// ---------- chargement premium (import, idées IA) ----------
+function prog(steps,cur,err){S.job={steps,cur,err};S.jobBg=err?false:S.jobBg;drawBusy()}
+function jobEnd(go){const bg=S.jobBg;S.job=null;S.jobBg=false;drawBusy();if(bg)toast('Recette prête',go);else go()}
+function drawBusy(){let b=$('busy');if(!b){b=document.createElement('div');b.id='busy';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');document.body.append(b)}
+ const j=S.job;b.classList.toggle('on',!!j&&!S.jobBg);if(!j||S.jobBg)return;
+ const pct=j.err?100:Math.round((j.cur+.55)/j.steps.length*100);
+ b.innerHTML=`<div class="bz"><div class="ring${j.err?' ko':''}"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle class="arc" cx="24" cy="24" r="20"/></svg><span>${j.err?'!':IC.ai}</span></div>
+ <h3>${j.err?'Ça n\'a pas marché':'La recette arrive'}</h3><p class="sm">${j.err?esc(j.err):'Patiente quelques instants, ça ne sera pas long.'}</p>
+ <div class="bar"><i style="width:${pct}%"></i></div>
+ <ol class="bst">${j.steps.map((t,k)=>`<li class="${k<j.cur?'ok':k===j.cur?(j.err?'ko':'on'):''}">${esc(t)}</li>`).join('')}</ol>
+ <button class="btn s big" id="${j.err?'jobX':'jobBg'}">${j.err?'Fermer':'Continuer à utiliser l\'app'}</button></div>`}
+function toast(msg,go){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.append(t)}t.innerHTML=`<span>${esc(msg)}</span>${go?'<button id="toastGo">Voir</button>':''}`;t._go=go;t.classList.add('on');haptic();clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),6000)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='jobBg'){S.jobBg=true;drawBusy();return}
+ if(b.id==='jobX'){S.job=null;drawBusy();return}
+ if(b.id==='toastGo'){const t=$('toast');t.classList.remove('on');t._go&&t._go();return}});
+
+// ---------- glisser vers la droite pour revenir, glisser la proposition ----------
+(()=>{let sx=0,sy=0,dx=0,lock=0,mode='',moved=false;
+ addEventListener('touchstart',e=>{const t=e.touches[0],sh=$('sheet');mode='';
+  if(sh.classList.contains('on')&&sh.contains(e.target)&&!e.target.closest('.chips,.plan,.ex,.mode,input,textarea,.phg,.ts'))mode='sheet';
+  else if(e.target.closest('#pcard'))mode='deck';
+  if(!mode)return;sx=t.clientX;sy=t.clientY;dx=0;lock=0;moved=false},{passive:true});
+ addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],x=t.clientX-sx,y=t.clientY-sy;
+  if(!lock){if(Math.abs(x)<10&&Math.abs(y)<10)return;lock=Math.abs(x)>Math.abs(y)*1.2&&(mode==='deck'||x>0)?1:2}
+  if(lock!==1)return;moved=true;dx=mode==='sheet'?Math.max(0,x):x;const el=mode==='sheet'?$('sheet'):$('pcard');if(!el)return;
+  el.style.transition='none';el.style.transform=mode==='sheet'?`translateX(${dx}px)`:`translateX(${dx}px) rotate(${dx/30}deg)`},{passive:true});
+ addEventListener('touchend',()=>{if(!mode)return;const m=mode;mode='';if(lock!==1)return;
+  if(m==='sheet'){const sh=$('sheet');sh.style.transition='';if(dx>Math.min(110,innerWidth*.27)){haptic();closeR();render()}sh.style.transform='';return}
+  const c=$('pcard');if(!c)return;if(Math.abs(dx)>70){haptic();deckGo(dx<0?1:-1)}else{c.style.transition='transform .25s var(--ease)';c.style.transform=''}},{passive:true});
+ document.addEventListener('click',e=>{if(moved&&e.target.closest('#pcard')){e.stopPropagation();e.preventDefault();moved=false}},true)})();
+
+// ---------- partage d'une recette ----------
+function shareR(r){const txt=`${r.t}\n\nIngrédients (2 pers.) :\n${r.i.map(([q,u,n])=>'- '+(q?q+(u?' '+u:'')+' ':'')+nm(n)).join('\n')}\n\nÉtapes :\n${r.s.map((s,k)=>(k+1)+'. '+s).join('\n')}`;
+ if(navigator.share)navigator.share({title:r.t,text:txt}).catch(()=>{});else{navigator.clipboard?.writeText(txt);toast('Recette copiée')}}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.id==='goSet'){S.tab='me';S.adv=false;render();scrollTo(0,0);return}
+ if(t.id==='setBack'){S.tab='home';render();scrollTo(0,0);return}
+ if(t.id==='goAdv'){S.tab='me';S.adv=true;render();setTimeout(()=>$('aiBox')?.scrollIntoView({block:'start'}),50);return}
+ if(t.id==='advT'){S.adv=!S.adv;render();return}
+ if(t.id==='pNext'){deckGo(1);return}
+ if(t.id==='pPrev'){deckGo(-1);return}
+ if(d.rf){S.rf=d.rf;render();return}
+ if(d.ask){aiAsk(d.ask);return}
+ if(t.id==='planT'){S.planOn=!S.planOn;renderSheet();return}
+ if(t.id==='shareR'){const r=R.find(x=>x.id===S.open);if(r)shareR(r);return}
+ if(t.classList.contains('cook')){setTimeout(()=>$('tsA')?.scrollIntoView({behavior:'smooth',block:'start'}),30)}});
 
 // ---------- événements ----------
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
@@ -1381,7 +1573,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='pm'||t.id==='pp'){const i=NP.indexOf(S.pp)+(t.id==='pp'?1:-1);if(NP[i]){S.pp=NP[i];renderSheet();snap()}return}
  if(t.id==='box'){S.box=!S.box;renderSheet();snap();return}
  if(d.v){S.view=d.v;renderSheet();snap();return}
- if(t.id==='addC'){const r=R.find(x=>x.id===S.open),p=S.pp+(S.box&&r.bx?1:0),c=cart.find(x=>x.id===S.open);if(c){cart=cart.filter(x=>x.id!==S.open)}else{cart=[...cart,{id:S.open,p}];r.i.forEach((x,k)=>delete chk[S.open+':'+k]);LS.set('chk',chk)}LS.set('cart',cart);render();return}
+ if(t.id==='addC'){const r=R.find(x=>x.id===S.open),p=S.pp+(S.box&&r.bx?1:0),c=cart.find(x=>x.id===S.open);if(c){cart=cart.filter(x=>x.id!==S.open);toast('Retiré des courses')}else{cart=[...cart,{id:S.open,p}];toast('Ajouté aux courses · '+p+' pers.');r.i.forEach((x,k)=>delete chk[S.open+':'+k]);LS.set('chk',chk)}LS.set('cart',cart);render();return}
  if(d.rm){cart=cart.filter(x=>x.id!==d.rm);LS.set('cart',cart);render();return}
  if(d.n){need[d.n]?delete need[d.n]:need[d.n]=1;LS.set('need',need);render();return}
  if(d.k){chk[d.k]=!chk[d.k];LS.set('chk',chk);t.setAttribute('aria-checked',chk[d.k]);t.querySelector('i').innerHTML=chk[d.k]?IC.check:'';return}
@@ -1397,7 +1589,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.valu
 addEventListener('keydown',e=>{if($('zap').classList.contains('on')&&!S.open){if(e.key==='ArrowRight')zapDecide(true);if(e.key==='ArrowLeft')zapDecide(false);if(e.key==='Escape')zapClose();return}if(e.key==='Escape'&&S.open)closeR()});
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(R.some(r=>r.id===id))openR(id)});
 
-function start(d){d=d||{};Object.assign(S,{fz:d.fz||'',tab:d.tab||'rec',lv:d.lv||1,ap:'',cu:'',q:d.q||''});render();
+function start(d){d=d||{};Object.assign(S,{fz:d.fz||'',tab:d.tab||'home',lv:d.lv||1,ap:'',cu:'',q:d.q||''});render();
  const id=d.open||location.hash.slice(1);if(R.some(r=>r.id===id)){openR(id);if(d.pp)S.pp=d.pp;S.box=!!d.box;S.view=d.view||'ing';renderSheet()}}
 window.__d={R,SH,pic,get favs(){return favs},get cart(){return cart}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
