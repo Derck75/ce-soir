@@ -1011,6 +1011,56 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='bkI'&&t.files[0]){try{await doImport(t.files[0])}catch(err){$('bkM').textContent='Fichier illisible'}}
 });
 
+// ---------- synchro entre téléphones (Firebase gratuit, REST, sans SDK) ----------
+const SK=['favs','pf3','cart','chk','need','defPortions','week','home','homeX','hidden'];
+let sy=LS.get('sync',null),syncT=LS.get('syncT',{}),syncRH=LS.get('syncRH',{}),syncR=LS.get('syncR',{}),syTok=null,syBusy=false,syTimer=null,syMsg='';
+const _lsSet=LS.set.bind(LS);
+LS.set=(k,v)=>{_lsSet(k,v);if(!sy)return;if(SK.includes(k)){syncT[k]=Date.now();_lsSet('syncT',syncT);syPushSoon()}else if(k==='mine')syPushSoon()};
+const syBase=()=>`https://firestore.googleapis.com/v1/projects/${sy.p}/databases/(default)/documents/foyers/${sy.f}`;
+async function syAuth(){if(syTok&&syTok.exp>Date.now()+60000)return syTok.id;
+ let j;if(sy.rt){const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${sy.k}`,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(sy.rt)});j=await r.json();if(!j.error){syTok={id:j.id_token,exp:Date.now()+(+j.expires_in)*1000};sy.rt=j.refresh_token;_lsSet('sync',sy);return syTok.id}}
+ const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${sy.k}`,{method:'POST',headers:{'content-type':'application/json'},body:'{"returnSecureToken":true}'});j=await r.json();if(j.error)throw new Error(j.error.message==='ADMIN_ONLY_OPERATION'?'Active la connexion Anonyme dans Firebase Authentication':j.error.message);
+ syTok={id:j.idToken,exp:Date.now()+(+j.expiresIn)*1000};sy.rt=j.refreshToken;_lsSet('sync',sy);return syTok.id}
+async function syReq(path,opt={}){const tk=await syAuth();const r=await fetch(syBase()+path,{...opt,headers:{'content-type':'application/json',authorization:'Bearer '+tk}});const j=await r.json().catch(()=>({}));if(!r.ok&&r.status!==404)throw new Error(j.error?.message||('Erreur '+r.status));return r.status===404?null:j}
+const syDoc=(v,t,del)=>JSON.stringify({fields:{v:{stringValue:v},t:{integerValue:String(t)},del:{booleanValue:!!del}}});
+function syHash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h+':'+s.length}
+function syPushSoon(){clearTimeout(syTimer);syTimer=setTimeout(()=>syRun(true),1500)}
+async function syPush(){const remote=LS.get('syncSent',{});
+ for(const k of SK){const t=syncT[k]||0;if(t&&t!==remote[k]&&LS.get(k,null)!==null){await syReq('/k/'+k,{method:'PATCH',body:syDoc(JSON.stringify(LS.get(k,null)),t)});remote[k]=t}}
+ const ids=new Set();for(const m of mine){ids.add(m.id);const h=syHash(JSON.stringify(m));if(syncRH[m.id]!==h){syncR[m.id]=Date.now();await syReq('/r/'+m.id,{method:'PATCH',body:syDoc(JSON.stringify(m),syncR[m.id])});syncRH[m.id]=h}}
+ for(const id of Object.keys(syncRH))if(!ids.has(id)){syncR[id]=Date.now();await syReq('/r/'+id,{method:'PATCH',body:syDoc('',syncR[id],true)});delete syncRH[id]}
+ _lsSet('syncSent',remote);_lsSet('syncR',syncR);_lsSet('syncRH',syncRH)}
+async function syPull(){let ch=false;const remote=LS.get('syncSent',{});
+ const K=await syReq('/k?pageSize=100');for(const d of K?.documents||[]){const k=d.name.split('/').pop(),t=+d.fields.t.integerValue;const val=JSON.parse(d.fields.v.stringValue||'null');if(SK.includes(k)&&t>(syncT[k]||0)&&val!==null){_lsSet(k,val);syncT[k]=t;remote[k]=t;ch=true}}
+ let tok='';do{const Rr=await syReq('/r?pageSize=100'+(tok?'&pageToken='+tok:''));tok=Rr?.nextPageToken||'';
+  for(const d of Rr?.documents||[]){const id=d.name.split('/').pop(),t=+d.fields.t.integerValue;if(t<=(syncR[id]||0))continue;syncR[id]=t;ch=true;
+   if(d.fields.del?.booleanValue){mine=mine.filter(m=>m.id!==id);delete syncRH[id];const i=R.findIndex(x=>x.id===id);if(i>=0)R.splice(i,1)}
+   else{const m=JSON.parse(d.fields.v.stringValue);mine=mine.filter(x=>x.id!==id).concat(m);syncRH[id]=syHash(JSON.stringify(m));const i=R.findIndex(x=>x.id===id);if(i>=0)R[i]=m;else R.push(m)}}}while(tok);
+ if(ch){_lsSet('mine',mine);_lsSet('syncT',syncT);_lsSet('syncR',syncR);_lsSet('syncRH',syncRH);_lsSet('syncSent',remote);
+  favs=LS.get('favs',[]);pf=LS.get('pf3',pf);cart=LS.get('cart',[]);chk=LS.get('chk',{});need=LS.get('need',{});defP=LS.get('defPortions',2);week=LS.get('week',{});home=LS.get('home',{});homeX=LS.get('homeX',[]);hidden=LS.get('hidden',[])}
+ return ch}
+async function syRun(push){if(!sy||syBusy||!navigator.onLine)return;syBusy=true;
+ try{const ch=await syPull();if(push!==false)await syPush();sy.last=Date.now();_lsSet('sync',sy);syMsg='';if(ch&&!S.open&&!S.edit&&!document.activeElement?.matches('input,textarea'))render()}
+ catch(e){syMsg=e.message}finally{syBusy=false}}
+setInterval(()=>{if(sy&&document.visibilityState==='visible')syRun()},20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syRun()});
+const syCode=()=>btoa(JSON.stringify({k:sy.k,p:sy.p,f:sy.f}));
+function vSync(){return`<div class="box who"><h3>Synchroniser les deux téléphones</h3>${sy?`<p class="sm">Actif. Stock, courses, semaine, favoris, recettes perso et recettes retirées se mettent à jour sur les deux téléphones (toutes les 20 s quand l'app est ouverte).${sy.last?' Dernière synchro : '+new Date(sy.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.':''}${syMsg?' <b style="color:var(--cor)">'+esc(syMsg)+'</b>':''}</p>
+ <label>Code à coller sur l'autre téléphone</label><input readonly value="${esc(syCode())}" onfocus="this.select()"><div class="rw"><button class="btn" id="syCp">Copier le code</button><button class="btn s" id="syNow">Synchroniser</button><button class="btn s" id="syOff">Arrêter sur ce téléphone</button><span id="syM" class="sm" aria-live="polite" style="align-self:center"></span></div>`
+ :`<p class="sm">Premier téléphone : colle la clé API et l'identifiant du projet Firebase, puis « Créer ». Deuxième téléphone : colle seulement le code affiché sur le premier.</p>
+ <label for="syK">Clé API Firebase (apiKey)</label><input id="syK" autocomplete="off" placeholder="AIza…"><label for="syP">Identifiant du projet (projectId)</label><input id="syP" autocomplete="off" placeholder="ce-soir-1234">
+ <div class="rw"><button class="btn" id="syNew">Créer</button></div><label for="syC">Ou code du premier téléphone</label><input id="syC" autocomplete="off"><div class="rw"><button class="btn s" id="syJoin">Rejoindre</button><span id="syM" class="sm" aria-live="polite" style="align-self:center"></span></div>`}</div>`}
+async function syStart(cfg,fresh){sy=cfg;syTok=null;_lsSet('sync',sy);const m=$('syM');if(m)m.textContent='Connexion…';
+ try{if(fresh){const now=Date.now();SK.forEach(k=>syncT[k]=syncT[k]||now);_lsSet('syncT',syncT);syncRH={};}else{syncT={};syncR={};syncRH={};_lsSet('syncT',{});_lsSet('syncSent',{})}
+  await syAuth();await syRun(true);render()}catch(e){sy=null;_lsSet('sync',null);if(m)m.textContent='Erreur : '+e.message}}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='syNew'){const k=$('syK').value.trim(),p=$('syP').value.trim();if(!k||!p)return;const a=new Uint8Array(15);crypto.getRandomValues(a);const f=[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,24);syStart({k,p,f},true)}
+ if(t.id==='syJoin'){try{const c=JSON.parse(atob($('syC').value.trim()));if(c.k&&c.p&&c.f)syStart(c,false)}catch(err){$('syM').textContent='Code invalide'}}
+ if(t.id==='syCp'){navigator.clipboard?.writeText(syCode()).then(()=>$('syM').textContent='Copié')}
+ if(t.id==='syNow'){$('syM').textContent='…';syRun(true).then(()=>{if($('syM'))$('syM').textContent=syMsg||'À jour'})}
+ if(t.id==='syOff'){sy=null;_lsSet('sync',null);render()}});
+if(sy)setTimeout(()=>syRun(),800);
+
 Object.keys(need).forEach(k=>{if(/^\d+:\d+$/.test(k))delete need[k]});
 S.pp=defP;
 const $=i=>document.getElementById(i);
@@ -1092,7 +1142,7 @@ function vMe(){
  <label for="lo${i}">Adore</label><textarea id="lo${i}" rows="2" data-k="love" data-i="${i}">${esc(p.love)}</textarea>
  <label for="al${i}">Allergies, régime</label><input id="al${i}" data-k="allergy" data-i="${i}" value="${esc(p.allergy)}"></div>`).join('')}
  <div class="box"><h3>Portions par défaut</h3><div class="ex" style="margin-top:10px">${NP.map(n=>`<button data-dp="${n}" aria-pressed="${defP===n}" style="${defP===n?'background:var(--ink);color:var(--bg);text-decoration:none;border-color:var(--ink)':''}">${n} personnes</button>`).join('')}</div></div>
- ${vHidden()}${vAI()}${vBackup()}
+ ${vSync()}${vHidden()}${vAI()}${vBackup()}
  ${Object.keys(PH).length?`<details class="cred"><summary>Crédits photos</summary>Photos Wikimedia Commons sous licence libre, qui demande de citer les auteurs. ${Object.entries(PH).map(([id,c])=>esc((R.find(r=>r.id===id)||{}).t||id)+' : '+esc(c)).join(' · ')}.</details>`:''}</div>`}
 
 function vSheet(){
