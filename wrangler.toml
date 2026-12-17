@@ -1,0 +1,11 @@
+# Relais IA (Cloudflare Worker « ce-soir-ia »). Le site lui-même est servi par GitHub Pages, pas par Cloudflare.
+name = "ce-soir-ia"
+main = "relais/worker.js"
+compatibility_date = "2026-12-01"
+keep_vars = true
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true
