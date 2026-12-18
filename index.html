@@ -925,8 +925,8 @@ body.camon .tabs{opacity:0;pointer-events:none}
 @keyframes lvin0{from{opacity:0;transform:translateX(34px) scale(.95)}}
 @keyframes lvin1{from{opacity:0}}
 /* Fiche recette : s'ouvre avec un petit rebond, se ferme vite et proprement */
-.sheet{transform:translateY(26px) scale(.965);transition:opacity .2s ease,transform .24s cubic-bezier(.4,0,.6,1),visibility 0s linear .24s}
-.sheet.on{transform:none;transition:opacity .22s ease,transform .48s cubic-bezier(.2,1.18,.32,1)}
+.sheet{transform:translateX(34%);opacity:0;transition:opacity .2s ease,transform .26s cubic-bezier(.4,0,.6,1),visibility 0s linear .26s;box-shadow:-14px 0 36px -12px rgba(0,0,0,.35)}
+.sheet.on{transform:none;opacity:1;transition:opacity .2s ease,transform .46s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet.on{transition:opacity .15s;transform:none}.deck.lvin .pcard{animation:none}}
 </style>
 </head>
@@ -2397,12 +2397,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],x=t.clientX-sx,y=t.clientY-sy;
   if(!lock){if(Math.abs(x)<10&&Math.abs(y)<10)return;lock=Math.abs(x)>Math.abs(y)*1.2&&(mode==='deck'||x>0)?1:2}
   if(lock!==1)return;moved=true;dx=mode==='sheet'?Math.max(0,x):x;const el=mode==='sheet'?$('sheet'):$('pcard');if(!el)return;
-  el.style.transition='none';el.style.transform=mode==='sheet'?`translateX(${dx}px)`:`translateX(${dx}px) rotate(${dx/30}deg)`},{passive:true});
+  el.style.transition='none';el.style.transform=mode==='sheet'?`translateX(${dx}px)`:`translateX(${dx}px) rotate(${dx/30}deg)`;if(mode==='sheet')under(Math.min(1,dx/innerWidth))},{passive:true});
  const reset=()=>{const sh=$('sheet'),c=$('pcard');if(sh){sh.style.transition='';sh.style.transform=''}if(c){c.style.transition='';c.style.transform=''}};
  window.swipeReset=reset;
  addEventListener('touchcancel',()=>{mode='';lock=0;dx=0;reset()},{passive:true});
  addEventListener('touchend',()=>{if(!mode)return;const m=mode;mode='';if(lock!==1)return;
-  if(m==='sheet'){const sh=$('sheet');if(dx>Math.min(110,innerWidth*.27)){haptic();sh.style.transition='transform .28s cubic-bezier(.2,.8,.2,1),opacity .24s ease';sh.style.transform=`translateX(${Math.round(innerWidth*.6)}px)`;sh.style.opacity='0';closeR();render();setTimeout(()=>{sh.style.transition='';sh.style.transform='';sh.style.opacity=''},320)}else{sh.style.transition='transform .25s var(--ease)';sh.style.transform='';setTimeout(()=>{sh.style.transition=''},260)}return}
+  if(m==='sheet'){const sh=$('sheet');if(dx>Math.min(110,innerWidth*.27)){haptic();sheetOut()}else{sh.style.transition='transform .42s cubic-bezier(.22,1.15,.36,1)';sh.style.transform='';underReset(.42);setTimeout(()=>{sh.style.transition=''},440)}return}
   const c=$('pcard');if(!c)return;if(Math.abs(dx)>70){haptic();LS.set('swN',LS.get('swN',0)+1);deckGo(dx<0?1:-1)}else{c.style.transition='transform .25s var(--ease)';c.style.transform=''}},{passive:true});
  document.addEventListener('click',e=>{if(moved&&e.target.closest('#pcard')){e.stopPropagation();e.preventDefault();moved=false}},true)})();
 
@@ -2987,6 +2987,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#chMic');i
    catch(err){toast('Dictée impossible')}finally{$('chMic')?.classList.remove('busy')}};
   rec.start();micR=rec;b.classList.add('rec');setTimeout(()=>{if(micR===rec)rec.stop()},60000)}
  catch(err){toast('Micro refusé : autorise-le dans les réglages de l\'iPhone')}});
+
+// Fiche recette : fermeture façon iOS (la fiche part à droite, la page dessous revient en avant)
+function under(p){const a=$('app');if(!a)return;a.style.transition='none';a.style.transform=`scale(${(.95+.05*p).toFixed(4)})`;a.style.filter=`brightness(${(.82+.18*p).toFixed(3)})`}
+function underReset(t){const a=$('app');if(!a)return;a.style.transition=`transform ${t}s cubic-bezier(.22,1,.36,1),filter ${t}s`;a.style.transform='';a.style.filter='';setTimeout(()=>{a.style.transition=''},t*1000+30)}
+function sheetOut(){const sh=$('sheet');if(!sh||!sh.classList.contains('on')){closeR();return}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){closeR();render();return}
+ const cur=(sh.style.transform.match(/-?[\d.]+/)||[0])[0];if(!+cur)under(0);
+ requestAnimationFrame(()=>{sh.style.transition='transform .34s cubic-bezier(.25,.8,.25,1)';sh.style.transform=`translateX(${innerWidth+24}px)`;underReset(.36)});
+ setTimeout(()=>{sh.style.transition='none';closeR();render();requestAnimationFrame(()=>{sh.style.transform='';sh.style.transition=''})},350)}
+document.addEventListener('click',e=>{if(e.target.closest('#back')&&$('sheet')?.classList.contains('on')&&!S.edit){e.stopImmediatePropagation();e.preventDefault();haptic();sheetOut()}},true);
 
 // ---------- événements ----------
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;

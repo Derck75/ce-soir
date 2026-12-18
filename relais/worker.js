@@ -11,6 +11,8 @@ const MODELS = {
   groq: { text: ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant'], vision: ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct'] },
   nvidia: { text: ['meta/llama-3.3-70b-instruct', 'mistralai/mistral-small-24b-instruct', 'meta/llama-3.1-70b-instruct'], vision: ['meta/llama-4-maverick-17b-128e-instruct', 'meta/llama-3.2-90b-vision-instruct'] },
   gemini: { text: ['gemini-3.5-flash-lite', 'gemini-3.8-flash'], vision: ['gemini-3.5-flash-lite', 'gemini-3.8-flash'] },
+  mistral: { text: ['mistral-small-latest', 'mistral-medium-latest'], vision: ['mistral-small-latest', 'pixtral-12b-latest'] },
+  openrouter: { text: ['openrouter/free'], vision: ['openrouter/free'] },
   cloudflare: { text: ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'], vision: ['@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/mistralai/mistral-small-3.1-24b-instruct'] },
 };
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
@@ -52,8 +54,8 @@ export default {
 };
 
 function available(env) {
-  const all = (env.ORDER || 'groq,gemini,cloudflare,nvidia').split(',').map(s => s.trim());
-  return all.filter(p => (p === 'groq' && env.GROQ_KEY) || (p === 'gemini' && env.GEMINI_KEY) || (p === 'nvidia' && env.NVIDIA_KEY) || (p === 'cloudflare' && env.AI));
+  const all = (env.ORDER || 'groq,gemini,mistral,openrouter,cloudflare,nvidia').split(',').map(s => s.trim());
+  return all.filter(p => (p === 'groq' && env.GROQ_KEY) || (p === 'gemini' && env.GEMINI_KEY) || (p === 'nvidia' && env.NVIDIA_KEY) || (p === 'mistral' && env.MISTRAL_KEY) || (p === 'openrouter' && env.OPENROUTER_KEY) || (p === 'cloudflare' && env.AI));
 }
 
 // ---------- Modèles : les fournisseurs retirent souvent des modèles ; on complète la liste avec ceux qu'ils proposent vraiment (gardé 12 h) ----------
@@ -61,17 +63,19 @@ async function liveModels(env, p, vision) {
   const base = MODELS[p][vision ? 'vision' : 'text'];
   let found = [];
   try {
-    const ck = 'models:' + p;
+    const ck = 'models:' + p + (p === 'openrouter' && vision ? ':v' : '');
     let ids = env.JOBS ? await env.JOBS.get(ck, 'json') : null;
     if (!ids) {
       ids = [];
       if (p === 'gemini' && env.GEMINI_KEY) { const j = await (await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': env.GEMINI_KEY } })).json(); ids = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', '')); }
       if (p === 'groq' && env.GROQ_KEY) { const j = await (await fetch('https://api.groq.com/openai/v1/models', { headers: { authorization: 'Bearer ' + env.GROQ_KEY } })).json(); ids = (j.data || []).filter(m => m.active !== false).map(m => m.id); }
+      if (p === 'mistral' && env.MISTRAL_KEY) { const j = await (await fetch('https://api.mistral.ai/v1/models', { headers: { authorization: 'Bearer ' + env.MISTRAL_KEY } })).json(); ids = (j.data || []).map(m => m.id); }
+      if (p === 'openrouter' && env.OPENROUTER_KEY) { const j = await (await fetch('https://openrouter.ai/api/v1/models')).json(); ids = (j.data || []).filter(m => /:free$/.test(m.id) && (!vision || (m.architecture?.input_modalities || []).includes('image'))).map(m => m.id); }
       if (p === 'nvidia' && env.NVIDIA_KEY) { const j = await (await fetch('https://integrate.api.nvidia.com/v1/models', { headers: { authorization: 'Bearer ' + env.NVIDIA_KEY } })).json(); ids = (j.data || []).map(m => m.id); }
       if (ids.length && env.JOBS) await env.JOBS.put(ck, JSON.stringify(ids), { expirationTtl: 43200 });
     }
     const bad = /embed|tts|audio|image-gen|imagen|veo|live|guard|whisper|rerank|aqa|learnlm|robotics|computer-use|native-audio|thinking-exp|preview-tts/i;
-    const ok = p === 'gemini' ? (vision ? /flash/i : /flash/i) : vision ? /vision|vl\b|-vl|scout|maverick|llama-4|gemma-3|pixtral|qwen.*vl|kimi.*vl/i : /gpt-oss|llama-3\.3-70b|llama-4|qwen3|kimi|nemotron|mistral-(small|medium|large)|deepseek-v3/i;
+    const ok = p === 'openrouter' ? /:free$/ : p === 'mistral' ? (vision ? /pixtral|mistral-(small|medium)/i : /mistral-(small|medium|large)/i) : p === 'gemini' ? (vision ? /flash/i : /flash/i) : vision ? /vision|vl\b|-vl|scout|maverick|llama-4|gemma-3|pixtral|qwen.*vl|kimi.*vl/i : /gpt-oss|llama-3\.3-70b|llama-4|qwen3|kimi|nemotron|mistral-(small|medium|large)|deepseek-v3/i;
     found = ids.filter(id => ok.test(id) && !bad.test(id) && !(p === 'gemini' && /image/i.test(id)));
     if (p === 'gemini') found.sort((a, b) => (/lite/.test(b) - /lite/.test(a)) || b.localeCompare(a, 'en', { numeric: true }));
   } catch (e) {}
@@ -127,8 +131,8 @@ async function callProvider(env, p, model, parts, json) {
     const t = o?.response ?? o?.choices?.[0]?.message?.content;
     return typeof t === 'string' ? t : JSON.stringify(t);
   }
-  const base = p === 'groq' ? 'https://api.groq.com/openai/v1' : 'https://integrate.api.nvidia.com/v1';
-  const key = p === 'groq' ? env.GROQ_KEY : env.NVIDIA_KEY;
+  const base = { groq: 'https://api.groq.com/openai/v1', mistral: 'https://api.mistral.ai/v1', openrouter: 'https://openrouter.ai/api/v1' }[p] || 'https://integrate.api.nvidia.com/v1';
+  const key = { groq: env.GROQ_KEY, mistral: env.MISTRAL_KEY, openrouter: env.OPENROUTER_KEY }[p] || env.NVIDIA_KEY;
   const r = await fetch(base + '/chat/completions', {
     method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
     body: JSON.stringify({ model, messages: toOpenAI(parts), temperature: .6, max_tokens: 3000, ...(json ? { response_format: { type: 'json_object' } } : {}) }),
