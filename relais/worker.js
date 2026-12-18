@@ -10,7 +10,7 @@ import { WorkflowEntrypoint } from 'cloudflare:workers';
 const MODELS = {
   groq: { text: ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant'], vision: ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct'] },
   nvidia: { text: ['meta/llama-3.3-70b-instruct', 'mistralai/mistral-small-24b-instruct', 'meta/llama-3.1-70b-instruct'], vision: ['meta/llama-4-maverick-17b-128e-instruct', 'meta/llama-3.2-90b-vision-instruct'] },
-  gemini: { text: ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'], vision: ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'] },
+  gemini: { text: ['gemini-3.5-flash-lite', 'gemini-3.8-flash'], vision: ['gemini-3.5-flash-lite', 'gemini-3.8-flash'] },
   cloudflare: { text: ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'], vision: ['@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/mistralai/mistral-small-3.1-24b-instruct'] },
 };
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
@@ -54,13 +54,35 @@ function available(env) {
   return all.filter(p => (p === 'groq' && env.GROQ_KEY) || (p === 'gemini' && env.GEMINI_KEY) || (p === 'nvidia' && env.NVIDIA_KEY) || (p === 'cloudflare' && env.AI));
 }
 
+// ---------- Modèles : les fournisseurs retirent souvent des modèles ; on complète la liste avec ceux qu'ils proposent vraiment (gardé 12 h) ----------
+async function liveModels(env, p, vision) {
+  const base = MODELS[p][vision ? 'vision' : 'text'];
+  let found = [];
+  try {
+    const ck = 'models:' + p;
+    let ids = env.JOBS ? await env.JOBS.get(ck, 'json') : null;
+    if (!ids) {
+      ids = [];
+      if (p === 'gemini' && env.GEMINI_KEY) { const j = await (await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': env.GEMINI_KEY } })).json(); ids = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', '')); }
+      if (p === 'groq' && env.GROQ_KEY) { const j = await (await fetch('https://api.groq.com/openai/v1/models', { headers: { authorization: 'Bearer ' + env.GROQ_KEY } })).json(); ids = (j.data || []).filter(m => m.active !== false).map(m => m.id); }
+      if (p === 'nvidia' && env.NVIDIA_KEY) { const j = await (await fetch('https://integrate.api.nvidia.com/v1/models', { headers: { authorization: 'Bearer ' + env.NVIDIA_KEY } })).json(); ids = (j.data || []).map(m => m.id); }
+      if (ids.length && env.JOBS) await env.JOBS.put(ck, JSON.stringify(ids), { expirationTtl: 43200 });
+    }
+    const bad = /embed|tts|audio|image-gen|imagen|veo|live|guard|whisper|rerank|aqa|learnlm|robotics|computer-use|native-audio|thinking-exp|preview-tts/i;
+    const ok = p === 'gemini' ? (vision ? /flash/i : /flash/i) : vision ? /vision|vl\b|-vl|scout|maverick|llama-4|gemma-3|pixtral|qwen.*vl|kimi.*vl/i : /gpt-oss|llama-3\.3-70b|llama-4|qwen3|kimi|nemotron|mistral-(small|medium|large)|deepseek-v3/i;
+    found = ids.filter(id => ok.test(id) && !bad.test(id) && !(p === 'gemini' && /image/i.test(id)));
+    if (p === 'gemini') found.sort((a, b) => (/lite/.test(b) - /lite/.test(a)) || b.localeCompare(a, 'en', { numeric: true }));
+  } catch (e) {}
+  return [...new Set([...base, ...found])].slice(0, 5);
+}
+
 // ---------- IA avec relais automatique ----------
 async function askChain(env, { parts = [], json = true, skip = '' }) {
   const vision = parts.some(p => p.inline_data);
   const tried = [];
   const list = available(env), alt = list.filter(p => p !== skip);
   for (const p of (alt.length ? alt : list)) {
-    for (const m of MODELS[p][vision ? 'vision' : 'text']) {
+    for (const m of await liveModels(env, p, vision)) {
       try {
         const text = await callProvider(env, p, m, parts, json);
         if (json) JSON.parse(clean(text));
@@ -119,7 +141,7 @@ async function testAll(env) {
   for (const p of ['groq', 'gemini', 'cloudflare', 'nvidia']) {
     if (!available(env).includes(p)) { out[p] = 'non configurée'; continue; }
     let ok = '';
-    for (const m of MODELS[p].text) {
+    for (const m of await liveModels(env, p, false)) {
       try { await callProvider(env, p, m, [{ text: 'Réponds juste OK' }], false); ok = 'OK (' + m + ')'; break; }
       catch (e) { ok = 'Erreur : ' + String(e.message).slice(0, 120); if (e.skipProvider) break; }
     }
