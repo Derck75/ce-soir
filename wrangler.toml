@@ -9,3 +9,13 @@ binding = "AI"
 
 [observability]
 enabled = true
+
+# Import des recettes en arrière-plan (continue si on ferme l'app)
+[[workflows]]
+name = "ce-soir-import"
+binding = "IMPORT"
+class_name = "ImportFlow"
+
+[[kv_namespaces]]
+binding = "JOBS"
+id = "481d2398fe784fb1b8152177fa2f4f7a"

@@ -5,6 +5,8 @@
 // Binding Workers AI (Settings > Bindings > Workers AI) nommé AI : active l'IA Cloudflare sans clé.
 // Ordre de secours modifiable avec la variable ORDER, ex. "groq,gemini,cloudflare,nvidia".
 
+import { WorkflowEntrypoint } from 'cloudflare:workers';
+
 const MODELS = {
   groq: { text: ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant'], vision: ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct'] },
   nvidia: { text: ['meta/llama-3.3-70b-instruct', 'mistralai/mistral-small-24b-instruct', 'meta/llama-3.1-70b-instruct'], vision: ['meta/llama-4-maverick-17b-128e-instruct', 'meta/llama-3.2-90b-vision-instruct'] },
@@ -17,7 +19,7 @@ const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const url = new URL(req.url);
     if (url.pathname === '/') return J({ ok: true, app: 'ce-soir', token: !!env.APP_TOKEN, providers: available(env) });
@@ -28,6 +30,8 @@ export default {
       if (url.pathname === '/ai') return J(await askChain(env, await req.json()));
       if (url.pathname === '/link') { const d = await readLink((await req.json()).url); if (d.video && (d.text.length < 300 || !/\d/.test(d.text))) d.transcript = await transcribe(env, d.video).catch(e => ''); return J(d); }
       if (url.pathname === '/img') return J(await findImages(env, url.searchParams.get('q') || ''));
+      if (url.pathname === '/import' && req.method === 'POST') return J(await startImport(env, await req.json()));
+      if (url.pathname === '/import') return J(await importStatus(env, url.searchParams.get('id') || ''));
       if (url.pathname === '/raw') return rawImage(url.searchParams.get('u'));
       if (url.pathname === '/vid') return rawVideo(url.searchParams.get('u'));
       return J({ error: 'Chemin inconnu.' }, 404);
@@ -118,7 +122,7 @@ const dec = s => String(s || '').replace(/&#(\d+);/g, (_, n) => String.fromCodeP
 const meta = (h, k) => dec((h.match(new RegExp(`<meta[^>]+(?:property|name)=["']${k}["'][^>]+content=["']([^"']*)`, 'i')) || h.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${k}["']`, 'i')) || [])[1] || '');
 const strip = h => dec(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|h\d|div)>/gi, '\n').replace(/<[^>]+>/g, ' ')).replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
 
-async function readLink(link) {
+async function readLink(link, keepUrl) {
   if (!/^https?:\/\//i.test(link || '')) throw new Error('Lien invalide.');
   const u = new URL(link);
   let title = '', text = '', image = '', recipe = null, video = '';
@@ -162,9 +166,13 @@ async function readLink(link) {
       const steps = (recipe.recipeInstructions || []).flatMap(s => typeof s === 'string' ? [s] : s.itemListElement ? s.itemListElement.map(x => x.text) : [s.text]).filter(Boolean);
       text = `${recipe.name}\nPour ${recipe.recipeYield}\nTemps : ${recipe.totalTime || ''} ${recipe.prepTime || ''} ${recipe.cookTime || ''}\nIngrédients :\n${(recipe.recipeIngredient || []).join('\n')}\nÉtapes :\n${steps.join('\n')}`;
       const im = recipe.image; image = (typeof im === 'string' ? im : Array.isArray(im) ? (typeof im[0] === 'string' ? im[0] : im[0]?.url) : im?.url) || image;
-    } else text = strip(h).slice(0, 9000);
+    } else {
+      const og = [meta(h, 'og:title'), meta(h, 'og:description') || meta(h, 'description'), meta(h, 'twitter:description')].filter(Boolean);
+      text = [...new Set(og)].join('\n') + '\n' + strip(h).slice(0, 8000);
+      video = meta(h, 'og:video:secure_url') || meta(h, 'og:video') || meta(h, 'og:video:url') || '';
+    }
   }
-  return { title: dec(title), text: (text || '').slice(0, 9000), image: image ? await toDataUrl(image) : '', source: link, video };
+  return { title: dec(title), text: (text || '').slice(0, 9000), image: image ? (keepUrl ? image : await toDataUrl(image)) : '', source: link, video };
 }
 
 const jsonStr = s => { if (!s) return ''; try { return JSON.parse('"' + s.replace(/\\\\/g, '\\') + '"'); } catch (e) { return s.replace(/\\\//g, '/').replace(/\\u0026/g, '&'); } };
@@ -194,13 +202,13 @@ async function transcribe(env, videoUrl) {
   return '';
 }
 
-async function toDataUrl(src) {
+async function toDataUrl(src, max = 4e6) {
   try {
     const r = await fetch(src, { headers: { 'user-agent': UA } });
     const ct = r.headers.get('content-type') || 'image/jpeg';
     if (!r.ok || !/^image\//.test(ct)) return '';
     const b = new Uint8Array(await r.arrayBuffer());
-    if (b.length > 4e6) return '';
+    if (b.length > max) return '';
     let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
     return `data:${ct};base64,${btoa(s)}`;
   } catch (e) { return ''; }
@@ -210,7 +218,8 @@ async function toDataUrl(src) {
 async function findImages(env, q) {
   if (!q) return { images: [] };
   let images = [];
-  if (env.PEXELS_KEY) {
+  if (env.PIXABAY_KEY) images = (await pixabay(env, q)).map(h => ({ thumb: h.webformatURL.replace('_640', '_340'), full: h.largeImageURL || h.webformatURL }));
+  if (images.length < 6 && env.PEXELS_KEY) {
     try {
       const j = await (await fetch('https://api.pexels.com/v1/search?per_page=12&query=' + encodeURIComponent(q), { headers: { authorization: env.PEXELS_KEY } })).json();
       images = (j.photos || []).map(p => ({ thumb: p.src.medium, full: p.src.large }));
@@ -247,4 +256,118 @@ async function rawImage(u) {
   const ct = r.headers.get('content-type') || '';
   if (!/^image\//.test(ct)) return J({ error: 'Pas une image.' }, 400);
   return new Response(r.body, { headers: { ...cors, 'content-type': ct, 'cache-control': 'max-age=86400' } });
+}
+
+// ---------- Pixabay (clé PIXABAY_KEY). Les images choisies sont téléchargées dans l'app, jamais affichées depuis Pixabay en permanence ----------
+async function pixabay(env, q) {
+  const words = q.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+  const go = async extra => {
+    const u = 'https://pixabay.com/api/?' + new URLSearchParams({ key: env.PIXABAY_KEY, q: q.slice(0, 90), image_type: 'photo', safesearch: 'true', per_page: '30', ...extra });
+    const r = await fetch(u, { headers: { 'user-agent': 'CeSoirRecettes/1.0' } }); if (!r.ok) return [];
+    return (await r.json()).hits || [];
+  };
+  let hits = await go({ category: 'food', orientation: 'horizontal' });
+  if (hits.length < 4) hits = hits.concat(await go({ category: 'food' }));
+  if (hits.length < 4 && words.length > 2) hits = hits.concat(await go({ q: words.slice(0, 2).join(' '), category: 'food' }));
+  const score = h => words.reduce((n, w) => n + (h.tags.toLowerCase().includes(w) ? 3 : 0), 0) + Math.min(h.likes, 400) / 100;
+  const seen = new Set();
+  return hits.filter(h => !seen.has(h.id) && seen.add(h.id)).sort((a, b) => score(b) - score(a)).slice(0, 12);
+}
+
+// ---------- Import en tâche de fond (Cloudflare Workflows) : continue même si on quitte l'app ----------
+const RECIPE_PROMPT = (tastes, noText) => `Tu es le chef de l'app « Ce soir on mange quoi » d'un couple. À partir de ce contenu (post Instagram, TikTok, Facebook, YouTube, site, capture ou texte), écris la recette COMPLÈTE, aussi soignée qu'une recette de livre. Garde le plat d'origine, n'en invente pas un autre.${noText ? " Il n'y a pas de texte : déduis la recette du titre, de l'image et de ce qui est dit." : ''}
+
+Réponds en JSON strict, sans texte autour :
+{"t":"titre court et appétissant en français, 40 caractères max, sans emoji",
+"d":"une phrase qui donne envie",
+"l":1|2|3,
+"a":["air"|"four"|"poele"|"zero"] (appareils vraiment utilisés ; zero = sans cuisson),
+"cu":"asie"|"fr"|"it"|"orient"|"inde"|"mex"|"street"|"dessert",
+"tm":temps total réaliste en minutes (marinade longue exclue),
+"ta":minutes de travail actif (éplucher, couper, paner, surveiller la poêle),
+"v":nombre d'ustensiles à laver,
+"bx":true si ça se garde bien en gamelle le lendemain,
+"fz":true si ce sont surtout des surgelés qui vont directement au air fryer,
+"x":[étiquettes parmi "poisson","fruits de mer","porc","agneau","canard","grosse pièce rouge","fromage","lactose","gluten","œufs","piquant","champignons","coriandre","alcool","arachides","poivron"],
+"i":[[quantité POUR 2 PERSONNES (nombre),"g"|"kg"|"cl"|"l"|"cs"|"cc"|"pc"|"","ingrédient en français, précis (ex. « filets de saumon surgelés »)",1 si placard (sel, poivre, huile, épices, sauces de base) sinon 0]],
+"s":["étapes"],
+"tip":"une astuce de chef utile (variante, conservation, ou comment réussir)",
+"est":["ingrédients dont tu as estimé la quantité"],
+"q":"3 à 5 mots en anglais pour trouver une belle photo de ce plat fini, ex. salmon teriyaki rice bowl"}
+
+ÉTAPES (champ s) : 5 à 9 étapes, chacune commence par un verbe, une seule action principale, avec quantités, feu, température, durée et le signe que c'est prêt. Si le plat gagne à mariner, ajoute une étape de marinade au début (ingrédients, durée minimum, et « ou la veille au frigo » si c'est mieux). Si des éléments peuvent cuire en même temps, dis-le.
+
+CUISSON : leur air fryer est un Cosori Turbo Tower 10,8 L à deux tiroirs : tiroir du haut 4,3 L (poissons, légumes, petites portions, panés) et tiroir du bas 6,5 L avec chauffe haut et bas (gros morceaux, frites, gratins, gâteaux). Modes AIR FRY, ROAST, BAKE, GRILL. Pas de préchauffage, 2 cs d'huile maximum, secouer à mi-cuisson, SYNC quand les deux tiroirs servent. Écris par exemple « Tiroir du bas, AIR FRY 200 °C, 18 min, secoue à mi-cuisson. » Quand une étape au four peut se faire au air fryer, convertis-la (environ 20 °C de moins et 20 % de temps en moins) et ne mets pas "four" dans a. Les surgelés vont directement au air fryer sans décongeler (ajoute 2 à 4 min). Garde la poêle ou la casserole pour les sauces, pâtes, riz, nouilles, en donnant le feu (doux, moyen, vif) et la durée. Prends les temps de la vidéo s'ils sont plausibles, sinon donne les bons temps toi-même : jamais d'étape de cuisson sans température ni durée.
+
+DIFFICULTÉ (champ l), calcule des points :
++1 si travail actif > 10 min, +2 si > 20 min ;
++1 si temps total > 30 min, +2 si > 50 min ;
++1 si deux appareils (poêle, casserole, four, air fryer, mixeur), +2 si trois ou plus ;
++1 s'il faut éplucher ou émincer plus de deux légumes, ou parer une viande ;
++1 pour une technique (pâte, panure maison, farce, sauce montée, marinade longue) ;
+-1 si ce sont des surgelés directement au air fryer.
+Total 0 ou 1 → 1 (Flemme) ; 2 ou 3 → 2 (Intermédiaire) ; 4 et plus → 3 (Élaboré). Un plat long est plus pénible qu'un plat court, plusieurs appareils sont plus pénibles qu'un seul.
+
+QUANTITÉS : toujours pour 2 personnes, ajuste si la source est pour 4 ou plus. Si une quantité manque, estime-la et mets l'ingrédient dans est.
+GOÛTS DU FOYER (n'adapte que les détails, ex. lactose, garde le plat) : ${tastes || 'aucun'}.
+Tout en français.`;
+
+async function startImport(env, p) {
+  if (!env.IMPORT) throw new Error("Le relais n'a pas encore l'import en arrière-plan. Réessaie dans une minute.");
+  const id = 'imp-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const params = { url: String(p.url || '').slice(0, 500), text: String(p.text || '').slice(0, 9000), imgs: (p.imgs || []).slice(0, 3), tastes: String(p.tastes || '').slice(0, 1500) };
+  await env.JOBS?.put('j:' + id, JSON.stringify({ k: 0, at: Date.now() }), { expirationTtl: 259200 });
+  await env.IMPORT.create({ id, params });
+  return { id };
+}
+async function importStatus(env, id) {
+  if (!/^imp-[a-z0-9]+$/.test(id)) throw new Error('Import inconnu.');
+  const s = await (await env.IMPORT.get(id)).status();
+  const j = JSON.parse((await env.JOBS?.get('j:' + id)) || '{}');
+  return { status: s.status, k: j.k ?? 0, output: s.status === 'complete' ? s.output : null, error: s.error?.message || '' };
+}
+
+export class ImportFlow extends WorkflowEntrypoint {
+  async run(event, step) {
+    const env = this.env, p = event.payload, id = event.instanceId;
+    const mark = k => env.JOBS?.put('j:' + id, JSON.stringify({ k, at: Date.now() }), { expirationTtl: 259200 });
+    let src = { title: '', text: p.text || '', image: '', video: '', transcript: '' };
+    if (p.url) {
+      src = await step.do('lire le lien', { retries: { limit: 2, delay: '3 seconds', backoff: 'linear' }, timeout: '3 minutes' }, async () => {
+        const d = await readLink(p.url, true);
+        if (d.video && (d.text.length < 300 || !/\d/.test(d.text))) d.transcript = await transcribe(env, d.video).catch(() => '');
+        return d;
+      });
+    }
+    await mark(1);
+    const r = await step.do('écrire la recette', { retries: { limit: 2, delay: '5 seconds', backoff: 'linear' }, timeout: '4 minutes' }, async () => {
+      const parts = [{ text: `Source : ${p.url || 'texte ou capture'}\nTitre : ${src.title || ''}\nTexte :\n${src.text || '(pas de texte)'}${src.transcript ? '\nCe qui est dit dans la vidéo :\n' + src.transcript : ''}` }];
+      if (src.image) { const du = await toDataUrl(src.image, 1.2e6); if (du) parts.push({ inline_data: { mime_type: du.slice(5, du.indexOf(';')), data: du.split(',')[1] } }); }
+      for (const b of p.imgs || []) parts.push({ inline_data: { mime_type: 'image/jpeg', data: b } });
+      parts.push({ text: RECIPE_PROMPT(p.tastes, !src.text && !src.transcript && !(p.imgs || []).length) });
+      const o = await askChain(env, { parts, json: true });
+      const j = JSON.parse(o.text);
+      if (!j.t || !Array.isArray(j.i) || !Array.isArray(j.s) || !j.s.length) throw new Error("L'IA n'a pas trouvé de recette dans ce contenu.");
+      return { ...j, ai: o.provider };
+    });
+    await mark(2);
+    const ph = await step.do('trouver la photo', { retries: { limit: 1, delay: '3 seconds' }, timeout: '3 minutes' }, async () => {
+      let main = '', alts = [];
+      if (src.image) main = await toDataUrl(src.image, 7e5);
+      if (env.PIXABAY_KEY && r.q) {
+        const hits = await pixabay(env, r.q).catch(() => []);
+        alts = hits.slice(0, 9).map(h => ({ thumb: h.webformatURL.replace('_640', '_340'), full: h.largeImageURL || h.webformatURL }));
+        if (!main && hits[0]) main = await toDataUrl(hits[0].webformatURL, 7e5);
+      }
+      if (!main && env.AI) {
+        try {
+          const o = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt: `Appetizing overhead food photography of ${r.q || r.t}, home cooked, natural light, on a ceramic plate, shallow depth of field, no text`, steps: 6 });
+          if (o?.image) main = 'data:image/jpeg;base64,' + o.image;
+        } catch (e) { }
+      }
+      return { main, alts };
+    });
+    await mark(3);
+    return { recipe: r, ph: ph.main, alts: ph.alts, video: src.video || '', src: p.url || '' };
+  }
 }
