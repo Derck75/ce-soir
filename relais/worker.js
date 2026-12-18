@@ -45,10 +45,11 @@ function available(env) {
 }
 
 // ---------- IA avec relais automatique ----------
-async function askChain(env, { parts = [], json = true }) {
+async function askChain(env, { parts = [], json = true, skip = '' }) {
   const vision = parts.some(p => p.inline_data);
   const tried = [];
-  for (const p of available(env)) {
+  const list = available(env), alt = list.filter(p => p !== skip);
+  for (const p of (alt.length ? alt : list)) {
     for (const m of MODELS[p][vision ? 'vision' : 'text']) {
       try {
         const text = await callProvider(env, p, m, parts, json);
@@ -289,7 +290,7 @@ Réponds en JSON strict, sans texte autour :
 "bx":true si ça se garde bien en gamelle le lendemain,
 "fz":true si ce sont surtout des surgelés qui vont directement au air fryer,
 "x":[étiquettes parmi "poisson","fruits de mer","porc","agneau","canard","grosse pièce rouge","fromage","lactose","gluten","œufs","piquant","champignons","coriandre","alcool","arachides","poivron"],
-"i":[[quantité POUR 2 PERSONNES (nombre),"g"|"kg"|"cl"|"l"|"cs"|"cc"|"pc"|"","ingrédient en français, précis (ex. « filets de saumon surgelés »)",1 si placard (sel, poivre, huile, épices, sauces de base) sinon 0]],
+"i":[{"q":quantité POUR 2 PERSONNES (nombre, 0 si « à volonté »),"u":"g"|"kg"|"cl"|"l"|"cs"|"cc"|"pc"|"","n":"nom de l'ingrédient en français, précis, SANS la quantité (ex. « filets de saumon surgelés »)","p":1 si placard (sel, poivre, huile, épices, sauces de base) sinon 0}] — un objet par ingrédient, TOUS les ingrédients de la recette,
 "s":["étapes"],
 "tip":"une astuce de chef utile (variante, conservation, ou comment réussir)",
 "est":["ingrédients dont tu as estimé la quantité"],
@@ -327,6 +328,22 @@ async function importStatus(env, id) {
   return { status: s.status, k: j.k ?? 0, output: s.status === 'complete' ? s.output : null, error: s.error?.message || '' };
 }
 
+const CHECK_PROMPT = (src, r) => `Tu es un 2e chef qui relit une fiche recette écrite par une autre IA à partir d'une source. Ton but : qu'il n'y ait AUCUNE erreur dans la fiche.
+Source :
+${src}
+
+Fiche à vérifier (JSON) :
+${JSON.stringify(r)}
+
+Vérifie point par point :
+- chaque ingrédient est un objet {"q":nombre ou null,"u":"unité","n":"nom de l'ingrédient SANS la quantité","p":0 ou 1} ; aucun nom vide ou réduit à un chiffre ;
+- aucun ingrédient de la source n'est oublié, aucun n'est inventé ; les quantités sont pour 2 personnes et cohérentes (pas 1 kg de sel) ;
+- chaque ingrédient utilisé dans les étapes est dans la liste, et inversement ;
+- les étapes sont dans le bon ordre, avec temps et températures plausibles ; le titre correspond au plat ;
+- les temps (t, ta) et la difficulté (l) sont cohérents avec les étapes.
+Corrige seulement ce qui est faux, garde tout le reste à l'identique (mêmes clés, même style).
+Réponds en JSON : {"recette": la fiche complète corrigée (mêmes clés que l'entrée), "corrections": ["phrase courte par correction faite"]} . Si tout est juste, renvoie la fiche telle quelle et "corrections": [].`;
+
 export class ImportFlow extends WorkflowEntrypoint {
   async run(event, step) {
     const env = this.env, p = event.payload, id = event.instanceId;
@@ -340,15 +357,28 @@ export class ImportFlow extends WorkflowEntrypoint {
       });
     }
     await mark(1);
-    const r = await step.do('écrire la recette', { retries: { limit: 2, delay: '5 seconds', backoff: 'linear' }, timeout: '4 minutes' }, async () => {
+    const ok = j => { const named = (Array.isArray(j?.i) ? j.i : []).filter(x => { const n = typeof x === 'string' ? x : Array.isArray(x) ? x.find(v => typeof v === 'string' && /[a-zà-ÿ]{3}/i.test(v)) : (x && (x.n || x.name || x.nom)); return typeof n === 'string' && /[a-zà-ÿ]{3}/i.test(n); }); return !!(j && j.t && Array.isArray(j.s) && j.s.length && named.length >= 2); };
+    const r0 = await step.do('écrire la recette', { retries: { limit: 2, delay: '5 seconds', backoff: 'linear' }, timeout: '4 minutes' }, async (sc) => {
       const parts = [{ text: `Source : ${p.url || 'texte ou capture'}\nTitre : ${src.title || ''}\nTexte :\n${src.text || '(pas de texte)'}${src.transcript ? '\nCe qui est dit dans la vidéo :\n' + src.transcript : ''}` }];
       if (src.image) { const du = await toDataUrl(src.image, 1.2e6); if (du) parts.push({ inline_data: { mime_type: du.slice(5, du.indexOf(';')), data: du.split(',')[1] } }); }
       for (const b of p.imgs || []) parts.push({ inline_data: { mime_type: 'image/jpeg', data: b } });
-      parts.push({ text: RECIPE_PROMPT(p.tastes, !src.text && !src.transcript && !(p.imgs || []).length) });
+      parts.push({ text: RECIPE_PROMPT(p.tastes, !src.text && !src.transcript && !(p.imgs || []).length) + ((sc?.attempt || 1) > 1 ? "\nATTENTION : la réponse précédente était inutilisable. Chaque ingrédient doit être un objet {\"q\":nombre,\"u\":unité,\"n\":\"nom\",\"p\":0 ou 1} avec un vrai nom dans n." : '') });
       const o = await askChain(env, { parts, json: true });
       const j = JSON.parse(o.text);
-      if (!j.t || !Array.isArray(j.i) || !Array.isArray(j.s) || !j.s.length) throw new Error("L'IA n'a pas trouvé de recette dans ce contenu.");
+      if (!ok(j)) throw new Error("L'IA n'a pas su lire les ingrédients de cette recette. Réessaie.");
       return { ...j, ai: o.provider };
+    });
+    // Une 2e IA (autre fournisseur) relit la fiche et corrige les erreurs, sans rien inventer.
+    const r = await step.do('vérifier la recette', { retries: { limit: 1, delay: '3 seconds' }, timeout: '3 minutes' }, async () => {
+      try {
+        const srcTxt = `Titre : ${src.title || ''}\nTexte :\n${(src.text || p.text || '').slice(0, 6000)}${src.transcript ? '\nCe qui est dit dans la vidéo :\n' + src.transcript.slice(0, 4000) : ''}`;
+        const o = await askChain(env, { skip: r0.ai, json: true, parts: [{ text: CHECK_PROMPT(srcTxt, r0) }] });
+        const j = JSON.parse(o.text), c = j.recette || j.recipe || j;
+        if (!ok(c)) return r0;
+        const out = { ...r0, ...c, ai: r0.ai, chk: o.provider };
+        if (Array.isArray(j.corrections) && j.corrections.length) out.fix = j.corrections.slice(0, 8).map(String);
+        return out;
+      } catch (e) { return r0; }
     });
     await mark(2);
     const ph = await step.do('trouver la photo', { retries: { limit: 1, delay: '3 seconds' }, timeout: '3 minutes' }, async () => {
