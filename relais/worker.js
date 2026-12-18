@@ -38,6 +38,11 @@ export default {
       if (url.pathname === '/gen') return J(await genPhoto(env, await req.json()));
       if (url.pathname === '/push/key') return J({ key: (await vapid(env)).pub });
       if (url.pathname === '/timer' && req.method === 'POST') return J(await startTimer(env, await req.json()));
+      // Synchro partagée : tous les téléphones activés avec ce code rejoignent le même foyer
+      if (url.pathname === '/sync/cfg') {
+        if (req.method === 'POST') { const b = await req.json(); const cur = await env.JOBS.get('synccfg'); if (b.code && (!cur || b.force)) await env.JOBS.put('synccfg', String(b.code).slice(0, 2000)); return J({ ok: true, code: b.force || !cur ? b.code : cur }); }
+        return J({ code: (await env.JOBS.get('synccfg')) || '' });
+      }
       if (url.pathname === '/timer/cancel') return J(await cancelTimer(env, await req.json()));
       return J({ error: 'Chemin inconnu.' }, 404);
     } catch (e) { return J({ error: String(e.message || e) }, 500); }
@@ -408,7 +413,7 @@ export class ImportFlow extends WorkflowEntrypoint {
 }
 
 // ---------- Photos des plats générées par IA (naturelles, gardées dans KV, servies sans code) ----------
-const PH_STYLE = 'Natural home-cooked food photo taken with a phone, served in a simple everyday plate or bowl on a wooden or linen kitchen table, soft natural window daylight, realistic textures, appetising, slightly overhead angle, shallow depth of field. No text, no hands, no people, no restaurant setting, no glasses of water, no logos.';
+const PH_STYLE = 'Candid amateur smartphone snapshot of a real home dinner, just served and about to be eaten, taken quickly without any styling. Ordinary everyday plate or bowl, slightly uneven portion, a few sauce smudges and crumbs, a fork or a napkin casually nearby, an ordinary home kitchen table, warm ordinary indoor light with soft shadows, a little phone-camera grain, imperfect slightly tilted framing. It must look like a genuine photo a home cook took for themselves, not food styling, not advertising, not a cookbook, not a 3D render, not too clean or too perfect. No text, no hands, no people, no restaurant, no glasses of water, no logos, no garnish that is not in the dish.';
 const b64u8 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
 async function genPhoto(env, { id = '', prompt = '', title = '', ing = '' }) {
   if (!/^[a-z0-9-]{2,80}$/.test(id)) throw new Error('Identifiant de recette invalide.');
