@@ -1,5 +1,5 @@
 // Ce soir on mange quoi : l'app reste utilisable sans connexion (courses, recettes, semaine).
-const C = 'ce-soir-v12';
+const C = 'ce-soir-v13';
 const CORE = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== C) await caches.delete(k); await self.clients.claim(); })()));
