@@ -593,7 +593,7 @@ body.locked #tabmask,body.kb #tabmask{display:none}
 .hlink{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border-radius:20px;background:var(--card);color:var(--ink);text-align:left}
 .hlink span{flex:1;min-width:0}.hlink b{display:block;font-size:17px;font-weight:700;color:var(--acc)}.hlink small{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hlink>svg{width:18px;height:18px;color:var(--ink3);flex:none}
 .soc{display:flex;flex:none}.soc i{width:20px;height:20px;border-radius:7px;border:2px solid var(--card)}.soc i+i{margin-left:-6px}
-.htiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.htiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .ht{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;border-radius:18px;background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:700;cursor:pointer}.ht svg{width:24px;height:24px}.ht.off{opacity:.5}
 .hnote{margin:10px 2px 0!important;font-size:13px!important}
 .hcard.chef{background:light-dark(#fbeee6,#2a1d16)}.hcard.chef .hk{background:var(--card);color:var(--acc)}.hcard.chef p{color:var(--mut)}
@@ -909,6 +909,25 @@ body.camon .tabs{opacity:0;pointer-events:none}
 .cmpk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--ink)}.cmpk .em,.cmpk img{width:20px;height:20px}
 /* Courses : statut sur la même ligne que les personnes, même style que sur les photos */
 .cdm{flex-wrap:nowrap}.cst2{min-height:26px;padding:0 10px}.cst2.hm{background:var(--home);color:#fff}.cst2.buy{background:var(--acc);color:#fff}
+.cdx .cdn b{display:-webkit-box}.cpp b{display:inline!important;-webkit-line-clamp:unset;white-space:nowrap;font-size:13px!important;line-height:1}.cpp,.cpp button{flex:none}.cdm .cst2{flex:none;width:auto;margin-left:auto}
+.cdm .cst2{align-self:center;margin-top:0}
+.phmode{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--soft2);border-radius:12px;padding:3px;margin:4px 0 10px}.phmode button{min-height:36px;border-radius:9px;font-size:13px;font-weight:650;color:var(--mut)}.phmode button[aria-pressed=true]{background:light-dark(#fff,#2c3848);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pcv video{transform-origin:50% 50%;transition:opacity .4s,transform .12s}.pcv{touch-action:none}
+.pcz{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;min-width:44px;height:32px;padding:0 10px;border-radius:999px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ffd60a;font-size:13px;font-weight:700}
+.chmic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink3);background:var(--card);box-shadow:inset 0 0 0 .5px var(--line)}.chmic svg{width:21px;height:21px}.chmic.rec{background:#e5484d;color:#fff;animation:micp 1.2s ease-in-out infinite}.chmic.busy{opacity:.5}@keyframes micp{50%{box-shadow:0 0 0 8px rgba(229,72,77,.18)}}
+#vfCam.busy{opacity:.5;pointer-events:none}
+
+/* Changement de niveau : le paquet glisse et se remet en place avec un léger rebond */
+.deck.lvout .pcard{transition:transform .16s ease-in,opacity .16s ease-in!important;opacity:0!important;transform:translateX(-26px) scale(.96)!important}
+.deck.lvin .pcard[data-k="0"]{animation:lvin0 .52s cubic-bezier(.2,1.25,.35,1) both}
+.deck.lvin .pcard[data-k="1"]{animation:lvin1 .56s cubic-bezier(.2,1.2,.35,1) .05s both}
+.deck.lvin .pcard[data-k="2"]{animation:lvin1 .6s cubic-bezier(.2,1.2,.35,1) .09s both}
+@keyframes lvin0{from{opacity:0;transform:translateX(34px) scale(.95)}}
+@keyframes lvin1{from{opacity:0}}
+/* Fiche recette : s'ouvre avec un petit rebond, se ferme vite et proprement */
+.sheet{transform:translateY(26px) scale(.965);transition:opacity .2s ease,transform .24s cubic-bezier(.4,0,.6,1),visibility 0s linear .24s}
+.sheet.on{transform:none;transition:opacity .22s ease,transform .48s cubic-bezier(.2,1.18,.32,1)}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet.on{transition:opacity .15s;transform:none}.deck.lvin .pcard{animation:none}}
 </style>
 </head>
 <body>
@@ -1749,7 +1768,7 @@ function alertNo(){}
 function vFridge(){const items=homeItems().filter(([n])=>home[n]).map(([n])=>n);const sel=S.vf||[];const comp=sel.length?vfCompose(sel):null;
  const near=sel.length?R.filter(r=>!isHidden(r)&&visible(r)&&r.l===1).map(r=>[r,r.i.filter(x=>!x[3]).filter(x=>sel.some(n=>{const it=homeItems().find(([m])=>m===n);return it&&it[1].test(x[2])})).length/Math.max(1,r.i.filter(x=>!x[3]).length)]).filter(x=>x[1]>=.6).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]):[];
  return`<div class="sh-in"><div class="sh-bd" style="margin-top:0;padding-top:calc(16px + var(--sat))"><button class="backl" id="vfX">${IC.back} Retour</button><h2>J'ai que ça</h2><p>Touche ce qui reste, on compose un plat avec.</p>
- <form id="vfF" class="rw"><input id="vfIn" placeholder="Autre ingrédient…" autocomplete="off" style="flex:1"><button class="btn s">Ajouter</button></form>
+ <form id="vfF" class="rw"><input id="vfIn" placeholder="Autre ingrédient…" autocomplete="off" style="flex:1"><button class="btn s">Ajouter</button>${aiOn()?`<button type="button" class="phcam" id="vfCam" aria-label="Prendre en photo ce qu'il reste">${IC.cam}</button>`:''}</form>
  <div class="pickg">${[...new Set([...items,...sel])].map(n=>`<button data-vf="${esc(n)}" aria-pressed="${sel.includes(n)}"><i>${emi(n)||'🍽️'}</i><span>${esc(n.replace(/ \/ .*/,''))}</span></button>`).join('')}</div>
  ${comp?`<div class="box"><h3>${esc(comp.t)}</h3><ol class="sl">${comp.s.map((s,k)=>`<li data-n="${k+1}">${vfStep(s)}</li>`).join('')}</ol>${comp.tip?`<p class="sm">${esc(comp.tip)}</p>`:''}<div class="rw"><button class="btn" id="vfSave">Garder dans mes recettes</button></div></div>`:sel.length?'<div class="empty">Ajoute une protéine ou un féculent.</div>':''}
  ${near.length?`<h3 style="margin-top:18px">Recettes faisables avec ça</h3><div class="grid">${near.map(card).join('')}</div>`:''}
@@ -1893,6 +1912,15 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 const badIng=r=>r&&(r.i||[]).filter(x=>!/[a-zà-ÿ]{2}/i.test(String(x[2]||''))).length>=2;
 function autoFix(){if(!relOn()||LS.get('impJob',null)||S.job)return;const done=LS.get('fixTried',[]);const r=mine.find(m=>badIng(m)&&/^https?:/.test(m.src||'')&&!done.includes(m.id));if(!r)return;LS.set('fixTried',done.concat(r.id));bgImport({url:r.src},r.id,1)}
 setTimeout(()=>{if(LS.get('impJob',null)){S.impResume=true;pollImp()}else setTimeout(autoFix,2500)},800);
+
+// J'ai que ça : 1 à 4 photos du frigo, l'IA coche ce qu'elle voit. Les photos restent en mémoire le temps de l'analyse, puis sont oubliées.
+document.addEventListener('click',e=>{if(!e.target.closest('#vfCam'))return;let i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.hidden=true;document.body.append(i);
+ i.addEventListener('change',async()=>{const fs=[...i.files].slice(0,4);i.remove();if(!fs.length)return;const b=$('vfCam');b&&b.classList.add('busy');toast('Je regarde tes photos…');
+  try{const parts=[];for(const f of fs)parts.push({inline_data:{mime_type:'image/jpeg',data:(await compress(f,1000)).split(',')[1]}});
+   const names=homeItems().map(([n])=>n);parts.push({text:`Photos d'un frigo, congélateur ou placard. Liste les aliments visibles. Si un aliment correspond à un nom de cette liste, recopie EXACTEMENT ce nom : ${names.join(' | ')}. Sinon donne un nom court en français. Réponds uniquement en JSON : {"items":["nom", ...]}`});
+   const o=await gAsk(parts,true);parts.length=0;const got=(o.items||[]).map(x=>String(x).trim()).filter(x=>x&&x.length<50).map(x=>x.replace(/^./,c=>c.toUpperCase()));
+   S.vf=[...new Set([...(S.vf||[]),...got])];openFridge();toast(got.length?`${got.length} aliment${got.length>1?'s':''} trouvé${got.length>1?'s':''}`:'Rien reconnu, essaie plus près')}
+  catch(err){toast('Analyse impossible : '+String(err.message||err).slice(0,70))}finally{$('vfCam')?.classList.remove('busy')}});i.click()});
 
 // ---------- synchro entre téléphones (Firebase gratuit, REST, sans SDK) ----------
 const SK=['vt','skip','gph','eq','hist','favs','pf3','cart','chk','xtra','need','hav','defPortions','week','home','homeX','hidden','ai'];
@@ -2281,8 +2309,8 @@ function deckNext(sx,card){const D=getDeck(),n=D.length,deck=$('deck');if(n<2)re
 function deckPrev(){const D=getDeck(),n=D.length,deck=$('deck');if(n<2)return;if(!deck){S.pi=(S.pi||0)-1;render();return}
  S.pi=(S.pi||0)-1;deck.querySelector('.pcard[data-k="3"]')?.remove();const c0=$('pcard'),c1=deck.querySelector('.pcard[data-k="1"]'),c2p=deck.querySelector('.pcard[data-k="2"]');
  if(c2p)c2p.dataset.k='3';if(c1)c1.dataset.k='2';if(c0){c0.removeAttribute('id');c0.dataset.k='1';c0.setAttribute('tabindex','-1');c0.setAttribute('aria-hidden','true')}
- deck.insertAdjacentHTML('beforeend',deckCard(D[deckIdx(0)],0));const nc=$('pcard');nc.style.transition='none';nc.style.transform=`translateX(${-(innerWidth+140)}px) rotate(-16deg)`;nc.style.opacity='0';
- requestAnimationFrame(()=>requestAnimationFrame(()=>{nc.style.transition='';nc.style.transform='';nc.style.opacity=''}));deckMeta()}
+ deck.insertAdjacentHTML('beforeend',deckCard(D[deckIdx(0)],0));const nc=$('pcard');nc.style.transition='none';nc.style.transform=`translateX(${-Math.round(innerWidth*.92)}px) translateY(18px) rotate(-11deg)`;
+ nc.getBoundingClientRect();nc.style.transition='transform .46s cubic-bezier(.18,1.12,.32,1)';nc.style.transform='';setTimeout(()=>{nc.style.transition=''},480);deckMeta()}
 function deckGo(dir){haptic();dir>0?deckNext(-1):deckPrev()}
 (()=>{let c=null,sx=0,sy=0,dx=0,lock=0,lx=0,lt=0,v=0,moved=false;const nx=()=>$('deck')?.querySelector('.pcard[data-k="1"]');
  addEventListener('touchstart',e=>{c=e.target.closest('#pcard');if(!c||e.touches.length>1){c=null;return}const p=e.touches[0];sx=lx=p.clientX;sy=p.clientY;dx=0;v=0;lock=0;moved=false;lt=performance.now()},{passive:true});
@@ -2320,7 +2348,7 @@ function vAssistant(){const on=aiOn(),rel=!!(ai.u&&ai.k),CV=chatsList();
  return`<div class="wrap pg hub">
  <section class="hcard add"><small class="hk">${IC.rec}Mes recettes</small><h2>Ajouter une recette</h2><p>Un lien, une capture, une recette papier ou écrite toi-même.</p>
  <form class="hlf${rel?'':' off'}" id="hubLF" autocomplete="off"><span class="lki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></span><input id="hubLI" type="url" inputmode="url" placeholder="Lien Instagram, TikTok, site…" aria-label="Lien de la recette" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"${rel?'':' disabled'}><button type="button" class="hlb" id="hubLink"${rel?'':' disabled'}>Coller</button></form>
- <div class="htiles"><label class="ht${on?'':' off'}">${IC.scan}<span>Scanner</span><input type="file" id="hubScan" accept="image/*" capture="environment" hidden${on?'':' disabled'}></label><label class="ht${on?'':' off'}">${IC.pics}<span>Photos</span><input type="file" id="hubPh" accept="image/*" multiple hidden${on?'':' disabled'}></label><button class="ht" id="impR">${IC.txt}<span>Texte</span></button><button class="ht" id="newR">${IC.pen}<span>À la main</span></button></div>
+ <div class="htiles"><label class="ht${on?'':' off'}">${IC.pics}<span>Photos</span><input type="file" id="hubPh" accept="image/*" multiple hidden${on?'':' disabled'}></label><button class="ht" id="impR">${IC.txt}<span>Texte</span></button><button class="ht" id="newR">${IC.pen}<span>À la main</span></button></div>
  ${on?'':'<p class="hnote">Pour importer avec l\'IA, branche-la dans Réglages > IA et import.</p>'}</section>
  <section class="hcard chef"><small class="hk">${IC.ai}Assistant</small><h2>Demande à ton chef</h2>
  ${on?`<button class="hgo" id="chatNew">${IC.plus}Nouvelle conversation</button>${CV.length?`<div class="cvl">${CV.slice(0,6).map(c=>`<div class="cvw" data-cvw="${c.id}"><div class="cvdel" aria-hidden="true"><i>${IC.trash}</i><span>Supprimer</span></div><button class="cvr" data-cv="${c.id}"><span><b>${esc(cvTitle(c))}</b><small>${esc(cvSub(c))}</small></span>${IC.chev}</button></div>`).join('')}</div>`:''}`:'<p>L\'assistant a besoin de l\'IA.</p><button class="hgo" id="goAdv">Régler l\'IA</button>'}</section>
@@ -2653,9 +2681,9 @@ const XSV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function phOpen(){if(!aiOn()){toast('Branche d\'abord l\'IA dans Réglages > IA et import');return}
  if(S.ph&&S.ph.st)pcStop();S.ph={step:'cam',shots:[],full:false};let c=$('phc');if(!c){c=document.createElement('div');c.id='phc';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-label','Photos du stock');document.body.append(c)}
  c.className='';c.innerHTML=`<div class="pchd"><button class="pcx" id="pcX" aria-label="Fermer">${XSV}</button><b>Mettre à jour le stock</b><span></span></div>
- <div class="pcv"><video id="pcVid" playsinline muted autoplay></video><button class="pcopen" id="pcOpen">${IC.cam}<b>Ouvrir l'appareil photo</b></button><div class="pctip" id="pcTip"><i>${IC.cam}</i><p><b>Photographie tout ce que tu veux</b>Frigo, placard, sac, ticket. Rien ne change avant que tu valides.</p></div><div class="pcfl" id="pcFl"></div></div>
+ <div class="pcv"><video id="pcVid" playsinline muted autoplay></video><button class="pcz" id="pcZ" aria-label="Zoom">1×</button><button class="pcopen" id="pcOpen">${IC.cam}<b>Ouvrir l'appareil photo</b></button><div class="pctip" id="pcTip"><i>${IC.cam}</i><p><b>Photographie tout ce que tu veux</b>Frigo, placard, sac, ticket. Rien ne change avant que tu valides.</p></div><div class="pcfl" id="pcFl"></div></div>
  <div class="pcth" id="pcTh"></div>
- <button class="pcfull" id="pcFull" role="switch" aria-checked="false"><span class="sw"></span><span><b>Remplacer tout le stock</b></span></button>
+ 
  <div class="pcbar"><button class="pcg" id="pcGal">${IC.pics}<span>Galerie</span></button><button class="pcs" id="pcShot" aria-label="Prendre la photo"><i></i></button><button class="pcok" id="pcGo" disabled><b id="pcGoN">0</b><span>Analyser</span></button></div>`;
  requestAnimationFrame(()=>c.classList.add('on'));document.body.classList.add('camon');pcStart();haptic()}
 function pcStart(){const c=$('phc'),v=$('pcVid');if(!navigator.mediaDevices?.getUserMedia){c.classList.add('nocam');return}
@@ -2665,11 +2693,15 @@ function pcClose(){pcStop();const c=$('phc');document.body.classList.remove('cam
 function pcAdd(d){const P=S.ph;if(!P)return;P.shots.push(d);$('pcTip')?.classList.add('gone');const th=$('pcTh');th.insertAdjacentHTML('beforeend',`<button data-pcd="${P.shots.length-1}" aria-label="Retirer cette photo"><img src="${d}" alt=""><i>${XSV}</i></button>`);th.scrollLeft=th.scrollWidth;pcCount()}
 function pcCount(){const n=S.ph.shots.filter(Boolean).length,g=$('pcGo');g.disabled=!n;$('pcGoN').textContent=n;$('phc').classList.toggle('has',!!n)}
 function pcShot(){const v=$('pcVid'),c=$('phc');if(!S.ph?.st||!v.videoWidth){pcPick(true);return}
- const sc=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),cv=document.createElement('canvas');cv.width=Math.round(v.videoWidth*sc);cv.height=Math.round(v.videoHeight*sc);cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+ const sc=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),cv=document.createElement('canvas');const z=S.ph.z||1,sw=v.videoWidth/z,sh=v.videoHeight/z;cv.width=Math.round(sw*sc*Math.min(z,2));cv.height=Math.round(sh*sc*Math.min(z,2));cv.getContext('2d').drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,0,0,cv.width,cv.height);
  const f=$('pcFl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');haptic();pcAdd(cv.toDataURL('image/jpeg',.82))}
 function pcPick(cam){let i=$('pcIn');if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.id='pcIn';i.hidden=true;document.body.append(i);i.addEventListener('change',async()=>{const fs=[...i.files].filter(f=>/^image\//.test(f.type)||!f.type).slice(0,20);i.value='';for(const f of fs){try{pcAdd(await compress(f,1280))}catch(e){}}})}
  if(cam){i.setAttribute('capture','environment');i.multiple=false}else{i.removeAttribute('capture');i.multiple=true}i.click()}
 function phPop(){let b=$('php');if(!b){b=document.createElement('div');b.id='php';b.className='pop';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');document.body.append(b)}return b}
+// Après l'analyse : « Ajouter » (on ne retire rien) ou « Remplacer tout le stock » (ce qui n'est pas sur les photos sort)
+function phMiss(P){P.items=P.items.filter(x=>x.k!=='miss');const took=P.took||new Set();
+ if(P.full)phNames().forEach(n=>{if(home[n]&&!took.has(n))P.items.push({k:'miss',n,st:n,on:true,why:'Pas sur les photos'})});
+ else if(P.zones&&P.zones.size){const G=HOME.filter(([g])=>[...P.zones].some(z=>PHZ[z]===g));G.forEach(([,L])=>L.forEach(([n])=>{if(home[n]&&!took.has(n))P.items.push({k:'miss',n,st:n,on:false,why:'Marquer comme fini'})}))}}
 function phDraw(){const b=$('php');if(!b||!S.ph)return;const P=S.ph,ok=aiOn();
  const head=(ic,sm,t)=>`<i class="grab" aria-hidden="true"></i><div class="pph"><span class="ppi">${ic}</span><div><small>${sm}</small><b>${t}</b></div><button class="ppx" id="phX" aria-label="Fermer">×</button></div>`;
  let h='';
@@ -2677,7 +2709,7 @@ function phDraw(){const b=$('php');if(!b||!S.ph)return;const P=S.ph,ok=aiOn();
  else if(P.step==='err')h=head('⚠️','Analyse','Ça n\'a pas marché')+`<p class="ppn">${esc(P.err)}</p><button class="ppgo" id="phAgain">Réessayer</button><button class="ppk" id="phX2">Annuler</button>`;
  else{const seen=P.items.filter(x=>x.k==='seen'),miss=P.items.filter(x=>x.k==='miss'),n=P.items.filter(x=>x.on).length;
   const row=(x,i)=>`<button data-phi="${i}" aria-pressed="${x.on}"><i>${emi(x.st||x.n)||'•'}</i><span><b>${esc(x.st||x.n)}</b><small>${esc(x.why)}</small></span><em aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></em></button>`;
-  h=head(IC.cam,`${seen.length} produit${seen.length>1?'s':''} trouvé${seen.length>1?'s':''}`,'À vérifier')+`<div class="ppl phl">${seen.length?`<h4>Vu sur les photos</h4>${seen.map(x=>row(x,P.items.indexOf(x))).join('')}`:'<p class="ppn">Aucun produit reconnu. Essaie une photo plus proche ou mieux éclairée.</p>'}${miss.length?`<h4>Pas sur les photos</h4><p class="phm">${P.full?'Coché : sort du stock et repart dans la liste de courses.':'Coche ce qui est vraiment fini : ça repart dans la liste de courses.'}</p>${miss.map(x=>row(x,P.items.indexOf(x))).join('')}`:''}</div>
+  h=head(IC.cam,`${seen.length} produit${seen.length>1?'s':''} trouvé${seen.length>1?'s':''}`,'À vérifier')+`<div class="phmode" role="group" aria-label="Mode"><button data-phmode="0" aria-pressed="${!P.full}">Ajouter au stock</button><button data-phmode="1" aria-pressed="${!!P.full}">Remplacer tout le stock</button></div><div class="ppl phl">${seen.length?`<h4>Vu sur les photos</h4>${seen.map(x=>row(x,P.items.indexOf(x))).join('')}`:'<p class="ppn">Aucun produit reconnu. Essaie une photo plus proche ou mieux éclairée.</p>'}${miss.length?`<h4>Pas sur les photos</h4><p class="phm">${P.full?'Coché : sort du stock et repart dans la liste de courses.':'Coche ce qui est vraiment fini : ça repart dans la liste de courses.'}</p>${miss.map(x=>row(x,P.items.indexOf(x))).join('')}`:''}</div>
   <button class="ppgo" id="phOk"${n?'':' disabled'}>${n?`Mettre à jour (${n})`:'Rien de coché'}</button><button class="ppk" id="phX2">Annuler</button>`}
  b.innerHTML=`<div class="pp">${h}</div>`}
 function phNames(){return [...HOME.flatMap(([,L])=>L.map(([n])=>n)),...homeX]}
@@ -2699,9 +2731,7 @@ Réponds uniquement en JSON : {"zones":["frigo","congelo","placard" (seulement c
  for(const x of found.values()){const st=exact.get(NORM(x.n))||haveOf(x.n)?.name||ingKnown(x.n)||null;if(!st)continue;if(st&&took.has(st))continue;if(st)took.add(st);
   const q=x.q?x.q+' · ':'';items.push({k:'seen',n:x.n,st,a:x.a,on:!!st&&x.c>=.5,why:q+(st?(home[st]?'déjà au stock':'ajouté au stock'):'nouveau, à ajouter au stock')})}
  items.sort((a,b)=>(b.on-a.on)||(!!b.st-!!a.st));
- if(P.full)phNames().forEach(n=>{if(home[n]&&!took.has(n))items.push({k:'miss',n,st:n,on:true,why:'Pas sur les photos'})});
- else if(zones.size){const G=HOME.filter(([g])=>[...zones].some(z=>PHZ[z]===g));G.forEach(([,L])=>L.forEach(([n])=>{if(home[n]&&!took.has(n))items.push({k:'miss',n,st:n,on:false,why:'Marquer comme fini'})}))}
- P.items=items;P.step='review';phDraw();haptic()}
+ P.took=took;P.zones=zones;P.items=items;phMiss(P);P.step='review';phDraw();haptic()}
 function phApply(){const P=S.ph;let a=0,f=0;const G=cartGroups(cart.filter(c=>R.some(r=>r.id===c.id)));
  for(const x of P.items){if(!x.on)continue;
   if(x.k==='miss'){delete home[x.st];need[x.st]=1;f++;continue}
@@ -2725,7 +2755,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='phX'||t.id==='phX2'){popClose($('php'));S.ph=null;return}
  if(t.id==='phAgain'){const imgs=S.ph.th;phRun(imgs);return}
  if(t.dataset.phi!==undefined){const x=S.ph.items[+t.dataset.phi];x.on=!x.on;t.setAttribute('aria-pressed',x.on);haptic();const n=S.ph.items.filter(y=>y.on).length,g=$('phOk');g.disabled=!n;g.textContent=n?`Mettre à jour (${n})`:'Rien de coché';return}
- if(t.id==='phOk'){phApply();return}});
+ if(t.id==='phOk'){phApply();return}
+ if(t.dataset.phmode!==undefined&&S.ph){S.ph.full=t.dataset.phmode==='1';phMiss(S.ph);haptic();phDraw();return}});
 
 // ---------- Conversation avec l'assistant ----------
 // Plusieurs conversations, gardées sur le téléphone (les 20 dernières)
@@ -2742,7 +2773,7 @@ const todayIdx=()=>(new Date().getDay()+6)%7;
 function chatSave(){if(S.chat.length){let c=S.cvs.find(x=>x.id===S.cv);if(!c){c={id:'c'+Date.now().toString(36),ts:Date.now(),msgs:S.chat};S.cv=c.id;S.cvs.unshift(c)}c.msgs=S.chat=S.chat.slice(-40);c.ts=Date.now()}S.cvs=S.cvs.filter(x=>x.msgs.length).sort((a,b)=>b.ts-a.ts).slice(0,20);LS.set('chats',S.cvs)}
 function chatOpen(fresh){if(fresh){S.chat=[];S.cv=null}let c=$('chat');if(!c){c=document.createElement('div');c.id='chat';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');document.body.append(c)}
  c.innerHTML=`<div class="chh"><button class="ib" id="chatX" aria-label="Fermer">${IC.back}</button><b>Assistant</b><button class="chn" id="chatNew2"${S.chat.length?'':' hidden'}>${IC.plus}Nouvelle</button></div><div class="chl" id="chl"></div>
- <form class="chf" id="chatF"><textarea id="chatI" rows="1" placeholder="Demande ce que tu veux…" aria-label="Message"></textarea><button class="chs" aria-label="Envoyer">${IC.up}</button></form>`;
+ <form class="chf" id="chatF"><textarea id="chatI" rows="1" placeholder="Demande ce que tu veux…" aria-label="Message"></textarea>${relOn()&&window.MediaRecorder?`<button type="button" class="chmic" id="chMic" aria-label="Dicter">${IC.mic}</button>`:''}<button class="chs" aria-label="Envoyer">${IC.up}</button></form>`;
  chatDraw();document.body.classList.add('chaton');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('on')));chatFit();haptic()}
 function chatClose(){const c=$('chat');if(!c)return;c.classList.remove('on');document.body.classList.remove('chaton');document.activeElement?.blur?.();setTimeout(()=>{if(!c.classList.contains('on'))c.remove()},300);render()}
 function chatFit(){const c=$('chat'),v=window.visualViewport;if(!c||!v)return;c.style.height=v.height+'px';c.style.top=v.offsetTop+'px'}
@@ -2934,13 +2965,36 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 document.addEventListener('click',e=>{const c=e.target.closest('#pcard');if(!c||e.target.closest('.fav'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
  if(x>.84){e.stopPropagation();e.preventDefault();haptic();deckNext(-1)}else if(x<.16){e.stopPropagation();e.preventDefault();if((S.pi||0)>0){haptic();deckPrev()}else{c.animate([{transform:'translateX(0)'},{transform:'translateX(10px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:320,easing:'ease-out'})}}},true);
 
+// Appareil photo : zoom à deux doigts (ou 1× / 2×), appliqué aussi à la photo prise
+function pcZoom(z){if(!S.ph)return;z=Math.max(1,Math.min(4,z));S.ph.z=z;const v=$('pcVid');if(v)v.style.transform=`scale(${z})`;const b=$('pcZ');if(b)b.textContent=(Math.round(z*10)/10).toString().replace('.',',')+'×'}
+document.addEventListener('click',e=>{if(e.target.closest('#pcZ')){haptic();pcZoom((S.ph?.z||1)<1.5?2:1)}});
+(()=>{let d0=0,z0=1;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ addEventListener('touchstart',e=>{if(e.touches.length===2&&e.target.closest('.pcv')){d0=dist(e.touches);z0=S.ph?.z||1}},{passive:true});
+ addEventListener('touchmove',e=>{if(d0&&e.touches.length===2){e.preventDefault();pcZoom(z0*dist(e.touches)/d0)}},{passive:false});
+ addEventListener('touchend',e=>{if(e.touches.length<2)d0=0},{passive:true})})();
+
+// Dictée par IA (Whisper via le relais) : toucher pour parler, retoucher pour arrêter
+IC.mic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+let micR=null;
+document.addEventListener('click',async e=>{const b=e.target.closest('#chMic');if(!b)return;e.preventDefault();haptic();
+ if(micR){micR.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported?.(t))||'';const rec=new MediaRecorder(st,mt?{mimeType:mt}:{});const ch=[];
+  rec.ondataavailable=ev=>ev.data.size&&ch.push(ev.data);
+  rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());micR=null;const m=$('chMic');m&&m.classList.remove('rec');m&&m.classList.add('busy');
+   try{const blob=new Blob(ch,{type:(rec.mimeType||'audio/webm').split(';')[0]});ch.length=0;if(blob.size<1500)return;
+    const r=await fetch(ai.u.replace(/\/+$/,'')+'/stt',{method:'POST',headers:{'content-type':blob.type,'x-app-token':ai.k},body:blob});const j=await r.json();
+    const t=$('chatI');if(j.text&&t){t.value=(t.value?t.value.trim()+' ':'')+j.text.trim();t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()}else toast('Je n\'ai rien entendu')}
+   catch(err){toast('Dictée impossible')}finally{$('chMic')?.classList.remove('busy')}};
+  rec.start();micR=rec;b.classList.add('rec');setTimeout(()=>{if(micR===rec)rec.stop()},60000)}
+ catch(err){toast('Micro refusé : autorise-le dans les réglages de l\'iPhone')}});
+
 // ---------- événements ----------
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.f){togFav(d.f);if(t.classList.contains('fv')){const on=favs.includes(d.f);t.setAttribute('aria-pressed',on);t.querySelector('svg').setAttribute('fill',on?'currentColor':'none');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');haptic();return}if(t.closest('#sheet'))renderSheet();else render();return}
  if(d.o){openR(d.o);return}
  if(d.t){let nt=d.t;if(nt==='ai'&&S.tab==='ai')nt=S.ptab||'home';else if(nt==='ai')S.ptab=S.tab;const ch=S.tab!==nt;S.tab=nt;closeR();render();appTop();if(ch)pgIn();haptic();return}
  if(d.z!==undefined){S.fz=d.z;render();return}
- if(d.l){const l=+d.l;if(l===1&&S.lv===1&&t.closest('.lvseg')){fzPop(t);return}const sg=t.closest('.lvseg');if(sg){sg.style.setProperty('--i',l-1);sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}haptic();S.lv=l;S.fz='';S.q='';S.reroll=0;S.home=S.lv===1;S.aiRes=null;setTimeout(()=>{render();setTimeout(()=>(window.requestIdleCallback||setTimeout)(deckWarm),600)},sg?110:0);return}
+ if(d.l){const l=+d.l;if(l===1&&S.lv===1&&t.closest('.lvseg')){fzPop(t);return}const sg=t.closest('.lvseg');if(sg){sg.style.setProperty('--i',l-1);sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}haptic();S.lv=l;S.fz='';S.q='';S.reroll=0;S.home=S.lv===1;S.aiRes=null;const dk0=$('deck');if(dk0)dk0.classList.add('lvout');setTimeout(()=>{render();const dk=$('deck');if(dk){dk.classList.add('lvin');setTimeout(()=>dk.classList.remove('lvin'),700)}setTimeout(()=>(window.requestIdleCallback||setTimeout)(deckWarm),600)},sg?110:0);return}
  if(d.a!==undefined){S.ap=d.a;render();return}
  if(d.c!==undefined){S.cu=d.c;render();return}
  if(d.mi!==undefined){subPop(+d.mi);return}

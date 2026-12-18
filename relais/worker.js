@@ -29,6 +29,8 @@ export default {
       if (url.pathname === '/status') return J({ providers: available(env) });
       if (url.pathname === '/test') return J(await testAll(env));
       if (url.pathname === '/ai') return J(await askChain(env, await req.json()));
+      // Dictée : l'audio est transcrit puis oublié (rien n'est gardé)
+      if (url.pathname === '/stt' && req.method === 'POST') { const mime = (req.headers.get('content-type') || 'audio/webm').split(';')[0]; const buf = await req.arrayBuffer(); if (buf.byteLength > 24e6) return J({ error: 'Message trop long.' }, 413); return J({ text: await transcribe(env, '', buf, mime) }); }
       if (url.pathname === '/link') { const d = await readLink((await req.json()).url); if (d.video && (d.text.length < 300 || !/\d/.test(d.text))) d.transcript = await transcribe(env, d.video).catch(e => ''); return J(d); }
       if (url.pathname === '/img') return J(await findImages(env, url.searchParams.get('q') || ''));
       if (url.pathname === '/import' && req.method === 'POST') return J(await startImport(env, await req.json()));
@@ -211,15 +213,14 @@ async function readLink(link, keepUrl) {
 const jsonStr = s => { if (!s) return ''; try { return JSON.parse('"' + s.replace(/\\\\/g, '\\') + '"'); } catch (e) { return s.replace(/\\\//g, '/').replace(/\\u0026/g, '&'); } };
 
 // ---------- écoute de la vidéo (reels sans légende) : Whisper chez Groq, sinon Cloudflare ----------
-async function transcribe(env, videoUrl) {
-  const r = await fetch(videoUrl, { headers: { 'user-agent': UA } });
-  if (!r.ok) return '';
-  const buf = await r.arrayBuffer();
+async function transcribe(env, videoUrl, raw, mime) {
+  let buf = raw;
+  if (!buf) { const r = await fetch(videoUrl, { headers: { 'user-agent': UA } }); if (!r.ok) return ''; buf = await r.arrayBuffer(); }
   if (buf.byteLength > 24e6) return '';
   if (env.GROQ_KEY) {
     for (const model of ['whisper-large-v3-turbo', 'whisper-large-v3']) {
       const f = new FormData();
-      f.append('file', new Blob([buf], { type: 'video/mp4' }), 'reel.mp4');
+      f.append('file', new Blob([buf], { type: mime || 'video/mp4' }), mime ? 'voix.' + (/mp4|m4a|aac/.test(mime) ? 'm4a' : /ogg/.test(mime) ? 'ogg' : 'webm') : 'reel.mp4');
       f.append('model', model); f.append('response_format', 'json'); f.append('language', 'fr');
       const t = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { authorization: 'Bearer ' + env.GROQ_KEY }, body: f });
       if (t.ok) { const j = await t.json(); if (j.text) return j.text.slice(0, 6000); }
@@ -416,6 +417,9 @@ export class ImportFlow extends WorkflowEntrypoint {
     const ph = await step.do('trouver la photo', { retries: { limit: 1, delay: '3 seconds' }, timeout: '3 minutes' }, async () => {
       let main = '', alts = [];
       if (src.image) main = await toDataUrl(src.image, 7e5);
+      // Les miniatures Instagram ont souvent le titre écrit par-dessus : on les écarte
+      let postImg = '';
+      if (main && !(await cleanDish(env, main))) { postImg = main; main = ''; }
       if (env.PIXABAY_KEY && r.q) {
         const hits = await pixabay(env, r.q).catch(() => []);
         alts = hits.slice(0, 9).map(h => ({ thumb: h.webformatURL.replace('_640', '_340'), full: h.largeImageURL || h.webformatURL }));
@@ -427,6 +431,7 @@ export class ImportFlow extends WorkflowEntrypoint {
           if (o?.image) main = 'data:image/jpeg;base64,' + o.image;
         } catch (e) { }
       }
+      if (!main && postImg) main = postImg;
       return { main, alts };
     });
     await mark(3);
@@ -437,6 +442,12 @@ export class ImportFlow extends WorkflowEntrypoint {
 // ---------- Photos des plats générées par IA (naturelles, gardées dans KV, servies sans code) ----------
 const PH_STYLE = 'Real photograph taken with an iPhone by a guest at a good neighbourhood bistro: the dish was plated with care by a skilled chef, generous and appetising, but it is a real dish photographed as is. Natural light from a nearby window, true-to-life colours (not oversaturated), real textures with small natural imperfections (uneven browning, a drip of sauce, crumbs), slight natural depth of field, simple ceramic plate on a real table, framing a little off-centre. Must be indistinguishable from a genuine photo: no AI look, no glossy plastic sheen, no hyper-detailed perfection, no perfect symmetry, no studio lighting, no 3D render, no advertising. No text, no hands, no people, no glasses of water, no logos, nothing that is not in the dish.';
 const b64u8 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+async function cleanDish(env, dataUrl) {
+  try {
+    const o = await askChain(env, { parts: [{ inline_data: { mime_type: dataUrl.slice(5, dataUrl.indexOf(';')), data: dataUrl.split(',')[1] } }, { text: 'Regarde cette image. Réponds uniquement en JSON : {"texte": true si un titre, des mots ou une légende sont écrits par-dessus l\'image (hors petit logo), sinon false, "plat": true si on voit bien le plat cuisiné en entier, sinon false}' }], json: true });
+    const j = JSON.parse(o.text); return !j.texte && j.plat !== false;
+  } catch (e) { return true; }
+}
 async function genPhoto(env, { id = '', prompt = '', title = '', ing = '' }) {
   if (!/^[a-z0-9-]{2,80}$/.test(id)) throw new Error('Identifiant de recette invalide.');
   const what = String(prompt || `${title}${ing ? ', with ' + ing : ''}`).slice(0, 700);
