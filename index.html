@@ -92,12 +92,8 @@ svg{display:block}
 .plan{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:8px 0 4px}.plan button{min-height:44px;min-width:0;padding:0!important;border-radius:999px;background:var(--soft2);font-weight:600;font-size:13px;padding:0 12px}.plan button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 /* timers */
 .tmb{display:inline-flex;align-items:center;gap:4px;margin-top:8px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--accsoft);color:var(--acc);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
-.tms{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + var(--sat));z-index:70;display:flex;flex-direction:column;gap:6px;width:min(360px,calc(100% - 24px))}
-.tm1{display:flex;align-items:center;gap:10px;background:#0e1621;color:#fff;border-radius:20px;padding:8px 8px 8px 14px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-weight:700}
-.tm1 span{flex:1;font-size:14px;font-weight:600;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tm1 b{font-size:20px;font-weight:700;color:#ff8a4c;font-variant-numeric:tabular-nums}
-.tm1 button{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14)}
-.tm1.done{background:var(--acc);color:var(--onacc)}.tm1.done b{color:inherit}
-@media(prefers-reduced-motion:no-preference){.tm1.done{animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.03)}}}
+.tms{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + var(--sat));z-index:70;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:6px;width:min(380px,calc(100% - 24px));pointer-events:none}
+
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
@@ -668,6 +664,185 @@ img.ic{display:block;width:1.55em;height:1.55em;object-fit:cover;border-radius:.
 .day .tt.mu{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .day .ib,.chav,.cbuy,.ing .nh,.ing .sbc,.ppx,.crx{position:relative}.day .ib::after,.chav::after,.cbuy::after,.ing .nh::after,.ing .sbc::after,.ppx::after,.crx::after{content:'';position:absolute;inset:-6px -3px}
+
+/* ===== 18 déc. midi : Ce soir, barre du bas ===== */
+.lvseg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft2);border-radius:14px;padding:3px}
+.lvseg .thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:11px;background:var(--raise);box-shadow:0 1px 2px rgba(14,22,33,.08),0 4px 12px -5px rgba(14,22,33,.22);transform:translateX(calc(var(--i)*100%));transition:transform .34s cubic-bezier(.3,1.25,.5,1)}
+.lvseg button{position:relative;z-index:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:15px;font-weight:600;color:var(--mut);border-radius:11px;transition:color var(--t2);white-space:nowrap}
+.lvseg button[aria-pressed=true]{color:var(--ink)}
+.lvseg button:active:not(:disabled){transform:none;opacity:.7}
+.lvseg .chev{width:12px;height:12px;flex:none;opacity:0;transition:opacity var(--t2)}
+.lvseg button[aria-pressed=true] .chev{opacity:.65}
+#fzp{position:fixed;z-index:97;min-width:240px;background:light-dark(rgba(255,255,255,.97),rgba(30,38,50,.97));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:16px;box-shadow:0 18px 48px -12px rgba(14,22,33,.38),0 0 0 .5px var(--line);padding:6px;opacity:0;transform:scale(.92) translateY(-6px);transform-origin:18% 0;transition:opacity .18s,transform .28s cubic-bezier(.3,1.3,.5,1)}
+#fzp.on{opacity:1;transform:none}
+#fzp button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 12px;border-radius:11px;min-height:54px}
+#fzp button:active{background:var(--soft);transform:none}
+#fzp span{flex:1}#fzp b{display:block;font-size:16px;font-weight:600;color:var(--ink)}#fzp small{display:block;font-size:13px;color:var(--mut);margin-top:1px}
+#fzp i{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--acc)}#fzp i:empty{background:none}#fzp i svg{width:12px;height:12px}
+.hd .lvseg{margin-top:4px}
+/* pile de cartes en éventail : on voit qu'il y en a d'autres derrière */
+.deck .pcard[data-k="1"]{transform:translate(7px,5px) rotate(2deg) scale(.965);opacity:1;box-shadow:0 10px 28px -16px rgba(0,0,0,.45)}
+.deck .pcard[data-k="2"]{transform:translate(-7px,9px) rotate(-2.1deg) scale(.95);opacity:1;box-shadow:0 10px 28px -16px rgba(0,0,0,.45)}
+.deck .pcard[data-k="1"] .ph,.deck .pcard[data-k="2"] .ph{filter:brightness(.9) saturate(.92)}
+.deck .pcard .ph{transition:filter var(--t3)}
+@keyframes dkin{from{opacity:0;transform:translate(-7px,24px) rotate(-2.1deg) scale(.9)}}
+.deck .pcard.nw{animation:dkin .45s var(--ease) both}
+.deck{margin-bottom:22px}
+.pact{grid-template-columns:1fr 1.25fr;gap:10px;margin-top:4px}
+.pact .btn{min-height:54px;border-radius:18px;font-size:16px}
+.pact .dz .die{width:24px;height:24px;color:var(--acc)}.pact .dz .die svg{width:24px;height:24px}
+.dz.roll .die{animation:dieR .6s cubic-bezier(.34,1.4,.5,1)}
+@keyframes dieR{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-200deg) scale(.8)}70%{transform:rotate(-340deg) scale(1.12)}100%{transform:rotate(-360deg) scale(1)}}
+/* barre du bas : plus grande, pastille qui glisse, « + » avec halo */
+.tabs{padding:6px;bottom:calc(8px + var(--sab))}
+.tabs .tind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:16px;background:var(--accsoft);transform:translateX(calc(var(--ti,0)*100%));transition:transform .4s cubic-bezier(.3,1.2,.45,1),opacity .2s;pointer-events:none}
+.tabs.noind .tind{opacity:0}
+.tabs button{z-index:1;min-height:58px;gap:3px;background:none!important;transition:color .25s}
+.tabs button:active:not(:disabled){transform:none}
+.tabs .tic{display:grid;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.tabs button:active .tic{transform:scale(.88)}
+.tabs button[aria-current=page] .tic{transform:translateY(-1px) scale(1.06)}
+.tabs svg{width:26px;height:26px}
+.tabs .tl{font-size:11px;font-weight:600;letter-spacing:.01em}
+.badge.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{40%{transform:scale(1.35)}}
+.tplus i{width:56px;height:56px;position:relative;transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.tplus i::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 38%,transparent),transparent);opacity:0;transform:scale(.7);transition:opacity .3s,transform .4s}
+.tplus i::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);opacity:0}
+.tplus:active i{transform:scale(.9)}
+.tplus:active i::before{opacity:1;transform:scale(1.25)}
+.tplus.ping i::after{animation:aura .7s cubic-bezier(.2,.7,.3,1)}
+@keyframes aura{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+.tplus[aria-current=page] i{transform:rotate(45deg)}
+#app.pgin>*{animation:pgin .32s var(--ease) both}
+@keyframes pgin{from{opacity:0;transform:translateY(10px) scale(.995)}}
+
+/* Courses > Stock maison : barre Chercher / Ajouter / Photo */
+.pgh{min-height:64px}
+.hadd{display:flex;gap:8px;align-items:center;margin:2px 0 14px}
+.hfield{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:14px;background:var(--card);box-shadow:var(--sh),inset 0 0 0 .5px var(--line);color:var(--ink3)}
+.hfield svg{width:18px;height:18px;flex:none}
+.hfield input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:none;padding:0}
+.hab{min-height:48px;padding:0 16px;border-radius:14px}
+.phcam{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--accsoft);color:var(--acc);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--acc) 20%,transparent);transition:transform var(--t1)}
+.phcam svg{width:24px;height:24px}.phcam:active{transform:scale(.92)}
+.hnone{text-align:center;color:var(--mut);font-size:15px;margin:24px 0}
+.dth{display:flex;flex:none;margin-left:auto;padding-left:8px}
+.dth i{width:24px;height:24px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--card);margin-left:-7px;display:block}
+.dth i:first-child{margin-left:0}
+.dth i img,.dth i svg{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Polices : la serif reste pour les grands titres ; le reste en police système, comme iOS */
+.bz h3{font-family:inherit!important;font-weight:700!important;letter-spacing:-.02em}
+.sbt{font-family:inherit;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.pfp .av{font:650 26px/1 inherit;font-family:inherit}
+#wkp .wkh b{font-family:inherit;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.pph b{font-family:inherit;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.cst b{font-family:inherit;font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.chh b{font-family:inherit;font-size:17px;font-weight:650;letter-spacing:-.01em;text-align:center}
+
+/* Appareil photo du stock (plein écran, sombre comme l'app Appareil photo) */
+#phc{position:fixed;inset:0;z-index:95;background:#07090c;color:#fff;display:flex;flex-direction:column;padding:calc(8px + var(--sat)) 0 calc(14px + var(--sab));opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .25s,transform .38s var(--ease)}
+#phc.on{opacity:1;transform:none;pointer-events:auto}
+body.camon .tabs{opacity:0;pointer-events:none}
+.pchd{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 12px;min-height:48px}
+.pchd b{text-align:center;font-size:17px;font-weight:650}
+.pcn{font-size:13px;font-weight:600;color:rgba(255,255,255,.7);text-align:right;white-space:nowrap}
+.pcx{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff}.pcx svg{width:18px;height:18px}
+.pcv{position:relative;flex:1;min-height:0;margin:6px 12px 0;border-radius:24px;overflow:hidden;background:#15191f}
+.pcv video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
+#phc.live .pcv video{opacity:1}
+.pcopen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:17px}
+.pcopen svg{width:54px;height:54px;padding:16px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.1)}
+#phc.nocam .pcopen{display:flex}#phc.nocam .pctip{top:auto}
+.pctip{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(10,12,16,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:opacity .35s,transform .35s}
+.pctip.gone{opacity:0;transform:translateY(10px);pointer-events:none}
+.pctip i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--acc);display:grid;place-items:center}.pctip i svg{width:22px;height:22px;color:#fff}
+.pctip p{margin:0;font-size:14px;line-height:1.4;color:rgba(255,255,255,.82)}.pctip b{display:block;font-size:16px;color:#fff;margin-bottom:2px}
+.pcfl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.pcfl.go{animation:pcfl .32s ease-out}@keyframes pcfl{0%{opacity:.85}100%{opacity:0}}
+.pcth{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 12px;height:0;transition:height .3s var(--ease),margin .3s}
+.pcth::-webkit-scrollbar{display:none}
+#phc.has .pcth{height:64px;margin-top:10px}
+.pcth button{position:relative;flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;animation:pcin .35s cubic-bezier(.3,1.4,.5,1)}
+.pcth button.bye{animation:none;transform:scale(.5);opacity:0;transition:all .2s}
+@keyframes pcin{from{transform:scale(.4);opacity:0}}
+.pcth img{width:100%;height:100%;object-fit:cover}
+.pcth i{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}.pcth i svg{width:11px;height:11px;color:#fff}
+.pcfull{display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.08);text-align:left;color:#fff;min-height:56px}
+.pcfull b{display:block;font-size:15px;font-weight:650}.pcfull small{display:block;font-size:12.5px;color:rgba(255,255,255,.6);margin-top:1px}
+.pcfull .sw{background:rgba(255,255,255,.18);box-shadow:none}.pcfull[aria-checked=true] .sw{background:var(--grn)}
+.pcok:disabled b{display:none}.pcok:disabled{padding:0 18px}
+.pcbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 18px 0}
+.pcg{justify-self:start;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:12px;font-weight:600;min-width:64px}.pcg svg{width:28px;height:28px}
+.pcs{width:78px;height:78px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
+.pcs i{width:62px;height:62px;border-radius:50%;background:#fff;transition:transform .15s}
+.pcs:active i{transform:scale(.86)}
+.pcok{justify-self:end;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 6px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;transition:opacity .2s,transform .2s}
+.pcok b{min-width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.pcok:disabled{opacity:.35}
+
+/* Recette : « Retirer » discret en bas à droite */
+.sh-bd .rw:last-child{align-items:center}.hidw{margin-left:auto;display:flex;gap:2px}
+.hidb{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink3)}
+.hidb svg{width:16px;height:16px}.hidb:active{background:var(--soft)}
+/* Mode Cuisiner : choix Air fryer / Poêle en premier */
+.ckpick{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 var(--g) calc(30px + var(--sab))}
+.ckpick h2{font:400 34px/1.1 var(--serif);text-align:center;margin:0 0 10px}
+.ckpick button{display:flex;align-items:center;gap:16px;padding:18px;border-radius:24px;background:var(--soft);text-align:left;min-height:104px;transition:transform var(--t1),background var(--t2)}
+.ckpick button:active{transform:scale(.97)}
+.ckpick i{flex:none;width:68px;height:68px;border-radius:20px;background:var(--card);display:grid;place-items:center;color:var(--acc);box-shadow:var(--sh)}
+.ckpick i svg{width:40px;height:40px}
+.ckpick b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.ckpick small{display:block;font-size:14px;color:var(--mut);margin-top:3px;line-height:1.35}
+.ckpick .rec{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+
+/* Minuteurs : petite pastille, s'ouvre au toucher */
+.tmc{pointer-events:auto;background:#0e1621;color:#fff;border-radius:22px;box-shadow:0 10px 28px -8px rgba(0,0,0,.45),0 0 0 .5px rgba(255,255,255,.08);overflow:hidden;transition:border-radius .3s,background .3s;animation:tmin .4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes tmin{from{transform:translateY(-14px) scale(.8);opacity:0}}
+.tmc.open{flex-basis:100%;border-radius:24px}
+.tmp{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px 0 10px;color:inherit}
+.tmc.open .tmp{width:100%;min-height:52px;padding:0 16px}
+.tmp i{display:grid;width:20px;height:20px;color:#ff8a4c}.tmp i svg{width:20px;height:20px}
+.tmp b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.tmc.open .tmp b{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.tmc.pz .tmp b{opacity:.55}
+.tmd{padding:0 16px 14px;animation:tmd .3s var(--ease)}@keyframes tmd{from{opacity:0;transform:translateY(-6px)}}
+.tmd small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.tmd span{display:block;font-size:15px;font-weight:600;margin-top:2px}
+.tmk{display:flex;gap:8px;margin-top:12px}
+.tmb2{flex:1;min-height:42px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:650}
+.tmb2.dg{color:#ff8a80}.tmb2.ok{background:#fff;color:#0e1621}
+.tmc.done{background:var(--acc)}.tmc.done .tmp i{color:#fff}
+@media(prefers-reduced-motion:no-preference){.tmc.done:not(.open){animation:tmring 1.2s ease-in-out infinite}@keyframes tmring{0%,100%{transform:none}10%{transform:rotate(-4deg) scale(1.05)}20%{transform:rotate(4deg) scale(1.05)}30%{transform:none}}}
+.tmask{pointer-events:auto;margin-top:6px;flex-basis:100%;background:var(--card);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 14px 36px -10px rgba(0,0,0,.35),0 0 0 .5px var(--line);animation:tmd .3s var(--ease)}
+.tmask b{display:block;font-size:15px;font-weight:700}.tmask p{margin:3px 0 10px;font-size:13.5px;color:var(--mut);line-height:1.35}
+.tmask div{display:flex;gap:8px}.tmask button{flex:1;min-height:40px;border-radius:12px;font-size:14px;font-weight:650;background:var(--soft)}.tmask button.go{background:var(--acc);color:#fff}
+
+/* Ajouter : pas de titre en double, champ lien, conversations */
+.hub{padding-top:calc(16px + var(--sat))}
+.hlf{display:flex;align-items:center;gap:8px;margin:14px 0 10px;padding:6px 6px 6px 12px;border-radius:16px;background:var(--card);box-shadow:var(--sh),inset 0 0 0 .5px var(--line)}
+.hlf .lki{display:grid;flex:none;color:var(--ink3)}.hlf .lki svg{width:20px;height:20px}
+.hlf input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:none;min-height:40px}
+.hlb{flex:none;min-height:40px;padding:0 16px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.hlf.off{opacity:.5}
+.cvl{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.cvw{position:relative;border-radius:16px;overflow:hidden;transition:height .3s var(--ease),opacity .3s,margin .3s}
+.cvw.gone{opacity:0;margin-top:-6px}
+.cvdel{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:18px;background:#e5484d;color:#fff;border-radius:16px}
+.cvdel i{display:grid}.cvdel svg{width:20px;height:20px}
+.cvdel span{font-size:13px;font-weight:700;margin-left:6px;max-width:0;overflow:hidden;transition:max-width .2s}
+.cvw.arm .cvdel span{max-width:90px}
+.cvw.arm .cvdel i{animation:bump .35s}
+.cvr{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:10px 12px 10px 14px;border-radius:16px;background:var(--card);text-align:left;touch-action:pan-y}
+.cvr span{flex:1;min-width:0}.cvr b{display:block;font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvr small{display:block;font-size:13px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvr svg{width:16px;height:16px;flex:none;color:var(--ink3)}
+
+/* Réglages > Photos des recettes */
+.phst{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.phst b{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.phst span{color:var(--mut);font-size:15px}
+.phgr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.phgr button{display:flex;flex-direction:column;gap:4px;text-align:left}
+.phgr img,.phgr svg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--soft)}
+.phgr span{font-size:12px;font-weight:600;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -1292,10 +1467,11 @@ function svgPic(r){const rand=rng(r.id),im=r.img;let o=`<svg viewBox="0 0 400 40
  for(const [s,c,x,y] of im.m)o+=SH[s](c,(s==='toast'?x:200+x),(s==='toast'?y:150+y),0,rand);
  for(let k=0;k<22;k++){const a=rand()*6.28,d=Math.sqrt(rand())*82;o+=`<circle cx="${200+Math.cos(a)*d}" cy="${150+Math.sin(a)*d*.88}" r="${1.8+rand()*2.4}" fill="${im.g[k%im.g.length]}"/>`}
  return o+'</g></svg>'}
-const pic=r=>r.ph?`<img src="${r.ph}" alt="${esc(r.t)}">`:PH[r.id]?`<img src="img/${r.id}.jpg${r.pan?'?v=2':''}" alt="${esc(r.t)}" loading="lazy" decoding="async">`:svgPic(r);
+const pic=r=>gph[r.id]&&ai.u?`<img src="${ai.u.replace(/\/+$/,'')}/ph/${r.id}.jpg?v=${gph[r.id]}" alt="${esc(r.t)}" loading="lazy" decoding="async">`:r.ph?`<img src="${r.ph}" alt="${esc(r.t)}">`:PH[r.id]?`<img src="img/${r.id}.jpg${r.pan?'?v=2':''}" alt="${esc(r.t)}" loading="lazy" decoding="async">`:svgPic(r);
 
 // ---------- état ----------
 const LS={get(k,d){try{const v=localStorage.getItem('dinerApp.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('dinerApp.'+k,JSON.stringify(v))}catch(e){}}};
+let gph=LS.get('gph',{});
 const DEF_PF=[{name:'Lui',love:'Ketchup, huile d\'olive et balsamique, magret, maïs-thon, pâtes, riz',excl:['poivron'],allergy:'Sans lactose (lait et crème sans lactose)',lf:true},{name:'Elle',love:'Cuisine asiatique, sauce Maggi, teriyaki, phở, riz coco, chocolat',excl:['grosse pièce rouge'],allergy:'',lf:false}];
 let S={fz:'',tab:'rec',lv:1,ap:'',cu:'',q:'',open:'',pp:2,box:false,view:'ing',miss:new Map(),mode:'',home:true};
 let week=LS.get('week',{}),timers=[],need=LS.get('need',{}),favs=LS.get('favs',[]),pf=LS.get('pf3',DEF_PF),cart=LS.get('cart',[]),chk=LS.get('chk',{}),xtra=LS.get('xtra',[]),hav=LS.get('hav',{}),defP=LS.get('defPortions',2);
@@ -1541,7 +1717,7 @@ function vImport(){const on=aiOn(),rel=!!(ai.u&&ai.k);return`<div class="imp">
  <div id="impM" class="prog" aria-live="polite"></div></div>`}
 async function importLink(u){u=(u||'').trim().match(/https?:\/\/\S+/)?.[0];if(!u){prog(['Lien'],0,'Colle un lien qui commence par https://');return}
  if(relOn()&&!S.noBg)return bgImport({url:u});
- const st=['Lecture du post (et écoute de la vidéo)','L\'IA écrit la recette','Recherche de la photo'];let k=0;prog(st,0);
+ const st=['Je lis la recette','Je la mets au propre et je vérifie les quantités','Je lui trouve une belle photo'];let k=0;prog(st,0);
  try{const d=await relay('/link',{url:u});S.impVid=d.video||'';S.vfr=null;k=1;prog(st,1);
   const parts=[{text:`Source : ${u}\nTitre : ${d.title||''}\nTexte du post :\n${d.text||'(pas de légende)'}${d.transcript?'\nCe qui est dit dans la vidéo :\n'+d.transcript:''}`}];
   if(d.image)parts.push({inline_data:{mime_type:'image/jpeg',data:(await compress(await (await fetch(d.image)).blob(),900)).split(',')[1]}});
@@ -1618,7 +1794,7 @@ document.addEventListener('change',async e=>{const t=e.target;
 const relOn=()=>!!(ai.u&&ai.k);
 const me=()=>{const v=LS.get('me',-1);return v===0||v===1?v:-1};
 const pn=i=>(typeof pf!=='undefined'&&pf[i]?.name)||(i?'Elle':'Lui');
-const IMPST=['Lecture du post et de la vidéo','Deux IA écrivent et vérifient la recette','Recherche de la photo'];
+const IMPST=['Je lis la recette','Je la mets au propre et je vérifie les quantités','Je lui trouve une belle photo'];
 const impSteps=J=>J.url?IMPST:IMPST.slice(1);
 let impT=0;
 async function bgImport(p,rid,auto){const st=p.url?IMPST:IMPST.slice(1);S.job=null;prog(st,0);if(auto){S.jobBg=true;drawBusy();drawPill()}
@@ -1645,7 +1821,7 @@ function autoFix(){if(!relOn()||LS.get('impJob',null)||S.job)return;const done=L
 setTimeout(()=>{if(LS.get('impJob',null)){S.impResume=true;pollImp()}else setTimeout(autoFix,2500)},800);
 
 // ---------- synchro entre téléphones (Firebase gratuit, REST, sans SDK) ----------
-const SK=['eq','hist','favs','pf3','cart','chk','xtra','need','hav','defPortions','week','home','homeX','hidden','ai'];
+const SK=['gph','eq','hist','favs','pf3','cart','chk','xtra','need','hav','defPortions','week','home','homeX','hidden','ai'];
 let sy=LS.get('sync',null),syncT=LS.get('syncT',{}),syncRH=LS.get('syncRH',{}),syncR=LS.get('syncR',{}),syTok=null,syBusy=false,syTimer=null,syMsg='';
 const _lsSet=LS.set.bind(LS);
 let dirty=LS.get('syncD',{});
@@ -1681,7 +1857,7 @@ async function syPull(){let ch=false;const remote=LS.get('syncSent',{});
    if(d.fields.del?.booleanValue){mine=mine.filter(m=>m.id!==id);delete syncRH[id];const i=R.findIndex(x=>x.id===id);if(i>=0)R.splice(i,1)}
    else{const m=JSON.parse(d.fields.v.stringValue);mine=mine.filter(x=>x.id!==id).concat(m);syncRH[id]=syHash(JSON.stringify(m));const i=R.findIndex(x=>x.id===id);if(i>=0)R[i]=m;else R.push(m)}}}while(tok);
  if(ch){_lsSet('mine',mine);_lsSet('syncT',syncT);_lsSet('syncR',syncR);_lsSet('syncRH',syncRH);_lsSet('syncSent',remote);
-  favs=LS.get('favs',[]);pf=LS.get('pf3',pf);cart=LS.get('cart',[]);chk=LS.get('chk',{});xtra=LS.get('xtra',[]);need=LS.get('need',{});hav=LS.get('hav',{});defP=LS.get('defPortions',2);week=LS.get('week',{});home=LS.get('home',{});homeX=LS.get('homeX',[]);hidden=LS.get('hidden',[]);hist=LS.get('hist',[]);ai=LS.get('ai',ai)||ai}
+  favs=LS.get('favs',[]);gph=LS.get('gph',{});pf=LS.get('pf3',pf);cart=LS.get('cart',[]);chk=LS.get('chk',{});xtra=LS.get('xtra',[]);need=LS.get('need',{});hav=LS.get('hav',{});defP=LS.get('defPortions',2);week=LS.get('week',{});home=LS.get('home',{});homeX=LS.get('homeX',[]);hidden=LS.get('hidden',[]);hist=LS.get('hist',[]);ai=LS.get('ai',ai)||ai}
  return ch}
 async function syRun(push){if(!sy||syBusy||!navigator.onLine)return;syBusy=true;
  try{const ch=await syPull();if(push!==false)await syPush();sy.last=Date.now();_lsSet('sync',sy);syMsg='';if(ch&&!S.open&&!S.edit&&!document.activeElement?.matches('input,textarea'))render()}
@@ -1735,7 +1911,7 @@ me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
 heart:on=>`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.2 12 20 12 20z" fill="${on?'currentColor':'rgba(0,0,0,.15)'}" stroke="currentColor" stroke-width="2"/></svg>`,
 srch:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>',
-check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>'};IC.plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';IC.up='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';IC.scan='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/></svg>';IC.pics='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15l-4.5-4-8 8"/></svg>';IC.txt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9.5 4V3h5v1"/><path d="M9 10h6M9 14h4"/></svg>';IC.pen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V12"/><path d="M17.5 3.5l3 3L12 15H9v-3z"/></svg>';IC.bsk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.6 8.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M9 10l3-5 3 5M9.5 14v2.5M14.5 14v2.5"/></svg>';IC.die='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.3" cy="8.3" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.7" cy="8.3" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.3" cy="15.7" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.7" cy="15.7" r="1.4" fill="currentColor" stroke="none"/></svg>';IC.trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';IC.pause='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';IC.homeS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.8V19h12V9.8"/></svg><span>On l\'a</span>';
+check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>'};IC.plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';IC.up='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';IC.scan='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/></svg>';IC.pics='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15l-4.5-4-8 8"/></svg>';IC.txt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9.5 4V3h5v1"/><path d="M9 10h6M9 14h4"/></svg>';IC.pen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V12"/><path d="M17.5 3.5l3 3L12 15H9v-3z"/></svg>';IC.bsk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.6 8.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M9 10l3-5 3 5M9.5 14v2.5M14.5 14v2.5"/></svg>';IC.cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.6A2.6 2.6 0 0 1 6.1 6h1.6l1.5-2.1h5.6L16.3 6h1.6a2.6 2.6 0 0 1 2.6 2.6v8.3a2.6 2.6 0 0 1-2.6 2.6H6.1a2.6 2.6 0 0 1-2.6-2.6z"/><circle cx="12" cy="12.6" r="3.7"/></svg>';IC.die='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8.6 4.7L12 12 3.4 7.3z" fill="currentColor"/><path d="M3.4 7.3L12 12v9.4l-8.6-4.7z" fill="currentColor" opacity=".78"/><path d="M12 12l8.6-4.7v9.4L12 21.4z" fill="currentColor" opacity=".6"/><ellipse cx="12" cy="7.3" rx="1.7" ry="1" fill="#fff"/><circle cx="6.1" cy="11.6" r="1.15" fill="#fff"/><circle cx="9.4" cy="17.1" r="1.15" fill="#fff"/><circle cx="14.2" cy="13.2" r="1.05" fill="#fff"/><circle cx="16.3" cy="14.4" r="1.05" fill="#fff"/><circle cx="18.4" cy="15.5" r="1.05" fill="#fff"/></svg>';IC.trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';IC.pause='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';IC.homeS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.8V19h12V9.8"/></svg><span>On l\'a</span>';
 
 // ---------- filtres ----------
 function visible(r){const ex=excluded();return !r.x.some(t=>ex.includes(t))}
@@ -1775,12 +1951,14 @@ function hrow(n,x){const on=!!home[n];return`<div class="hr"><button class="ck" 
 function vCart(){
  const C=cart.filter(c=>R.some(r=>r.id===c.id));
  const seg=`<div class="mode" role="group" aria-label="Vue">${[['list','Liste'],['home','Stock maison']].map(([k,n])=>`<button data-cs="${k}" aria-pressed="${(S.cs||'list')===k}">${n}</button>`).join('')}</div>`;
- if(S.cs==='home')return`<div class="wrap pg"><h1>Courses</h1>${seg}<div class="smr"><p class="sm">Coché : on l'a. Décoché : ça part dans la liste.</p><button class="phb" id="phGo2" aria-label="Mettre à jour avec des photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>Photo</button></div>
- ${HOME.map(([g,L])=>`<div class="box"><h3>${g}</h3>${L.map(([n])=>hrow(n)).join('')}</div>`).join('')}
- <div class="box"><h3>Ajouté par vous</h3>${homeX.map(n=>hrow(n,1)).join('')}<form id="addH" class="addh"><input id="hIn" placeholder="Ex. : gyoza, tofu, pak choï" aria-label="Ajouter un produit" autocomplete="off"><button class="btn">Ajouter</button></form></div></div>`;
+ const hacts=`<div class="hacts"><button class="hb" id="copyAll" aria-label="Partager la liste">${IC.share}</button><button class="hb" id="cartMenu" aria-label="Plus d'options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>`;
+ if(S.cs==='home')return`<div class="wrap pg"><div class="pgh"><h1>Courses</h1>${hacts}</div>${seg}
+ <form id="addH" class="hadd" autocomplete="off"><label class="hfield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input id="hIn" placeholder="Chercher ou ajouter" aria-label="Chercher ou ajouter au stock" enterkeyhint="done"></label><button class="btn hab">Ajouter</button><button type="button" class="phcam" id="phGo2" aria-label="Mettre à jour le stock avec des photos">${IC.cam}</button></form>
+ <div id="hList">${HOME.map(([g,L])=>`<div class="box"><h3>${g}</h3>${L.map(([n])=>hrow(n)).join('')}</div>`).join('')}
+ ${homeX.length?`<div class="box"><h3>Autres</h3>${homeX.map(n=>hrow(n,1)).join('')}</div>`:''}</div><p class="hnone" id="hNone" hidden>Rien de tel dans le stock. Touche Ajouter pour l'ajouter.</p></div>`;
  const G=cartGroups(C),buy=G.items.filter(x=>!x.on),inb=G.items.filter(x=>x.on),N=G.items.length,act=C.filter(c=>!c.off).length;
  const stat=(n,t,c)=>`<div class="cst${c?' '+c:''}"><b>${n}</b><span>${t}</span></div>`;
- return`<div class="wrap pg"><div class="pgh"><h1>Courses</h1>${N||C.length||G.home.length?`<div class="hacts"><button class="hb" id="copyAll" aria-label="Partager la liste">${IC.share}</button><button class="hb" id="cartMenu" aria-label="Plus d'options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>`:''}</div>${seg}
+ return`<div class="wrap pg"><div class="pgh"><h1>Courses</h1>${hacts}</div>${seg}
  ${C.length||N||G.home.length?`<div class="csum">${stat(act,act>1?'plats':'plat')}${stat(buy.length,'à acheter','acc')}${stat(G.home.length,'à la maison','grn')}</div>${N&&inb.length?`<div class="cprog"><span><b>${inb.length}</b> / ${N} dans le panier</span><i><u style="width:${Math.round(inb.length/N*100)}%"></u></i></div>`:''}`:''}
  ${C.length?`<h2 class="csec">Plats</h2><div class="cdl">${C.map(c=>{const r=R.find(x=>x.id===c.id),m=G.per[c.id]||0;return`<div class="cdw${c.off?' off':''}" data-sw="${c.id}"><div class="cdb l"><div class="cbi"><i>${IC.pause}</i><span>${c.off?'Remettre':'En attente'}</span></div></div><div class="cdb r"><div class="cbi"><i>${IC.trash}</i><span>Retirer</span></div></div><div class="cd"><button class="cdt" data-o="${r.id}"><span class="th">${pic(r)}</span><span class="cdx"><b>${esc(r.t)}</b><small>${c.off?'En attente · pas dans la liste':`${c.p} pers. · ${m?m+' à acheter':'tout est à la maison'}`}</small></span></button></div></div>`}).join('')}</div>`:''}
  ${!C.length&&!N?`<div class="empty2"><span>🛒</span><b>Liste vide</b><p>Dans une recette, touche le panier pour ajouter ses ingrédients. Tu peux aussi ajouter un article ici.</p></div>`:''}
@@ -1790,17 +1968,19 @@ function vCart(){
  ${inb.length?`<h2 class="csec">Dans le panier · ${inb.length}</h2><div class="ry dn">${inb.map(cartRow).join('')}<button class="cdone" id="cartDone">Courses finies : ranger à la maison</button></div>`:''}
  </div>`}
 const RAYONS=[['🧊 Surgelés',/surgel|congélo|picard/i],['🥩 Boucherie & poisson',/poulet|bœuf|boeuf|veau|agneau|canard|magret|steak|lardons|jambon|serrano|chorizo|saumon|cabillaud|bar\b|dorade|thon frais|crevette|gambas|moules|palourdes|saint-jacques|calamar|sardines fraîches|viande|haché/i],['🧀 Crèmerie & œufs',/crème|lait(?! de coco)|beurre|œuf|oeuf|fromage|mozza|burrata|feta|parmesan|skyr|yaourt|cheddar|mascarpone|chèvre/i],['🥬 Fruits & légumes',/tomate|carotte|courgette|avocat|citron|salade|oignon|échalote|ail|gingembre|herbes|basilic|coriandre|persil|menthe|concombre|pomme(?! de terre)|mangue|ananas|champignon|épinard|chou|brocoli|poireau|patate|pommes de terre|pak|roquette|cresson|banane|fruits/i],['🥫 Épicerie',/./]];
+const UCL=u=>/^(k?g)$/i.test(u)?'g':/^(m?l|cl|dl)$/i.test(u)?'ml':/^c\.?[sc]\.?$/i.test(u)?'cs':/^(pièces?|gousses?|u)?$/i.test(u)?'':u;
+function canonIng(n){return String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,' ').replace(/\b(emincee?s?|hachee?s?|surgelee?s?|congelee?s?|fraiche?s?|frais|jaunes?|rouges?|blanche?s?|moyens?|moyennes?|gros|grosses?|petite?s?|finement|en des|en morceaux|bio|picard|congelo)\b/g,' ').replace(/[^a-z' ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>w.length>3?w.replace(/[sx]$/,''):w).join(' ').trim()}
 function cartGroups(C){const M=new Map(),H=new Map(),per={};const short=t=>t.length>26?t.slice(0,24).replace(/\s+\S*$/,'')+'…':t;
- C.forEach(c=>{if(c.off)return;const r=R.find(x=>x.id===c.id);if(!r)return;per[c.id]=0;r.i.forEach((x,k)=>{if(x[3])return;const n=nm(x[2]),u=x[1]||'',base=n.toLowerCase().replace(/\s*\(.*?\)/g,'').trim(),key='m:'+base+'|'+u;const v=x[0]?(r.fixed&&k===0?x[0]:x[0]*c.p/2):0;const hv=haveOf(x[2]);
+ C.forEach(c=>{if(c.off)return;const r=R.find(x=>x.id===c.id);if(!r)return;per[c.id]=0;r.i.forEach((x,k)=>{if(x[3])return;const n=nm(x[2]),u=x[1]||'',base=canonIng(x[2])||n.toLowerCase(),key='m:'+base+'|'+UCL(u);const v=x[0]?(r.fixed&&k===0?x[0]:x[0]*c.p/2):0;const hv=haveOf(x[2]);
   const have=hv?!!home[hv.name]:!!hav[key];const T=have?H:M;
   const o=T.get(key)||{key,n:n.replace(/\s*\((surgel|congélo|picard)[^)]*\)/i,'').replace(/\s*\(.*?\)/g,''),u,v:0,e:emi(n)||'•',src:n,hv:hv?.name||'',dish:[]};o.v+=v;if(!o.dish.includes(r.id))o.dish.push(r.id);T.set(key,o);if(!have)per[c.id]++})});
- const fin=o=>({...o,q:o.v?qty(o.v,o.u,2,true):'',for:o.dish.map(id=>short(R.find(r=>r.id===id)?.t||'')).join(' · ')});
+ const nd=C.filter(c=>!c.off).length,fin=o=>({...o,q:o.v?qty(o.v,o.u,2,true):'',for:'',th:nd>1?o.dish:[]});
  const items=[...M.values()].map(o=>({...fin(o),on:!!chk[o.key]}));
  Object.keys(need).forEach(n=>{if(home[n])return;if(items.some(it=>it.hv===n))return;items.push({key:'need:'+n,n,q:'',e:emi(n)||'•',src:n,need:1,hv:n,for:'À racheter',on:!!chk['need:'+n]})});
  xtra.forEach(n=>items.push({key:'x:'+n,n,q:'',e:emi(n)||'🛒',src:n,x:1,for:'',on:!!chk['x:'+n]}));
  const rayons=RAYONS.map(([t])=>[t,[]]);items.forEach(it=>{const k=RAYONS.findIndex(([,rx])=>rx.test(it.src));rayons[k][1].push(it)});
  return{items,home:[...H.values()].map(fin),rayons:rayons.filter(x=>x[1].length),per}}
-function cartRow(x){return`<div class="crw${x.on?' in':''}"><button class="cr${x.on?' on':''}" data-k="${esc(x.key)}" role="checkbox" aria-checked="${x.on}"><i class="ck2">${x.on?IC.check:''}</i><i class="em">${x.e}</i><span>${x.q?`<b>${esc(x.q)}</b> `:''}${esc(x.n)}${x.for?`<small class="cfor">${esc(x.for)}</small>`:''}</span></button>${x.x?`<button class="crx s" data-xx="${esc(x.n)}" aria-label="Supprimer">×</button>`:x.on?'':`<button class="chav" data-hav="${esc(x.key)}" aria-label="On l'a déjà à la maison">${IC.homeS}</button>`}</div>`}
+function cartRow(x){return`<div class="crw${x.on?' in':''}"><button class="cr${x.on?' on':''}" data-k="${esc(x.key)}" role="checkbox" aria-checked="${x.on}"><i class="ck2">${x.on?IC.check:''}</i><i class="em">${x.e}</i><span>${x.q?`<b>${esc(x.q)}</b> `:''}${esc(x.n)}${x.for?`<small class="cfor">${esc(x.for)}</small>`:''}</span>${x.th&&x.th.length?`<span class="dth" aria-hidden="true">${x.th.slice(0,3).map(id=>{const r=R.find(y=>y.id===id);return r?`<i>${pic(r)}</i>`:''}).join('')}</span>`:''}</button>${x.x?`<button class="crx s" data-xx="${esc(x.n)}" aria-label="Supprimer">×</button>`:x.on?'':`<button class="chav" data-hav="${esc(x.key)}" aria-label="On l'a déjà à la maison">${IC.homeS}</button>`}</div>`}
 
 function vSheet(){
  const r=R.find(x=>x.id===S.open);if(!r)return'';const f=favs.includes(r.id),p=S.pp,pp=p+(S.box&&r.bx?1:0);
@@ -1812,17 +1992,16 @@ function vSheet(){
  ${S.planOn?`<div class="planbox"><span class="sm">Planifier pour</span><div class="plan">${DAYS.map((d,i)=>`<button data-pl="${i}" aria-pressed="${week[i]===r.id}">${d.slice(0,3)}</button>`).join('')}</div></div>`:''}
  <div class="stats"><div><span>Total</span><b>${fmtT(r.tm)}</b></div><div><span>Prépa</span><b>${ta(r)} min</b></div><div><span>À laver</span><b>${vx(r)}</b></div></div>
  ${warn.length?`<div class="note warn">Contient : ${warn.join(', ')}</div>`:''}${r.own&&r.src&&r.i.filter(x=>!/[a-zà-ÿ]{2}/i.test(x[2])).length>=2?`<button class="note warn bad" data-reimp="${r.id}">Les ingrédients ont été mal lus. Touche ici pour réimporter la recette.</button>`:''}${hasLF?`<div class="note">Version sans lactose pour ${esc(pf.find(x=>x.lf)?.name||'')} : crème, lait et beurre sans lactose.</div>`:''}
- <div class="ctl"><span class="ctlL">Portions</span><div class="step"><button id="pm" aria-label="Moins" ${p===2?'disabled':''}>−</button><b>${p} pers.</b><button id="pp" aria-label="Plus" ${p===6?'disabled':''}>+</button></div>
- ${r.bx?`<button class="tg" id="box" role="switch" aria-checked="${S.box}"><span class="sw"></span>+1 gamelle demain</button>`:''}</div>
+ <div class="ctl"><span class="ctlL">Portions</span><div class="step"><button id="pm" aria-label="Moins" ${p===2?'disabled':''}>−</button><b>${p} pers.</b><button id="pp" aria-label="Plus" ${p===6?'disabled':''}>+</button></div></div>
  ${r.fixed?'<p class="sm">Pièce entière : la quantité principale ne change pas.</p>':''}
  <div class="ts" id="tsA" role="tablist"><button role="tab" data-v="ing" aria-selected="${S.view==='ing'}">Ingrédients</button><button role="tab" data-v="st" aria-selected="${S.view==='st'}">Étapes</button></div>
  ${S.view==='ing'?`<ul class="ing">${r.i.map(([q,u,n,pa],ix)=>{const sb=subOf(n,r),mi=S.miss.get(ix);return`<li class="${pa?'pa':''}${mi?' mi':''}"><i class="em">${emi(n)||'•'}</i><span>${(()=>{const qq=qty(q,u,pp,r.fixed&&!pa&&n===r.i[0][2]);return qq?`<b>${qq}</b> `:''})()}${esc(nm(n))}${pa?' <small>· placard</small>':(()=>{const hv=haveOf(n);return hv?(hv.have?' <small class="hv">✓ à la maison</small>':' <small class="nv">pas à la maison</small>'):''})()}</span>${sb?(mi?`<button class="sbc" data-mi="${ix}" aria-label="Remplacé par ${esc(mi.n)}, changer"><i>${mi.e}</i><span>${esc(mi.n)}</span></button>`:`<button class="nh" data-mi="${ix}" aria-label="Je n'en ai pas : remplacer">Remplacer</button>`):''}</li>`}).join('')}</ul>`:
  (()=>{const M=modes(r),md=S.mode||M.base,ST=stepsFor(r,md),miss=[...S.miss].map(([ix,o])=>r.i[ix]&&[r.i[ix],o]).filter(Boolean);return`${M.alt?`<div class="mode" role="group" aria-label="Cuisson">${[M.base,M.alt].map(m=>`<button data-md="${m}" aria-pressed="${md===m}">${m==='air'?'Air fryer':'Poêle'}<small>${m===M.base?'version de base':m==='poele'?'plus de goût, une poêle à laver':'zéro surveillance'}</small></button>`).join('')}</div>`:''}
  ${cosoriCard(r,md)}
  <ol class="sl"><li data-n="0" class="mep"><b>Avant de commencer</b><br>Sors tout : ${esc(r.i.filter(x=>!x[3]).map(x=>nm(x[2]).replace(/\s*\(.*?\)/g,'')).join(', '))}.${miss.length?` Remplacements : ${esc(miss.map(([x,o])=>nm(x[2]).replace(/\s*\(.*?\)/g,'')+' → '+(o.n==='Sans'?'sans':(o.full||o.n))).join(' ; '))}.`:''}${r.i.some(x=>/surgel|congélo|picard/i.test(x[2]))?' Pas besoin de décongeler les surgelés, sauf si l\'étape le dit.':''}</li>${ST.map(({s,g,h},k)=>{const m=s.match(/(\d+)(?:\s*(?:à|-)\s*\d+)?\s*min/);return`<li data-n="${k+1}"${g?' class="gen"':''}>${h?`<b>${esc(h)}</b><br>`:''}${esc(s)}${m?`<br><button class="tmb" data-tm="${m[1]}" data-tl="${esc(r.t.slice(0,40))} · étape ${k+1}">⏱ Minuteur ${m[1]} min</button>`:''}</li>`}).join('')}</ol>${cuesFor(r)}`})()}
- ${r.tip?`<div class="tip"><b>Astuce · </b>${esc(r.tip)}</div>`:''}${r.est&&r.est.length?`<p class="sm" style="margin-top:10px">≈ Quantités estimées par l'IA : ${esc(r.est.join(', '))}</p>`:''}${r.src?`<p class="sm" style="margin-top:12px"><a href="${esc(r.src)}" target="_blank" rel="noopener">Recette d'origine</a></p>`:''}
+ ${r.tip?`<div class="tip"><b>Astuce · </b>${esc(r.tip)}</div>`:''}${r.src?`<p class="sm" style="margin-top:12px"><a href="${esc(r.src)}" target="_blank" rel="noopener">Recette d'origine</a></p>`:''}
  ${S.ate===r.id?`<div class="box"><h3>Bon appétit !</h3><p class="sm">Touche ce qui est fini : ça part dans les courses.</p><div class="ex pick">${r.i.filter(x=>!x[3]).map(x=>haveOf(x[2])).filter((x,i,a)=>x&&a.findIndex(y=>y&&y.name===x.name)===i).map(x=>`<button data-fin="${esc(x.name)}" aria-pressed="${!home[x.name]}">${esc(x.name)}${!home[x.name]?' · fini':''}</button>`).join('')||'<span class="sm">Rien à mettre à jour.</span>'}</div></div>`:''}
- <div class="rw" style="margin-top:18px"><button class="btn" data-ate="${r.id}">${hist.some(x=>x.id===r.id&&x.d===today())?'✓ Mangé aujourd\'hui':'On l\'a mangé'}</button>${r.own?`<button class="btn s" data-ed="${r.id}">Modifier</button>`:''}${r.own&&/^https?:/.test(r.src||'')&&relOn()?`<button class="btn s" data-reimp="${r.id}">Réimporter</button>`:''}</div>${r.own?'':`<button class="lnk" data-hide="${r.id}">Retirer cette recette</button>`}</div></div>`}
+ <div class="rw" style="margin-top:18px"><button class="btn" data-ate="${r.id}">${hist.some(x=>x.id===r.id&&x.d===today())?'✓ Mangé aujourd\'hui':'On l\'a mangé'}</button>${r.own?`<button class="btn s" data-ed="${r.id}">Modifier</button>`:''}${r.own&&/^https?:/.test(r.src||'')&&relOn()?`<button class="btn s" data-reimp="${r.id}">Réimporter</button>`:''}<span class="hidw">${relOn()?`<button class="hidb" data-gph="${r.id}" aria-label="Nouvelle photo">${IC.cam}Photo</button>`:''}${r.own?'':`<button class="hidb" data-hide="${r.id}" aria-label="Retirer cette recette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.3 9.5 6a14 14 0 0 1-2.9 3.4M6.5 7.6C4.6 8.9 3.2 10.7 2.5 12c1 1.7 4.5 6 9.5 6a9.5 9.5 0 0 0 4.2-1M9.9 10a3 3 0 0 0 4.1 4.1"/></svg>Retirer</button>`}</span></div></div></div>`}
 
 function vWeek(){
  const t=new Date(),dow=(t.getDay()+6)%7,mon=new Date(t);mon.setDate(t.getDate()-dow);
@@ -1847,15 +2026,20 @@ function zapDraw(){const r=zq[zi],n=zq[zi+1];$('zap').innerHTML=`<div class="zh"
 function zapDecide(keep){const r=zq[zi],c=$('zc');if(!r)return;if(keep&&!favs.includes(r.id)){favs=[...favs,r.id];LS.set('favs',favs)}
  if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){c.style.transition='transform .25s';c.style.transform=`translateX(${keep?600:-600}px) rotate(${keep?25:-25}deg)`;setTimeout(()=>{zi++;zapDraw()},220)}else{zi++;zapDraw()}}
 let actx;function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.3);o.connect(g).connect(actx.destination);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}catch(e){}}
-function drawTimers(){const now=Date.now();$('tms').innerHTML=timers.map((t,i)=>{const s=Math.max(0,Math.round((t.end-now)/1000));if(!s&&!t.rang){t.rang=1;beep();try{navigator.vibrate?.([300,150,300])}catch(e){}}return`<div class="tm1${s?'':' done'}"><span>${esc(t.l)}</span><b>${s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Prêt !'}</b><button data-tx="${i}" aria-label="Arrêter">×</button></div>`}).join('')}
-setInterval(()=>{if(timers.length)drawTimers()},1000);
+
 function render(){
  const ae=document.activeElement,wasQ=ae&&ae.id==='q',pos=wasQ?ae.selectionStart:0;
  document.body.classList.toggle('locked',!activated());$('app').innerHTML=!activated()&&S.tab!=='me'?vLock():S.tab==='home'?vHome():S.tab==='rec'?vRecipes():S.tab==='ai'?vAssistant():S.tab==='fav'?vFav():S.tab==='week'?vWeek():S.tab==='cart'?vCart():vMe();
  if(wasQ&&$('q')){$('q').focus();try{$('q').setSelectionRange(pos,pos)}catch(e){}}
  const n=cart.length;
- $('tabs').innerHTML=[['home','Ce soir'],['rec','Recettes'],['ai',''],['week','Semaine'],['cart','Courses']].map(([k,l])=>k==='ai'?`<button data-t="ai" class="tplus" aria-label="Ajouter ou demander à l'assistant" ${S.tab==='ai'?'aria-current="page"':''}><i>${IC.plus}</i></button>`:`<button data-t="${k}" ${S.tab===k||(k==='home'&&S.tab==='me')?'aria-current="page"':''}>${IC[k]}${l}${k==='cart'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('');
+ drawTabs(n);
  renderSheet();snap()}
+const TABS=[['home','Ce soir'],['rec','Recettes'],['ai',''],['week','Semaine'],['cart','Courses']];
+function drawTabs(n){const tb=$('tabs'),cur=S.tab==='me'?'home':S.tab==='fav'?'rec':S.tab;
+ if(!tb.querySelector('.tind'))tb.innerHTML='<i class="tind" aria-hidden="true"></i>'+TABS.map(([k,l])=>k==='ai'?`<button data-t="ai" class="tplus" aria-label="Ajouter ou demander à l'assistant"><i>${IC.plus}</i></button>`:`<button data-t="${k}"><span class="tic">${IC[k]}</span><span class="tl">${l}</span></button>`).join('');
+ const ix=TABS.findIndex(([k])=>k===cur);tb.querySelectorAll('button').forEach(b=>{if(b.dataset.t===cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ tb.style.setProperty('--ti',Math.max(ix,0));tb.classList.toggle('noind',cur==='ai');
+ const cb=tb.querySelector('[data-t="cart"]');let bd=cb.querySelector('.badge');if(n){if(!bd){bd=document.createElement('span');bd.className='badge';cb.append(bd)}if(bd.textContent!==String(n)){bd.textContent=n;bd.classList.remove('bump');void bd.offsetWidth;bd.classList.add('bump')}}else bd?.remove()}
 function renderSheet(){const sh=$('sheet'),on=!!S.open;wake(on&&S.view==='st');sh.classList.toggle('on',on);
  $('cta').innerHTML='';if(on){clearTimeout(sh._t);const st=sh.scrollTop;sh.innerHTML=vSheet();if(sh.scrollTop!==st)sh.scrollTop=st;const b=$('shbar'),ph=sh.querySelector('.sh-ph');if(b&&ph&&st>ph.offsetHeight-70){b.classList.add('solid','noanim');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('noanim')))}requestAnimationFrame(()=>sh.dispatchEvent(new Event('scroll')))}else if(!S.edit&&!S.vfOn){clearTimeout(sh._t);sh._t=setTimeout(()=>{if(!sh.classList.contains('on'))sh.innerHTML=''},420)}}
 let wl=null;function wake(on){if(on&&LS.get('wakeOff',0))return;try{if(on&&!wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(x=>wl=x,()=>{});if(!on&&wl){wl.release();wl=null}}catch(e){}}
@@ -1941,6 +2125,7 @@ const ICO=[[/pain d'épices/i,'pain'],[/biscuit|boudoir|spéculoos/i,'biscuit'],
 const NOIC=new Set(['riz','avoine','pousses','chevre']),ICA={huilesesame:'huileolive'};
 function emi(n){const s=(n||'').toLowerCase();for(const[r,k0]of ICO)if(r.test(s)){if(NOIC.has(k0))return emo(n);const k=ICA[k0]||k0;return`<img class="ic" src="img/ic/${k}.jpg?v=2" alt="" decoding="async">`}return emo(n)}
 
+const PHP={"repas-flemme": "Overhead photo of an everyday plate on a wooden table: two small round individual golden gratin dauphinois portions (frozen-shop style mini gratins), a roasted salmon fillet and roasted broccoli florets, home-cooked look", "pates-ketchup-serrano": "45-degree photo of a plain bowl of spaghetti generously coated in thick red ketchup sauce, topped with crispy serrano ham pieces and freshly grated parmesan, on a wooden table, soft natural daylight, realistic, no text, no hands.", "gnocchis-tomates": "45-degree photo of crispy golden pan-fried gnocchi with halved cherry tomatoes and melted mozzarella in a simple bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "pita-pizza": "Overhead photo of small round pita breads topped with melted cheese, flaked tuna and black olives, on a baking tray over a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "ojja-merguez": "45-degree photo of a skillet of ojja with sliced merguez sausages, diced potatoes and runny eggs in spicy red tomato sauce, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "moules-coco": "45-degree photo of a bowl of mussels in their shells in creamy coconut milk broth with lemongrass and fresh coriander, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "saumon-sesame": "Overhead photo of a salmon fillet with a golden sesame crust served on stir-fried noodles with sliced vegetables, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "linguine-gambas": "45-degree photo of linguine tossed with olive oil, garlic and lemon, topped with several whole cooked gambas and chopped parsley, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "kefta-semoule": "Overhead photo of grilled ground-beef kefta skewers on a bed of golden couscous semolina, with a bowl of white garlic yogurt skyr sauce and chopped herbs, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "poke-saumon": "Overhead photo of a poke bowl with sushi rice, raw salmon cubes, avocado slices, edamame, cucumber and sesame seeds, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "bourguignon": "45-degree photo of beef bourguignon in a cast-iron pot, tender beef chunks in deep red wine sauce with carrots, bacon and mushrooms, rustic home look, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "carbonade": "45-degree photo of Flemish beef carbonade in a casserole, tender beef pieces in dark glossy beer and onion gravy, served with fries or bread, rustic home look, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "gigot": "45-degree photo of a golden roasted leg of lamb with herbs, sliced, served with creamy white flageolet beans in an everyday dish, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "bar-sauce-vierge": "45-degree photo of a roasted sea bass fillet topped with a fresh sauce vierge of diced tomatoes, herbs and olive oil, served with white rice, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "smash-tacos": "Overhead photo of crispy smash tacos filled with seared ground beef and melted cheese, folded in golden-brown tortillas, on a simple everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "curry-saumon-coco": "45-degree photo of a bowl of creamy coconut curry with chunks of salmon, spinach and herbs, served beside white rice, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "pates-popeye-serrano": "45-degree photo of tagliatelle pasta with creamy spinach sauce, crispy serrano ham pieces and melted mozzarella, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "nouilles-saumon-flemme": "Overhead photo of stir-fried noodles with flaked cooked salmon and broccoli florets in soy sauce, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "oeufs-cocotte-air": "45-degree photo of baked eggs in a ramekin with creamy spinach and diced ham, runny yolk visible, served with toast soldiers on a plain plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "nouilles-instant-pimpees": "45-degree photo of a bowl of instant noodles topped with a soft-boiled halved egg, sliced seared beef and broccoli florets in savory broth, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "cabillaud-chorizo": "45-degree photo of roasted cod fillet with sliced chorizo and golden roasted potatoes in a baking dish, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "gratin-bar-flemme": "Overhead photo of an everyday plate on a wooden table: two small round individual golden gratin dauphinois portions (mini gratins), a seabass fillet with crispy skin and a lemon wedge, a bundle of green beans, home-cooked look", "poulet-champignons": "45-degree photo of pan-cooked chicken pieces in creamy mushroom sauce served with white rice, in a simple everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "panier-poulet-frites": "Overhead photo of a simple everyday plate with grilled chicken tenders, golden fries and steamed broccoli florets, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "panier-saumon-patate": "Overhead photo of a simple everyday plate with a baked salmon fillet, roasted sweet potato cubes and fresh green beans, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "panier-steak-rissolees": "Overhead photo of a simple everyday plate with a pan-fried ground beef steak, golden pan-fried potatoes and fresh green beans, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "panier-cabillaud-legumes": "Overhead photo of a simple everyday plate with a pan-seared cod fillet with lemon, mixed colorful vegetables and golden pan-fried potatoes, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "patate-douce-chili": "45-degree photo of a baked sweet potato split open and filled with spicy beef chili, red beans, melted cheese and fresh coriander, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "poke-chaud-saumon": "Overhead photo of a warm poke bowl with sushi rice, roasted salmon chunks, edamame beans and diced mango, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "poulet-tandoori-air": "Overhead photo of tandoori chicken skewers with red-orange marinade, served with basmati rice and warm naan bread on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "cabillaud-miso": "Overhead photo of a miso-glazed cod fillet with caramelized edges on white rice, with steamed bok choy, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "poulet-roti": "45-degree photo of a whole golden roasted chicken with herb butter in a roasting tin, surrounded by roasted carrots and potatoes, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "saltimbocca-poulet": "45-degree photo of cooked chicken saltimbocca wrapped in golden serrano ham with sage leaves, served with creamy mashed potatoes, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "fajitas-poulet": "Overhead photo of chicken fajitas with soft caramelized onions and sweet corn, served with warm flour tortillas, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "blanquette": "45-degree photo of veal blanquette in creamy white sauce with tender veal pieces, mushrooms and carrots, served with white rice in an everyday dish, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "bao-poulet": "Overhead photo of soft steamed bao buns filled with crispy fried chicken, sliced cucumber and sauce, on a simple everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "salmon-bites": "Overhead photo of a bowl with glazed teriyaki salmon bites, white rice and green edamame beans, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "poulet-citron-miel": "45-degree photo of crispy Chinese-style chicken pieces coated in glossy lemon-honey sauce with lemon slices, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "croquettes-saumon": "Overhead photo of golden air-fried salmon croquettes served with white rice and a small bowl of lemony sauce, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "poulet-miel-moutarde": "Overhead photo of honey-mustard glazed chicken thighs with golden roasted sweet potato chunks on a baking tray, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "pastilla-poulet": "Overhead photo of a golden flaky round chicken pastilla dusted with powdered sugar and cinnamon, on a simple plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "koulibiac-saumon": "45-degree photo of a golden puff pastry salmon pie sliced to show salmon, spinach and rice layers, on a wooden board, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "coq-au-vin": "45-degree photo of coq au vin in a casserole with chicken pieces in dark red wine sauce, poultry lardons and mushrooms, next to tagliatelle, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "bowl-riz-steak": "Overhead photo of a simple bowl of white rice topped with browned ground beef steak crumbles and a pile of green beans, on a linen cloth over a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "poulet-teriyaki-air": "45-degree photo of sliced glazed teriyaki chicken strips served on an everyday plate with steamed rice and cumin-roasted broccoli florets, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "bowl-crevettes-riz": "Overhead photo of a simple bowl with rice, cooked shrimp, sliced avocado, cubed beetroot and torn mozzarella, on a linen cloth over a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "salade-riz-thon-mais": "Overhead photo of an everyday bowl of rice salad with flaked tuna chunks, sweet corn kernels, diced tomato and cucumber, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "tenders-frites": "Overhead photo of crispy golden homemade chicken tenders next to a pile of fries on an everyday plate, wooden table with a linen napkin, soft natural daylight, realistic home-cooked look, no text, no hands.", "croque-serrano": "45-degree photo of a toasted croque sandwich with serrano ham and melted mozzarella, served on an everyday plate with a green side salad, on a wooden table, soft natural daylight, realistic, no text, no hands.", "brunch-soir": "Overhead photo of a plate with smashed avocado toast, two sunny-side-up fried eggs and baked beans, on a wooden table with a linen napkin, soft natural daylight, realistic home-cooked look, no text, no hands.", "smash-burger": "45-degree photo of a homemade smash burger with thin crispy-edged beef patties, melted cheddar, pickles and a soft bun, on a simple plate over a wooden table, soft natural daylight, realistic, no text, no hands.", "cabillaud-beurre-blanc": "45-degree photo of a pan-seared cod fillet covered with creamy pale beurre blanc sauce, served with creamy mashed potatoes on an everyday plate, wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "magret-miel": "45-degree photo of sliced honey-glazed duck breast with golden sarladaise potatoes and parsley, on an everyday plate over a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "saumon-teriyaki-coco": "Overhead photo of glazed teriyaki salmon fillets on a bed of creamy white coconut rice, sprinkled with sesame, on an everyday plate over a wooden table, soft natural daylight, realistic, no text, no hands.", "poulet-tikka": "45-degree photo of oven-baked chicken tikka pieces with charred edges next to a bowl of fluffy basmati rice, on an everyday plate over a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "bo-bun": "Overhead photo of a bo bun bowl with rice vermicelli, lemongrass beef strips, crispy nems, fresh lettuce, bean sprouts, herbs and peanuts, in a simple white bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "risotto-cepes": "45-degree photo of creamy risotto topped with sautéed sliced porcini mushrooms, shaved parmesan and chopped parsley, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "shawarma-poulet": "Overhead photo of sliced shawarma chicken in warm pita bread with a bowl of hummus, sliced red onion and cucumber, on a simple plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "bar-four": "Overhead photo of a whole roasted sea bass with lemon slices and fennel on a baking dish, golden skin and fresh herbs, served at home, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "entrecote-poivre": "45-degree photo of a thick grilled ribeye steak coated in creamy pepper sauce with a side of golden fries, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "chorba": "45-degree photo of a bowl of Tunisian chorba, red tomato-broth soup with small pasta, chickpeas, lamb pieces and fresh mint, next to bread, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "couscous": "Overhead photo of a bowl of couscous semolina topped with chicken pieces, carrots, zucchini, chickpeas and broth, on a simple everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "saint-jacques-panais": "45-degree photo of seared scallops with browned nut butter on creamy white parsnip purée, in a simple everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "tajine-poulet": "45-degree photo of a clay tajine with chicken pieces, preserved lemon slices and green olives in golden sauce, rustic home look, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "ramen-poulet": "45-degree photo of a bowl of homemade chicken ramen with visible noodles, sliced chicken, a halved marinated soft-boiled egg, spring onion and nori, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "saumon-croute-pesto": "Overhead photo of a baked salmon fillet with a green pesto and parmesan crust next to a rustic crushed broccoli mash, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "steak-bulgogi": "Overhead photo of a bowl of white rice topped with bulgogi-style seasoned ground beef, sesame seeds, spring onion and sliced carrot, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "poulet-curry-coco-flemme": "45-degree photo of a bowl of creamy yellow coconut curry with tender chicken strips, served with a mound of white rice, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "burrito-bowl": "Overhead photo of a burrito bowl with white rice, spicy ground beef, red kidney beans and sweet corn, arranged in sections in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "chevre-chaud-flemme": "Overhead photo of a green salad with warm goat cheese toasts drizzled with honey, cherry tomatoes and walnuts, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "wrap-croustillant": "45-degree photo of a folded crispy toasted tortilla wrap cut in half, showing chicken, green pesto and melted mozzarella, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "fondant-choco-air": "45-degree photo of a chocolate mug cake in a ceramic mug with a molten gooey center, dusted with cocoa, spoon beside it, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "saumon-papillote": "Overhead photo of an opened baking-paper parcel with steamed salmon fillet, lemon slices, fresh ginger and soy glaze, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "fish-tacos": "Overhead photo of soft tortilla tacos filled with crispy golden battered cod pieces, shredded cabbage, lime sauce and coriander, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "ceviche-bar": "Overhead photo of sea bass ceviche with lime juice, diced ripe mango, red onion and coriander, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "tartare-boeuf": "Overhead photo of a hand-prepared beef tartare with capers and shallots next to a pile of golden air-fried fries, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "soupe-miso-saumon": "45-degree photo of a bowl of miso soup with flaked salmon, noodles, fresh spinach leaves and spring onion, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "riz-cantonais-crevettes": "Overhead photo of stir-fried noodles with shrimp, carrots, broccoli and snow peas in glossy sauce, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "moules-marinieres": "45-degree photo of mussels marinière in a pot with white wine broth and parsley, with a side bowl of golden fries, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "boeuf-sauce-soja": "Overhead photo of stir-fried beef strips with soft caramelized onions in soy sauce, served with white rice, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "chirashi": "Overhead photo of a chirashi bowl with sushi rice topped with raw salmon slices and avocado, sesame seeds and a little soy sauce, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "foie-gras-poele": "45-degree photo of pan-seared foie gras slices with caramelized apple wedges and toasted gingerbread, glossy sauce, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "tiramisu-fruits-rouges": "45-degree photo of a homemade tiramisu in a glass dish topped with fresh raspberries, strawberries and redcurrants and cocoa dusting, with a spoon, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "jacket-potato-thon": "45-degree photo of a halved baked potato stuffed with flaked tuna, sweet corn and creamy mayonnaise, served on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "pizza-tortilla": "Overhead photo of a thin crispy tortilla pizza topped with melted mozzarella and slices of serrano ham, on a baking tray, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "bar-parmesan-frites": "45-degree photo of a sea bass fillet with a golden crispy parmesan crust served with a pile of fries on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "quiche-sans-pate": "45-degree photo of a crustless quiche slice in a baking dish with tuna flakes and green spinach in golden baked egg custard, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "rosti-oeuf-saumon": "Overhead photo of a crispy golden rösti topped with a fried egg and slices of smoked salmon, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "kefta-air-flemme": "Overhead photo of grilled ground-beef kefta on a bed of couscous semolina with a bowl of garlic yogurt skyr sauce, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "tataki-saumon": "Overhead photo of sliced seared salmon tataki with a sesame crust, served over seasoned sushi rice, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "kebab-maison": "45-degree photo of a homemade chicken kebab wrap in a pita with salad and white sauce, served beside golden fries, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "gambas-coco-mangue": "Overhead photo of grilled gambas on a plate with coconut rice and a fresh diced mango salsa, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "boeuf-stroganoff": "45-degree photo of creamy beef stroganoff with sliced beef strips and mushrooms served over tagliatelle, sprinkled with parsley, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "risotto-saint-jacques": "45-degree photo of creamy white risotto topped with seared scallops, lemon zest and a lemon wedge, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "lasagnes-saumon": "45-degree photo of a slice of salmon and spinach lasagna showing pink salmon and green spinach layers with creamy béchamel and golden cheese, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "bo-luc-lac": "Overhead photo of seared beef cubes with onions on lettuce next to a bowl of red tomato rice, in everyday bowls, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "tortellini-air": "Overhead photo of golden crispy air-fried tortellini piled in a bowl next to a small bowl of red tomato dipping sauce, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "puttanesca-thon": "45-degree photo of spaghetti with tomato sauce, flaked tuna, halved cherry tomatoes, black olives and capers, in a simple everyday bowl, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "tartines-burrata": "Overhead photo of warm toasted bread slices topped with burrata, roasted cherry tomatoes and serrano ham, on a wooden board, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "wedges-poulet-cajun": "Overhead photo of crispy sweet potato wedges with sliced cajun-spiced chicken and a small bowl of white skyr dip, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "dorade-four": "Overhead photo of a whole roasted sea bream with lemon slices and tender roasted potatoes, in a baking dish, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "magret-orange": "45-degree photo of sliced pan-seared duck breast with orange sauce and orange segments, next to orange sweet potato purée, on an everyday plate, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands.", "fondant-coulant": "45-degree photo of a homemade chocolate lava cake on an everyday plate, cut open with molten chocolate flowing out, with a spoon, on a wooden table, soft natural daylight, realistic home-cooked look, no text, no hands."};
 // ---------- Navigation façon app iPhone : Ce soir · Recettes · Assistant · Semaine · Courses ----------
 Object.assign(IC,{
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.2 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.8 2.5-5 .3 1.6 1 2.6 2 3 0-3 .3-5.6.5-8z"/></svg>',
@@ -1969,34 +2154,39 @@ function getDeck(){const CL=cuiLike(),k=[S.lv,S.fz,hidden.length,R.length,exclud
   deck=L.map(r=>[r,w(r)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);deckK=k;S.pi=0;seenAdd(deck[0])}
  return deck}
 function seenAdd(r){if(!r)return;const L=LS.get('seenD',[]).filter(x=>x!==r.id);L.push(r.id);LS.set('seenD',L.slice(-60))}
+const FZL={'':'Flemme',zero:'Zéro effort',petit:'Petit effort'};
+function lvSeg(){const fl=S.lv===1;return`<div class="lvseg" role="group" aria-label="Niveau" style="--i:${S.lv-1}"><i class="thumb" aria-hidden="true"></i>${[1,2,3].map(l=>`<button data-l="${l}" aria-pressed="${S.lv===l}"${l===1?' aria-haspopup="menu"':''}>${l===1?`<span>${FZL[S.fz||'']}</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`:LV[l].n}</button>`).join('')}</div>`}
+function fzPop(btn){let m=$('fzp');if(m){m.remove();return}m=document.createElement('div');m.id='fzp';m.setAttribute('role','menu');
+ m.innerHTML=[['','Toute la flemme','Tout ce qui est rapide'],['zero','Zéro effort','On ne coupe rien'],['petit','Petit effort','Un peu de préparation']].map(([k,n,sm])=>`<button role="menuitemradio" data-fz="${k}" aria-checked="${(S.fz||'')===k}"><span><b>${n}</b><small>${sm}</small></span><i>${(S.fz||'')===k?IC.check:''}</i></button>`).join('');
+ document.body.append(m);const r=btn.getBoundingClientRect();m.style.left=Math.max(12,r.left)+'px';m.style.top=(r.bottom+8)+'px';requestAnimationFrame(()=>m.classList.add('on'));haptic()}
+document.addEventListener('click',e=>{const m=$('fzp');if(!m)return;const b=e.target.closest('[data-fz]');if(b){S.fz=b.dataset.fz;m.classList.remove('on');setTimeout(()=>m.remove(),180);haptic();render();return}if(!e.target.closest('#fzp')&&!e.target.closest('[data-l="1"]')){m.classList.remove('on');setTimeout(()=>m.remove(),180)}},true);
 function vHome(){const D=getDeck(),n=D.length,i=((S.pi||0)%Math.max(n,1)+n)%Math.max(n,1),r=D[i];
  const now=new Date(),jour=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
  const miss=r?stockScore(r).miss.length:0;
  return`<header class="hd"><div class="wrap"><div class="hello"><span>${jour.charAt(0).toUpperCase()+jour.slice(1)}</span><button class="rbtn" id="goSet" aria-label="Réglages">${IC.gear}</button></div>
  <h1 class="ttl">Ce soir, on mange quoi&nbsp;?</h1>
- <div class="seg3" role="group" aria-label="Niveau">${[1,2,3].map(l=>`<button data-l="${l}" aria-pressed="${S.lv===l}">${LV[l].n}</button>`).join('')}</div>
- ${S.lv===1?`<div class="seg2" role="group" aria-label="Niveau de flemme">${[['','Toute la flemme'],['zero','Zéro effort'],['petit','Petit effort']].map(([k,nn])=>`<button data-z="${k}" aria-pressed="${S.fz===k}">${nn}</button>`).join('')}</div>`:''}</div></header>
+ ${lvSeg()}</div></header>
  <div class="wrap">
  ${showInst()?`<div class="inst"><span>Pour l'avoir comme une vraie app : bouton Partager, puis « Sur l'écran d'accueil ».</span><button id="instX" aria-label="Masquer">×</button></div>`:''}
- ${r?`<div class="deck" id="deck">${[2,1,0].filter(k=>k<n).map(k=>deckCard(D[deckIdx(k)],k)).join('')}<div class="dots" id="dots" aria-hidden="true">${i+1} / ${n}</div></div>
- <div class="pact"><button class="btn s ic" id="pPrev" aria-label="Idée précédente">${IC.back}</button><button class="btn" data-o="${r.id}" id="pGo">${IC.play} Cuisiner ça</button><button class="btn s dz" id="pNext"><i class="die" aria-hidden="true">${IC.die}</i>Autre idée</button></div>`:`<div class="empty">Aucune recette pour ce niveau avec vos goûts. Change de niveau ou regarde les réglages.</div>`}
+ ${r?`<div class="deck" id="deck">${[2,1,0].filter(k=>k<n).map(k=>deckCard(D[deckIdx(k)],k)).join('')}</div>
+ <div class="pact"><button class="btn s dz" id="pNext"><i class="die" aria-hidden="true">${IC.die}</i>Autre idée</button><button class="btn" data-o="${r.id}" id="pGo">${IC.play} Cuisiner ça</button></div>`:`<div class="empty">Aucune recette pour ce niveau avec vos goûts. Change de niveau ou regarde les réglages.</div>`}
  <div class="tiles"><button class="tile" id="vfGo"><i class="te">🥕</i><b>J'ai que ça</b><span>Un plat avec ce qui reste</span></button><button class="tile" id="wkGo"><i class="te">🗓️</i><b>La semaine</b><span>Planifier les dîners</span></button></div>
  </div>`}
 // ---------- pile de cartes façon Tinder : la suivante est déjà chargée dessous ----------
 function deckIdx(d){const n=getDeck().length||1;return((((S.pi||0)+d)%n)+n)%n}
 function deckCard(r,k){const miss=stockScore(r).miss.length;return`<button class="pcard" ${k?'tabindex="-1" aria-hidden="true"':'id="pcard"'} data-o="${r.id}" data-k="${k}" aria-label="${esc(r.t)}"><div class="ph">${pic(r)}</div>
  <div class="ov"><div class="tg3">${r.pan?`<span class="pan">${IC.bsk}Tout dans le panier</span>`:''}<span>${fmtT(r.tm)}</span><span>${esc(r.a.map(a=>AP[a]).join(' · '))}</span>${miss?'':'<span class="ok">✓ À la maison</span>'}</div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p></div></button>`}
-function deckMeta(){const D=getDeck(),n=D.length,i=deckIdx(0),r=D[i];seenAdd(r);const d=$('dots');if(d)d.textContent=`${i+1} / ${n}`;const g=$('pGo');if(g&&r)g.dataset.o=r.id}
+function deckMeta(){const D=getDeck(),n=D.length,i=deckIdx(0),r=D[i];seenAdd(r);const g=$('pGo');if(g&&r)g.dataset.o=r.id}
 function deckNext(sx,card){const D=getDeck(),n=D.length,deck=$('deck');if(n<2)return;if(!deck){S.pi=(S.pi||0)+1;render();return}card=card||$('pcard');if(!card)return;
  S.pi=(S.pi||0)+1;card.removeAttribute('id');card.dataset.k='out';card.style.pointerEvents='none';
  card.style.transition='transform .42s cubic-bezier(.25,.7,.35,1),opacity .42s ease';card.style.transform=`translateX(${sx*(innerWidth+140)}px) translateY(30px) rotate(${sx*16}deg)`;card.style.opacity='0';setTimeout(()=>card.remove(),450);
  const c1=deck.querySelector('.pcard[data-k="1"]'),c2=deck.querySelector('.pcard[data-k="2"]');
  if(c1){c1.style.transition='';c1.style.transform='';c1.dataset.k='0';c1.id='pcard';c1.removeAttribute('tabindex');c1.removeAttribute('aria-hidden')}
- if(c2)c2.dataset.k='1';if(n>2)deck.insertAdjacentHTML('afterbegin',deckCard(D[deckIdx(2)],2));deckMeta()}
+ if(c2)c2.dataset.k='1';if(n>2){deck.insertAdjacentHTML('afterbegin',deckCard(D[deckIdx(2)],2));deck.firstElementChild.classList.add('nw')}deckMeta()}
 function deckPrev(){const D=getDeck(),n=D.length,deck=$('deck');if(n<2)return;if(!deck){S.pi=(S.pi||0)-1;render();return}
  S.pi=(S.pi||0)-1;deck.querySelector('.pcard[data-k="2"]')?.remove();const c0=$('pcard'),c1=deck.querySelector('.pcard[data-k="1"]');
  if(c1)c1.dataset.k='2';if(c0){c0.removeAttribute('id');c0.dataset.k='1';c0.setAttribute('tabindex','-1');c0.setAttribute('aria-hidden','true')}
- const dots=$('dots');dots.insertAdjacentHTML('beforebegin',deckCard(D[deckIdx(0)],0));const nc=$('pcard');nc.style.transition='none';nc.style.transform=`translateX(${-(innerWidth+140)}px) rotate(-16deg)`;nc.style.opacity='0';
+ deck.insertAdjacentHTML('beforeend',deckCard(D[deckIdx(0)],0));const nc=$('pcard');nc.style.transition='none';nc.style.transform=`translateX(${-(innerWidth+140)}px) rotate(-16deg)`;nc.style.opacity='0';
  requestAnimationFrame(()=>requestAnimationFrame(()=>{nc.style.transition='';nc.style.transform='';nc.style.opacity=''}));deckMeta()}
 function deckGo(dir){haptic();dir>0?deckNext(-1):deckPrev()}
 (()=>{let c=null,sx=0,sy=0,dx=0,lock=0,lx=0,lt=0,v=0,moved=false;const nx=()=>$('deck')?.querySelector('.pcard[data-k="1"]');
@@ -2006,7 +2196,7 @@ function deckGo(dir){haptic();dir>0?deckNext(-1):deckPrev()}
   c.style.transition='none';c.style.transform=`translateX(${dx}px) translateY(${Math.abs(dx)*.04}px) rotate(${dx/20}deg)`;
   const n=nx();if(n){const pr=Math.min(1,Math.abs(dx)/170);n.style.transition='none';n.style.transform=`translateY(${22*(1-pr)}px) scale(${.94+.06*pr})`}},{passive:true});
  const end=cancel=>{if(!c)return;const card=c;c=null;setTimeout(()=>moved=false,350);if(lock!==1)return;const go=!cancel&&(Math.abs(dx)>95||(Math.abs(v)>.5&&Math.abs(dx)>45));
-  if(go){haptic();const n=nx();if(n){n.style.transition='';n.style.transform=''}deckNext(dx<0?-1:1,card)}
+  if(go){haptic();const n=nx();if(n){n.style.transition='';n.style.transform=''}if(dx>0&&(S.pi||0)>0){card.style.transition='';card.style.transform='';deckPrev()}else deckNext(dx<0?-1:1,card)}
   else{card.style.transition='transform .5s cubic-bezier(.2,.9,.25,1.18)';card.style.transform='';const n=nx();if(n){n.style.transition='transform .5s cubic-bezier(.2,.9,.25,1.18)';n.style.transform=''}}};
  addEventListener('touchend',()=>end(false),{passive:true});addEventListener('touchcancel',()=>end(true),{passive:true});
  document.addEventListener('click',e=>{if(moved&&e.target.closest('#pcard')){e.stopPropagation();e.preventDefault();moved=false}},true)})();
@@ -2027,17 +2217,17 @@ function vRecipes(){const L=recList(),f=S.rf||defRF(),RF=rfList(),m=me();
  <div class="grid">${L.length?L.map(card).join(''):`<div class="empty">${f==='fav'?'Touche le ♥ d\'une recette pour la retrouver ici.':f==='mine'?`<b>Tes recettes importées arrivent ici.</b><br>Colle le lien d'un post Instagram, d'un TikTok ou d'un site : l'IA remplit tout.<div class="rw" style="justify-content:center;margin-top:12px"><button class="btn" id="impR">Importer une recette</button><button class="btn s" id="newR">L'écrire</button></div>`:f==='other'?esc(pn(1-m))+' n\'a pas encore importé de recette.':'Rien ne correspond. Essaie un autre mot ou un autre filtre.'}</div>`}</div></div>`}
 
 // ---------- Assistant ----------
-const QA=[['tonight','🍽️','Idées pour ce soir'],['week','🗓️','Remplir ma semaine'],['fridge','🥕','Cuisiner avec ce que j\'ai'],['stock','📷','Mettre à jour le stock']];
-const QAQ={tonight:'Propose-moi 3 plats pour ce soir.',week:'Remplis les jours libres de ma semaine.'};
+const QA=[['tonight','🍽️','Idées pour ce soir'],['new','✨','Inventer une recette'],['week','🗓️','Remplir ma semaine'],['fridge','🥕','Cuisiner avec ce que j\'ai']];
+const QAQ={tonight:'Propose-moi 3 plats pour ce soir.',week:'Remplis les jours libres de ma semaine.',new:'Invente-moi une nouvelle recette pour ce soir, selon nos goûts et ce qu\'on a à la maison, avec la recette complète.'};
 const SOC='<span class="soc"><i style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)"></i><i style="background:#111"></i><i style="background:#ff0033"></i><i style="background:var(--soft2)"></i></span>';
-function vAssistant(){const on=aiOn(),rel=!!(ai.u&&ai.k),last=S.chat.length?S.chat[S.chat.length-1]:null;
- return`<div class="wrap pg hub"><h1>Ajouter</h1>
+function vAssistant(){const on=aiOn(),rel=!!(ai.u&&ai.k),CV=chatsList();
+ return`<div class="wrap pg hub">
  <section class="hcard add"><small class="hk">${IC.rec}Mes recettes</small><h2>Ajouter une recette</h2><p>Un lien, une capture, une recette papier ou écrite toi-même.</p>
- <button class="hlink" id="hubLink"${rel?'':' disabled'}>${SOC}<span><b>Coller un lien</b><small>Instagram, TikTok, YouTube ou site</small></span>${IC.chev}</button>
+ <form class="hlf${rel?'':' off'}" id="hubLF" autocomplete="off"><span class="lki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></span><input id="hubLI" type="url" inputmode="url" placeholder="Lien Instagram, TikTok, site…" aria-label="Lien de la recette" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"${rel?'':' disabled'}><button type="button" class="hlb" id="hubLink"${rel?'':' disabled'}>Coller</button></form>
  <div class="htiles"><label class="ht${on?'':' off'}">${IC.scan}<span>Scanner</span><input type="file" id="hubScan" accept="image/*" capture="environment" hidden${on?'':' disabled'}></label><label class="ht${on?'':' off'}">${IC.pics}<span>Photos</span><input type="file" id="hubPh" accept="image/*" multiple hidden${on?'':' disabled'}></label><button class="ht" id="impR">${IC.txt}<span>Texte</span></button><button class="ht" id="newR">${IC.pen}<span>À la main</span></button></div>
  ${on?'':'<p class="hnote">Pour importer avec l\'IA, branche-la dans Réglages > IA et import.</p>'}</section>
  <section class="hcard chef"><small class="hk">${IC.ai}Assistant</small><h2>Demande à ton chef</h2>
- ${on?`<button class="hgo" id="chatNew">${IC.plus}Nouvelle conversation</button>${last?`<button class="hres" id="chatOpen"><span><b>Reprendre la conversation</b><small>${esc(String(last.text||'').slice(0,70))}</small></span>${IC.chev}</button>`:''}`:'<p>L\'assistant a besoin de l\'IA.</p><button class="hgo" id="goAdv">Régler l\'IA</button>'}</section>
+ ${on?`<button class="hgo" id="chatNew">${IC.plus}Nouvelle conversation</button>${CV.length?`<div class="cvl">${CV.slice(0,6).map(c=>`<div class="cvw" data-cvw="${c.id}"><div class="cvdel" aria-hidden="true"><i>${IC.trash}</i><span>Supprimer</span></div><button class="cvr" data-cv="${c.id}"><span><b>${esc(cvTitle(c))}</b><small>${esc(cvSub(c))}</small></span>${IC.chev}</button></div>`).join('')}</div>`:''}`:'<p>L\'assistant a besoin de l\'IA.</p><button class="hgo" id="goAdv">Régler l\'IA</button>'}</section>
  <h3 class="hqh">Actions rapides</h3>
  <div class="hqa">${QA.map(([k,e,t])=>`<button class="hq" data-qa="${k}"${on||k==='stock'?'':' disabled'}><i>${e}</i><b>${t}</b></button>`).join('')}</div></div>`}
 // ---------- chargement premium (import, idées IA) ----------
@@ -2105,7 +2295,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.ask){aiAsk(d.ask);return}
  if(t.id==='planT'){S.planOn=!S.planOn;renderSheet();return}
  if(t.id==='shareR'){const r=R.find(x=>x.id===S.open);if(r)shareR(r);return}
- if(t.id==='ckGo'){openCook(0);return}
+ if(t.id==='ckGo'){const r=R.find(x=>x.id===S.open);S.ckPick=!!(r&&modes(r).alt);openCook(0);return}
+ if(t.dataset.ckm){S.mode=t.dataset.ckm;S.ckPick=false;haptic();drawCook('now');renderSheet();return}
  if(t.id==='ckX'){closeCook();return}
  if(t.id==='ckP'){ckGo(S.ck-1);return}
  if(t.id==='ckN'){const n=ckSteps(R.find(x=>x.id===S.open)).length;if(S.ck>=n-1){closeCook();toast('Bon appétit !')}else ckGo(S.ck+1);return}});
@@ -2127,7 +2318,10 @@ function ckIng(r,st){const pp=S.pp+(S.box&&r.bx?1:0);const t=(st.s||'').toLowerC
  return r.i.filter(([q,u,n,pa])=>{if(st.mep)return!pa;const w=nm(n).toLowerCase().replace(/\(.*?\)/g,' ').split(/[^a-zà-ÿœæ-]+/).filter(x=>x.length>3&&!CKSTOP.has(x));return w.some(x=>t.includes(x.length>5?x.slice(0,x.length-1):x))})
   .map(([q,u,n,pa])=>({e:emi(n),q:qty(q,u,pp,r.fixed&&!pa&&n===r.i[0][2]),n:nm(n).replace(/\s*\((surgel|congélo|picard)[^)]*\)/i,'')}))}
 const CKOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-function vCook(){const r=R.find(x=>x.id===S.open);if(!r)return'';const L=ckSteps(r),n=L.length,k=Math.max(0,Math.min(S.ck,n-1));
+const ICAIR='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="26" height="31" rx="7"/><path d="M7 17h26"/><circle cx="20" cy="11" r="2.2"/><rect x="12" y="22" width="16" height="9" rx="3"/><path d="M17 26.5h6"/></svg>',ICPAN='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="17" cy="23" rx="13" ry="9"/><path d="M29.5 20.5L38 16.5"/><path d="M12 12c0-2 2-2 2-4M18 12c0-2 2-2 2-4" opacity=".55"/></svg>';
+function vCook(){const r=R.find(x=>x.id===S.open);if(!r)return'';
+ if(S.ckPick){const M=modes(r);return`<div class="ckh"><button class="ib" id="ckX" aria-label="Fermer">×</button><div class="ckt"><span class="ckt2">${esc(r.t)}</span></div><span></span></div>
+ <div class="ckpick"><h2>Comment tu la cuisines&nbsp;?</h2>${[M.base,M.alt].map(m=>`<button data-ckm="${m}"><i>${m==='air'?ICAIR:ICPAN}</i><span><b>${m==='air'?'Air fryer':'Poêle'}</b><small>${m==='air'?'Zéro surveillance, presque rien à laver':'Plus de goût, une poêle à laver'}</small>${m===M.base?'<span class="rec">Conseillé</span>':''}</span></button>`).join('')}</div>`}const L=ckSteps(r),n=L.length,k=Math.max(0,Math.min(S.ck,n-1));
  return`<div class="ckh"><button class="ib" id="ckX" aria-label="Fermer">×</button><div class="ckt"><b>Étape ${k+1}</b> sur ${n}<span class="ckt2">${esc(r.t)}</span></div><span></span></div>
  <div class="ckbar" aria-hidden="true">${L.map((_,i)=>`<i class="${i<k?'d':i===k?'c':''}"></i>`).join('')}</div>
  <div class="ckb" id="ckb">${L.map((st,i)=>{const cur=i===k,ing=cur?ckIng(r,st):[],m=(st.s||'').match(/(\d+)(?:\s*(?:à|-)\s*\d+)?\s*min/);
@@ -2137,7 +2331,7 @@ function drawCook(scroll){let c=$('cook');if(!c){c=document.createElement('div')
  c.innerHTML=vCook();if(scroll!==false)requestAnimationFrame(()=>{const cur=c.querySelector('.cks.cur'),b=$('ckb');if(cur&&b)b.scrollTo({top:Math.max(0,cur.offsetTop-b.offsetTop-70),behavior:scroll==='now'?'auto':'smooth'})})}
 function openCook(k){S.ck=k||0;kbOff();drawCook('now');requestAnimationFrame(()=>$('cook').classList.add('on'));wake(true);haptic()}
 function closeCook(){const c=$('cook');if(c)c.classList.remove('on');S.ck=-1;wake(false)}
-function ckGo(k){const n=ckSteps(R.find(x=>x.id===S.open)).length;if(k<0||k>=n)return;S.ck=k;haptic();drawCook()}
+function ckGo(k){if(S.ckPick)return;const n=ckSteps(R.find(x=>x.id===S.open)).length;if(k<0||k>=n)return;S.ck=k;haptic();drawCook()}
 document.addEventListener('click',e=>{const s=e.target.closest('#cook .cks:not(.cur)');if(s)ckGo(+s.dataset.ck)});
 (()=>{let x0=0,y0=0,on=false;addEventListener('touchstart',e=>{on=!!e.target.closest('#cook .ckb');if(on){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
  addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>70&&Math.abs(dy)<45){const n=ckSteps(R.find(x=>x.id===S.open)).length;if(dx<0&&S.ck<n-1)ckGo(S.ck+1);else if(dx>0&&S.ck>0)ckGo(S.ck-1);else if(dx>0&&S.ck===0)closeCook()}},{passive:true});
@@ -2159,7 +2353,7 @@ const activated=()=>!LOCKH||(!LS.get('lock',0)&&!!(ai.u&&ai.k));
 function applyLook(){const t=LS.get('theme','auto'),h=document.documentElement;if(t==='auto')delete h.dataset.theme;else h.dataset.theme=t;h.classList.toggle('calm',!!LS.get('calm',0));
  const dark=t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#0b0f14':'#f4f5f7')}
 applyLook();matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyLook);
-const SPT={profil:'Profil',gouts:'Nos goûts',cuisine:'Cuisine',look:'Apparence',act:'Activation',ai:'IA et import',sync:'Synchronisation',save:'Sauvegarde',hid:'Recettes retirées'};
+const SPT={ph:'Photos des recettes',profil:'Profil',gouts:'Nos goûts',cuisine:'Cuisine',look:'Apparence',act:'Activation',ai:'IA et import',sync:'Synchronisation',save:'Sauvegarde',hid:'Recettes retirées'};
 const swr=(id,on,b,sm)=>`<button class="tg" id="${id}" role="switch" aria-checked="${!!on}"><span class="sw"></span><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span></button>`;
 const GST={reg:'Régime alimentaire',excl:'Aliments non consommés',cui:'Cuisine préférée',eq:'Équipements'};
 const GCU=[['asie','Asiatique','Pad thaï, teriyaki, bibimbap','pad-thai'],['fr','Française','Bourguignon, magret, gratins','bourguignon'],['it','Italienne','Carbonara, pesto, risotto','carbonara-volaille'],['orient','Orientale','Couscous, chorba, kefta','couscous'],['inde','Indienne','Butter chicken, tikka, naan','butter-chicken'],['mex','Mexicaine','Fajitas, tacos, burrito bowl','fajitas-poulet'],['street','Street food','Smash burger, kebab, wraps','smash-burger']];
@@ -2194,6 +2388,7 @@ const SPV={
  <label for="acK">Code</label><input id="acK" type="password" placeholder="Code du relais" autocomplete="current-password">
  <div class="rw" style="margin-top:12px"><button class="btn" id="acGo">${ok?'Vérifier':'Activer'}</button><span id="acM" class="sm" aria-live="polite" style="align-self:center"></span></div></div>
  ${ok&&LOCKH?'<button class="lnk" id="acOff" style="display:block;margin:6px auto">Verrouiller ce téléphone</button>':''}`},
+ ph:()=>vPhotos(),
  ai:()=>vAI(),sync:()=>vSync(),save:()=>vBackup(),hid:()=>vHidden()||'<div class="empty2"><span>🙈</span><b>Aucune recette retirée</b><p>Dans une recette, « Retirer cette recette » la cache ici.</p></div>'};
 function vMe(){if(!activated()&&S.sp!=='look')S.sp='act';const sp=S.sp||'';
  if(sp==='gouts'&&S.gs)return`<div class="wrap pg"><button class="backl" id="gsBack">${IC.back} Nos goûts</button><h1>${GST[S.gs]}</h1>${SPV.gouts()}</div>`;
@@ -2203,7 +2398,7 @@ function vMe(){if(!activated()&&S.sp!=='look')S.sp='act';const sp=S.sp||'';
  return`<div class="wrap pg"><button class="backl" id="setBack">${IC.back} Ce soir</button><h1>Réglages</h1>
  <div class="glist">${row('profil','👤','#dbe7ff','Profil de ce téléphone',m>=0?esc(pn(m)):'Pas encore choisi')}${row('gouts','🥗','#dff3e4','Nos goûts',esc(pf.map(p=>p.name).join(' et ')))}${row('cuisine','🍳','#fff0d9','Cuisine',defP+' personnes par défaut')}</div>
  <div class="glist">${row('look','🌗','#ece6ff','Apparence',th)}</div>
- <div class="glist">${row('act','🔐','#ffe3e0','Activation',activated()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',ai.u&&ai.k?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Synchronisation',syn?'Les deux téléphones sont reliés':'Non reliée')}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
+ <div class="glist">${row('act','🔐','#ffe3e0','Activation',activated()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',ai.u&&ai.k?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Synchronisation',syn?'Les deux téléphones sont reliés':'Non reliée')}${relOn()?row('ph','🖼️','#e6f0ff','Photos des recettes',phTodo().length?phTodo().length+' à refaire':'À jour'):''}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
  <p class="sm" style="text-align:center;margin:18px 0 8px">Ce soir on mange quoi · ${R.filter(r=>!isHidden(r)).length} recettes</p></div>`}
 function vLock(){return`<div class="lockv"><div class="lk-ic">🍽️</div><h1>Ce soir on mange quoi</h1><p>Application privée. Active-la avec votre code dans les réglages.</p><button class="btn big" id="goAct">Ouvrir les réglages</button></div>`}
 async function actGo(){let u=$('acU').value.trim().replace(/\/+$/,''),k=$('acK').value.trim(),M=$('acM');if(!u||!k){M.textContent='Remplis l\'adresse et le code.';return}if(!/^https?:\/\//.test(u))u='https://'+u;
@@ -2345,63 +2540,99 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');const b
 
 // ---------- Mettre à jour le stock avec des photos (sac, ticket de caisse, frigo, placards) ----------
 const PHZ={frigo:'Frigo',congelo:'Congélo',placard:'Placard'};
-function phOpen(mode){let b=$('php');if(!b){b=document.createElement('div');b.id='php';b.className='pop';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');document.body.append(b)}
- S.ph={step:'pick',mode:mode||''};phDraw();popOpen(b)}
+// ---------- Photos du stock : on mitraille le frigo, les placards, le sac ou le ticket ; rien ne change avant validation ----------
+const XSV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function phOpen(){if(!aiOn()){toast('Branche d\'abord l\'IA dans Réglages > IA et import');return}
+ if(S.ph&&S.ph.st)pcStop();S.ph={step:'cam',shots:[],full:false};let c=$('phc');if(!c){c=document.createElement('div');c.id='phc';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-label','Photos du stock');document.body.append(c)}
+ c.className='';c.innerHTML=`<div class="pchd"><button class="pcx" id="pcX" aria-label="Fermer">${XSV}</button><b>Mettre à jour le stock</b><span></span></div>
+ <div class="pcv"><video id="pcVid" playsinline muted autoplay></video><button class="pcopen" id="pcOpen">${IC.cam}<b>Ouvrir l'appareil photo</b></button><div class="pctip" id="pcTip"><i>${IC.cam}</i><p><b>Photographie tout ce que tu veux</b>Frigo, congélo, placards, sac de courses ou ticket de caisse. Prends-en autant qu'il faut : rien ne change avant que tu valides.</p></div><div class="pcfl" id="pcFl"></div></div>
+ <div class="pcth" id="pcTh"></div>
+ <button class="pcfull" id="pcFull" role="switch" aria-checked="false"><span class="sw"></span><span><b>C'est tout ce qu'on a</b><small>Ce qui n'est pas sur les photos sort du stock</small></span></button>
+ <div class="pcbar"><button class="pcg" id="pcGal">${IC.pics}<span>Galerie</span></button><button class="pcs" id="pcShot" aria-label="Prendre la photo"><i></i></button><button class="pcok" id="pcGo" disabled><b id="pcGoN">0</b><span>Analyser</span></button></div>`;
+ requestAnimationFrame(()=>c.classList.add('on'));document.body.classList.add('camon');pcStart();haptic()}
+function pcStart(){const c=$('phc'),v=$('pcVid');if(!navigator.mediaDevices?.getUserMedia){c.classList.add('nocam');return}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false}).then(st=>{if(!S.ph||S.ph.step!=='cam'){st.getTracks().forEach(t=>t.stop());return}S.ph.st=st;v.srcObject=st;v.play().catch(()=>{});c.classList.add('live')}).catch(()=>c.classList.add('nocam'))}
+function pcStop(){S.ph?.st?.getTracks().forEach(t=>t.stop());if(S.ph)S.ph.st=null}
+function pcClose(){pcStop();const c=$('phc');document.body.classList.remove('camon');if(c){c.classList.remove('on');setTimeout(()=>{if(!c.classList.contains('on'))c.innerHTML=''},350)}}
+function pcAdd(d){const P=S.ph;if(!P)return;P.shots.push(d);$('pcTip')?.classList.add('gone');const th=$('pcTh');th.insertAdjacentHTML('beforeend',`<button data-pcd="${P.shots.length-1}" aria-label="Retirer cette photo"><img src="${d}" alt=""><i>${XSV}</i></button>`);th.scrollLeft=th.scrollWidth;pcCount()}
+function pcCount(){const n=S.ph.shots.filter(Boolean).length,g=$('pcGo');g.disabled=!n;$('pcGoN').textContent=n;$('phc').classList.toggle('has',!!n)}
+function pcShot(){const v=$('pcVid'),c=$('phc');if(!S.ph?.st||!v.videoWidth){pcPick(true);return}
+ const sc=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),cv=document.createElement('canvas');cv.width=Math.round(v.videoWidth*sc);cv.height=Math.round(v.videoHeight*sc);cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+ const f=$('pcFl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');haptic();pcAdd(cv.toDataURL('image/jpeg',.82))}
+function pcPick(cam){let i=$('pcIn');if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.id='pcIn';i.hidden=true;document.body.append(i);i.addEventListener('change',async()=>{const fs=[...i.files].filter(f=>/^image\//.test(f.type)||!f.type).slice(0,20);i.value='';for(const f of fs){try{pcAdd(await compress(f,1280))}catch(e){}}})}
+ if(cam){i.setAttribute('capture','environment');i.multiple=false}else{i.removeAttribute('capture');i.multiple=true}i.click()}
+function phPop(){let b=$('php');if(!b){b=document.createElement('div');b.id='php';b.className='pop';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');document.body.append(b)}return b}
 function phDraw(){const b=$('php');if(!b||!S.ph)return;const P=S.ph,ok=aiOn();
  const head=(ic,sm,t)=>`<i class="grab" aria-hidden="true"></i><div class="pph"><span class="ppi">${ic}</span><div><small>${sm}</small><b>${t}</b></div><button class="ppx" id="phX" aria-label="Fermer">×</button></div>`;
  let h='';
- if(P.step==='pick')h=head('📷','Mettre à jour','Avec des photos')+`<div class="ppl"><button data-phm="buy"${ok?'':' disabled'}><i>🛍️</i><span><b>J'ai fait les courses</b><small>Photos du sac, des produits ou du ticket de caisse</small></span></button><button data-phm="home"${ok?'':' disabled'}><i>🧊</i><span><b>Ce qu'on a à la maison</b><small>Photos du frigo, du congélo, des placards</small></span></button></div><p class="ppn">${ok?'Prends autant de photos que tu veux. Rien ne change avant que tu valides.':'Configure d\'abord l\'IA dans Réglages > IA et import.'}</p>`;
- else if(P.step==='run')h=head(P.mode==='buy'?'🛍️':'🧊','Analyse',P.mode==='buy'?'Tes courses':'Ta maison')+`<div class="phr"><div class="phbar"><i style="width:${Math.round(100*(P.done+.35)/P.tot)}%"></i></div><p><span class="spin"></span> L'IA regarde ${P.n} photo${P.n>1?'s':''}…</p><div class="phth">${P.th.map(t=>`<img src="${t}" alt="">`).join('')}</div></div>`;
- else if(P.step==='err')h=head('⚠️','Analyse','Ça n\'a pas marché')+`<p class="ppn">${esc(P.err)}</p><button class="ppgo" id="phAgain">Réessayer</button>`;
+ if(P.step==='run')h=head(IC.cam,'Analyse','Tes photos')+`<div class="phr"><div class="phbar"><i style="width:${Math.round(100*(P.done+.35)/P.tot)}%"></i></div><p><span class="spin"></span> L'IA regarde ${P.n} photo${P.n>1?'s':''}…</p><div class="phth">${P.th.map(t=>`<img src="${t}" alt="">`).join('')}</div></div>`;
+ else if(P.step==='err')h=head('⚠️','Analyse','Ça n\'a pas marché')+`<p class="ppn">${esc(P.err)}</p><button class="ppgo" id="phAgain">Réessayer</button><button class="ppk" id="phX2">Annuler</button>`;
  else{const seen=P.items.filter(x=>x.k==='seen'),miss=P.items.filter(x=>x.k==='miss'),n=P.items.filter(x=>x.on).length;
   const row=(x,i)=>`<button data-phi="${i}" aria-pressed="${x.on}"><i>${emi(x.st||x.n)||'•'}</i><span><b>${esc(x.st||x.n)}</b><small>${esc(x.why)}</small></span><em aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></em></button>`;
-  h=head(P.mode==='buy'?'🛍️':'🧊',`${seen.length} produit${seen.length>1?'s':''} trouvé${seen.length>1?'s':''}`,'À vérifier')+`<div class="ppl phl">${seen.length?`<h4>Vu sur les photos</h4>${seen.map(x=>row(x,P.items.indexOf(x))).join('')}`:'<p class="ppn">Aucun produit reconnu. Essaie une photo plus proche ou mieux éclairée.</p>'}${miss.length?`<h4>Pas vu sur les photos</h4><p class="phm">Coche ce qui est vraiment fini : ça repart dans la liste de courses.</p>${miss.map(x=>row(x,P.items.indexOf(x))).join('')}`:''}</div>
+  h=head(IC.cam,`${seen.length} produit${seen.length>1?'s':''} trouvé${seen.length>1?'s':''}`,'À vérifier')+`<div class="ppl phl">${seen.length?`<h4>Vu sur les photos</h4>${seen.map(x=>row(x,P.items.indexOf(x))).join('')}`:'<p class="ppn">Aucun produit reconnu. Essaie une photo plus proche ou mieux éclairée.</p>'}${miss.length?`<h4>Pas sur les photos</h4><p class="phm">${P.full?'Coché : sort du stock et repart dans la liste de courses.':'Coche ce qui est vraiment fini : ça repart dans la liste de courses.'}</p>${miss.map(x=>row(x,P.items.indexOf(x))).join('')}`:''}</div>
   <button class="ppgo" id="phOk"${n?'':' disabled'}>${n?`Mettre à jour (${n})`:'Rien de coché'}</button><button class="ppk" id="phX2">Annuler</button>`}
  b.innerHTML=`<div class="pp">${h}</div>`}
 function phNames(){return [...HOME.flatMap(([,L])=>L.map(([n])=>n)),...homeX]}
-async function phRun(files){const P=S.ph;files=[...files].filter(f=>/^image\//.test(f.type)||!f.type).slice(0,12);if(!files.length)return;
- P.step='run';P.n=files.length;P.done=0;P.th=[];P.tot=Math.ceil(files.length/3);phDraw();
- let imgs=[];try{for(const f of files){const d=await compress(f,1024);imgs.push(d);P.th.push(d);phDraw()}}catch(e){P.step='err';P.err='Impossible de lire une des photos.';phDraw();return}
- const names=phNames(),buy=P.mode==='buy',found=new Map();let zones=new Set();
- const prompt=`Tu regardes ${imgs.length>1?'des photos':'une photo'} ${buy?"de courses qu'on vient d'acheter (sac, caddie, produits posés sur la table, ou ticket de caisse)":"de l'intérieur d'un frigo, d'un congélateur ou d'un placard"}.
+async function phRun(imgs){const P=S.ph;imgs=imgs.filter(Boolean).slice(0,20);if(!imgs.length)return;
+ P.step='run';P.n=imgs.length;P.done=0;P.th=imgs;P.tot=Math.ceil(imgs.length/3);const b=phPop();phDraw();popOpen(b);
+ const names=phNames(),found=new Map();let zones=new Set();
+ const prompt=`Tu regardes des photos prises chez nous : l'intérieur du frigo, du congélateur ou des placards, ou des courses qu'on vient d'acheter (sac, produits posés sur la table, ticket de caisse).
 Liste chaque produit ALIMENTAIRE que tu identifies avec certitude. Sur un ticket de caisse, décode les abréviations (ex. « PAV SAUMON » = pavés de saumon ; Picard = surgelé). Ignore les sacs, les prix, les totaux et les produits non alimentaires.
 Si un produit correspond à un nom de cette liste, recopie EXACTEMENT ce nom : ${names.join(' | ')}.
 Sinon, donne un nom court en français, sans marque (ex. « Tofu », « Yaourts nature »).
-Réponds uniquement en JSON : {"zones":[${buy?'':'"frigo","congelo","placard" (seulement ceux visibles)'}],"items":[{"n":"nom","q":"quantité visible ou chaîne vide","c":confiance de 0 à 1}]}`;
+Pour chaque produit, "a" vaut true s'il vient d'un sac de courses, de produits posés juste achetés ou d'un ticket de caisse, sinon false.
+Réponds uniquement en JSON : {"zones":["frigo","congelo","placard" (seulement ceux visibles)],"items":[{"n":"nom","q":"quantité visible ou chaîne vide","c":confiance de 0 à 1,"a":true ou false}]}`;
  try{for(let k=0;k<imgs.length;k+=3){const parts=[...imgs.slice(k,k+3).map(d=>({inline_data:{mime_type:'image/jpeg',data:d.split(',')[1]}})),{text:prompt}];
    const o=await gAsk(parts,true);(o.zones||[]).forEach(z=>PHZ[z]&&zones.add(z));
-   for(const it of o.items||[]){const n=String(it.n||'').trim();if(!n||n.length>60)continue;const key=NORM(n);const c=+it.c||.7;if(!found.has(key)||found.get(key).c<c)found.set(key,{n:n.charAt(0).toUpperCase()+n.slice(1),q:String(it.q||'').trim(),c})}
+   for(const it of o.items||[]){const n=String(it.n||'').trim();if(!n||n.length>60)continue;const key=NORM(n);const c=+it.c||.7;if(!found.has(key)||found.get(key).c<c)found.set(key,{n:n.charAt(0).toUpperCase()+n.slice(1),q:String(it.q||'').trim(),c,a:!!it.a||(found.get(key)?.a||false)})}
    P.done++;phDraw()}}
  catch(e){P.step='err';P.err=e.message||'Erreur de l\'IA.';phDraw();return}
  const exact=new Map(names.map(n=>[NORM(n),n])),items=[],took=new Set();
  for(const x of found.values()){const st=exact.get(NORM(x.n))||haveOf(x.n)?.name||null;if(st&&took.has(st))continue;if(st)took.add(st);
-  const q=x.q?x.q+' · ':'';items.push({k:'seen',n:x.n,st,on:!!st&&x.c>=.5,why:q+(st?(home[st]?'déjà au stock':'ajouté au stock'):'nouveau, à ajouter au stock')})}
+  const q=x.q?x.q+' · ':'';items.push({k:'seen',n:x.n,st,a:x.a,on:!!st&&x.c>=.5,why:q+(st?(home[st]?'déjà au stock':'ajouté au stock'):'nouveau, à ajouter au stock')})}
  items.sort((a,b)=>(b.on-a.on)||(!!b.st-!!a.st));
- if(!buy&&zones.size){const G=HOME.filter(([g])=>[...zones].some(z=>PHZ[z]===g));G.forEach(([,L])=>L.forEach(([n])=>{if(home[n]&&!took.has(n))items.push({k:'miss',n,st:n,on:false,why:'Marquer comme fini'})}))}
+ if(P.full)phNames().forEach(n=>{if(home[n]&&!took.has(n))items.push({k:'miss',n,st:n,on:true,why:'Pas sur les photos'})});
+ else if(zones.size){const G=HOME.filter(([g])=>[...zones].some(z=>PHZ[z]===g));G.forEach(([,L])=>L.forEach(([n])=>{if(home[n]&&!took.has(n))items.push({k:'miss',n,st:n,on:false,why:'Marquer comme fini'})}))}
  P.items=items;P.step='review';phDraw();haptic()}
 function phApply(){const P=S.ph;let a=0,f=0;const G=cartGroups(cart.filter(c=>R.some(r=>r.id===c.id)));
  for(const x of P.items){if(!x.on)continue;
   if(x.k==='miss'){delete home[x.st];need[x.st]=1;f++;continue}
   let nm=x.st;if(!nm){nm=x.n;if(!homeX.includes(nm))homeX.push(nm)}home[nm]=1;delete need[nm];a++;
-  if(P.mode==='buy')G.items.forEach(it=>{if(it.hv===nm||haveOf(it.n)?.name===nm||NORM(it.n).includes(NORM(x.n)))chk[it.key]=1})}
+  if(x.a)G.items.forEach(it=>{if(it.hv===nm||haveOf(it.n)?.name===nm||NORM(it.n).includes(NORM(x.n)))chk[it.key]=1})}
  LS.set('home',home);LS.set('need',need);LS.set('homeX',homeX);LS.set('chk',chk);popClose($('php'));S.ph=null;render();
  toast(`Stock mis à jour : ${a} produit${a>1?'s':''} ajouté${a>1?'s':''}${f?`, ${f} à racheter`:''}`)}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.id==='phGo'){setTimeout(()=>phOpen(),230);return}
- if(t.id==='phGo2'){phOpen('home');return}
+ if(t.id==='phGo2'){phOpen();return}
+ if($('phc')?.contains(t)){
+  if(t.id==='pcX'){pcClose();S.ph=null;return}
+  if(t.id==='pcShot'){pcShot();return}
+  if(t.id==='pcOpen'){pcPick(true);return}
+  if(t.id==='pcGal'){pcPick(false);return}
+  if(t.id==='pcFull'){S.ph.full=!S.ph.full;t.setAttribute('aria-checked',S.ph.full);haptic();return}
+  if(t.dataset.pcd!=null){S.ph.shots[+t.dataset.pcd]=null;t.classList.add('bye');setTimeout(()=>t.remove(),220);pcCount();haptic();return}
+  if(t.id==='pcGo'){const imgs=S.ph.shots.filter(Boolean);pcClose();phRun(imgs);return}
+  return}
  if(!$('php')?.contains(t))return;
  if(t.id==='phX'||t.id==='phX2'){popClose($('php'));S.ph=null;return}
- if(t.dataset.phm){S.ph.mode=t.dataset.phm;let i=$('phIn');if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.id='phIn';i.hidden=true;document.body.append(i);i.addEventListener('change',()=>{const fs=[...i.files];i.value='';phRun(fs)})}i.click();return}
- if(t.id==='phAgain'){S.ph.step='pick';phDraw();return}
+ if(t.id==='phAgain'){const imgs=S.ph.th;phRun(imgs);return}
  if(t.dataset.phi!==undefined){const x=S.ph.items[+t.dataset.phi];x.on=!x.on;t.setAttribute('aria-pressed',x.on);haptic();const n=S.ph.items.filter(y=>y.on).length,g=$('phOk');g.disabled=!n;g.textContent=n?`Mettre à jour (${n})`:'Rien de coché';return}
  if(t.id==='phOk'){phApply();return}});
 
 // ---------- Conversation avec l'assistant ----------
-S.chat=LS.get('chat',[]);
+// Plusieurs conversations, gardées sur le téléphone (les 20 dernières)
+(()=>{let C=LS.get('chats',null);if(!C){const old=LS.get('chat',[]);C=old.length?[{id:'c'+Date.now().toString(36),ts:Date.now(),msgs:old}]:[];LS.set('chats',C)}S.cvs=C;S.cv=C[0]?.id||null;S.chat=C[0]?.msgs||[]})();
+const chatsList=()=>S.cvs.filter(c=>c.msgs.length).sort((a,b)=>b.ts-a.ts);
+const cvTitle=c=>String(c.msgs.find(m=>m.role==='u')?.text||'Conversation').slice(0,60);
+function cvSub(c){const a=[...c.msgs].reverse().find(m=>m.role==='a'),d=new Date(c.ts),t0=new Date();t0.setHours(0,0,0,0);const w=d>=t0?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):d>=new Date(t0-864e5)?'Hier':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});return w+(a&&a.text?' · '+a.text.slice(0,60):'')}
+function cvOpen(id){const c=S.cvs.find(x=>x.id===id);if(!c)return;S.cv=id;S.chat=c.msgs;chatOpen()}
+function cvDel(id,row){const i=S.cvs.findIndex(x=>x.id===id);if(i<0)return;const c=S.cvs[i];S.cvs.splice(i,1);LS.set('chats',S.cvs);if(S.cv===id){S.cv=null;S.chat=[]}
+ const done=()=>{render();toast('Conversation supprimée',()=>{S.cvs.splice(i,0,c);LS.set('chats',S.cvs);render()},'Annuler')};
+ if(row){row.style.height=row.offsetHeight+'px';row.classList.add('gone');requestAnimationFrame(()=>{row.style.height='0px'});setTimeout(done,300)}else done()}
 const DSHORT=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 const todayIdx=()=>(new Date().getDay()+6)%7;
-function chatSave(){LS.set('chat',S.chat.slice(-40))}
-function chatOpen(fresh){if(fresh){S.chat=[];chatSave()}let c=$('chat');if(!c){c=document.createElement('div');c.id='chat';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');document.body.append(c)}
+function chatSave(){if(S.chat.length){let c=S.cvs.find(x=>x.id===S.cv);if(!c){c={id:'c'+Date.now().toString(36),ts:Date.now(),msgs:S.chat};S.cv=c.id;S.cvs.unshift(c)}c.msgs=S.chat=S.chat.slice(-40);c.ts=Date.now()}S.cvs=S.cvs.filter(x=>x.msgs.length).sort((a,b)=>b.ts-a.ts).slice(0,20);LS.set('chats',S.cvs)}
+function chatOpen(fresh){if(fresh){S.chat=[];S.cv=null}let c=$('chat');if(!c){c=document.createElement('div');c.id='chat';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');document.body.append(c)}
  c.innerHTML=`<div class="chh"><button class="ib" id="chatX" aria-label="Fermer">${IC.back}</button><b>Assistant</b><button class="chn" id="chatNew2"${S.chat.length?'':' hidden'}>${IC.plus}Nouvelle</button></div><div class="chl" id="chl"></div>
  <form class="chf" id="chatF"><textarea id="chatI" rows="1" placeholder="Demande ce que tu veux…" aria-label="Message"></textarea><button class="chs" aria-label="Envoyer">${IC.up}</button></form>`;
  chatDraw();document.body.classList.add('chaton');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('on')));chatFit();haptic()}
@@ -2448,7 +2679,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='chatOpen'){chatOpen();return}
  if(t.id==='chatX'){chatClose();return}
  if(d.qa){const k=d.qa;if(k==='fridge'){if($('chat'))chatClose();openFridge();return}if(k==='stock'){phOpen();return}chatSend(QAQ[k]);return}
- if(t.id==='hubLink'){(async()=>{let v='';try{v=await navigator.clipboard.readText()}catch(x){}if(/https?:\/\//.test(v)){importLink(v)}else{$('impR')?.click();setTimeout(()=>$('impU')?.focus(),400)}})();return}
+ if(t.id==='hubLink'){const I=$('hubLI'),typed=(I?.value||'').trim();if(/^https?:\/\//.test(typed)){importLink(typed);return}(async()=>{let v='';try{v=await navigator.clipboard.readText()}catch(x){}v=(v.match(/https?:\/\/\S+/)||[''])[0];if(v){if(I)I.value=v;haptic();importLink(v)}else{I?.focus();toast('Rien à coller : écris ou colle le lien dans la case')}})();return}
+ if(t.dataset.cv){if(Date.now()-(S.cvSw||0)>400)cvOpen(t.dataset.cv);return}
  if(!$('chat')?.contains(t))return;
  const ap=s=>s.split('|');
  if(d.ct){const[i,id]=ap(d.ct);week[todayIdx()]=id;LS.set('week',week);chatMark(+i,'p'+id,'soir');toast('Prévu pour ce soir');return}
@@ -2462,13 +2694,87 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.classList.contains('mpo')){chatClose()}});
 document.addEventListener('change',async e=>{const t=e.target;if((t.id==='hubScan'||t.id==='hubPh')&&t.files.length){const fs=[...t.files].slice(0,6);t.value='';const parts=[];for(const f of fs){const d=await compress(f,relOn()?1000:1400);parts.push({inline_data:{mime_type:'image/jpeg',data:d.split(',')[1]}})}aiImport(parts)}});
 
+document.addEventListener('pointerdown',e=>{const t=e.target.closest('.tplus');if(!t)return;t.classList.remove('ping');void t.offsetWidth;t.classList.add('ping');clearTimeout(t._p);t._p=setTimeout(()=>t.classList.remove('ping'),800)},{passive:true});
+
+// Toucher à côté d'une fenêtre la ferme (sauf pendant une analyse)
+document.addEventListener('click',e=>{const b=e.target;if(!b.classList||!b.classList.contains('pop')||!b.classList.contains('on'))return;if(b.id==='php'&&S.ph&&S.ph.step==='run')return;popClose(b);if(b.id==='php')S.ph=null},true);
+
+// ---------- Minuteurs : pastille discrète, détail au toucher, alerte même app fermée (notification via le relais) ----------
+const TCLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg>',TBEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
+timers=LS.get('tmrs',[]);
+const tmSave=()=>LS.set('tmrs',timers);
+const tmLeft=t=>t.paused?t.left:Math.max(0,t.end-Date.now());
+const fmtS=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function chime(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();const T=actx.currentTime;[0,1.3,2.6].forEach(o=>[[1318.5,0],[1046.5,.16]].forEach(([f,d])=>{const os=actx.createOscillator(),g=actx.createGain();os.type='sine';os.frequency.value=f;g.gain.setValueAtTime(0,T+o+d);g.gain.linearRampToValueAtTime(.18,T+o+d+.02);g.gain.exponentialRampToValueAtTime(.001,T+o+d+.9);os.connect(g).connect(actx.destination);os.start(T+o+d);os.stop(T+o+d+1)}))}catch(e){}try{navigator.vibrate?.([200,120,200])}catch(e){}}
+function drawTimers(){const box=$('tms');if(!box)return;
+ timers.forEach(t=>{if(!t.paused&&tmLeft(t)<=0&&!t.rang){t.rang=1;tmSave();chime();haptic();if(S.tmo==null)S.tmo=t.id}});
+ const sig=timers.map(t=>[t.id,t.paused,!t.paused&&tmLeft(t)<=0,S.tmo===t.id].join()).join('|')+(S.tmAsk?'A':'');
+ if(box._sig===sig){timers.forEach(t=>{const b=box.querySelector(`[data-tmt="${t.id}"] b`);if(b&&!(t.paused===false&&tmLeft(t)<=0))b.textContent=fmtS(tmLeft(t))});return}
+ box._sig=sig;
+ box.innerHTML=timers.map(t=>{const ms=tmLeft(t),dn=!t.paused&&ms<=0,op=S.tmo===t.id;
+  return`<div class="tmc${dn?' done':''}${op?' open':''}${t.paused?' pz':''}"><button class="tmp" data-tmt="${t.id}" aria-expanded="${op}" aria-label="Minuteur, ${esc(t.r||'')}"><i>${dn?TBEL:TCLK}</i><b>${dn?'C\'est prêt':fmtS(ms)}</b></button>${op?`<div class="tmd">${t.r?`<small>${esc(t.r)}</small>`:''}${t.st?`<span>${esc(t.st)}</span>`:''}<div class="tmk">${dn?`<button class="tmb2 ok" data-tmx="${t.id}">OK</button>`:`<button class="tmb2" data-tmz="${t.id}">${t.paused?'Reprendre':'Pause'}</button><button class="tmb2" data-tma="${t.id}">+1 min</button><button class="tmb2 dg" data-tmx="${t.id}">Annuler</button>`}</div></div>`:''}</div>`}).join('')
+ +(S.tmAsk?`<div class="tmask"><b>Être prévenu même app fermée&nbsp;?</b><p>Une notification sonne à la fin du minuteur, même sur l'écran d'accueil.</p><div><button id="tmAskNo">Plus tard</button><button class="go" id="tmAskOk">Activer</button></div></div>`:'')}
+setInterval(()=>{if(timers.length)drawTimers()},500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timers.length)drawTimers()});
+function tmStart(min,lab){const [r,...st]=String(lab).split(' · ');const t={id:'t'+Date.now().toString(36),end:Date.now()+min*6e4,min,r:r||'',st:st.join(' · ').replace(/^étape/,'Étape')};
+ timers.push(t);tmSave();S.tmo=null;haptic();
+ if(pushOk()&&Notification.permission==='default'&&!LS.get('tmAsked',0))S.tmAsk=1;drawTimers();tmPush(t)}
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&relOn()&&!!navigator.serviceWorker.controller;
+const u8k=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='==='.slice((s.length+3)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function pushSub(){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(sub)return sub;let k=LS.get('vapk','');if(!k){k=(await relay('/push/key')).key;LS.set('vapk',k)}return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8k(k)})}
+async function tmPush(t){if(!pushOk()||Notification.permission!=='granted'||t.paused)return;try{const sub=await pushSub();const o=await relay('/timer',{sub:sub.toJSON(),at:t.end,title:'⏱ '+(t.r||'Minuteur'),body:(t.st?t.st+' : ':'')+'c\'est prêt !',tag:t.id});t.pid=o.id;tmSave()}catch(e){}}
+function tmUnpush(t){if(t.pid){relay('/timer/cancel',{id:t.pid}).catch(()=>{});t.pid=''}}
+document.addEventListener('click',e=>{const t=e.target.closest('button');
+ if(!t){if(S.tmo&&!e.target.closest('#tms')){S.tmo=null;drawTimers()}return}const d=t.dataset;
+ if(d.tmt){S.tmo=S.tmo===d.tmt?null:d.tmt;haptic();drawTimers();return}
+ const T=id=>timers.find(x=>x.id===id);
+ if(d.tmx){const x=T(d.tmx);if(x)tmUnpush(x);timers=timers.filter(y=>y.id!==d.tmx);S.tmo=null;tmSave();haptic();drawTimers();return}
+ if(d.tmz){const x=T(d.tmz);if(!x)return;if(x.paused){x.end=Date.now()+x.left;x.paused=false;tmPush(x)}else{x.left=tmLeft(x);x.paused=true;tmUnpush(x)}tmSave();haptic();drawTimers();return}
+ if(d.tma){const x=T(d.tma);if(!x)return;if(x.paused)x.left+=6e4;else{x.end+=6e4;tmUnpush(x);tmPush(x)}tmSave();haptic();drawTimers();return}
+ if(t.id==='tmAskNo'){S.tmAsk=0;LS.set('tmAsked',1);drawTimers();return}
+ if(t.id==='tmAskOk'){S.tmAsk=0;LS.set('tmAsked',1);drawTimers();Notification.requestPermission().then(p=>{if(p==='granted'){timers.forEach(x=>{if(!x.pid)tmPush(x)});toast('Tu seras prévenu même app fermée')}});return}
+ if(S.tmo&&!t.closest('#tms')){S.tmo=null;drawTimers()}});
+
+// Conversations : glisser vers la gauche pour supprimer (comme les plats dans Courses)
+(()=>{let w=null,c=null,x0=0,y0=0,dx=0,lock=0,t0=0,arm=false;
+ addEventListener('touchstart',e=>{w=e.target.closest('.cvw');if(!w||e.touches.length>1){w=null;return}c=w.querySelector('.cvr');const p=e.touches[0];x0=p.clientX;y0=p.clientY;dx=0;lock=0;t0=performance.now();arm=false;c.style.transition='none'},{passive:true});
+ addEventListener('touchmove',e=>{if(!w)return;const p=e.touches[0],mx=p.clientX-x0,my=p.clientY-y0;if(!lock){if(Math.abs(mx)<8&&Math.abs(my)<8)return;lock=Math.abs(mx)>Math.abs(my)?1:2}if(lock!==1)return;e.preventDefault();
+  const W=w.offsetWidth,lim=Math.min(110,W*.3);dx=Math.min(0,mx);if(dx<-W*.6)dx=-W*.6+(dx+W*.6)*.3;c.style.transform=`translateX(${dx}px)`;w.style.setProperty('--gap',(-dx)+'px');const a=-dx>lim;if(a!==arm){arm=a;w.classList.toggle('arm',a);if(a)haptic()}},{passive:false});
+ addEventListener('touchend',()=>{if(!w)return;const W=w.offsetWidth,v=-dx/Math.max(1,performance.now()-t0),go=arm||(v>.55&&-dx>36);c.style.transition='transform .3s cubic-bezier(.3,1.2,.5,1)';
+  if(lock===1&&go){c.style.transition='transform .22s ease-in';c.style.transform=`translateX(${-W}px)`;haptic();const ww=w;setTimeout(()=>cvDel(ww.dataset.cvw,ww),200)}else{c.style.transform='';w.classList.remove('arm');w.style.setProperty('--gap','0px')}
+  if(lock===1)S.cvSw=Date.now();w=null},{passive:true});
+ addEventListener('touchcancel',()=>{if(w){c.style.transition='';c.style.transform='';w.classList.remove('arm')}w=null},{passive:true})})();
+document.addEventListener('submit',e=>{if(e.target.id!=='hubLF')return;e.preventDefault();const v=($('hubLI')?.value||'').trim();if(/^https?:\/\//.test(v)){$('hubLI').blur();importLink(v)}else if(v)toast('Ce n\'est pas un lien : il doit commencer par https://')});
+document.addEventListener('input',e=>{if(e.target.id!=='hubLI')return;const b=$('hubLink');if(b)b.textContent=e.target.value.trim()?'Importer':'Coller'});
+
+// ---------- Photos des recettes recréées par l'IA (naturelles), gardées par le relais ----------
+const phTodo=()=>Object.keys(PHP).filter(id=>R.some(r=>r.id===id)&&!gph[id]);
+function phPrompt(r){return PHP[r.id]||`Photo of ${r.t} (French home cooking), showing ${r.i.filter(x=>!x[3]).slice(0,5).map(x=>x[2].replace(/\s*\(.*?\)/g,'')).join(', ')}`}
+async function phGen(id){const r=R.find(x=>x.id===id);if(!r)throw new Error('Recette introuvable');const o=await relay('/gen',{id,prompt:phPrompt(r)});gph[id]=o.v;LS.set('gph',gph);return o}
+async function phBatch(){if(S.phB)return;S.phB={n:0,err:''};phRef();
+ for(const id of phTodo()){if(!S.phB||S.phB.stop)break;try{await phGen(id);S.phB.n++}catch(e){const m=String(e.message||e);S.phB.err=/429|quota|neuron|limit|Aucune IA image/i.test(m)?'Limite du jour atteinte : ça reprendra demain, ou relance plus tard.':m;break}phRef()}
+ const n=S.phB?.n||0,err=S.phB?.err||'';S.phB=null;phRef();if(n)toast(`${n} nouvelle${n>1?'s':''} photo${n>1?'s':''}`);if(err)S.phErr=err;phRef()}
+function phRef(){if(S.tab==='me'&&S.sp==='ph'){const y=$('app').scrollTop;render();$('app').scrollTop=y}}
+function vPhotos(){const todo=phTodo(),done=Object.keys(gph).filter(id=>R.some(r=>r.id===id)),B=S.phB,tot=Object.keys(PHP).length;
+ return`<p>Les photos qui ne ressemblaient pas au plat sont recréées par l'IA, façon photo prise à la maison. Touche une photo pour la refaire ou revenir à l'ancienne.</p>
+ <div class="box"><div class="phst"><b>${done.length}</b><span>sur ${tot} photos refaites</span></div><div class="phbar"><i style="width:${Math.round(done.length/Math.max(tot,1)*100)}%"></i></div>
+ ${B?`<p class="sm" style="margin-top:10px"><span class="spin"></span> Création en cours… tu peux continuer à utiliser l'app.</p><button class="btn s" id="phStop" style="margin-top:10px;width:100%">Mettre en pause</button>`:todo.length?`<button class="btn" id="phAll" style="margin-top:12px;width:100%">Créer les ${todo.length} photo${todo.length>1?'s':''} restante${todo.length>1?'s':''}</button>`:'<p class="sm" style="margin-top:10px">Toutes les photos signalées sont refaites.</p>'}
+ ${S.phErr?`<p class="note warn" style="margin-top:10px">${esc(S.phErr)}</p>`:''}</div>
+ ${done.length?`<div class="phgr">${done.map(id=>{const r=R.find(x=>x.id===id);return`<button data-phx="${id}" aria-label="${esc(r.t)}">${pic(r)}<span>${esc(r.t)}</span></button>`}).join('')}</div>`:''}`}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.id==='phAll'){S.phErr='';phBatch();return}
+ if(t.id==='phStop'){if(S.phB)S.phB.stop=1;return}
+ if(d.phx){S.phSel=d.phx;menu([['phRedo','Refaire cette photo'],['phOld','Revenir à l\'ancienne photo',1]]);return}
+ if(t.id==='phRedo'||d.gph){const id=d.gph||S.phSel;toast('Nouvelle photo en préparation…');phGen(id).then(()=>{toast('Nouvelle photo prête');render();if(S.open===id)renderSheet()}).catch(err=>toast('Photo impossible : '+String(err.message||err).slice(0,80)));return}
+ if(t.id==='phOld'){delete gph[S.phSel];LS.set('gph',gph);render();return}});
+
 // ---------- événements ----------
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.f){togFav(d.f);if(t.classList.contains('fv')){const on=favs.includes(d.f);t.setAttribute('aria-pressed',on);t.querySelector('svg').setAttribute('fill',on?'currentColor':'none');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');haptic();return}if(t.closest('#sheet'))renderSheet();else render();return}
  if(d.o){openR(d.o);return}
- if(d.t){const ch=S.tab!==d.t;S.tab=d.t;closeR();render();appTop();if(ch)pgIn();haptic();return}
+ if(d.t){let nt=d.t;if(nt==='ai'&&S.tab==='ai')nt=S.ptab||'home';else if(nt==='ai')S.ptab=S.tab;const ch=S.tab!==nt;S.tab=nt;closeR();render();appTop();if(ch)pgIn();haptic();return}
  if(d.z!==undefined){S.fz=d.z;render();return}
- if(d.l){S.lv=+d.l;S.fz='';S.q='';S.reroll=0;S.home=S.lv===1;S.aiRes=null;render();return}
+ if(d.l){const l=+d.l;if(l===1&&S.lv===1&&t.closest('.lvseg')){fzPop(t);return}const sg=t.closest('.lvseg');if(sg){sg.style.setProperty('--i',l-1);sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}haptic();S.lv=l;S.fz='';S.q='';S.reroll=0;S.home=S.lv===1;S.aiRes=null;setTimeout(render,sg?170:0);return}
  if(d.a!==undefined){S.ap=d.a;render();return}
  if(d.c!==undefined){S.cu=d.c;render();return}
  if(d.mi!==undefined){subPop(+d.mi);return}
@@ -2505,8 +2811,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='zN'){zapDecide(false);return}
  if(t.id==='zY'){zapDecide(true);return}
  if(t.id==='zV'){openR(zq[zi].id);return}
- if(d.tm){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}timers.push({end:Date.now()+d.tm*60000,l:d.tl});drawTimers();return}
- if(d.tx!==undefined){timers.splice(+d.tx,1);drawTimers();return}
+ if(d.tm){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}tmStart(+d.tm,d.tl||'');return}
  if(d.pl!==undefined){const i=+d.pl;week[i]===S.open?delete week[i]:week[i]=S.open;LS.set('week',week);renderSheet();return}
  if(d.rw!==undefined){const r=pickFor(+d.rw,week[d.rw]);if(r){week[d.rw]=r.id;LS.set('week',week)}render();return}
  if(d.xw!==undefined){delete week[d.xw];LS.set('week',week);render();return}
@@ -2536,8 +2841,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.lf!==undefined){const p=pf[+d.lf];p.lf=!p.lf;LS.set('pf3',pf);t.setAttribute('aria-checked',p.lf);return}
  if(d.dp){defP=+d.dp;LS.set('defPortions',defP);render();return}
 });
-document.addEventListener('submit',e=>{if(e.target.id==='edF'){e.preventDefault();keepEdit();saveEdit();return}if(e.target.id==='addX'){e.preventDefault();const v=$('xIn').value.trim();if(v&&!xtra.includes(v)){xtra.push(v);LS.set('xtra',xtra);haptic()}render();setTimeout(()=>$('xIn')?.focus(),30);return}if(e.target.id==='addH'){e.preventDefault();const v=$('hIn').value.trim();if(v&&!homeX.includes(v)){homeX.push(v);home[v]=1;LS.set('homeX',homeX);LS.set('home',home)}render()}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;render();return}if(t.dataset.k){pf[+t.dataset.i][t.dataset.k]=t.value;LS.set('pf3',pf)}});
+document.addEventListener('submit',e=>{if(e.target.id==='edF'){e.preventDefault();keepEdit();saveEdit();return}if(e.target.id==='addX'){e.preventDefault();const v=$('xIn').value.trim();if(v&&!xtra.includes(v)){xtra.push(v);LS.set('xtra',xtra);haptic()}render();setTimeout(()=>$('xIn')?.focus(),30);return}if(e.target.id==='addH'){e.preventDefault();const v=$('hIn').value.trim();if(!v)return;const hv=haveOf(v),ex=homeX.find(x=>x.toLowerCase()===v.toLowerCase());const k=hv?hv.name:ex||(v.charAt(0).toUpperCase()+v.slice(1));if(!hv&&!ex)homeX.push(k);home[k]=1;delete need[k];LS.set('homeX',homeX);LS.set('home',home);LS.set('need',need);haptic();render();toast(`« ${k} » est dans le stock`)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='hIn'){const q=canonIng(t.value);let n=0;document.querySelectorAll('#hList .box').forEach(b=>{let k=0;b.querySelectorAll('.hr').forEach(r=>{const ok=!q||canonIng(r.textContent).includes(q);r.hidden=!ok;if(ok)k++});b.hidden=!k;n+=k});const no=$('hNone');if(no)no.hidden=!!n;return}if(t.id==='q'){S.q=t.value;render();return}if(t.dataset.k){pf[+t.dataset.i][t.dataset.k]=t.value;LS.set('pf3',pf)}});
 addEventListener('keydown',e=>{if($('zap').classList.contains('on')&&!S.open){if(e.key==='ArrowRight')zapDecide(true);if(e.key==='ArrowLeft')zapDecide(false);if(e.key==='Escape')zapClose();return}if(e.key==='Escape'&&S.open)closeR()});
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(R.some(r=>r.id===id))openR(id)});
 

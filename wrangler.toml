@@ -16,6 +16,12 @@ name = "ce-soir-import"
 binding = "IMPORT"
 class_name = "ImportFlow"
 
+# Minuteurs : notification à l'heure, même si l'app est fermée
+[[workflows]]
+name = "ce-soir-minuteur"
+binding = "TIMER"
+class_name = "TimerFlow"
+
 [[kv_namespaces]]
 binding = "JOBS"
 id = "481d2398fe784fb1b8152177fa2f4f7a"

@@ -23,6 +23,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const url = new URL(req.url);
     if (url.pathname === '/') return J({ ok: true, app: 'ce-soir', token: !!env.APP_TOKEN, providers: available(env) });
+    if (url.pathname.startsWith('/ph/')) return servePhoto(env, url.pathname.slice(4).replace(/\.jpg$/, ''));
     if (!env.APP_TOKEN || req.headers.get('x-app-token') !== env.APP_TOKEN) return J({ error: 'Code du relais incorrect.' }, 401);
     try {
       if (url.pathname === '/status') return J({ providers: available(env) });
@@ -34,6 +35,10 @@ export default {
       if (url.pathname === '/import') return J(await importStatus(env, url.searchParams.get('id') || ''));
       if (url.pathname === '/raw') return rawImage(url.searchParams.get('u'));
       if (url.pathname === '/vid') return rawVideo(url.searchParams.get('u'));
+      if (url.pathname === '/gen') return J(await genPhoto(env, await req.json()));
+      if (url.pathname === '/push/key') return J({ key: (await vapid(env)).pub });
+      if (url.pathname === '/timer' && req.method === 'POST') return J(await startTimer(env, await req.json()));
+      if (url.pathname === '/timer/cancel') return J(await cancelTimer(env, await req.json()));
       return J({ error: 'Chemin inconnu.' }, 404);
     } catch (e) { return J({ error: String(e.message || e) }, 500); }
   },
@@ -399,5 +404,109 @@ export class ImportFlow extends WorkflowEntrypoint {
     });
     await mark(3);
     return { recipe: r, ph: ph.main, alts: ph.alts, video: src.video || '', src: p.url || '' };
+  }
+}
+
+// ---------- Photos des plats générées par IA (naturelles, gardées dans KV, servies sans code) ----------
+const PH_STYLE = 'Natural home-cooked food photo taken with a phone, served in a simple everyday plate or bowl on a wooden or linen kitchen table, soft natural window daylight, realistic textures, appetising, slightly overhead angle, shallow depth of field. No text, no hands, no people, no restaurant setting, no glasses of water, no logos.';
+const b64u8 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+async function genPhoto(env, { id = '', prompt = '', title = '', ing = '' }) {
+  if (!/^[a-z0-9-]{2,80}$/.test(id)) throw new Error('Identifiant de recette invalide.');
+  const what = String(prompt || `${title}${ing ? ', with ' + ing : ''}`).slice(0, 700);
+  const full = `${what}. ${PH_STYLE}`;
+  const errs = [];
+  let img = null, src = '';
+  if (env.GEMINI_KEY) for (const m of ['gemini-2.5-flash-image', 'gemini-3-pro-image-preview']) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
+        body: JSON.stringify({ contents: [{ parts: [{ text: full }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '3:2' } } }) });
+      const j = await r.json();
+      const part = (j.candidates?.[0]?.content?.parts || []).find(x => x.inlineData?.data);
+      if (part) { img = b64u8(part.inlineData.data); src = m; break; }
+      errs.push(m + ' ' + (j.error?.status || r.status));
+    } catch (e) { errs.push(m + ' ' + e.message); }
+  }
+  if (!img && env.AI) for (const m of ['@cf/black-forest-labs/flux-2-klein-9b', '@cf/black-forest-labs/flux-2-dev', '@cf/black-forest-labs/flux-1-schnell']) {
+    try {
+      let r;
+      if (m.includes('flux-2')) { const f = new FormData(); f.append('prompt', full); f.append('width', '1024'); f.append('height', '672'); const fr = new Response(f); r = await env.AI.run(m, { multipart: { body: fr.body, contentType: fr.headers.get('content-type') } }); }
+      else r = await env.AI.run(m, { prompt: full, steps: 8 });
+      if (r?.image) { img = b64u8(r.image); src = m; break; }
+      errs.push(m + ' vide');
+    } catch (e) { errs.push(m + ' ' + String(e.message || e).slice(0, 80)); }
+  }
+  if (!img) throw new Error('Aucune IA image disponible (' + errs.join(' · ') + ')');
+  const v = Date.now().toString(36);
+  await env.JOBS.put('ph:' + id, img, { metadata: { v, src, mime: img[0] === 0x89 ? 'image/png' : 'image/jpeg' } });
+  return { ok: true, id, v, src };
+}
+async function servePhoto(env, id) {
+  if (!/^[a-z0-9-]{2,80}$/.test(id) || !env.JOBS) return new Response('', { status: 404 });
+  const { value, metadata } = await env.JOBS.getWithMetadata('ph:' + id, 'arrayBuffer');
+  if (!value) return new Response('', { status: 404, headers: cors });
+  return new Response(value, { headers: { ...cors, 'content-type': metadata?.mime || 'image/jpeg', 'cache-control': 'public, max-age=31536000, immutable' } });
+}
+
+// ---------- Minuteurs : vraie notification même app fermée (Web Push, clés VAPID créées et gardées dans KV) ----------
+const b64u = a => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => b64u8(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
+const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+const te = new TextEncoder();
+async function vapid(env) {
+  let k = await env.JOBS.get('vapid', 'json');
+  if (!k) {
+    const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    k = { jwk: await crypto.subtle.exportKey('jwk', kp.privateKey), pub: b64u(await crypto.subtle.exportKey('raw', kp.publicKey)) };
+    await env.JOBS.put('vapid', JSON.stringify(k));
+  }
+  return k;
+}
+async function hkdf(salt, ikm, info, len) {
+  const key = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, key, len * 8));
+}
+async function sendPush(env, sub, data) {
+  const k = await vapid(env), ep = new URL(sub.endpoint);
+  const priv = await crypto.subtle.importKey('jwk', k.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const h = b64u(te.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' }))), pl = b64u(te.encode(JSON.stringify({ aud: ep.origin, exp: Math.floor(Date.now() / 1000) + 43200, sub: 'https://derck75.github.io/ce-soir/' })));
+  const sig = b64u(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, priv, te.encode(h + '.' + pl)));
+  // Chiffrement aes128gcm (RFC 8291)
+  const uaPub = unb64u(sub.keys.p256dh), auth = unb64u(sub.keys.auth);
+  const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const asPub = new Uint8Array(await crypto.subtle.exportKey('raw', eph.publicKey));
+  const uaKey = await crypto.subtle.importKey('raw', uaPub, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const ecdh = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: uaKey }, eph.privateKey, 256));
+  const ikm = await hkdf(auth, ecdh, cat(te.encode('WebPush: info\0'), uaPub, asPub), 32);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const cek = await hkdf(salt, ikm, te.encode('Content-Encoding: aes128gcm\0'), 16);
+  const nonce = await hkdf(salt, ikm, te.encode('Content-Encoding: nonce\0'), 12);
+  const ck = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, ck, cat(te.encode(JSON.stringify(data)), new Uint8Array([2]))));
+  const head = new Uint8Array(21); head.set(salt, 0); new DataView(head.buffer).setUint32(16, 4096); head[20] = 65;
+  const r = await fetch(sub.endpoint, { method: 'POST', headers: { Authorization: `vapid t=${h}.${pl}.${sig}, k=${k.pub}`, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '900', Urgency: 'high' }, body: cat(head, asPub, ct) });
+  return r.status;
+}
+async function startTimer(env, { sub, at, title = 'Minuteur terminé', body = '', tag = 'minuteur' }) {
+  if (!env.TIMER) throw new Error("Le relais n'a pas encore les minuteurs.");
+  if (!sub?.endpoint || !sub?.keys?.p256dh || !sub?.keys?.auth || !/^https:\/\//.test(sub.endpoint)) throw new Error('Abonnement aux notifications invalide.');
+  const ms = Number(at) - Date.now(); if (!(ms > 0 && ms < 864e5)) throw new Error('Heure du minuteur invalide.');
+  const id = 'tim-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  await env.TIMER.create({ id, params: { sub, at: Number(at), data: { title: String(title).slice(0, 80), body: String(body).slice(0, 160), tag: String(tag).slice(0, 40) } } });
+  return { id };
+}
+async function cancelTimer(env, { id = '' }) {
+  if (!/^tim-[a-z0-9]+$/.test(id) || !env.TIMER) return { ok: false };
+  try { await (await env.TIMER.get(id)).terminate(); } catch (e) {}
+  return { ok: true };
+}
+export class TimerFlow extends WorkflowEntrypoint {
+  async run(event, step) {
+    const p = event.payload;
+    await step.sleepUntil('attente', new Date(p.at));
+    return await step.do('notification', { retries: { limit: 2, delay: '5 seconds' } }, async () => {
+      const st = await sendPush(this.env, p.sub, p.data);
+      if (st >= 500) throw new Error('push ' + st);
+      return st;
+    });
   }
 }
