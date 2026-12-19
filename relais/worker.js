@@ -478,7 +478,7 @@ async function genPhoto(env, { id = '', prompt = '', title = '', ing = '' }) {
       else r = await env.AI.run(m, { prompt: full, steps: 8 });
       if (r?.image) { img = b64u8(r.image); src = m; break; }
       errs.push(m + ' vide');
-    } catch (e) { const t = String(e.message || e); errs.push(m + ' ' + t.slice(0, 80)); if (/neuron|quota|limit|4006|exceed/i.test(t)) { await env.JOBS?.put('cfq:' + day, '1', { expirationTtl: 90000 }); break; } }
+    } catch (e) { const t = String(e.message || e); errs.push(m + ' ' + t.slice(0, 80)); if (/4006|neuron|allocation/i.test(t)) { await env.JOBS?.put('cfq:' + day, '1', { expirationTtl: 90000 }); break; } }
   }
   // NVIDIA (clé gratuite déjà en place) : FLUX.1 schnell, 1024×1024, quota séparé de Cloudflare
   if (!img && env.NVIDIA_KEY) try {

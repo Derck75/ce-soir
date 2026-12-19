@@ -2900,7 +2900,7 @@ const phTodo=()=>Object.keys(PHP).filter(id=>R.some(r=>r.id===id)&&!phNew(id));
 function phPrompt(r){return PHP[r.id]?PHP[r.id].replace(/,?\s*soft natural (window )?daylight|,?\s*realistic(?= |,|\.)|,?\s*home-cooked look/gi,''):`Photo of ${r.t} (French home cooking), showing ${r.i.filter(x=>!x[3]).slice(0,5).map(x=>x[2].replace(/\s*\(.*?\)/g,'')).join(', ')}`}
 async function phGen(id){const r=R.find(x=>x.id===id);if(!r)throw new Error('Recette introuvable');const o=await relay('/gen',{id,prompt:phPrompt(r)});gph[id]=PHV+o.v;LS.set('gph',gph);return o}
 async function phBatch(){if(S.phB)return;S.phB={n:0,err:''};phRef();
- for(const id of phTodo().slice(0,12)){if(!S.phB||S.phB.stop)break;try{await phGen(id);S.phB.n++}catch(e){const m=String(e.message||e);S.phB.err=/429|quota|neuron|limit|Aucune IA image/i.test(m)?'Limite du jour atteinte : ça reprendra demain, ou relance plus tard.':m;break}phRef()}
+ for(const id of phTodo().slice(0,12)){if(!S.phB||S.phB.stop)break;try{await phGen(id);S.phB.n++}catch(e){const m=String(e.message||e);S.phB.err=/429|quota|neuron|limit|Aucune IA image/i.test(m)?'Aucune IA image n’a répondu. Détail : '+m.replace(/^.*?\(/,'').replace(/\)$/,'').slice(0,300):m;break}phRef()}
  const n=S.phB?.n||0,err=S.phB?.err||'';S.phB=null;phRef();if(n)toast(`${n} nouvelle${n>1?'s':''} photo${n>1?'s':''}`);if(err)S.phErr=err;phRef()}
 function phRef(){if(S.tab==='me'&&S.sp==='ph'){const y=$('app').scrollTop;render();$('app').scrollTop=y}}
 function vPhotos(){const todo=phTodo(),done=Object.keys(gph).filter(id=>R.some(r=>r.id===id)&&phNew(id)),B=S.phB,tot=Object.keys(PHP).length;
