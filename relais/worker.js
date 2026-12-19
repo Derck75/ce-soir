@@ -470,7 +470,8 @@ async function genPhoto(env, { id = '', prompt = '', title = '', ing = '' }) {
   }
   // Cloudflare gratuit = 10 000 neurones/jour (remise à zéro 00:00 UTC). klein-4b ≈ 110 et schnell ≈ 100 neurones par photo
   // (≈ 90 photos/jour) ; klein-9b (≈ 1 400) et flux-2-dev (bien plus) vidaient le quota en quelques photos.
-  const day = new Date().toISOString().slice(0, 10), cfOut = env.JOBS && await env.JOBS.get('cfq:' + day);
+  const day = new Date().toISOString().slice(0, 10), cfOut = env.JOBS && await env.JOBS.get('cfq2:' + day);
+  if (cfOut) errs.push('cloudflare quota du jour épuisé (' + cfOut + ')');
   if (!img && env.AI && !cfOut) for (const m of ['@cf/black-forest-labs/flux-2-klein-4b', '@cf/black-forest-labs/flux-1-schnell']) {
     try {
       let r;
@@ -478,16 +479,16 @@ async function genPhoto(env, { id = '', prompt = '', title = '', ing = '' }) {
       else r = await env.AI.run(m, { prompt: full, steps: 8 });
       if (r?.image) { img = b64u8(r.image); src = m; break; }
       errs.push(m + ' vide');
-    } catch (e) { const t = String(e.message || e); errs.push(m + ' ' + t.slice(0, 80)); if (/4006|neuron|allocation/i.test(t)) { await env.JOBS?.put('cfq:' + day, '1', { expirationTtl: 90000 }); break; } }
+    } catch (e) { const t = String(e.message || e); errs.push(m + ' ' + t.slice(0, 80)); if (/4006|neuron|allocation/i.test(t)) { await env.JOBS?.put('cfq2:' + day, t.slice(0, 60), { expirationTtl: 90000 }); break; } }
   }
   // NVIDIA (clé gratuite déjà en place) : FLUX.1 schnell, 1024×1024, quota séparé de Cloudflare
-  if (!img && env.NVIDIA_KEY) try {
-    const r = await fetch('https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell', { method: 'POST', headers: { authorization: 'Bearer ' + env.NVIDIA_KEY, 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ prompt: full.slice(0, 9000), width: 1024, height: 1024, steps: 4, seed: 0 }) });
+  if (!img && env.NVIDIA_KEY) for (const m of ['flux.1-dev', 'flux.1-schnell']) try {
+    const r = await fetch('https://ai.api.nvidia.com/v1/genai/black-forest-labs/' + m, { method: 'POST', headers: { authorization: 'Bearer ' + env.NVIDIA_KEY, 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ prompt: full.slice(0, 9000), width: 1024, height: 1024, steps: m === 'flux.1-dev' ? 30 : 4, seed: 0 }) });
     const j = await r.json().catch(() => ({})), a = j.artifacts?.[0];
-    if (a?.base64 && a.finishReason === 'SUCCESS') { img = b64u8(a.base64); src = 'nvidia/flux.1-schnell'; }
-    else errs.push('nvidia ' + (a?.finishReason || r.status));
-  } catch (e) { errs.push('nvidia ' + e.message); }
+    if (a?.base64 && a.finishReason === 'SUCCESS') { img = b64u8(a.base64); src = 'nvidia/' + m; break; }
+    errs.push('nvidia ' + m + ' ' + (a?.finishReason || r.status));
+  } catch (e) { errs.push('nvidia ' + m + ' ' + e.message); }
   if (!img) throw new Error('Aucune IA image disponible (' + errs.join(' · ') + ')');
   const v = Date.now().toString(36);
   await env.JOBS.put('ph:' + id, img, { metadata: { v, src, mime: img[0] === 0x89 ? 'image/png' : 'image/jpeg' } });
