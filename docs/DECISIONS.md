@@ -2,3 +2,4 @@
 
 - 2026-12-19 : mémoire du projet en Markdown dans le dépôt (AGENTS.md, DESIGN.md, docs/). Pas de Flow ni Graphiti (Mac éteint, tout tourne dans le cloud).
 - 2026-12-22 : kit v2 (méthode premier jet, verif.js, ia.sh pour Groq/Gemini). Ce soir n'est pas migré vers le socle : seulement les règles et les outils.
+- 2026-12-22 : relais, 20 codes faux par minute bloquent l'adresse 10 minutes (compteur Cloudflare + KV) ; si l'un des deux est en panne, le relais continue de répondre.

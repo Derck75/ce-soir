@@ -25,3 +25,12 @@ class_name = "TimerFlow"
 [[kv_namespaces]]
 binding = "JOBS"
 id = "481d2398fe784fb1b8152177fa2f4f7a"
+
+# Essais de code du relais : au-delà de 20 codes faux par minute, l'adresse est bloquée (voir verifierCode)
+[[ratelimits]]
+name = "ESSAIS"
+namespace_id = "7301"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
