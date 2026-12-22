@@ -45,6 +45,8 @@ const audit = () => {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, isMobile: w < 900, hasTouch: w < 900, colorScheme: scheme });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(url, { waitUntil: 'networkidle' }).catch(e => errs.push(e.message)); await p.waitForTimeout(400);
+    /* Capture avant les essais de clic, pour montrer l'écran tel qu'il s'ouvre */
+    const file = path.join(out, `${label}-${scheme}.png`); await p.screenshot({ path: file, fullPage: false });
     const found = await p.evaluate(audit);
     /* Décalage au toucher : chaque bouton visible est pressé, rien d'autre ne doit bouger */
     const shift = await p.evaluate(async () => {
@@ -68,7 +70,6 @@ const audit = () => {
     });
     struct.forEach(s => found.push(s));
     errs.forEach(e => found.push(['bloquant', 'Erreur JavaScript : ' + e]));
-    const file = path.join(out, `${label}-${scheme}.png`); await p.screenshot({ path: file, fullPage: false });
     const uniq = [...new Map(found.map(f => [f.join('|'), f])).values()];
     blocking += uniq.filter(f => f[0] === 'bloquant').length;
     console.log(`\n## ${label} ${w}px ${scheme === 'light' ? 'clair' : 'sombre'} — ${uniq.length ? uniq.length + ' défaut(s)' : 'rien à signaler'} — ${file}`);
