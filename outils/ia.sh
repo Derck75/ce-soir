@@ -9,7 +9,8 @@
 set -euo pipefail
 : "${IA_RELAIS:?IA_RELAIS manquant (réglages de l environnement cloud)}" "${IA_CODE:?IA_CODE manquant}"
 consigne="${1:?Donne une consigne}"
-entree=""; [ -t 0 ] || entree="$(head -c 60000)"
-corps=$(python3 -c 'import json,sys; t=sys.argv[1]+("\n\n"+sys.argv[2] if sys.argv[2] else ""); print(json.dumps({"parts":[{"text":t}],"json":False}))' "$consigne" "$entree")
-rep=$(curl -sS --max-time 90 -H "content-type: application/json" -H "x-app-token: $IA_CODE" -d "$corps" "$IA_RELAIS/ai")
+corps() { # le texte passe par l'entrée standard : pas de limite de longueur de commande
+  { [ -t 0 ] || head -c 60000; } | python3 -c 'import json,sys; e=sys.stdin.buffer.read().decode("utf-8","ignore"); print(json.dumps({"parts":[{"text":sys.argv[1]+("\n\n"+e if e.strip() else "")}],"json":False}))' "$consigne"
+}
+rep=$(corps | curl -sS --max-time 90 -H "content-type: application/json" -H "x-app-token: $IA_CODE" --data-binary @- "$IA_RELAIS/ai")
 python3 -c 'import json,sys; d=json.loads(sys.argv[1]); print(d["text"]) if "text" in d else sys.exit("Échec : "+str(d.get("error",d))[:300]); print("\n[par "+d.get("provider","?")+"/"+d.get("model","?")+"]", file=sys.stderr)' "$rep"
