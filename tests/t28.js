@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({});let errs=0;
+for(const cs of ['light','dark']){const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,colorScheme:cs,isMobile:true,hasTouch:true});const p=await c.newPage();p.on('pageerror',e=>{errs++;console.log('ERR',e.message)});
+await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.evaluate(()=>{localStorage.setItem('dinerApp.instX','1');localStorage.setItem('dinerApp.home','{}');localStorage.setItem('dinerApp.cart',JSON.stringify([{id:'saumon-miel-soja',p:2},{id:'carbonara-volaille',p:2},{id:'poulet-curry-coco-flemme',p:3}]))});await p.reload();await p.waitForTimeout(500);
+await p.click('[data-t="cart"]');await p.waitForTimeout(300);
+const n=await p.locator('.cr[data-k]').count();console.log('rows',n,await p.evaluate(()=>document.querySelector('.wrap.pg').innerText.slice(0,600)));
+await p.locator('.cr[data-k]').first().click();await p.waitForTimeout(600);
+await p.fill('#xIn','Pain de mie');await p.press('#xIn','Enter');await p.waitForTimeout(300);
+await p.screenshot({path:`/tmp/ce-soir-tests/cart2-${cs}.png`,fullPage:true});
+await p.click('#cartMenu');await p.waitForTimeout(400);await p.screenshot({path:`/tmp/ce-soir-tests/cartmenu-${cs}.png`});await p.click('#clrChk');await p.waitForTimeout(400);console.log('checked after clr',await p.locator('.cr.on').count());
+await c.close()}console.log('errs',errs);await b.close()})();

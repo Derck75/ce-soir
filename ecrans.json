@@ -1,0 +1,6 @@
+[
+  { "nom": "Fiche recette", "actions": ["[data-t=rec]", ".grid .card [data-o]"] },
+  { "nom": "Réglages", "actions": ["#goSet"] },
+  { "nom": "Sauvegarde", "actions": ["#goSet", "[data-sp=save]"] },
+  { "nom": "À la maison", "actions": ["[data-t=cart]", "[data-cs=home]"] }
+]
