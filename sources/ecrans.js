@@ -57,7 +57,7 @@ function vHome(){const D=getDeck(),n=D.length,i=((S.pi||0)%Math.max(n,1)+n)%Math
 // ---------- pile de cartes façon Tinder : la suivante est déjà chargée dessous ----------
 function deckIdx(d){const n=getDeck().length||1;return((((S.pi||0)+d)%n)+n)%n}
 function deckCard(r,k){const miss=stockScore(r).miss.length;return`<button class="pcard" ${k?'tabindex="-1" aria-hidden="true"':'id="pcard"'} data-o="${r.id}" data-k="${k}" aria-label="${esc(r.t)}"><div class="ph">${pic(r)}</div>
- <div class="ov"><div class="tg3">${r.pan?`<span class="pan">${IC.bsk}Tout dans le panier</span>`:''}<span>${fmtT(r.tm)}</span><span>${esc(r.a.map(a=>AP[a]).join(' · '))}</span>${miss?'':'<span class="ok">✓ À la maison</span>'}</div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p></div></button>`}
+ <div class="ov"><div class="tg3">${r.pan?`<span class="pan">Un seul bac</span>`:''}<span>${fmtT(r.tm)}</span><span>${esc(r.a.map(a=>AP[a]).join(' · '))}</span>${miss?'':'<span class="ok">✓ À la maison</span>'}</div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p></div></button>`}
 function deckMeta(){const D=getDeck(),n=D.length,i=deckIdx(0),r=D[i];seenAdd(r);const g=$('pGo');if(g&&r)g.dataset.o=r.id}
 function deckNext(sx,card){const D=getDeck(),n=D.length,deck=$('deck');if(n<2)return;if(!deck){S.pi=(S.pi||0)+1;render();return}card=card||$('pcard');if(!card)return;
  S.pi=(S.pi||0)+1;card.removeAttribute('id');card.dataset.k='out';card.style.pointerEvents='none';
@@ -105,12 +105,12 @@ const QAQ={tonight:'Propose-moi 3 plats pour ce soir.',week:'Remplis les jours l
 const SOC='<span class="soc"><i style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)"></i><i style="background:#111"></i><i style="background:#ff0033"></i><i style="background:var(--soft2)"></i></span>';
 function vAssistant(){const on=aiOn(),rel=!!(ai.u&&ai.k),CV=chatsList();
  return`<div class="wrap pg hub">
- <section class="hcard add"><small class="hk">${IC.rec}Mes recettes</small><h2>Ajouter une recette</h2><p>Un lien, une capture, une recette papier ou écrite toi-même.</p>
+ <section class="hcard add"><small class="hk">${IC.rec}Mes recettes</small><h2>Ajouter une recette</h2>
  <form class="hlf${rel?'':' off'}" id="hubLF" autocomplete="off"><span class="lki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></span><input id="hubLI" type="url" inputmode="url" placeholder="Lien Instagram, TikTok, site…" aria-label="Lien de la recette" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"${rel?'':' disabled'}><button type="button" class="hlb" id="hubLink"${rel?'':' disabled'}>Coller</button></form>
  <div class="htiles"><label class="ht${on?'':' off'}">${IC.pics}<span>Photos</span><input type="file" id="hubPh" accept="image/*" multiple hidden${on?'':' disabled'}></label><button class="ht" id="impR">${IC.txt}<span>Texte</span></button><button class="ht" id="newR">${IC.pen}<span>À la main</span></button></div>
  ${on?'':'<p class="hnote">Pour importer avec l\'IA, branche-la dans Réglages > IA et import.</p>'}</section>
  <section class="hcard chef"><small class="hk">${IC.ai}Assistant</small><h2>Demande à ton chef</h2>
- ${on?`<button class="hgo" id="chatNew">${IC.plus}Nouvelle conversation</button>${CV.length?`<div class="cvl">${CV.slice(0,6).map(c=>`<div class="cvw" data-cvw="${c.id}"><div class="cvdel" aria-hidden="true"><i>${IC.trash}</i><span>Supprimer</span></div><button class="cvr" data-cv="${c.id}"><span><b>${esc(cvTitle(c))}</b><small>${esc(cvSub(c))}</small></span>${IC.chev}</button></div>`).join('')}</div>`:''}`:'<p>L\'assistant a besoin de l\'IA.</p><button class="hgo" id="goAdv">Régler l\'IA</button>'}</section>
+ ${on?`<button class="hgo" id="chatNew">${IC.plus}Nouvelle conversation</button>${CV.length?`<div class="cvl">${CV.slice(0,6).map(c=>`<div class="cvw" data-cvw="${c.id}"><div class="cvdel" aria-hidden="true"><i>${IC.trash}</i><span>Supprimer</span></div><button class="cvr" data-cv="${c.id}"><span><b>${esc(cvTitle(c))}</b><small>${esc(cvSub(c))}</small></span>${IC.chev}</button></div>`).join('')}</div>`:''}`:'<button class="hgo" id="goAdv">Régler l\'IA</button>'}</section>
  <h3 class="hqh">Actions rapides</h3>
  <div class="hqa">${QA.map(([k,e,t])=>`<button class="hq" data-qa="${k}"${on||k==='stock'?'':' disabled'}><i>${e}</i><b>${t}</b></button>`).join('')}</div></div>`}
 // ---------- chargement premium (import, idées IA) ----------
@@ -309,7 +309,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='acOff'){LS.set('lock',1);S.sp='';S.tab='home';render();return}});
 
 // Pas de zoom (pincement, double tap) : l'app reste à sa taille comme une app native
-['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();zoomPh(t,e)},{passive:false}));
+// Zoom à deux doigts sur la photo d'une recette : elle suit les doigts puis reprend sa place
+let zph=null;
+function zoomPh(t,e){if(t==='gesturestart'){zph=e.target.closest?.('.sh-ph')?.querySelector('img,svg');if(!zph)return;const b=zph.getBoundingClientRect();zph.style.transition='none';zph.style.transformOrigin=`${(e.clientX-b.left)/b.width*100}% ${(e.clientY-b.top)/b.height*100}%`}
+ if(!zph)return;if(t==='gestureend'){zph.style.transition='transform var(--t3) var(--in)';zph.style.transform='';zph=null}else zph.style.transform=`scale(${Math.min(4,Math.max(1,e.scale||1))})`}
 
 function appTop(){const a=$('app');if(a)a.scrollTop=0}
 

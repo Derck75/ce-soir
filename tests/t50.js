@@ -23,7 +23,7 @@ let p;
  await p.click('[data-hv="Topinambours violets"]');await p.waitForTimeout(200);await p.click('[data-cs="list"]');await p.waitForTimeout(300);ok(/Topinambours/.test(await p.textContent('#app'))&&await p.locator('.cr[data-k]').count()===1,'revient dans les courses');
  ok(await p.locator('#tabs .badge').textContent()==='1','badge')}
 {p=await page({home:{},hav:{'m:topinambour violet|g':1},mine:[rec('g1',[[400,'g','Topinambours violets',0]])],cart:[{id:'g1',p:2},{id:'disparue',p:2}]});ok((await ls(p,'homeX')).includes('Topinambours violets')&&!Object.keys(await ls(p,'hav')).length,'ancienne liste cachée reprise');
- ok(await p.locator('#tabs .badge').textContent()==='1','badge sans recette disparue');
+ ok(!await p.locator('#tabs .badge').count(),'pas de compteur quand tout est à la maison');
  ok(await p.evaluate(()=>{toStock({raw:'Filet de bœuf'});return !haveOf('Filet de dorade')?.have}),'un filet n\'en vaut pas un autre');ok(await p.evaluate(()=>['bœuf haché en cubes','joue de bœuf','nouilles aux œufs'].every(n=>haveOf(n)?.name!=='Œufs')&&['œuf','jaunes d\'œufs','Oeufs durs'].every(n=>haveOf(n)?.name==='Œufs')),'le bœuf n\'est pas un œuf')}
 // 3. Sauvegarde aller-retour
 {const D={mine:[rec('m1',[[1,'','radis',0]])],vt:{'bar-four':{0:1,1:-1}},xtra:['Papier cuisson'],eq:{four:0},skip:{'m:x|g':['m1']},gph:{'bar-four':'3.7'},chats:[{id:'c1',ts:5,msgs:[{role:'u',text:'salut'},{role:'a',text:'oui',picks:[],plan:[],cart:[],finished:[],recipe:null,done:{}}]}],hist:[{id:'bar-four',d:'2026-12-01'}],week:{0:'m1'},cart:[{id:'m1',p:4}]};
