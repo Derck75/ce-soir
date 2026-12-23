@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({});let errs=0;
+const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await c.newPage();p.on('pageerror',e=>{errs++;console.log('ERR',e.message)});
+await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.evaluate(()=>localStorage.setItem('dinerApp.instX','1'));await p.reload();await p.waitForTimeout(500);
+await p.click('[data-t="ai"]');await p.click('#impR');await p.waitForTimeout(500);
+const sw=async(end)=>p.evaluate(end=>{const sh=document.getElementById('sheet');const tg=sh.querySelector('.sm')||sh;
+ const T=(x,y)=>new Touch({identifier:1,target:tg,clientX:x,clientY:y});
+ const fire=(type,x,y)=>tg.dispatchEvent(new TouchEvent(type,{bubbles:true,touches:type.startsWith('touchend')||type==='touchcancel'?[]:[T(x,y)],changedTouches:[T(x,y)]}));
+ fire('touchstart',20,300);fire('touchmove',50,302);fire('touchmove',90,303);const mid=sh.style.transform;fire(end,90,303);return [mid,sh.style.transform,sh.classList.contains('on')]},end);
+console.log('cancel',await sw('touchcancel'));
+console.log('end short',await sw('touchend'));
+await p.focus('#impU');console.log('focused (should not move)',await sw('touchcancel'));
+await c.close();console.log('errs',errs);await b.close()})();

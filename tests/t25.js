@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({});let errs=0;
+for(const cs of ['light','dark']){const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,colorScheme:cs,isMobile:true,hasTouch:true});const p=await c.newPage();p.on('pageerror',e=>{errs++;console.log('ERR',e.message)});
+await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.evaluate(()=>localStorage.setItem('dinerApp.instX','1'));await p.reload();await p.waitForTimeout(500);
+await p.click('#pcard');await p.waitForTimeout(500);await p.evaluate(()=>document.getElementById('tsA').scrollIntoView());await p.waitForTimeout(200);await p.screenshot({path:`/tmp/ce-soir-tests/ing-${cs}.png`});
+await p.evaluate(()=>{const s=document.getElementById('sheet');s.scrollTop=s.scrollHeight});await p.waitForTimeout(200);await p.screenshot({path:`/tmp/ce-soir-tests/sheetend-${cs}.png`});
+await p.click('#back');await p.waitForTimeout(500);await p.click('#addC').catch(()=>{});
+await p.click('#pcard');await p.waitForTimeout(500);await p.click('#addC');await p.waitForTimeout(300);await p.screenshot({path:`/tmp/ce-soir-tests/toast-${cs}.png`});await p.click('#toast span');await p.waitForTimeout(600);console.log(cs,'tab after toast',await p.evaluate(()=>document.querySelector('.tabs [aria-current]')?.textContent),'sheet on',await p.evaluate(()=>document.getElementById('sheet').classList.contains('on')));
+await p.click('[data-cs="home"]');await p.waitForTimeout(300);await p.screenshot({path:`/tmp/ce-soir-tests/home-stock-${cs}.png`});
+await p.click('[data-t="home"]');await p.click('#vfGo');await p.waitForTimeout(500);await p.click('[data-vf]');await p.waitForTimeout(300);await p.screenshot({path:`/tmp/ce-soir-tests/fridge2-${cs}.png`});
+await p.focus('#vfIn');await p.waitForTimeout(200);console.log('kb class',await p.evaluate(()=>document.body.classList.contains('kb')));await p.click('#vfX');await p.waitForTimeout(400);console.log('kb after close',await p.evaluate(()=>document.body.classList.contains('kb')));
+await p.click('#goSet');await p.waitForTimeout(300);await p.screenshot({path:`/tmp/ce-soir-tests/set2-${cs}.png`});
+await c.close()}console.log('errs',errs);await b.close()})();

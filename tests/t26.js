@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({});let errs=0;
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});const p=await c.newPage();p.on('pageerror',e=>{errs++;console.log('ERR',e.message)});
+await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.evaluate(()=>localStorage.setItem('dinerApp.instX','1'));await p.reload();await p.waitForTimeout(600);
+const st=()=>p.evaluate(()=>[document.querySelectorAll('#deck .pcard').length,document.getElementById('pcard').dataset.o,document.getElementById('pGo').dataset.o]);
+console.log(await st());
+const swipe=(x1,x2,steps)=>p.evaluate(([x1,x2,steps])=>{const tg=document.querySelector('#pcard .ov');const T=(x)=>new Touch({identifier:1,target:tg,clientX:x,clientY:400});const f=(t,x)=>tg.dispatchEvent(new TouchEvent(t,{bubbles:true,touches:t==='touchend'?[]:[T(x)],changedTouches:[T(x)]}));f('touchstart',x1);for(let i=1;i<=steps;i++)f('touchmove',x1+(x2-x1)*i/steps);f('touchend',x2)},[x1,x2,steps]);
+await swipe(300,250,5);await p.waitForTimeout(600);console.log('small swipe',await st());
+await swipe(300,100,8);await p.waitForTimeout(80);await p.screenshot({path:'/tmp/ce-soir-tests/deck-mid.png'});await p.waitForTimeout(600);console.log('big swipe',await st());
+await p.click('#pNext');await p.waitForTimeout(600);console.log('next',await st());
+await swipe(100,300,8);await p.waitForTimeout(600);console.log('prev (swipe droite)',await st());
+await p.screenshot({path:'/tmp/ce-soir-tests/deck.png'});
+await p.click('#pcard');await p.waitForTimeout(500);console.log('open sheet',await p.evaluate(()=>document.getElementById('sheet').classList.contains('on')));
+console.log('errs',errs);await b.close()})();
