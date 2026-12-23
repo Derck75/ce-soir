@@ -137,7 +137,8 @@ function drawPill(){let b=$('jobPill');const j=S.job,show=!!j&&!!S.jobBg;
  b.classList.toggle('on',show);if(!j)return;if(j.done&&show&&!b._t)b._t=setTimeout(()=>{b._t=0;if(S.job?.done&&S.jobBg){S.job=null;S.jobBg=false;b.classList.remove('on')}},7000);if(!j.done)b._t=0;b.classList.toggle('done',!!j.done);b.classList.toggle('ko',!!j.err);
  b.querySelector('span').innerHTML=j.err?'!':j.done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':IC.ai;
  b.setAttribute('aria-label',j.err?'Import en erreur':j.done?'Recette prête : ouvrir':'Import en cours')}
-function toast(msg,go,lbl){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.append(t)}t.innerHTML=`<span>${esc(msg)}</span>${go?`<button id="toastGo">${lbl||'Voir'}</button>`:''}`;t._go=go;t._undo=!!lbl;t.classList.add('on');haptic();clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),lbl?4500:go?3200:2200)}
+// Sans texte, la bulle se réduit au seul bouton « Annuler » : on a déjà vu ce qui vient de partir
+function toast(msg,go,lbl){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.append(t)}t.classList.toggle('mini',!msg);t.innerHTML=`${msg?`<span>${esc(msg)}</span>`:''}${go?`<button id="toastGo">${msg?'':IC.undo}${lbl||'Voir'}</button>`:''}`;t._go=go;t._undo=!!lbl;t.classList.add('on');haptic();clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),lbl?4500:go?3200:2200)}
 // Une bulle se ferme dès qu'on touche ailleurs
 addEventListener('pointerdown',e=>{const t=$('toast');if(t&&t.classList.contains('on')&&!e.target.closest('#toast')){clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),120)}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -226,7 +227,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('#cook .cks:not(.
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 // barre du haut de la fiche : devient opaque avec le titre quand la photo est passée
-$('sheet').addEventListener('scroll',e=>{const b=$('shbar'),ph=e.target.querySelector('.sh-ph');if(!b||!ph)return;b.classList.toggle('solid',e.target.scrollTop>ph.offsetHeight-70);phPull(ph,b,e.target.scrollTop)},{passive:true});
+$('sheet').addEventListener('scroll',e=>{const b=$('shbar'),ph=e.target.querySelector('.sh-ph');if(!b||!ph)return;b.classList.toggle('solid',e.target.scrollTop>barAt(ph));phPull(ph,b,e.target.scrollTop)},{passive:true});
 
 // feuille d'actions iOS (menus « ⋯ »)
 function menu(items){let m=$('menu');if(m)m.remove();m=document.createElement('div');m.id='menu';m.innerHTML=`<div class="mn"><div class="mg">${items.map(([id,t,dg])=>`<button id="${id}" class="${dg?'dg':''}">${esc(t)}</button>`).join('')}</div><div class="mg"><button class="mc" id="menuX">Annuler</button></div></div>`;document.body.append(m);requestAnimationFrame(()=>m.classList.add('on'));haptic()}
@@ -313,7 +314,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 // Zoom à deux doigts sur la photo d'une recette : elle suit les doigts puis reprend sa place
 let zph=null;
 // Tirer la fiche vers le bas agrandit la photo : elle remplit le vide laissé par le rebond, les boutons restent en place
-function phPull(ph,b,st){const y=innerWidth<900?Math.max(0,-st):0;if(!y&&!ph.style.transform)return;ph.style.transform=y?`scale(${(1+y*1.06/ph.offsetHeight).toFixed(4)})`:'';b.style.transform=y?`translateY(${-y}px)`:''}
+// Sur Mac la photo est à côté du texte : la barre se remplit dès qu'on fait défiler
+function barAt(ph){return innerWidth<900?ph.offsetHeight-70:8}
+function phPull(ph,b,st){const y=innerWidth<900?Math.max(0,-st):0;if(!y&&!ph.style.transform)return;ph.style.transform=y?`translateZ(0) scale(${(1+y*1.06/ph.offsetHeight).toFixed(4)})`:'';b.style.transform=y?`translateY(${-y}px)`:''}
 function zoomPh(t,e){if(t==='gesturestart'){zph=e.target.closest?.('.sh-ph')?.querySelector('img,svg');if(!zph)return;const b=zph.getBoundingClientRect();zph.style.transition='none';zph.style.transformOrigin=`${(e.clientX-b.left)/b.width*100}% ${(e.clientY-b.top)/b.height*100}%`}
  if(!zph)return;if(t==='gestureend'){zph.style.transition='transform var(--t3) var(--in)';zph.style.transform='';zph=null}else zph.style.transform=`scale(${Math.min(4,Math.max(1,e.scale||1))})`}
 
@@ -405,16 +408,16 @@ function itemSwipe(el,c,key,del,v){LS.set('swHint',1);const W=el.offsetWidth;el.
   if(key.startsWith('x:')){const n=key.slice(2),i=xtra.indexOf(n);xtra=xtra.filter(x=>x!==n);LS.set('xtra',xtra);undo=()=>{xtra.splice(Math.max(0,i),0,n);LS.set('xtra',xtra)}}
   else if(key.startsWith('need:')){const n=key.slice(5);delete need[n];LS.set('need',need);undo=()=>{need[n]=1;LS.set('need',need)}}
   else{const sk=LS.get('skip',{});sk[key]=it?it.dish:[];LS.set('skip',sk);undo=()=>{const s2=LS.get('skip',{});delete s2[key];LS.set('skip',s2)}}
-  toast(`« ${it?it.n:'Article'} » supprimé`,()=>morph(undo),'Annuler')}),130)}
+  toast('',()=>morph(undo),'Annuler')}),130)}
 function removeDish(el,c,id,v=0){
  const quick=matchMedia('(prefers-reduced-motion:reduce)').matches,W=el.offsetWidth;
- const ix=cart.findIndex(x=>x.id===id);if(ix<0)return;const was=cart[ix],r=R.find(x=>x.id===id);
+ const ix=cart.findIndex(x=>x.id===id);if(ix<0)return;const was=cart[ix];
  el.classList.add('gone','sr','arm');el.style.setProperty('--p',1);el.style.setProperty('--gap',W+'px');el.querySelector('.cdb.r .cbi').style.transition=`width ${quick?0:220}ms cubic-bezier(.2,.8,.2,1)`;
  const left=Math.abs(-W-parseFloat((c.style.transform.match(/-?[\d.]+/)||[0])[0]));
  const t1=quick?0:Math.round(Math.max(160,Math.min(260,left/Math.max(.9,Math.abs(v)))));
  c.style.transition=`transform ${t1}ms cubic-bezier(.3,.6,.4,1)`;c.style.transform=`translateX(${-W-24}px)`;
  setTimeout(()=>morph(()=>{cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
-  toast('« '+(r?.t||'Plat')+' » retiré des courses',()=>morph(()=>{if(cart.some(x=>x.id===id))return;cart.splice(Math.min(ix,cart.length),0,was);LS.set('cart',cart);haptic()}),'Annuler')}),Math.round(t1*.6));
+  toast('',()=>morph(()=>{if(cart.some(x=>x.id===id))return;cart.splice(Math.min(ix,cart.length),0,was);LS.set('cart',cart);haptic()}),'Annuler')}),Math.round(t1*.6));
 }
 // Change la liste en douceur : ce qui disparaît s'efface en fondu pendant que la suite remonte, ce qui arrive fait l'inverse.
 // On compare la liste affichée à la prochaine : un plat retiré emporte ainsi ses ingrédients et les titres devenus inutiles.
@@ -712,6 +715,8 @@ setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>{try{deckWarm()}catc
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',end,{passive:true})})();
 
 // ---------- Faire le tri : chacun garde ce qu'il aime, d'un geste ----------
+IC.undo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5L4 9.5 8.5 14M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg>';
+IC.ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 IC.x='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';IC.undo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
 IC.tri='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="11" height="14" rx="2.5" transform="rotate(-8 9.5 13)"/><path d="M14 4.5l4.6 1.6a2 2 0 0 1 1.2 2.5l-3 9"/></svg>';
 function triQueue(m){return R.filter(r=>visible(r)&&!hidden.includes(r.id)&&!replaced(r)&&!(r.own&&r.by===m)&&!vOf(r,m)).sort((a,b)=>(outByVt(b)?1:0)-(outByVt(a)?1:0)||(a.l-b.l))}
