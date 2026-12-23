@@ -11,7 +11,7 @@ await p.click('[data-l="1"]');await p.waitForTimeout(400);ok(await p.$('#fzp.on'
 // Courses : glisser un article
 await p.click('[data-t="cart"]');await p.waitForTimeout(400);const n0=await p.locator('.cisw').count();ok(n0>=1,'articles glissables '+n0);
 const name=await p.evaluate(()=>{const w=document.querySelector('.cisw');const tg=w.querySelector('.cr');const r=tg.getBoundingClientRect(),y=r.top+r.height/2;const T=x=>new Touch({identifier:1,target:tg,clientX:x,clientY:y});const f=(t,x)=>tg.dispatchEvent(new TouchEvent(t,{bubbles:true,cancelable:true,touches:t==='touchend'?[]:[T(x)],changedTouches:[T(x)]}));f('touchstart',300);for(let i=1;i<=10;i++)f('touchmove',300-24*i);f('touchend',60);return w.dataset.swi});
-await p.waitForTimeout(900);ok(await p.locator('.cisw').count()===n0-1,'article supprimé');ok(/supprimé/.test(await p.textContent('#toast')),'toast supprimé');
+await p.waitForTimeout(900);ok(await p.locator('.cisw').count()===n0-1,'article supprimé');ok(await p.textContent('#toast')==='Annuler','« Annuler » proposé');
 await p.click('#toastGo');await p.waitForTimeout(400);ok(await p.locator('.cisw').count()===n0,'annuler remet l\'article');
 await p.click('[data-cs="home"]');await p.waitForTimeout(300);await p.screenshot({path:`/tmp/ce-soir-tests/t47-home${dark}.png`});await p.click('[data-cs="list"]');
 // Faire le tri
