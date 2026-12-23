@@ -5,3 +5,6 @@
 - 2026-12-22 : relais, 20 codes faux par minute bloquent l'adresse 10 minutes (compteur Cloudflare + KV) ; si l'un des deux est en panne, le relais continue de répondre.
 - 2026-12-22 : les sources et les tests vivent dans ce dépôt (`sources/`, `tests/`), index.html est assemblé. Remplace : sources dans le dossier du projet Claude.
 - 2026-12-22 : à l'import d'une sauvegarde, la version du téléphone gagne sur celle du fichier ; un produit ajouté au stock ne vaut que pour son nom entier.
+- 2026-12-23 : accent un peu plus foncé (#c2410c) pour rester lisible ; « Tout dans le panier » devient « Un seul bac » ; barre latérale sur Mac ; le compteur de Courses compte les articles, pas les plats.
+- 2026-12-23 : sur la page principale, toucher la carte ouvre toujours la recette (plus de bords qui font défiler) ; on change en glissant, avec « Autre idée » ou les flèches du clavier.
+- 2026-12-23 : fiche sur iPhone : le haut de la photo se fond dans la barre du système ; tirer vers le bas agrandit la photo. Écarté : photo sous la barre du système, car iOS y force un texte blanc, illisible sur les pages claires.

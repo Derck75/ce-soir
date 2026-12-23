@@ -57,7 +57,7 @@ function vHome(){const D=getDeck(),n=D.length,i=((S.pi||0)%Math.max(n,1)+n)%Math
 // ---------- pile de cartes façon Tinder : la suivante est déjà chargée dessous ----------
 function deckIdx(d){const n=getDeck().length||1;return((((S.pi||0)+d)%n)+n)%n}
 function deckCard(r,k){const miss=stockScore(r).miss.length;return`<button class="pcard" ${k?'tabindex="-1" aria-hidden="true"':'id="pcard"'} data-o="${r.id}" data-k="${k}" aria-label="${esc(r.t)}"><div class="ph">${pic(r)}</div>
- <div class="ov"><div class="tg3">${r.pan?`<span class="pan">${IC.bsk}Tout dans le panier</span>`:''}<span>${fmtT(r.tm)}</span><span>${esc(r.a.map(a=>AP[a]).join(' · '))}</span>${miss?'':'<span class="ok">✓ À la maison</span>'}</div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p></div></button>`}
+ <div class="ov"><div class="tg3">${r.pan?`<span class="pan">Un seul bac</span>`:''}<span>${fmtT(r.tm)}</span><span>${esc(r.a.map(a=>AP[a]).join(' · '))}</span>${miss?'':'<span class="ok">✓ À la maison</span>'}</div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p></div></button>`}
 function deckMeta(){const D=getDeck(),n=D.length,i=deckIdx(0),r=D[i];seenAdd(r);const g=$('pGo');if(g&&r)g.dataset.o=r.id}
 function deckNext(sx,card){const D=getDeck(),n=D.length,deck=$('deck');if(n<2)return;if(!deck){S.pi=(S.pi||0)+1;render();return}card=card||$('pcard');if(!card)return;
  S.pi=(S.pi||0)+1;card.removeAttribute('id');card.dataset.k='out';card.style.pointerEvents='none';
@@ -73,7 +73,7 @@ function deckPrev(){const D=getDeck(),n=D.length,deck=$('deck');if(n<2)return;if
 function deckGo(dir){haptic();dir>0?deckNext(-1):deckPrev()}
 (()=>{let c=null,sx=0,sy=0,dx=0,lock=0,lx=0,lt=0,v=0,moved=false;const nx=()=>$('deck')?.querySelector('.pcard[data-k="1"]');
  addEventListener('touchstart',e=>{c=e.target.closest('#pcard');if(!c||e.touches.length>1){c=null;return}const p=e.touches[0];sx=lx=p.clientX;sy=p.clientY;dx=0;v=0;lock=0;moved=false;lt=performance.now()},{passive:true});
- addEventListener('touchmove',e=>{if(!c)return;const p=e.touches[0],x=p.clientX-sx,y=p.clientY-sy;if(!lock){if(Math.abs(x)<8&&Math.abs(y)<8)return;lock=Math.abs(x)>Math.abs(y)?1:2}if(lock!==1)return;
+ addEventListener('touchmove',e=>{if(!c)return;const p=e.touches[0],x=p.clientX-sx,y=p.clientY-sy;if(!lock){if(Math.abs(x)<12&&Math.abs(y)<12)return;lock=Math.abs(x)>Math.abs(y)?1:2}if(lock!==1)return;
   moved=true;const now=performance.now();v=.7*v+.3*((p.clientX-lx)/Math.max(1,now-lt));lx=p.clientX;lt=now;dx=x;
   c.style.transition='none';c.style.transform=`translateX(${dx}px) translateY(${Math.abs(dx)*.04}px) rotate(${dx/20}deg)`;
   const n=nx();if(n){const pr=Math.min(1,Math.abs(dx)/170);n.style.transition='none';n.style.transform=`translateY(${22*(1-pr)}px) scale(${.94+.06*pr})`}},{passive:true});
@@ -105,12 +105,12 @@ const QAQ={tonight:'Propose-moi 3 plats pour ce soir.',week:'Remplis les jours l
 const SOC='<span class="soc"><i style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)"></i><i style="background:#111"></i><i style="background:#ff0033"></i><i style="background:var(--soft2)"></i></span>';
 function vAssistant(){const on=aiOn(),rel=!!(ai.u&&ai.k),CV=chatsList();
  return`<div class="wrap pg hub">
- <section class="hcard add"><small class="hk">${IC.rec}Mes recettes</small><h2>Ajouter une recette</h2><p>Un lien, une capture, une recette papier ou écrite toi-même.</p>
+ <section class="hcard add"><small class="hk">${IC.rec}Mes recettes</small><h2>Ajouter une recette</h2>
  <form class="hlf${rel?'':' off'}" id="hubLF" autocomplete="off"><span class="lki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></span><input id="hubLI" type="url" inputmode="url" placeholder="Lien Instagram, TikTok, site…" aria-label="Lien de la recette" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"${rel?'':' disabled'}><button type="button" class="hlb" id="hubLink"${rel?'':' disabled'}>Coller</button></form>
  <div class="htiles"><label class="ht${on?'':' off'}">${IC.pics}<span>Photos</span><input type="file" id="hubPh" accept="image/*" multiple hidden${on?'':' disabled'}></label><button class="ht" id="impR">${IC.txt}<span>Texte</span></button><button class="ht" id="newR">${IC.pen}<span>À la main</span></button></div>
  ${on?'':'<p class="hnote">Pour importer avec l\'IA, branche-la dans Réglages > IA et import.</p>'}</section>
  <section class="hcard chef"><small class="hk">${IC.ai}Assistant</small><h2>Demande à ton chef</h2>
- ${on?`<button class="hgo" id="chatNew">${IC.plus}Nouvelle conversation</button>${CV.length?`<div class="cvl">${CV.slice(0,6).map(c=>`<div class="cvw" data-cvw="${c.id}"><div class="cvdel" aria-hidden="true"><i>${IC.trash}</i><span>Supprimer</span></div><button class="cvr" data-cv="${c.id}"><span><b>${esc(cvTitle(c))}</b><small>${esc(cvSub(c))}</small></span>${IC.chev}</button></div>`).join('')}</div>`:''}`:'<p>L\'assistant a besoin de l\'IA.</p><button class="hgo" id="goAdv">Régler l\'IA</button>'}</section>
+ ${on?`<button class="hgo" id="chatNew">${IC.plus}Nouvelle conversation</button>${CV.length?`<div class="cvl">${CV.slice(0,6).map(c=>`<div class="cvw" data-cvw="${c.id}"><div class="cvdel" aria-hidden="true"><i>${IC.trash}</i><span>Supprimer</span></div><button class="cvr" data-cv="${c.id}"><span><b>${esc(cvTitle(c))}</b><small>${esc(cvSub(c))}</small></span>${IC.chev}</button></div>`).join('')}</div>`:''}`:'<button class="hgo" id="goAdv">Régler l\'IA</button>'}</section>
  <h3 class="hqh">Actions rapides</h3>
  <div class="hqa">${QA.map(([k,e,t])=>`<button class="hq" data-qa="${k}"${on||k==='stock'?'':' disabled'}><i>${e}</i><b>${t}</b></button>`).join('')}</div></div>`}
 // ---------- chargement premium (import, idées IA) ----------
@@ -226,7 +226,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('#cook .cks:not(.
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 // barre du haut de la fiche : devient opaque avec le titre quand la photo est passée
-$('sheet').addEventListener('scroll',e=>{const b=$('shbar'),ph=e.target.querySelector('.sh-ph');if(!b||!ph)return;b.classList.toggle('solid',e.target.scrollTop>ph.offsetHeight-70)},{passive:true});
+$('sheet').addEventListener('scroll',e=>{const b=$('shbar'),ph=e.target.querySelector('.sh-ph');if(!b||!ph)return;b.classList.toggle('solid',e.target.scrollTop>ph.offsetHeight-70);phPull(ph,b,e.target.scrollTop)},{passive:true});
 
 // feuille d'actions iOS (menus « ⋯ »)
 function menu(items){let m=$('menu');if(m)m.remove();m=document.createElement('div');m.id='menu';m.innerHTML=`<div class="mn"><div class="mg">${items.map(([id,t,dg])=>`<button id="${id}" class="${dg?'dg':''}">${esc(t)}</button>`).join('')}</div><div class="mg"><button class="mc" id="menuX">Annuler</button></div></div>`;document.body.append(m);requestAnimationFrame(()=>m.classList.add('on'));haptic()}
@@ -309,7 +309,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='acOff'){LS.set('lock',1);S.sp='';S.tab='home';render();return}});
 
 // Pas de zoom (pincement, double tap) : l'app reste à sa taille comme une app native
-['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();zoomPh(t,e)},{passive:false}));
+// Zoom à deux doigts sur la photo d'une recette : elle suit les doigts puis reprend sa place
+let zph=null;
+// Tirer la fiche vers le bas agrandit la photo : elle remplit le vide laissé par le rebond, les boutons restent en place
+function phPull(ph,b,st){const y=innerWidth<900?Math.max(0,-st):0;if(!y&&!ph.style.transform)return;ph.style.transform=y?`scale(${(1+y*1.06/ph.offsetHeight).toFixed(4)})`:'';b.style.transform=y?`translateY(${-y}px)`:''}
+function zoomPh(t,e){if(t==='gesturestart'){zph=e.target.closest?.('.sh-ph')?.querySelector('img,svg');if(!zph)return;const b=zph.getBoundingClientRect();zph.style.transition='none';zph.style.transformOrigin=`${(e.clientX-b.left)/b.width*100}% ${(e.clientY-b.top)/b.height*100}%`}
+ if(!zph)return;if(t==='gestureend'){zph.style.transition='transform var(--t3) var(--in)';zph.style.transform='';zph=null}else zph.style.transform=`scale(${Math.min(4,Math.max(1,e.scale||1))})`}
 
 function appTop(){const a=$('app');if(a)a.scrollTop=0}
 
@@ -394,13 +400,12 @@ document.addEventListener('click',e=>{const b=$('sbp');if(!b||!b.classList.conta
 // Retrait d'un plat : la carte part, la ligne se replie, les ingrédients qui ne servaient qu'à lui s'effacent, puis « Annuler » possible
 function itemSwipe(el,c,key,del,v){LS.set('swHint',1);const W=el.offsetWidth;el.classList.add('gone',del?'sr':'sl','arm');el.style.setProperty('--p',1);
  c.style.transition='transform .22s cubic-bezier(.3,.6,.4,1)';c.style.transform=`translateX(${del?-W-24:W+24}px)`;
- setTimeout(()=>{el.style.height=el.offsetHeight+'px';el.classList.add('col');requestAnimationFrame(()=>{el.style.transition='height .26s var(--ease),opacity .2s';el.style.height='0px';el.style.opacity='0'})},200);
- setTimeout(()=>{if(!del){const b=document.createElement('button');b.dataset.hav=key;b.hidden=true;document.body.append(b);b.click();b.remove();return}
+ setTimeout(()=>morph(()=>{if(!del){const b=document.createElement('button');b.dataset.hav=key;b.hidden=true;document.body.append(b);b.click();b.remove();return}
   const G=cartGroups(cart.filter(x=>R.some(r=>r.id===x.id))),it=G.items.find(x=>x.key===key);let undo=()=>{};
   if(key.startsWith('x:')){const n=key.slice(2),i=xtra.indexOf(n);xtra=xtra.filter(x=>x!==n);LS.set('xtra',xtra);undo=()=>{xtra.splice(Math.max(0,i),0,n);LS.set('xtra',xtra)}}
   else if(key.startsWith('need:')){const n=key.slice(5);delete need[n];LS.set('need',need);undo=()=>{need[n]=1;LS.set('need',need)}}
   else{const sk=LS.get('skip',{});sk[key]=it?it.dish:[];LS.set('skip',sk);undo=()=>{const s2=LS.get('skip',{});delete s2[key];LS.set('skip',s2)}}
-  render();toast(`« ${it?it.n:'Article'} » supprimé`,()=>{undo();render()},'Annuler')},470)}
+  toast(`« ${it?it.n:'Article'} » supprimé`,()=>morph(undo),'Annuler')}),130)}
 function removeDish(el,c,id,v=0){
  const quick=matchMedia('(prefers-reduced-motion:reduce)').matches,W=el.offsetWidth;
  const ix=cart.findIndex(x=>x.id===id);if(ix<0)return;const was=cart[ix],r=R.find(x=>x.id===id);
@@ -408,13 +413,30 @@ function removeDish(el,c,id,v=0){
  const left=Math.abs(-W-parseFloat((c.style.transform.match(/-?[\d.]+/)||[0])[0]));
  const t1=quick?0:Math.round(Math.max(160,Math.min(260,left/Math.max(.9,Math.abs(v)))));
  c.style.transition=`transform ${t1}ms cubic-bezier(.3,.6,.4,1)`;c.style.transform=`translateX(${-W-24}px)`;
- cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
- const keep=new Set(cartGroups(cart.filter(x=>R.some(q=>q.id===x.id))).items.map(x=>x.key));
- document.querySelectorAll('.crw [data-k]').forEach(b=>{if(!keep.has(b.dataset.k))b.closest('.crw').classList.add('bye')});
- setTimeout(()=>{const h=el.offsetHeight;el.style.height=h+'px';el.style.transition=quick?'none':'height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),opacity .22s ease';
-  el.classList.add('col');requestAnimationFrame(()=>{el.style.height='0px';el.style.marginTop='-8px';el.style.opacity='0'});
-  setTimeout(()=>{render();toast('« '+(r?.t||'Plat')+' » retiré des courses',()=>{if(cart.some(x=>x.id===id))return;cart.splice(Math.min(ix,cart.length),0,was);LS.set('cart',cart);render();haptic()},'Annuler')},quick?0:310)},t1);
+ setTimeout(()=>morph(()=>{cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
+  toast('« '+(r?.t||'Plat')+' » retiré des courses',()=>morph(()=>{if(cart.some(x=>x.id===id))return;cart.splice(Math.min(ix,cart.length),0,was);LS.set('cart',cart);haptic()}),'Annuler')}),Math.round(t1*.6));
 }
+// Change la liste en douceur : ce qui disparaît s'efface en fondu pendant que la suite remonte, ce qui arrive fait l'inverse.
+// On compare la liste affichée à la prochaine : un plat retiré emporte ainsi ses ingrédients et les titres devenus inutiles.
+const MOK='.csec,.cdl,.cdw,.ry,.swh,.cprog,.empty2,.hm2 .crw,.dn .crw';
+function moKey(e){const h=e.querySelector('h3');return e.dataset.swi!==undefined?'i:'+e.dataset.swi:e.dataset.sw?'d:'+e.dataset.sw:e.matches('.ry')?'r:'+(h?h.textContent:e.className):e.matches('.csec')?'s:'+e.firstChild.textContent.split('·')[0].trim():e.matches('.crw')?'c:'+(e.querySelector('[data-k]')?.dataset.k||e.querySelector('[data-buy]')?.dataset.buy):e.className}
+function moMap(root){const M=new Map();root.querySelectorAll(MOK).forEach(e=>M.set(moKey(e),e));return M}
+const moTop=L=>L.filter(e=>!L.some(p=>p!==e&&p.contains(e)));
+function moAnim(e,back){const cs=getComputedStyle(e),n=e.nextElementSibling,gap=parseFloat(getComputedStyle(e.parentElement).rowGap)||0;
+ const A={height:e.offsetHeight+'px',marginTop:cs.marginTop,marginBottom:cs.marginBottom,paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom},Z={height:'0px',paddingTop:'0px',paddingBottom:'0px',marginTop:n?cs.marginTop:-gap+'px',marginBottom:n?-gap-(parseFloat(getComputedStyle(n).marginTop)||0)+'px':'0px'};
+ e.style.overflow='hidden';e.style.boxSizing='border-box';e.style.pointerEvents='none';
+ const o={duration:420,easing:'cubic-bezier(.32,.72,0,1)',fill:'both'};
+ if(back){const a=e.animate([Z,A],o);e.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{duration:420,easing:'ease-out',fill:'both'});a.onfinish=()=>{e.getAnimations().forEach(x=>x.cancel());e.style.overflow=e.style.boxSizing=e.style.pointerEvents=''};return a}
+ e.animate([{opacity:1},{opacity:0}],{duration:240,easing:'ease-out',fill:'both'});return e.animate([A,Z],{...o,delay:70})}
+function morph(change){const on=S.tab==='cart'&&S.cs!=='home'&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!on){change();render();return}
+ S.hold=1;try{change()}finally{S.hold=0}
+ const app=$('app'),old=moMap(app),nx=document.createElement('div');nx.innerHTML=vCart();const neu=moMap(nx);
+ const gone=moTop([...old].filter(([k])=>!neu.has(k)).map(x=>x[1])),fresh=new Set([...neu.keys()].filter(k=>!old.has(k)));
+ for(const [k,e] of old){const m=neu.get(k);if(m&&e.matches('.csec,.cprog')&&e.innerHTML!==m.innerHTML)e.innerHTML=m.innerHTML}
+ const first=app.querySelector('.wrap>:first-child'),show=()=>{if(!first.isConnected)return;render();moTop([...moMap(app)].filter(([k])=>fresh.has(k)).map(x=>x[1])).forEach(e=>moAnim(e,1))};
+ if(!gone.length){show();return}
+ gone.forEach(e=>e.classList.contains('cdw')&&e.classList.add('col'));Promise.all(gone.map(e=>moAnim(e).finished)).then(show,show)}
 
 // ---------- Envoyer la liste dans la note partagée (via un raccourci iPhone) ----------
 function cartText(){const G=cartGroups(cart.filter(c=>R.some(r=>r.id===c.id)));const T=G.items.filter(x=>!x.on);if(!T.length)return'';
@@ -720,9 +742,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(Math.abs(dx)>100){el.style.transition='transform .28s ease-out,opacity .28s';el.style.transform=`translateX(${Math.sign(dx)*(innerWidth+80)}px) rotate(${dx/10}deg)`;el.style.opacity='0';setTimeout(()=>triVote(dx>0?1:-1,1),200)}
   else{el.style.transition='transform .45s cubic-bezier(.2,.9,.25,1.18)';el.style.transform='';el.style.setProperty('--y',0);el.style.setProperty('--n',0)}},{passive:true})})();
 
-// Ce soir : toucher le bord droit = suivante, le bord gauche = précédente ; ailleurs, la recette s'ouvre
-document.addEventListener('click',e=>{const c=e.target.closest('#pcard');if(!c||e.target.closest('.fav'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
- if(x>.84){e.stopPropagation();e.preventDefault();haptic();deckNext(-1)}else if(x<.16){e.stopPropagation();e.preventDefault();if((S.pi||0)>0){haptic();deckPrev()}else{c.animate([{transform:'translateX(0)'},{transform:'translateX(10px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:320,easing:'ease-out'})}}},true);
+// Ce soir : toucher la carte ouvre toujours la recette ; on change en glissant, avec « Autre idée » ou les flèches du clavier
+addEventListener('keydown',e=>{if(S.tab!=='home'||S.open||S.edit||e.metaKey||e.ctrlKey||e.altKey||!$('deck')||$('chat')||$('tri')||$('menu')||document.querySelector('.pop.on')||e.target.closest?.('input,textarea,select,.lvs,[role=group]'))return;
+ if(e.key==='ArrowRight')deckGo(1);else if(e.key==='ArrowLeft'&&(S.pi||0)>0)deckGo(-1)});
 
 // Appareil photo : zoom à deux doigts (ou 1× / 2×), appliqué aussi à la photo prise
 function pcZoom(z){if(!S.ph)return;z=Math.max(1,Math.min(4,z));S.ph.z=z;const v=$('pcVid');if(v)v.style.transform=`scale(${z})`;const b=$('pcZ');if(b)b.textContent=(Math.round(z*10)/10).toString().replace('.',',')+'×'}

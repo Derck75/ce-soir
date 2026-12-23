@@ -9,10 +9,10 @@
 ## Concepts et couleurs de sens
 | Concept | Variable | Clair | Sombre | Icône / forme | Où il apparaît |
 |---|---|---|---|---|---|
-| À acheter | `--acc` (voir exception) | #d9480f | #ff8a4c | pastille orange | Courses, fiche, stock |
-| À la maison | `--home` | #0b8a86 | #35c2bb | coche ✓ | Courses, stock, fiche |
-| Gamelle | `--grn` | #1f8a57 | #3fb27f | badge « Gamelle » | Recettes, fiche, semaine |
-| Panier | bleu | — | — | case cochée | Courses |
+| À acheter | `--acc` (voir exception) | #c2410c | #ff8a4c | pastille orange | Courses, fiche, stock |
+| À la maison | `--home` | #08756f | #35c2bb | coche ✓ | Courses, stock, fiche |
+| Gamelle | `--grn` | #177245 | #3fb27f | badge « Gamelle » | Recettes, fiche, semaine |
+| Un seul bac (air fryer) | neutre | — | — | pastille grise ou blanche | Recettes, fiche |
 | Profils (2) | violet / rose | — | — | pastille par personne | Recettes, imports |
 
 ## Identité
@@ -23,12 +23,14 @@
 ## Écrans
 | Écran | Action principale |
 |---|---|
-| Ce soir | Choisir un plat (pile : glisser gauche = suivante, droite = précédente ; « Cuisiner ça ») |
+| Ce soir | Choisir un plat (toucher la carte = ouvrir ; glisser gauche = suivante, droite = précédente ; « Cuisiner ça ») |
 | Recettes | Chercher et ouvrir une recette |
 | Assistant | Demander une idée, importer une recette |
 | Semaine | Placer les repas |
 | Courses | Cocher (toucher = dans le panier, glisser = à la maison ou retirer) |
 Fiche recette : s'ouvre depuis la droite, retour en glissant vers la droite. Réglages en sous-pages.
+
+Mac (≥ 900 px) : barre latérale (`--side`), listes limitées à 800 px, fiche en deux colonnes.
 
 ## Interdits
 - Aucun crédit photo affiché, aucune phrase de remplissage, pas de rangées de filtres multiples.
@@ -36,4 +38,4 @@ Fiche recette : s'ouvre depuis la droite, retour en glissant vers la droite. Ré
 
 ## Exceptions et écarts connus (audit automatique du 22/12)
 - L'accent sert aussi au sens « à acheter » (contraire à la charte, gardé pour l'instant).
-- Contrastes trop faibles : onglets inactifs (3,0:1), bouton « Cuisiner ça » (4,3:1), pastille « À la maison » en sombre (2,2:1). À corriger au prochain lot.
+- Texte sur une couleur pleine : `--onacc` (blanc en clair, foncé en sombre), jamais `#fff`.
