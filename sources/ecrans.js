@@ -227,7 +227,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('#cook .cks:not(.
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 // barre du haut de la fiche : devient opaque avec le titre quand la photo est passée
-$('sheet').addEventListener('scroll',e=>{const b=$('shbar'),ph=e.target.querySelector('.sh-ph');if(!b||!ph)return;b.classList.toggle('solid',e.target.scrollTop>barAt(ph));phPull(ph,b,e.target.scrollTop)},{passive:true});
+$('sheet').addEventListener('scroll',e=>{const b=$('shbar'),ph=e.target.querySelector('.sh-ph');if(!b||!ph)return;b.classList.toggle('solid',e.target.scrollTop>barAt(ph))},{passive:true});
 
 // feuille d'actions iOS (menus « ⋯ »)
 function menu(items){let m=$('menu');if(m)m.remove();m=document.createElement('div');m.id='menu';m.innerHTML=`<div class="mn"><div class="mg">${items.map(([id,t,dg])=>`<button id="${id}" class="${dg?'dg':''}">${esc(t)}</button>`).join('')}</div><div class="mg"><button class="mc" id="menuX">Annuler</button></div></div>`;document.body.append(m);requestAnimationFrame(()=>m.classList.add('on'));haptic()}
@@ -237,7 +237,7 @@ document.addEventListener('click',e=>{const m=$('menu');if(!m)return;if(e.target
 const LOCKH=/github\.io$/.test(location.hostname);
 const activated=()=>!LOCKH||(!LS.get('lock',0)&&!!(ai.u&&ai.k));
 function applyLook(){const t=LS.get('theme','auto'),h=document.documentElement;if(t==='auto')delete h.dataset.theme;else h.dataset.theme=t;h.classList.toggle('calm',!!LS.get('calm',0));
- const dark=t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#0b0f14':'#f4f5f7')}
+ const dark=t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#12100e':'#f8f5f1')}
 applyLook();matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyLook);
 const SPT={ph:'Photos des recettes',profil:'Profil',gouts:'Nos goûts',cuisine:'Cuisine',look:'Apparence',act:'Activation',ai:'IA et import',sync:'Synchronisation',save:'Sauvegarde',hid:'Recettes retirées'};
 const swr=(id,on,b,sm)=>`<button class="tg" id="${id}" role="switch" aria-checked="${!!on}"><span class="sw"></span><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span></button>`;
@@ -313,10 +313,22 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();zoomPh(t,e)},{passive:false}));
 // Zoom à deux doigts sur la photo d'une recette : elle suit les doigts puis reprend sa place
 let zph=null;
-// Tirer la fiche vers le bas agrandit la photo : elle remplit le vide laissé par le rebond, les boutons restent en place
 // Sur Mac la photo est à côté du texte : la barre se remplit dès qu'on fait défiler
 function barAt(ph){return innerWidth<900?ph.offsetHeight-70:8}
-function phPull(ph,b,st){const y=innerWidth<900?Math.max(0,-st):0;if(!y&&!ph.style.transform)return;ph.style.transform=y?`translateZ(0) scale(${(1+y*1.06/ph.offsetHeight).toFixed(4)})`:'';b.style.transform=y?`translateY(${-y}px)`:''}
+// Tirer la fiche vers le bas agrandit la photo. Le doigt pilote la photo et le texte dans la même image, donc rien ne tremble.
+// Le haut de la photo ne bouge pas, son bas suit le texte ; l'étirement freine comme le rebond d'iOS.
+(()=>{let on=0,sx=0,y0=0,y=0,lock=0,mine=0;const sh=$('sheet'),ph=()=>sh.querySelector('.sh-ph'),bd=()=>sh.querySelector('.sh-ph+.sh-bd');
+ const put=(v,tr)=>{const p=ph(),b=bd();if(!p||!b)return;y=v;p.style.transition=b.style.transition=tr||'none';p.style.transform=v?`scale(${1+v/p.offsetHeight})`:'';b.style.transform=v?`translate3d(0,${v}px,0)`:''};
+ const end=()=>{if(!on)return;on=0;if(y>0)put(0,'transform .55s cubic-bezier(.22,1,.36,1)')};
+ sh.addEventListener('touchstart',e=>{if(e.touches.length>1){end();return}on=innerWidth<900&&sh.classList.contains('on')&&!!ph()&&!e.target.closest('input,textarea,select');if(!on)return;sx=e.touches[0].clientX;y0=e.touches[0].clientY;lock=mine=0;
+  if(y>0||ph().style.transform)put(0)},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(!on)return;if(e.touches.length>1){end();return}const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-y0;
+  if(!lock){if(Math.abs(dx)<6&&Math.abs(dy)<6){if(sh.scrollTop<=0&&dy>0&&dy>=Math.abs(dx)&&e.cancelable)e.preventDefault();return}lock=Math.abs(dy)>=Math.abs(dx)?1:2;if(lock===1&&sh.scrollTop<=0)y0=t.clientY-Math.sign(dy)}
+  if(lock!==1)return;
+  if(!mine){if(sh.scrollTop>0||t.clientY<=y0){if(sh.scrollTop>0)y0=t.clientY;return}mine=1}
+  const d=t.clientY-y0,H=innerHeight;if(e.cancelable)e.preventDefault();
+  if(d>0)put((1-1/(d*.55/H+1))*H);else{if(y)put(0);if(e.cancelable)sh.scrollTop=-d;else{mine=0;y0=t.clientY}}},{passive:false});
+ sh.addEventListener('touchend',end,{passive:true});sh.addEventListener('touchcancel',end,{passive:true})})();
 function zoomPh(t,e){if(t==='gesturestart'){zph=e.target.closest?.('.sh-ph')?.querySelector('img,svg');if(!zph)return;const b=zph.getBoundingClientRect();zph.style.transition='none';zph.style.transformOrigin=`${(e.clientX-b.left)/b.width*100}% ${(e.clientY-b.top)/b.height*100}%`}
  if(!zph)return;if(t==='gestureend'){zph.style.transition='transform var(--t3) var(--in)';zph.style.transform='';zph=null}else zph.style.transform=`scale(${Math.min(4,Math.max(1,e.scale||1))})`}
 

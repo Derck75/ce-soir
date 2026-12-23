@@ -16,6 +16,7 @@
 | Profils (2) | violet / rose | — | — | pastille par personne | Recettes, imports |
 
 ## Identité
+- Neutres chauds (sable en clair, brun très foncé en sombre), jamais de gris bleuté. L'aplat est réservé aux actions et aux choix ; réglages et boutons secondaires sont dessinés d'un trait (`--line`).
 - Accent terracotta `--acc`, fond `--bg`, cartes `--card` (clair/sombre via light-dark).
 - Police système partout ; serif (`--serif`, Instrument Serif) uniquement pour les grands titres de page.
 - Gouttière `--g` (20 px min + zone de sécurité). Courbes `--in` `--io` `--out` `--spring`, durées `--t1` à `--t4`.
