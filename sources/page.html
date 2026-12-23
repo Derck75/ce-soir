@@ -566,7 +566,6 @@ body.locked #tabmask,body.kb #tabmask{display:none}
 .chav svg{width:15px;height:15px}
 .cbuy{background:light-dark(#fdeee6,#3a2418);color:var(--acc)}
 .hmr{border-top:0}.ry.hm2 .crw+.crw .hmr{border-top:.5px solid var(--line)}
-.crw.bye{opacity:0;transform:translateX(12px);transition:opacity var(--t2) ease,transform var(--t2) ease}
 .ry.ok p{margin:12px 2px;color:var(--ink3);font-weight:550}
 .cdone{display:block;width:100%;min-height:46px;margin:8px 0 6px;border-radius:16px;background:var(--soft);font-size:15px;font-weight:700;color:var(--grn)}
 .smr{display:flex;align-items:center;gap:10px}.smr .sm{flex:1;min-width:0}
@@ -973,6 +972,10 @@ body[data-tab=home] #app .wrap,body[data-tab=week] #app .wrap,body[data-tab=cart
 }
 @media(min-width:900px) and (max-width:1099px){.sh-bd .plan{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:900px) and (hover:hover){.tabs button:not([aria-current=page]):not(.tplus):hover{background:var(--soft)!important}}
+/* Fiche : le haut de la photo se fond dans la barre de l'iPhone (heure, batterie) au lieu de s'arrêter net */
+.sheet{background:linear-gradient(var(--card),var(--card)) var(--bg);overflow-x:hidden}
+.sh-ph{transform-origin:50% 100%}
+@media(max-width:899px){.sh-ph::after{content:'';position:absolute;inset:0 0 auto;height:96px;pointer-events:none;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 78%,transparent) 18%,color-mix(in srgb,var(--bg) 42%,transparent) 45%,color-mix(in srgb,var(--bg) 13%,transparent) 74%,transparent)}}
 </style>
 </head>
 <body>
@@ -1188,7 +1191,7 @@ function zapDecide(keep){const r=zq[zi],c=$('zc');if(!r)return;if(keep&&!favs.in
  if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){c.style.transition='transform .25s';c.style.transform=`translateX(${keep?600:-600}px) rotate(${keep?25:-25}deg)`;setTimeout(()=>{zi++;zapDraw()},220)}else{zi++;zapDraw()}}
 let actx;function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.3);o.connect(g).connect(actx.destination);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}catch(e){}}
 
-function render(){
+function render(){if(S.hold)return;
  const ae=document.activeElement,wasQ=ae&&ae.id==='q',pos=wasQ?ae.selectionStart:0;
  document.body.classList.toggle('locked',!activated());$('app').innerHTML=!activated()&&S.tab!=='me'?vLock():S.tab==='home'?vHome():S.tab==='rec'?vRecipes():S.tab==='ai'?vAssistant():S.tab==='fav'?vFav():S.tab==='week'?vWeek():S.tab==='cart'?vCart():vMe();
  if(wasQ&&$('q')){$('q').focus();try{$('q').setSelectionRange(pos,pos)}catch(e){}}

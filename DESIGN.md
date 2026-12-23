@@ -23,7 +23,7 @@
 ## Écrans
 | Écran | Action principale |
 |---|---|
-| Ce soir | Choisir un plat (pile : glisser gauche = suivante, droite = précédente ; « Cuisiner ça ») |
+| Ce soir | Choisir un plat (toucher la carte = ouvrir ; glisser gauche = suivante, droite = précédente ; « Cuisiner ça ») |
 | Recettes | Chercher et ouvrir une recette |
 | Assistant | Demander une idée, importer une recette |
 | Semaine | Placer les repas |
