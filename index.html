@@ -608,7 +608,9 @@ img.ic{display:block;width:1.55em;height:1.55em;object-fit:cover;border-radius:.
 .deck .pcard .ph{transition:filter var(--t3)}
 @keyframes dkin{from{opacity:0;transform:translate(-7px,24px) rotate(-2.1deg) scale(.9)}}
 .deck .pcard.nw{animation:dkin .45s var(--ease) both}
-.deck{margin-bottom:22px}
+/* La carte prend la place qui reste : boutons et raccourcis tiennent au-dessus de la barre sur chaque iPhone. Trop petit : les raccourcis passent dessous, « Cuisiner ça » jamais. */
+.deck{margin-bottom:22px;max-height:calc(100dvh - var(--sat) - var(--sab) - 434px)}
+@media (max-height:760px){.deck{max-height:max(230px,calc(100dvh - var(--sat) - var(--sab) - 364px))}}
 .pact{grid-template-columns:1fr 1.25fr;gap:10px;margin-top:4px}
 .pact .btn{min-height:54px;border-radius:18px;font-size:16px}
 .pact .dz .die{width:24px;height:24px;color:var(--acc)}.pact .dz .die svg{width:24px;height:24px}
