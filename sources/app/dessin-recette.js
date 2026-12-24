@@ -6,6 +6,12 @@ function svgPic(r){const rand=rng(r.id),im=r.img;let o=`<svg viewBox="0 0 400 40
  for(const [s,c,x,y] of im.m)o+=SH[s](c,(s==='toast'?x:200+x),(s==='toast'?y:150+y),0,rand);
  for(let k=0;k<22;k++){const a=rand()*6.28,d=Math.sqrt(rand())*82;o+=`<circle cx="${200+Math.cos(a)*d}" cy="${150+Math.sin(a)*d*.88}" r="${1.8+rand()*2.4}" fill="${im.g[k%im.g.length]}"/>`}
  return o+'</g></svg>'}
-// r.ph : image gardée dans la recette (data:), photo du dépôt (img/) ou photo du relais (ph/, sans l'adresse)
-const phSrc=p=>/^ph\//.test(p)?ai.u+'/'+p:p;
-const pic=r=>gph[r.id]&&ai.u?`<img src="${esc(ai.u)}/ph/${r.id}.jpg?v=${esc(gph[r.id])}" alt="${esc(r.t)}" loading="lazy" decoding="async">`:r.ph?`<img src="${esc(phSrc(r.ph))}" alt="${esc(r.t)}">`:PH[r.id]?`<img src="img/${r.id}.jpg${r.pan?'?v=2':''}" alt="${esc(r.t)}" loading="lazy" decoding="async">`:svgPic(r);
+// Photo d'un plat ('' = dessin). Les grilles et listes prennent la miniature, la fiche et les grandes cartes la photo entière (g).
+// r.ph : image gardée dans la recette (data:), photo du dépôt (img/, avec son empreinte) ou photo du relais (ph/, sans l'adresse)
+const phDepot=(id,g)=>`img/${g?id+'.jpg':'p/'+id+'.webp'}?v=${PH[id]}`;
+const phSrc=(p,g)=>{const m=/^img\/([\w-]+)\.jpg/.exec(p);return m&&PH[m[1]]?phDepot(m[1],g):/^ph\//.test(p)?ai.u+'/'+p:p};
+const phUrl=(r,g)=>gph[r.id]&&ai.u?`${ai.u}/ph/${r.id}.jpg?v=${encodeURIComponent(gph[r.id])}`:r.ph?phSrc(r.ph,g):PH[r.id]?phDepot(r.id,g):'';
+const pic=(r,g)=>{const u=phUrl(r,g);return u?`<img src="${esc(u)}" data-r="${esc(r.id)}" alt="${esc(r.t)}"${/^https?:/.test(u)?' crossorigin="anonymous"':''}${u.startsWith('data:')?'':' loading="lazy"'} decoding="async">`:svgPic(r)};
+// Photo introuvable ou hors connexion : la miniature cède la place à la grande photo, puis au dessin du plat. Jamais d'image cassée.
+document.addEventListener('error',e=>{const im=e.target,r=im.tagName==='IMG'&&im.dataset.r&&R.find(x=>x.id===im.dataset.r);if(!r)return;
+ if(/^img\/p\//.test(im.getAttribute('src')))im.src=phUrl(r,1);else im.outerHTML=svgPic(r)},true);

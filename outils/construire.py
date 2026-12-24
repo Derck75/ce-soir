@@ -2,8 +2,10 @@
 """Assemble sources/ en index.html. Usage : python3 outils/construire.py [--apercu sortie.html]
 On modifie sources/, jamais index.html directement. L'ordre des fichiers est celui des repères /*@ … */ de sources/page.html.
 --apercu écrit en plus la version pour l'aperçu Claude : sans manifeste ni règle de sécurité (CSP), que l'aperçu fournit lui-même."""
-import base64, hashlib, re, sys
+import base64, hashlib, json, re, sys
 from pathlib import Path
+sys.dont_write_bytecode = True
+import photos
 D = Path(__file__).resolve().parents[1]; S = D / 'sources'
 REPERE = re.compile(r'/\*@ ([\w./-]+) \*/')
 page = (S / 'page.html').read_text(encoding='utf-8')
@@ -12,6 +14,11 @@ fichiers = {str(f.relative_to(S)) for f in S.rglob('*') if f.is_file()} - {'page
 if len(cites) != len(set(cites)): sys.exit('Un fichier est cité deux fois dans page.html')
 if fichiers != set(cites): sys.exit(f'page.html et sources/ ne correspondent pas : {sorted(fichiers ^ set(cites))}')
 page = REPERE.sub(lambda m: (S / m[1]).read_text(encoding='utf-8').removesuffix('\n'), page)
+# Valeurs calculées : numéro de version (celui de sw.js) et table des photos de img/ avec leur empreinte
+version = re.search(r"const V = '(ce-soir-v\d+)'", (D / 'sw.js').read_text(encoding='utf-8'))[1]
+for repere, valeur in (('<!--VERSION-->', f'<meta name="version" content="{version}">'), ('/*= photos */', json.dumps(photos.table(), separators=(',', ':')))):
+    if page.count(repere) != 1: sys.exit(f'Repère {repere} absent de page.html')
+    page = page.replace(repere, valeur)
 # Règle de sécurité : seuls les scripts d'origine s'exécutent (leur empreinte est calculée ici), même si un texte piégé arrivait dans la page
 APERCU, CSP = re.compile(r'<link rel="manifest".*?\n'), '<!--CSP-->\n'
 apercu = APERCU.sub('', page, count=1).replace(CSP, '')
@@ -28,4 +35,4 @@ for nom in liste.read_text(encoding='utf-8').split() if liste.exists() else []:
     if re.search(rf'\b{re.escape(nom)}\b', public, re.I): sys.exit('Un prénom est présent dans les fichiers publics : construction refusée')
 (D / 'index.html').write_text(page, encoding='utf-8')
 if '--apercu' in sys.argv: Path(sys.argv[sys.argv.index('--apercu') + 1]).write_text(apercu, encoding='utf-8')
-print('index.html :', len(page), 'caractères,', len(cites), 'fichiers')
+print('index.html :', version, '·', len(page), 'caractères ·', len(cites), 'fichiers')

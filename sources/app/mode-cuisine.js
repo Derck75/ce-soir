@@ -24,9 +24,6 @@ document.addEventListener('click',e=>{const s=e.target.closest('#cook .cks:not(.
  addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>70&&Math.abs(dy)<45){const n=ckSteps(R.find(x=>x.id===S.open)).length;if(dx<0&&S.ck<n-1)ckGo(S.ck+1);else if(dx>0&&S.ck>0)ckGo(S.ck-1);else if(dx>0&&S.ck===0)closeCook()}},{passive:true});
  addEventListener('touchcancel',()=>{on=false},{passive:true})})();
 
-// hors connexion (partout où l'app est installée)
-if('serviceWorker' in navigator&&LOCKH)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-
 // barre du haut de la fiche : devient opaque avec le titre quand la photo est passée
 $('sheet').addEventListener('scroll',e=>{const b=$('shbar'),ph=e.target.querySelector('.sh-ph');if(!b||!ph)return;b.classList.toggle('solid',e.target.scrollTop>barAt(ph))},{passive:true});
 

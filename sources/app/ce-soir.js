@@ -15,7 +15,7 @@ function getDeck(){const CL=cuiLike(),k=deckKey();
 // Prépare en avance le paquet des autres niveaux et charge leurs premières photos : changer de niveau devient instantané
 function deckWarm(){const o={lv:S.lv,fz:S.fz,pi:S.pi},k0=deckK,d0=deck;
  for(const l of [1,2,3]){if(l===o.lv&&!o.fz)continue;S.lv=l;S.fz='';const k=deckKey();if(deckM[k])continue;deckK='';const sa=seenAdd;seenAdd=()=>{};try{getDeck()}finally{seenAdd=sa}deckM[k]=deck;
-  deck.slice(0,3).forEach(r=>{const m=/src="([^"]+)"/.exec(pic(r));if(m){const im=new Image();im.decoding='async';im.src=m[1]}})}
+  deck.slice(0,3).forEach(r=>{const u=phUrl(r,1);if(u){const im=new Image();if(/^https?:/.test(u))im.crossOrigin='anonymous';im.decoding='async';im.src=u}})}
  S.lv=o.lv;S.fz=o.fz;S.pi=o.pi;deckK=k0;deck=d0}
 function seenAdd(r){if(!r)return;const L=LS.get('seenD',[]).filter(x=>x!==r.id);L.push(r.id);LS.set('seenD',L.slice(-60))}
 const FZL={'':'Flemme',zero:'Zéro effort',petit:'Petit effort'};

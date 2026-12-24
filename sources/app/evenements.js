@@ -13,7 +13,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.unh){hidden=hidden.filter(x=>x!==d.unh);LS.set('hidden',hidden);if(vt[d.unh]){Object.keys(vt[d.unh]).forEach(p=>{if(vt[d.unh][p]===-1)delete vt[d.unh][p]});LS.set('vt',vt)}render();return}
  if(t.id==='newR'){edOpen({l:1,a:['air'],base:2},false);return}
  if(t.id==='impR'){edOpen({l:1,a:['air'],base:2},true);return}
- if(d.ed&&!mine.some(m=>m.id===d.ed)){const o=R.find(x=>x.id===d.ed);if(!o)return;const c=JSON.parse(JSON.stringify(o));c.id=o.id+'-v'+Date.now().toString(36).slice(-4);c.own=1;c.from=o.id;const mm=me();if(mm>=0)c.by=mm;if(!c.ph){const mm2=/src="([^"]+)"/.exec(pic(o));if(mm2)c.ph=gph[o.id]&&ai.u?mm2[1].slice(ai.u.length+1):mm2[1]}
+ if(d.ed&&!mine.some(m=>m.id===d.ed)){const o=R.find(x=>x.id===d.ed);if(!o)return;const c=JSON.parse(JSON.stringify(o));c.id=o.id+'-v'+Date.now().toString(36).slice(-4);c.own=1;c.from=o.id;const mm=me();if(mm>=0)c.by=mm;if(!c.ph&&phUrl(o))c.ph=gph[o.id]&&ai.u?phUrl(o).slice(ai.u.length+1):'img/'+o.id+'.jpg';
   c.base=2;c.copyOf=o.id;edOpen(c,false);return}
  if(d.ed){const r=mine.find(m=>m.id===d.ed);edOpen({...JSON.parse(JSON.stringify(r)),base:2},false,r.vid||'');return}
  if(t.id==='edX'){S.edit=null;S.impTx='';closeR();render();return}

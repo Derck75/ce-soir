@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--CSP-->
+<!--VERSION-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37,7 +38,9 @@
 <div id="splash" aria-hidden="true"><div class="spl"><div class="spb"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M20 24v15c0 4 3 7 7 7v31M27 24v14M34 24v15c0 4-3 7-7 7" stroke-width="3.6"/><circle cx="50" cy="50" r="20" stroke-width="4.5" fill="rgba(255,255,255,.95)"/><circle cx="50" cy="50" r="13.5" stroke="#f0e9df" stroke-width="2" fill="#f4efe8"/><path d="M75 23c4.5 7 4.5 17 0 24v30" stroke-width="3.6"/></svg></div><div class="spw" id="spw"></div></div></div>
 <script>(()=>{try{const t=JSON.parse(localStorage.getItem('dinerApp.theme')||'"auto"');if(t!=='auto')document.documentElement.dataset.theme=t}catch(e){}
 const w=document.getElementById('spw');w.innerHTML=[...'Ce soir'].map((c,i)=>`<i style="--i:${i};--r:${[-24,18,0,-16,22,-12,14][i]}deg;--y:${[26,-30,0,34,-24,30,-28][i]}px">${c===' '?'&nbsp;':c}</i>`).join('');
-const sp=document.getElementById('splash');if(navigator.webdriver&&!/splash/.test(location.hash)){sp.remove();return}const go=()=>{if(sp.dataset.out)return;sp.dataset.out=1;sp.classList.add('out');setTimeout(()=>sp.remove(),420)};
+// Jouée une seule fois, à la première ouverture : ensuite l'app s'affiche tout de suite
+let vu=1;try{vu=localStorage.getItem('dinerApp.vu');localStorage.setItem('dinerApp.vu','1')}catch(e){}
+const sp=document.getElementById('splash');if((vu||navigator.webdriver)&&!/splash/.test(location.hash)){sp.remove();return}const go=()=>{if(sp.dataset.out)return;sp.dataset.out=1;sp.classList.add('out');setTimeout(()=>sp.remove(),420)};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){sp.classList.add('rm');setTimeout(go,500)}else{
 requestAnimationFrame(()=>{const k=document.querySelector('#splash .spl');k.style.setProperty('--sh',((w.scrollWidth+14)/2)+'px');sp.classList.add('go');setTimeout(()=>sp.classList.add('two'),720);setTimeout(go,1850)})}
 sp.addEventListener('pointerdown',go)})()</script>
@@ -51,7 +54,7 @@ sp.addEventListener('pointerdown',go)})()</script>
 /*@ donnees/recettes.js */
 
 /*@ app/constantes.js */
-const PH=/*@ donnees/photos.json */;
+const PH=/*= photos */;
 /*@ donnees/dessins.js */
 
 /*@ app/dessin-recette.js */
@@ -114,6 +117,7 @@ const ta=r=>(META[r.id]||[])[0]||r.ta||Math.min(r.tm,10),vx=r=>(META[r.id]||[])[
 /*@ app/tri.js */
 
 /*@ app/evenements.js */
+/*@ app/versions.js */
 /*@ app/demarrage.js */
 }
 </script>
