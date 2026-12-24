@@ -1,7 +1,7 @@
 // ---------- Import en arrière-plan sur le relais : continue même si on quitte l'app ----------
 const relOn=()=>!!(ai.u&&ai.k);
 const me=()=>{const v=LS.get('me',-1);return v===0||v===1?v:-1};
-const pn=i=>(typeof pf!=='undefined'&&pf[i]?.name)||(i?'Elle':'Lui');
+const pn=i=>pf[i]?.name||'Personne '+(i+1);
 const IMPST=['Je lis la recette','Je la mets au propre et je vérifie les quantités','Je lui trouve une belle photo'];
 const impSteps=J=>J.url?IMPST:IMPST.slice(1);
 let impT=0,impErr=0;

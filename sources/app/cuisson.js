@@ -1,5 +1,5 @@
-// ---------- cuisson : air fryer Cosori Turbo Tower 10,8 L / poêle ----------
-// z:'bas' = tiroir 6,5 L avec chauffe haut + bas ; 'haut' = tiroir 4,3 L
+// ---------- Cuisson de chaque produit : au air fryer ou à la poêle ----------
+// Temps du guide Cosori Turbo Tower ; z:'bas' = tiroir 6,5 L avec chauffe haut et bas, 'haut' = tiroir 4,3 L. Autre modèle : equipement.js retire tiroirs et modes.
 const PROT=[
  {k:/saumon/i,n:'Saumon',air:{z:'haut',f:'AIR FRY',t:190,m:'8 à 12 min (surgelé : 12 à 14 min)',g:'Plaque crisper en place, peau en dessous, pas besoin de retourner.'},pan:['S\'il est surgelé, 3 min au micro-ondes pour le décongeler.','Poêle chaude, 1 cs d\'huile, côté peau 5 min sans y toucher.','Retourne, 2 à 3 min, sel à la fin.'],ok:'La chair se détache en lamelles et reste nacrée au centre.'},
  {k:/cabillaud|colin|merlu|bar\b|filet de bar|dorade|poisson blanc/i,n:'Poisson blanc',air:{z:'haut',f:'AIR FRY',t:190,m:'8 à 12 min (surgelé : 200 °C, 8 à 14 min)',g:'Filet d\'huile et citron dessus, ne retourne pas, il est fragile.'},pan:['Sèche bien le poisson avec du papier.','Poêle moyenne, 1 cs d\'huile, 3 à 4 min sans bouger.','Retourne quand il se décolle tout seul, 2 à 3 min.'],ok:'Blanc opaque, il s\'effeuille à la fourchette.'},
@@ -22,15 +22,15 @@ function protOf(r){const f=[];r.i.forEach(([,,n,pa])=>{if(pa)return;const p=PROT
 function modes(r){const P=protOf(r),hasAir=r.a.includes('air'),hasPan=r.a.includes('poele');
  const canPan=hasAir&&P.some(p=>p.pan)&&r.s.some(s=>AIRRX.test(s)),canAir=hasPan&&!hasAir&&P.length&&r.s.some(s=>PANRX.test(s)&&P.some(p=>p.k.test(s)||/viande|poisson|poulet|bœuf|saumon|crevette/i.test(s)));
  return{P,base:hasAir?'air':hasPan?'poele':'',alt:canPan?'poele':canAir?'air':''}}
-function stepsFor(r,mode){const M=modes(r);if(!M.alt||mode!==M.alt)return r.s.map(s=>({s}));
+function stepsFor(r,mode){return stepsBrut(r,mode).map(x=>({...x,s:pourIci(x.s)}))}
+function stepsBrut(r,mode){const M=modes(r);if(!M.alt||mode!==M.alt)return r.s.map(s=>({s}));
  const out=[];let ins=false;const gen=[];
  if(mode==='poele')M.P.forEach(p=>{if(p.pan)p.pan.forEach((s,i)=>gen.push({s,g:1,h:i?'':p.n+' à la poêle'}));else gen.push({s:p.n+' : garde le air fryer pour celui-ci ('+p.air.t+' °C, '+p.air.m+').',g:1})});
- else M.P.forEach(p=>gen.push({s:`Tiroir du ${p.air.z}, ${p.air.f} ${p.air.t} °C, ${p.air.m}. ${p.air.g}`,g:1,h:p.n+' au air fryer'}));
+ else M.P.forEach(p=>gen.push({s:`${auAir(p.air).replace(/^./,c=>c.toUpperCase())}. ${conseilIci(p.air.g)}`.trim(),g:1,h:p.n+' au air fryer'}));
  r.s.forEach(s=>{const hit=mode==='poele'?AIRRX.test(s):(PANRX.test(s)&&(M.P.some(p=>p.k.test(s))||/viande|poisson|poulet|bœuf|saumon|crevette/i.test(s)));
   if(hit){if(!ins){out.push(...gen);ins=true}}else out.push({s})});
  return out}
-function cosoriCard(r,mode){const M=modes(r);if(mode!=='air'||!M.P.length)return'';const A=M.P.filter(p=>p.air);if(!A.length)return'';
- const two=A.length>1;
- return`<div class="cos"><b>Réglages Cosori Turbo Tower</b>${A.map(p=>`<div class="cz"><span class="zt ${p.air.z}">Tiroir du ${p.air.z}</span><div><strong>${p.n}</strong> · ${p.air.f} ${p.air.t} °C · ${p.air.m}<br><small>${p.air.g}</small></div></div>`).join('')}
- ${two?'<p>Deux tiroirs : règle chacun puis appuie sur <b>SYNC</b>, tout finit en même temps.</p>':''}<p>Réglages tirés du guide de cuisson Cosori. Pas besoin de préchauffer. Ne mets jamais de papier cuisson sans aliment dessus, et l'alu ne doit pas toucher les résistances. 2 cs d'huile maximum, en spray sans gaz propulseur, et pas d'ustensile en métal sur la céramique.</p></div>`}
+function reglagesAir(r,mode){const A=mode==='air'?modes(r).P.filter(p=>p.air):[],C=cosori();if(!A.length)return'';
+ return`<div class="cos"><b>${C?'Réglages Cosori Turbo Tower':'Au air fryer'}</b>${A.map(p=>{const g=conseilIci(p.air.g);return`<div class="cz">${C?`<span class="zt ${p.air.z}">Tiroir du ${p.air.z}</span>`:''}<div><strong>${p.n}</strong> · ${C?p.air.f+' ':''}${p.air.t} °C · ${p.air.m}${g?`<br><small>${g}</small>`:''}</div></div>`}).join('')}
+ ${C?`${A.length>1?'<p>Deux tiroirs : règle chacun puis appuie sur <b>SYNC</b>, tout finit en même temps.</p>':''}<p>Pas besoin de préchauffer. Ne mets jamais de papier cuisson sans aliment dessus, et l'alu ne doit pas toucher les résistances. 2 cs d'huile maximum, en spray sans gaz propulseur, et pas d'ustensile en métal sur la céramique.</p>`:'<p>Les temps changent un peu d\'un modèle à l\'autre : regarde deux minutes avant la fin.</p>'}</div>`}
 function cuesFor(r){const P=modes(r).P;return P.length?`<div class="cue"><b>C'est cuit quand…</b>${P.map(p=>`<div><strong>${p.n}</strong> : ${p.ok}</div>`).join('')}</div>`:''}

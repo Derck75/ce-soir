@@ -39,7 +39,7 @@
 /* barre du bas : gros + au centre */
 .tabs .tplus{background:none!important}
 .tplus i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--onacc);box-shadow:0 8px 18px -6px light-dark(rgba(217,72,15,.6),rgba(0,0,0,.6));transition:transform var(--t2) var(--spring)}
-.tplus i svg{width:26px;height:26px}.tplus[aria-current=page] i{transform:scale(1.06)}
+.tplus i svg{width:30px;height:30px}.tplus[aria-current=page] i{transform:scale(1.06)}
 /* page Ajouter (import + assistant) */
 .hub h1{margin-bottom:14px}
 .hcard{border-radius:24px;padding:18px 18px 16px;margin-bottom:14px}

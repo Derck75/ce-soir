@@ -21,7 +21,7 @@ Réponds en JSON strict, sans texte autour :
 "v":nombre d'ustensiles à laver,
 "bx":true si ça se garde bien en gamelle le lendemain,
 "fz":true si ce sont surtout des surgelés qui vont directement au air fryer,
-"x":[étiquettes parmi "poisson","fruits de mer","porc","agneau","canard","grosse pièce rouge","fromage","lactose","gluten","œufs","piquant","champignons","coriandre","alcool","arachides","poivron"],
+"x":[étiquettes parmi "poisson","fruits de mer","porc","agneau","canard","grosse pièce rouge","fromage","lactose","gluten","œufs","piquant","champignons","coriandre","alcool","poivron","arachides","lait","fruits à coque","sésame","soja","moutarde","céleri","crustacés","mollusques" ; compte aussi ce que cache un produit tout prêt (pesto, bouillon, sauce)],
 "i":[{"q":quantité POUR 2 PERSONNES (nombre, 0 si « à volonté »),"u":"g"|"kg"|"cl"|"l"|"cs"|"cc"|"pc"|"","n":"nom de l'ingrédient en français, précis, SANS la quantité (ex. « filets de saumon surgelés »)","p":1 si placard (sel, poivre, huile, épices, sauces de base) sinon 0}] — un objet par ingrédient, TOUS les ingrédients de la recette,
 "s":["étapes"],
 "tip":"une astuce de chef utile (variante, conservation, ou comment réussir)",
@@ -30,7 +30,7 @@ Réponds en JSON strict, sans texte autour :
 
 ÉTAPES (champ s) : 5 à 9 étapes, chacune commence par un verbe, une seule action principale, avec quantités, feu, température, durée et le signe que c'est prêt. Si le plat gagne à mariner, ajoute une étape de marinade au début (ingrédients, durée minimum, et « ou la veille au frigo » si c'est mieux). Si des éléments peuvent cuire en même temps, dis-le.
 
-CUISSON : leur air fryer est un Cosori Turbo Tower 10,8 L à deux tiroirs : tiroir du haut 4,3 L (poissons, légumes, petites portions, panés) et tiroir du bas 6,5 L avec chauffe haut et bas (gros morceaux, frites, gratins, gâteaux). Modes AIR FRY, ROAST, BAKE, GRILL. Pas de préchauffage, 2 cs d'huile maximum, secouer à mi-cuisson, SYNC quand les deux tiroirs servent. Écris par exemple « Tiroir du bas, AIR FRY 200 °C, 18 min, secoue à mi-cuisson. » Quand une étape au four peut se faire au air fryer, convertis-la (environ 20 °C de moins et 20 % de temps en moins) et ne mets pas "four" dans a. Les surgelés vont directement au air fryer sans décongeler (ajoute 2 à 4 min). Garde la poêle ou la casserole pour les sauces, pâtes, riz, nouilles, en donnant le feu (doux, moyen, vif) et la durée. Prends les temps de la vidéo s'ils sont plausibles, sinon donne les bons temps toi-même : jamais d'étape de cuisson sans température ni durée.
+CUISSON : suis l'équipement décrit dans FOYER, et sa façon d'écrire les étapes au air fryer. S'ils ont un air fryer : pas de préchauffage, 2 cs d'huile maximum, secouer à mi-cuisson ; quand une étape au four peut s'y faire, convertis-la (environ 20 °C de moins et 20 % de temps en moins) et ne mets pas "four" dans a ; les surgelés y vont sans décongeler (ajoute 2 à 4 min). N'utilise jamais un appareil qu'ils n'ont pas. Garde la poêle ou la casserole pour les sauces, pâtes, riz, nouilles, en donnant le feu (doux, moyen, vif) et la durée. Prends les temps de la vidéo s'ils sont plausibles, sinon donne les bons temps toi-même : jamais d'étape de cuisson sans température ni durée.
 
 DIFFICULTÉ (champ l), calcule des points :
 +1 si travail actif > 10 min, +2 si > 20 min ;
@@ -42,13 +42,13 @@ DIFFICULTÉ (champ l), calcule des points :
 Total 0 ou 1 → 1 (Flemme) ; 2 ou 3 → 2 (Intermédiaire) ; 4 et plus → 3 (Élaboré). Un plat long est plus pénible qu'un plat court, plusieurs appareils sont plus pénibles qu'un seul.
 
 QUANTITÉS : toujours pour 2 personnes, ajuste si la source est pour 4 ou plus. Si une quantité manque, estime-la et mets l'ingrédient dans est.
-GOÛTS DU FOYER (n'adapte que les détails, ex. lactose, garde le plat) : ${tastes || 'aucun'}.
+FOYER (n'adapte que les détails, ex. lactose, garde le plat) : ${tastes || 'aucune précision'}.
 Tout en français.`;
 
 export async function startImport(env, p) {
   if (!env.IMPORT) throw new Refus(501, "Le relais n'a pas encore l'import en arrière-plan. Réessaie dans une minute.", 'absent');
   const id = 'imp-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const params = { url: String(p.url || '').slice(0, 500), text: String(p.text || '').slice(0, 9000), imgs: (p.imgs || []).slice(0, 3), tastes: String(p.tastes || '').slice(0, 1500) };
+  const params = { url: String(p.url || '').slice(0, 500), text: String(p.text || '').slice(0, 9000), imgs: (p.imgs || []).slice(0, 3), tastes: String(p.tastes || '').slice(0, 2500) };
   await env.JOBS?.put('j:' + id, JSON.stringify({ k: 0, at: Date.now() }), { expirationTtl: 259200 });
   await env.IMPORT.create({ id, params });
   return { id };

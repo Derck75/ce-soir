@@ -13,7 +13,7 @@
 .btn.s{background:var(--soft2);color:var(--ink)}
 .rw{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
 .x{width:36px;height:36px;border-radius:50%;background:var(--soft);font-size:18px}
-.who label{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.who label{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}.who>label:first-child{margin-top:0}
 .who input,.who textarea,.imp input,.imp textarea,#vfF input{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft);color:var(--ink)}
 .ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .ex button{background:var(--soft2);border-radius:999px;padding:0 14px;min-height:38px;font-size:14px;font-weight:600}

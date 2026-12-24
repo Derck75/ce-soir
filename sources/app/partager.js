@@ -10,7 +10,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.rf){S.rf=d.rf;render();return}
  if(t.id==='planT'){S.planOn=!S.planOn;renderSheet();return}
  if(t.id==='shareR'){const r=R.find(x=>x.id===S.open);if(r)shareR(r);return}
- if(t.id==='ckGo'){const r=R.find(x=>x.id===S.open);S.ckPick=!!(r&&modes(r).alt);openCook(0);return}
+ if(t.id==='ckGo'){const r=R.find(x=>x.id===S.open);S.ckPick=!!r&&deuxCuissons(r);openCook(0);return}
  if(t.dataset.ckm){S.mode=t.dataset.ckm;S.ckPick=false;haptic();drawCook('now');renderSheet();return}
  if(t.id==='ckX'){closeCook();return}
  if(t.id==='ckP'){ckGo(S.ck-1);return}

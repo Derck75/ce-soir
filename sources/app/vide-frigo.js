@@ -12,8 +12,9 @@ function vfCompose(sel){const has=rx=>sel.some(n=>rx.test(n));
  if(!P.length&&!S0)return null;
  const p=P[0],name=[p?.n,S0?.[1]?.toLowerCase(),V?'légumes':''].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase());
  const s=[];if(S0&&/micro|eau|semoule/.test(S0[2]))s.push(S0[2]);
- if(p)s.push(`${p.n} : tiroir du ${p.air.z}, ${p.air.f} ${p.air.t} °C, ${p.air.m}. ${p.air.g}`);
- if(V)s.push(`Légumes : tiroir du ${p&&p.air.z==='haut'?'bas':'haut'}, ${V.air.f} ${V.air.t} °C, ${V.air.m}. Lance avec SYNC pour finir en même temps.`);
- if(S0&&!/micro|eau|semoule/.test(S0[2]))s.push(S0[2]+(p?' Si le tiroir est pris, fais-le avant et garde au chaud.':''));
+ const air=eqA('air'),poele=(x,nom)=>`${nom} à la poêle : ${x.pan.join(' ')}`;
+ if(p)s.push(air||!p.pan?`${p.n} : ${auAir(p.air)}. ${conseilIci(p.air.g)}`.trim():poele(p,p.n));
+ if(V)s.push(!air?poele(V,'Légumes'):`Légumes : ${auAir({...V.air,z:p&&p.air.z==='haut'?'bas':'haut'})}.${!p?'':cosori()?' Lance avec SYNC pour finir en même temps.':' Fais-les juste avant et garde-les au chaud.'}`);
+ if(S0&&!/micro|eau|semoule/.test(S0[2]))s.push(S0[2]+(p&&air?` Si ${cosori()?'le tiroir':'l\'air fryer'} est pris, fais-le avant et garde au chaud.`:''));
  s.push(F[3]);s.push('Assemble dans les assiettes.');
- return{id:'vf-'+Date.now().toString(36),t:name+(F[2]==='asie'?' façon teriyaki':F[2]==='inde'?' au curry coco':F[2]==='it'?' à l\'italienne':F[2]==='orient'?', sauce skyr citron':''),l:1,a:['air'],cu:F[2],tm:25,d:'Composé avec ce qui reste à la maison.',x:[],img:DEFIMG,i:sel.map(n=>[0,'',n,0]),s,tip:p?`C'est cuit quand… ${p.ok}`:'',own:1,vf:1}}
+ return{id:'vf-'+Date.now().toString(36),t:name+(F[2]==='asie'?' façon teriyaki':F[2]==='inde'?' au curry coco':F[2]==='it'?' à l\'italienne':F[2]==='orient'?', sauce skyr citron':''),l:1,a:[air?'air':'poele'],cu:F[2],tm:25,d:'Composé avec ce qui reste à la maison.',x:[],img:DEFIMG,i:sel.map(n=>[0,'',n,0]),s,tip:p?`C'est cuit quand… ${p.ok}`:'',own:1,vf:1}}

@@ -1,6 +1,9 @@
 // ---------- Ancien partage (Firebase) : lu une dernière fois au premier contact avec le foyer, jamais réécrit ----------
 // À retirer à la prochaine version, avec « /sync/cfg » dans relais/worker.js et l'appel dans partage.js : tous les téléphones seront passés au nouveau.
 if(LS.get('syNoAuto',0)){_lsSet('fyOff',1);oublier('syNoAuto')}
+// Les réglages d'origine étaient ceux d'une seule maison. Un téléphone d'avant qui ne les a jamais changés les garde ; l'air fryer à deux tiroirs aussi.
+if(!LS.get('ne',0)){if(!LS.get('pf3',null)){pf=[{name:'Lui',love:'Ketchup, huile d\'olive et balsamique, magret, maïs-thon, pâtes, riz',excl:['poivron'],allergy:'Sans lactose (lait et crème sans lactose)',lf:true},{name:'Elle',love:'Cuisine asiatique, sauce Maggi, teriyaki, phở, riz coco, chocolat',excl:['grosse pièce rouge'],allergy:'',lf:false}];LS.set('pf3',pf)}
+ const q=LS.get('eq',{});if(q.cosori===undefined)LS.set('eq',{...q,cosori:1})}
 // Plus ancien encore : des articles « à la maison » rangés dans une liste cachée (hav) reviennent dans le stock visible
 {const K=Object.keys(LS.get('hav',null)||{});if(K.length){K.forEach(k=>{const b=k.replace(/^m:/,'').split('|')[0];let raw='';R.some(r=>r.i.some(x=>canonIng(x[2])===b&&(raw=x[2])));if(raw&&!haveOf(raw))toStock({raw})});LS.set('home',home);LS.set('need',need);LS.set('hav',{})}}
 // Rend l'état laissé dans l'ancien partage (mis à plat), après l'avoir fondu dans ce téléphone. Rien si la maison n'en avait pas.

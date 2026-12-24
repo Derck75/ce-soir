@@ -3,7 +3,6 @@ let deckK='',deck=[];
 function homeL(){return R.filter(r=>r.l===S.lv&&r.cu!=='dessert'&&(S.lv!==1||!S.fz||(S.fz==='zero')===!!zeroEffort(r))&&visible(r)&&!isHidden(r))}
 const SESS=Math.random()*1e9|0;
 function cuiLike(){return new Set(pf.flatMap(p=>p.cui||[]))}
-function eqOk(r){const q=LS.get('eq',{});return!(r.a==='four'&&q.four===0)&&!(r.a==='air'&&q.air===0&&!r.alts)}
 const deckKey=()=>[S.lv,S.fz,hidden.length,R.length,ecarts().join(),SESS,S.shuf||0,[...cuiLike()].join(),JSON.stringify(LS.get('eq',{}))].join('|');
 const deckM={};
 function getDeck(){const CL=cuiLike(),k=deckKey();

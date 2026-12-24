@@ -1,6 +1,6 @@
 // ---------- Recettes : tout, avec recherche et un seul rang de filtres ----------
 const RF0=[['fav','Favoris'],['home','Avec ce qu\'on a'],['quick','15 min max'],['l1','Flemme'],['l2','Intermédiaire'],['l3','Élaboré'],['dessert','Desserts']];
-function rfList(){return[['all','Tout'],['p0',pn(0)],['p1',pn(1)],...RF0]}
+function rfList(){return[['all','Tout'],...[0,1].filter(i=>pf[i]?.name||i===me()||R.some(r=>likedBy(r).includes(i))).map(i=>['p'+i,pn(i)]),...RF0]}
 function defRF(){const m=me();return m>=0&&R.some(r=>!isHidden(r)&&likedBy(r).includes(m))?'p'+m:'all'}
 const rfNorm=f=>f==='mine'?(me()>=0?'p'+me():'p0'):f==='other'?(me()>=0?'p'+(1-me()):'p1'):f;
 function recList(){const Q=qParse(S.q.trim().toLowerCase()),f=rfNorm(S.rf||defRF()),m=me();
