@@ -48,6 +48,15 @@ if(r){// Ce qui demande de faux services
  const s=async(c,o)=>{const z=await fetch(S.url+c,{method:o?'POST':'GET',headers:{'x-app-token':code},body:o?JSON.stringify(o):undefined});return{s:z.status,t:await z.text()}};
  ok(/trop lourde/.test((await s('/api/link',{url:'https://gros.fr/a'})).t),'page énorme');ok(/2 pommes/.test((await s('/api/link',{url:'https://recette.fr/a'})).t),'recette d\'un site');ok((await s('/api/raw?u=https://img.fr/a.jpg')).s===200&&(await s('/api/raw?u=https://page.fr/a')).s===400,'image d\'un site');
  const z=await fetch(S.url+'/api/ai',{method:'POST',headers:{'x-app-token':code},body:'{'});ok(z.status===400,'demande illisible : '+z.status);
+ // Redirections : suivies d'un site public à l'autre, jamais vers une adresse interne, même après plusieurs sauts, même sans fin. Le type d'une image est toujours un type connu.
+ {const va=l=>new Response(null,{status:302,headers:{location:l}}),R=await require('./relais.js')({code,sites:{'saut.fr':u=>va({'/a':'https://img.fr/a.jpg','/b':'http://127.0.0.1/secret','/c':'https://saut.fr/b','/d':'https://saut.fr/d','/e':'//10.0.0.1/x','/f':'file:///etc/passwd'}[new URL(u).pathname]),'img.fr':()=>T(jpg,200,{'content-type':'Image/JPEG; charset="x"'}),'faux.fr':()=>T(jpg,200,{'content-type':'image/svg+xml'}),'127.0.0.1':()=>T(jpg,200,{'content-type':'image/jpeg'}),'10.0.0.1':()=>T(jpg,200,{'content-type':'image/jpeg'})}});
+  const g=async(c,o)=>{const z=await fetch(R.url+c,{method:o?'POST':'GET',headers:{'x-app-token':code},body:o?JSON.stringify(o):undefined});return{s:z.status,ct:z.headers.get('content-type'),t:await z.text()}};
+  const bon=await g('/api/raw?u=https://saut.fr/a');ok(bon.s===200&&bon.ct==='image/jpeg','redirection normale refusée : '+bon.s+' '+bon.ct);ok((await g('/api/raw?u=https://faux.fr/a')).s===400,'image SVG relayée');
+  for(const x of 'bcdef')for(const c of [['/api/raw?u=https://saut.fr/'+x],['/api/vid?u=https://saut.fr/'+x],['/api/link',{url:'https://saut.fr/'+x}]]){const z=await g(...c);ok(z.s===400,'redirection '+x+' suivie : '+c[0]+' '+z.s)}
+  ok(!R.appels.some(a=>/127\.0|10\.0|file:/.test(a.u)),'adresse interne visitée après une redirection');
+  // Ce que voit un inconnu, puis « Tout effacer » : les photos de l'IA, les imports et l'adresse de l'ancien partage partent aussi, le reste du relais tient
+  ok(Object.keys(JSON.parse((await g('/')).t)).sort().join()==='app,ok,partage,providers,token','état public : '+(await g('/')).t);
+  for(const k of ['ph:a','ph:b','ph:c','ph:d','j:1','j:2','synccfg','vapid'])R.kv.set(k,{v:'x'});ok((await g('/api/foyer/effacer',{})).s===200&&[...R.kv.keys()].join()==='vapid','reste après « Tout effacer » : '+[...R.kv.keys()].join())}
  // Limite du jour, et tout effacer : l'autre téléphone l'apprend, le foyer ne se rouvre qu'à la demande
  for(let i=0;i<60;i++)S.foyer().compter('photo',60);ok((await s('/api/gen',{id:'bo-bun'})).s===429,'limite du jour ignorée')}
 ok((await q('/api/foyer/effacer',{})).j.ok,'effacer');ok((await F({ep,n:3})).ferme===1&&(await F({semis:1,ops:[]})).ferme===1,'foyer effacé encore ouvert');

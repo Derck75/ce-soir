@@ -6,8 +6,8 @@
  const z=require('zlib'),bloc=(t,d)=>{const y=Buffer.concat([Buffer.from(t),d]),L=Buffer.alloc(4),C=Buffer.alloc(4);L.writeUInt32BE(d.length);C.writeUInt32BE(z.crc32(y));return Buffer.concat([L,y,C])};
  const px=c=>'data:image/png;base64,'+Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),bloc('IHDR',Buffer.from([0,0,0,1,0,0,0,1,8,2,0,0,0])),bloc('IDAT',z.deflateSync(Buffer.from([0,...c]))),bloc('IEND',Buffer.alloc(0))]).toString('base64');
  const feu={k:[],r:[],etat:200,ecrits:0,lus:0};
- const tel=async(rel,init)=>{const c=await T.b.newContext({serviceWorkers:'block',viewport:{width:393,height:852}});await T.relier(c,rel);
-  await c.route(/googleapis\.com/,r=>{const u=r.request().url(),H={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'},J=(o,s=200)=>r.fulfill({status:s,headers:H,contentType:'application/json',body:JSON.stringify(o)});if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers:H});
+ const tel=async(rel,init,net={})=>{const c=await T.b.newContext({serviceWorkers:'block',viewport:{width:393,height:852}});await T.relier(c,rel,()=>net.coupe?'coupe':undefined);
+  await c.route(/googleapis\.com/,r=>{if(net.coupe)return r.abort();const u=r.request().url(),H={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'},J=(o,s=200)=>r.fulfill({status:s,headers:H,contentType:'application/json',body:JSON.stringify(o)});if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers:H});
    if(feu.etat!==200)return J({error:{message:'non'}},feu.etat);if(/securetoken|identitytoolkit/.test(u))return J({id_token:'t',idToken:'t',refresh_token:'r',refreshToken:'r',expires_in:'3600',expiresIn:'3600'});if(r.request().method()!=='GET'){feu.ecrits++;return J({})}feu.lus++;return J({documents:/\/k\?/.test(u)?feu.k:feu.r})});
   const p=await T.page({ai,homeV2:1,...init},{ctx:c});return p};
  const fini=async(p,quoi)=>{for(let i=0;i<60;i++){if((await ls(p,'fy'))?.n)return at(p,200);await at(p,100)}ok(0,quoi+' : jamais relié : '+await p.evaluate(()=>etatPartage().t))};
@@ -42,4 +42,14 @@
  // Ancien partage en panne : on attend. Refus définitif : on fait sans.
  {feu.etat=503;const r=await nouveau(),P=await tel(r,{...commun,favs:['bo-bun'],mine:[r1]});await at(P,900);ok(!await ls(P,'fy')&&!!await ls(P,'sync')&&(await ls(P,'favs')).length===1&&/ancien partage/.test(await P.evaluate(()=>etatPartage().t)),'panne : doit attendre sans rien perdre');
   feu.etat=403;await P.evaluate(()=>partager({force:1}));await fini(P,'refus définitif');ok((await ls(P,'favs')).includes('bo-bun')&&(await ls(P,'mine')).length===1,'refus : données du téléphone gardées')}
+ // Goûts jamais réglés dans l'ancien partage : A règle les siens après la mise à jour, le téléphone B mis à jour plus tard arrive avec les valeurs d'origine et ne les écrase pas
+ {feu.etat=200;feu.r=[];feu.k=[doc('favs',['bo-bun'],10)];const r=await nouveau(),vieux={sync,favs:['bo-bun'],syncSent:{favs:10}},A=await tel(r,vieux);await fini(A,'goûts, A');
+  await A.evaluate(()=>{const b=document.createElement('button');b.dataset.alg='arachides';b.dataset.i=0;document.body.append(b);b.click();delete b.dataset.alg;b.dataset.x='poivron';b.click();b.remove()});await A.evaluate(()=>partager({force:1}));
+  const avant=JSON.stringify(await ls(A,'pf3'));const B=await tel(r,vieux);await fini(B,'goûts, B');await A.evaluate(()=>partager({force:1}));await at(A,300);
+  for(const p of [A,B]){const P=await ls(p,'pf3');ok(P[0].alg.join()==='arachides'&&!P[0].excl.includes('poivron'),'valeurs d\'origine qui écrasent un réglage : '+JSON.stringify(P[0])+' avant '+avant.slice(0,160))}}
+ // B mis à jour au marché, sans réseau : ce qu'il ajoute avant le premier contact s'ajoute à ce que A avait changé, sans rien annuler
+ {feu.k=[doc('xtra',['Pain','Lessive'],50),doc('cart',[{id:'couscous',p:2}],10)];const r=await nouveau(),A=await tel(r,{sync,xtra:['Pain','Lessive'],cart:[{id:'couscous',p:2}],syncSent:{xtra:50,cart:10}});await fini(A,'marché, A');
+  const net={coupe:1},B=await tel(r,{sync,xtra:['Pain'],cart:[{id:'couscous',p:2}],syncSent:{xtra:10,cart:10}},net);await at(B,700);await B.click('[data-t=cart]');await B.fill('#xIn','Couches bébé');await B.press('#xIn','Enter');await B.evaluate(()=>auxCourses([{id:'pad-thai',p:2}]));
+  net.coupe=0;await B.evaluate(()=>dispatchEvent(new Event('online')));await fini(B,'marché, B');await B.evaluate(()=>partager({force:1}));await A.evaluate(()=>partager({force:1}));await at(A,300);
+  for(const p of [A,B])ok((await ls(p,'xtra')).sort().join()==='Couches bébé,Lessive,Pain'&&(await ls(p,'cart')).map(x=>x.id).sort().join()==='couscous,pad-thai','changements faits sans réseau perdus : '+JSON.stringify([await ls(p,'xtra'),await ls(p,'cart')]))}
  await T.fin()})();
