@@ -1,0 +1,28 @@
+// ---------- IA : relais Cloudflare (Groq, Gemini, Cloudflare, NVIDIA) puis Gemini direct, avec bascule automatique ----------
+const ONLINE_OK=/github\.io$|localhost|^$/.test(location.hostname);const OFFMSG='L\'IA et la synchro ne marchent que dans l\'app ouverte depuis derck75.github.io/ce-soir, pas dans l\'aperçu Claude.';
+const netErr=e=>e instanceof TypeError?new Error(ONLINE_OK?'Pas de connexion à Internet, réessaie.':OFFMSG):e;
+let ai=LS.get('ai',{u:'',k:''})||{u:'',k:''};let aiLast=LS.get('aiLast','');
+if(ai.u&&!/^https?:\/\//i.test(ai.u))ai.u='https://'+ai.u.replace(/\s+/g,'');
+const aiOn=()=>!!((ai.u&&ai.k)||gk);
+const GMODELS=['gemini-3.5-flash-lite','gemini-3.8-flash'];
+async function relay(path,body){let r;const base=ai.u.replace(/\/+$/,'');try{r=await fetch(base+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined})}catch(e){if(e instanceof TypeError&&navigator.onLine!==false){let h=base;try{h=new URL(base).host}catch(_){}throw new Error('Relais introuvable à l\'adresse « '+h+' ». Vérifie l\'adresse dans Réglages avancés (elle finit par .workers.dev).')}throw netErr(e)}
+ const j=await r.json().catch(()=>({error:'Réponse illisible du relais ('+r.status+').'}));if(r.status===401)throw new Error('Relais trouvé, mais code refusé : le secret APP_TOKEN manque sur Cloudflare ou ne correspond pas au code saisi.');if(!r.ok||j.error)throw new Error(j.error||('Relais : erreur '+r.status));return j}
+async function gemDirect(parts,json){const errs=[];const ms=gmodel?[gmodel,...GMODELS.filter(m=>m!==gmodel)]:GMODELS;
+ for(const m of ms){let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':gk},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:json?{responseMimeType:'application/json',temperature:.6}:{temperature:.7}})})}catch(e){throw netErr(e)}
+  const j=await r.json().catch(()=>({}));if(r.ok&&!j.error){gmodel=m;LS.set('gmodel',m);return j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||''}
+  const msg=j.error?.message||('erreur '+r.status);errs.push(m+' : '+(/quota|limit: 0|exceeded/i.test(msg)?'quota épuisé':msg.slice(0,90)));if(r.status===400||r.status===401||r.status===403)break}
+ throw new Error(errs.join(' · '))}
+async function gAsk(parts,json=true){if(!aiOn())throw new Error('Configure l\'IA dans Réglages > IA et import.');if(!ONLINE_OK)throw new Error(OFFMSG);
+ const errs=[];const parse=t=>json?JSON.parse(String(t).trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'')):t;
+ if(ai.u&&ai.k){try{const o=await relay('/ai',{parts,json});aiLast=o.provider+' · '+o.model;LS.set('aiLast',aiLast);return parse(o.text)}catch(e){errs.push('Relais : '+e.message)}}
+ if(gk&&!/^sk-/.test(gk)){try{const t=await gemDirect(parts,json);aiLast='gemini · '+gmodel;LS.set('aiLast',aiLast);return parse(t)}catch(e){errs.push('Gemini : '+e.message)}}
+ throw new Error(errs.join(' — ')||'Aucune IA disponible.')}
+// photos libres : relais (Pexels, Openverse, Wikimedia) sinon Wikimedia directement
+async function findPhotos(q){if(ai.u&&ai.k){try{const j=await relay('/img?q='+encodeURIComponent(q));if(j.images?.length)return j.images}catch(e){}}
+ let r;try{r=await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&gsrsearch='+encodeURIComponent(q+' food'))}catch(e){throw netErr(e)}
+ const j=await r.json();return Object.values(j.query?.pages||{}).filter(p=>/jpeg|png|webp/.test(p.imageinfo?.[0]?.mime)).map(p=>({thumb:p.imageinfo[0].thumburl,full:p.imageinfo[0].thumburl}))}
+async function urlToPh(u){if(/^data:/.test(u))return compress(await (await fetch(u)).blob(),900);
+ let b;try{b=await (await fetch(u)).blob()}catch(e){if(ai.u&&ai.k)b=await (await fetch(ai.u.replace(/\/+$/,'')+'/raw?u='+encodeURIComponent(u),{headers:{'x-app-token':ai.k}})).blob();else throw e}
+ return compress(b,900)}
+const RSCHEMA=`Réponds en JSON strict : {"t":titre court en français,"d":description en 1 phrase,"l":1|2|3 (1=flemme rapide, 2=intermédiaire, 3=élaboré),"a":["air"|"four"|"poele"|"zero"],"cu":"asie"|"fr"|"it"|"orient"|"inde"|"mex"|"street"|"dessert","tm":temps total en minutes (estime-le s'il n'est pas indiqué),"bx":true si ça se garde en gamelle,"i":[[quantité POUR 2 PERSONNES (nombre),"unité parmi g,kg,cl,l,cs,cc,pc ou vide","ingrédient",1 si sel/poivre/huile/épice de placard sinon 0]],"s":["étape précise et courte"],"tip":"astuce","est":["noms des ingrédients dont tu as estimé la quantité"],"q":"3 à 5 mots en anglais pour chercher une photo du plat"}. Français. Étapes précises : tiroir (haut 4,3 L ou bas 6,5 L avec double chauffe), mode (AIR FRY, ROAST, BAKE, GRILL), température et temps pour le air fryer Cosori Turbo Tower ; feu et durée pour la poêle.`;
+function ctxTastes(){return'Profils : '+pf.map(p=>`${p.name} : ne mange pas ${p.excl.join(', ')||'rien'} ; ${p.lf?'sans lactose ; ':''}adore ${p.love}`).join(' | ')}

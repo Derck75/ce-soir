@@ -1,0 +1,16 @@
+/* Fiche recette : s'ouvre avec un petit rebond, se ferme vite et proprement */
+.sheet{transform:translateX(34%);opacity:0;transition:opacity .2s ease,transform .26s cubic-bezier(.4,0,.6,1),visibility 0s linear .26s;box-shadow:-14px 0 36px -12px rgba(0,0,0,.35)}
+.sheet.on{transform:none;opacity:1;transition:opacity .2s ease,transform .46s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet.on{transition:opacity .15s;transform:none}.deck.lvin .pcard{animation:none}}
+.cmn{font-style:normal;font-size:12px;font-weight:750;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:var(--onacc);display:inline-grid;place-items:center;margin-left:2px}
+.cr .dth{flex:none}
+.cnm{display:flex;flex-direction:column;gap:1px}.cnm em{font-style:normal;font-weight:600;color:var(--ink);font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}.cnm small{font-size:13px;font-weight:550;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cnm small b{color:var(--acc);font-weight:700}
+.cr.on .cnm em{color:var(--ink3);text-decoration:line-through}.cr.on .cnm small b{color:var(--ink3)}
+.swh{margin:6px 2px 0;font-size:13px;line-height:1.4;color:var(--ink3);display:flex;gap:10px;align-items:flex-start}.swh button{flex:none;font-weight:700;color:var(--acc);font-size:13px;padding:2px 4px}
+.hstg{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left}.hstg i{font-style:normal;text-transform:none;letter-spacing:0;font-size:13px;font-weight:650;color:var(--home)}
+/* ---------- Zones de toucher de 44 px sans grossir le dessin ---------- */
+.chip,.hplus,.hidb,.day .ib,.swh button{position:relative}
+.chip::after,.hplus::after,.hidb::after,.day .ib::after,.swh button::after{content:'';position:absolute;inset:-4px -2px}
+.day .ib::after{inset:-4px}.day .wb{gap:8px;width:128px}.swh button::after{inset:-12px -8px}
+.tplus .tl{display:none}
+

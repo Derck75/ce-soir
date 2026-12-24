@@ -1,0 +1,29 @@
+function vBackup(){return`<div class="box"><h3>Transférer sur l'autre téléphone</h3><p class="sm">Tout est enregistré sur ce téléphone. Exporte un fichier (recettes perso, stock, favoris, semaine, goûts) et ouvre-le dans l'app sur l'autre téléphone.</p><div class="rw"><button class="btn" id="bkE">Exporter</button><label class="btn s" style="display:inline-flex;align-items:center">Importer<input type="file" id="bkI" accept="application/json,.json" hidden></label><span id="bkM" class="sm" aria-live="polite" style="align-self:center"></span></div></div>`}
+// Chaque donnée exportée a son contrôle à l'import : ce qui n'a pas la bonne forme est écarté, rien n'est écrit si le fichier n'est pas une sauvegarde
+const nameOk=n=>typeof n==='string'&&!!n.trim()&&n.length<=120,mapOf=(o,ok,f)=>isObj(o)?Object.fromEntries(Object.entries(o).filter(([k,v])=>ok(k,v)).map(([k,v])=>[k,f(v)])):null;
+const flags=o=>mapOf(o,(k,v)=>nameOk(k)&&!!v,()=>1),names=o=>Array.isArray(o)?[...new Set(o.filter(nameOk))]:null,idList=o=>Array.isArray(o)?[...new Set(o.filter(x=>IDOK.test(x)))]:null;
+const uniqBy=(L,f)=>[...new Map(L.map(x=>[f(x),x])).values()],join2=(a,b)=>[...new Set([...arr(a),...b])],merge=(a,b)=>({...(isObj(a)?a:{}),...b});
+const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphone]
+ mine:[o=>Array.isArray(o)?o.map(cleanR).filter(Boolean):null,(a,b)=>uniqBy([...b,...arr(a)],x=>x.id)],// en double : la version du téléphone gagne
+ hist:[o=>Array.isArray(o)?o.filter(x=>isObj(x)&&IDOK.test(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.d)).map(x=>({id:x.id,d:x.d})):null,(a,b)=>uniqBy([...arr(a),...b],x=>x.id+x.d).sort((x,y)=>x.d<y.d?1:-1).slice(0,60)],
+ favs:[idList,join2],hidden:[idList,join2],homeX:[names,join2],xtra:[names,join2],
+ home:[flags,merge],need:[flags,merge],chk:[flags],
+ cart:[o=>Array.isArray(o)?uniqBy(o.filter(x=>isObj(x)&&IDOK.test(x.id)).map(x=>({id:x.id,p:Math.max(1,Math.min(12,Math.round(+x.p)||2)),...(x.off?{off:1}:{})})),x=>x.id):null],
+ week:[o=>mapOf(o,(k,v)=>/^[0-6]$/.test(k)&&IDOK.test(v),v=>v)],
+ skip:[o=>mapOf(o,(k,v)=>nameOk(k)&&Array.isArray(v),idList)],
+ vt:[o=>mapOf(o,(k,v)=>IDOK.test(k)&&isObj(v),v=>mapOf(v,(p,x)=>/^[01]$/.test(p)&&(x===1||x===-1),x=>x)),merge],
+ gph:[o=>mapOf(o,(k,v)=>IDOK.test(k)&&/^[\w.-]{1,40}$/.test(v),v=>v),merge],
+ eq:[o=>mapOf(o,(k,v)=>/^\w{1,20}$/.test(k)&&(v===0||v===1),v=>v)],
+ defPortions:[o=>NP.includes(o)?o:null],
+ pf3:[o=>Array.isArray(o)&&o.length===2&&o.every(isObj)?o.map((p,i)=>({...DEF_PF[i],name:txt(p.name,40),love:txt(p.love,600),allergy:txt(p.allergy,300),excl:arr(p.excl).filter(x=>Object.hasOwn(XE,x)),lf:!!p.lf,...(Array.isArray(p.cui)?{cui:p.cui.filter(x=>/^\w{1,20}$/.test(x))}:{})})):null],
+ chats:[cleanChats,(a,b)=>uniqBy([...b,...arr(a)],x=>x.id).sort((x,y)=>y.ts-x.ts).slice(0,20)]};
+function bkData(){const o={v:2,at:new Date().toISOString()};Object.keys(BK).forEach(k=>o[k]=LS.get(k,null));return o}
+function doExport(){const b=new Blob([JSON.stringify(bkData())],{type:'application/json'});const f=new File([b],'ce-soir-sauvegarde.json',{type:'application/json'});
+ if(navigator.canShare?.({files:[f]}))navigator.share({files:[f],title:'Ce soir : sauvegarde'}).catch(()=>{});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}}
+async function doImport(file){let o;try{o=JSON.parse(await file.text())}catch(e){throw new Error('Ce fichier est illisible.')}
+ if(!isObj(o)||!o.v||!o.at)throw new Error('Ce n\'est pas une sauvegarde de Ce soir.');
+ const out={};Object.entries(BK).forEach(([k,[ok,mix]])=>{if(o[k]==null)return;const v=ok(o[k]);if(v==null)return;out[k]=mix?mix(LS.get(k,null),v):v});
+ if(!Object.keys(out).length)throw new Error('Cette sauvegarde est vide.');
+ if(out.home&&out.need)Object.keys(out.home).forEach(k=>delete out.need[k]);
+ const old={},sD=JSON.stringify(dirty),sT=JSON.stringify(syncT);for(const k of Object.keys(out)){old[k]=localStorage.getItem('dinerApp.'+k);if(!LS.set(k,out[k])){Object.entries(old).forEach(([q,v])=>v==null?localStorage.removeItem('dinerApp.'+q):localStorage.setItem('dinerApp.'+q,v));dirty=JSON.parse(sD);syncT=JSON.parse(sT);_lsSet('syncD',dirty);_lsSet('syncT',syncT);throw new Error('Stockage plein : rien n\'a été importé.')}}
+ location.reload()}

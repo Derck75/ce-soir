@@ -1,0 +1,19 @@
+/* Fiche : le haut de la photo se fond dans la barre de l'iPhone (heure, batterie) au lieu de s'arrêter net */
+.sheet{background:linear-gradient(var(--card),var(--card)) var(--bg);overflow-x:hidden}
+@media(max-width:899px){.sh-ph{will-change:transform}}
+.shbar{grid-template-columns:44px 1fr minmax(44px,auto)}.sbr{display:flex;gap:8px}.sbr #shareR svg{width:21px;height:21px}
+.acts2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 52px}
+.acts2 .crb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:17px;padding:0 10px;background:var(--accsoft);color:var(--acc)}.acts2 .crb svg{width:22px;height:22px;flex:none}
+.acts2 .crb.on{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--acc)}
+/* Moins d'aplats : sur la fiche, les réglages sont dessinés d'un trait comme les durées ; l'aplat reste aux actions et aux choix */
+.sh-bd .ctl,.sh-bd .planbox{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.sh-bd .step button{background:var(--soft);box-shadow:none}
+.acts2 .ib:not(.on),.ing .nh{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.day .ib,.day .th.em0{background:none}.day .ib{box-shadow:inset 0 0 0 1px var(--line)}
+.chip:not([aria-pressed=true]):not(.on),.btn.s{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.ts,.mode,.lvseg{background:light-dark(#f2ece5,#221e1a);box-shadow:inset 0 0 0 1px light-dark(#ebe4db,#2d2723)}
+.ts button[aria-selected=true],.mode button[aria-pressed=true],.lvseg .thumb{background:light-dark(#fff,#3b342e)}
+/* La fiche gère elle-même l'étirement du haut (voir tirerFiche) : le rebond du système, décalé d'une image, faisait trembler la photo */
+.sheet{overscroll-behavior-y:none}.sh-ph{transform-origin:50% 0}
+#toast.mini{padding:0;border-radius:999px}#toast.mini button{display:flex;align-items:center;gap:8px;margin:0;padding:0 18px 0 15px;color:inherit}#toast.mini svg{width:18px;height:18px}
+@media(max-width:899px){.sh-ph::after{content:'';position:absolute;inset:0 0 auto;height:96px;pointer-events:none;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 78%,transparent) 18%,color-mix(in srgb,var(--bg) 42%,transparent) 45%,color-mix(in srgb,var(--bg) 13%,transparent) 74%,transparent)}}

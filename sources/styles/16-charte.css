@@ -1,0 +1,80 @@
+/* Charte : orange = à acheter (magasin), sarcelle = à la maison */
+.cmode button{min-height:48px}.cmi{display:inline-flex;align-items:center;gap:7px}.cmi svg{width:18px;height:18px}
+.cmode .cm-list[aria-pressed=true]{color:var(--acc)}.cmode .cm-home[aria-pressed=true]{color:var(--home)}
+.cst.grn b{color:var(--home)}.csec.hsec{color:var(--home)}
+.chav{background:var(--homesoft);color:var(--home)}.chav svg{width:17px;height:17px}
+.ry.hm2 .cr b{color:var(--home)}.ry.hm2 .em{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--home) 35%,transparent)}
+.hr .ck[aria-checked=true] i{background:var(--home);border-color:var(--home)}
+#addH .hab{background:var(--home);color:light-dark(#fff,#04201e)}#addH .phcam{background:var(--homesoft);color:var(--home);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--home) 25%,transparent)}
+#addH .hfield:focus-within{box-shadow:0 0 0 2px var(--home)}
+.pg .box h3{}
+.cisw{border-radius:14px;margin:0 -4px}.cisw .cd{border-radius:14px;box-shadow:none;background:var(--card)}.cisw .cdb{border-radius:14px}.cisw .crw{padding:0 4px}
+.cisw .cdb.l{background:light-dark(#9ad8d4,#17504d)}.cisw.arm .cdb.l{background:var(--home)}
+.ry .cisw+.cisw .cr{border-top:.5px solid var(--line)}.ry h3+.cisw .cr{border-top:0}
+
+/* Badges des cartes : personnes (violet / rose), Panier (bleu), Gamelle (vert) */
+.card .bdgs{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
+.card .bdgs .bpan,.card .bdgs .bgam{position:static}
+.bper{display:inline-flex;align-items:center;color:#fff;font-weight:700;font-size:11px;border-radius:999px;padding:3px 8px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bper.p0,.chip.cp0[aria-pressed=true]{background:light-dark(#7c3aed,#8b5cf6)}.bper.p1,.chip.cp1[aria-pressed=true]{background:light-dark(#db2777,#ec4899)}
+.chip.cp0,.chip.cp1{display:inline-flex;align-items:center;gap:6px}.chip.cp0::before,.chip.cp1::before{content:'';width:8px;height:8px;border-radius:50%;background:light-dark(#7c3aed,#8b5cf6)}.chip.cp1::before{background:light-dark(#db2777,#ec4899)}
+.chip.cp0[aria-pressed=true],.chip.cp1[aria-pressed=true]{color:#fff}.chip.cp0[aria-pressed=true]::before,.chip.cp1[aria-pressed=true]::before{background:#fff}
+.pill.pp0{background:light-dark(#efe7ff,#2a1f45);color:light-dark(#6d28d9,#c4b5fd)}.pill.pp1{background:light-dark(#fde7f1,#45192e);color:light-dark(#be185d,#f9a8d4)}
+
+/* Faire le tri */
+.hplus.trib{display:inline-flex;align-items:center;gap:6px}.hplus.trib svg{width:18px;height:18px}
+#tri{position:fixed;inset:0;z-index:92;background:var(--bg);display:flex;flex-direction:column;padding:calc(8px + var(--sat)) var(--g) calc(16px + var(--sab));transform:translateY(100%);transition:transform .32s var(--ease)}
+#tri.on{transform:none}
+.trh{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}.trh .ib{width:44px;height:44px}.trh .ib:disabled{opacity:.3}
+.trt{text-align:center}.trt b{display:block;font-size:17px;font-weight:700}.trt span{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.trbar{height:4px;border-radius:4px;background:var(--line);margin:10px 0 14px;overflow:hidden}.trbar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .3s var(--ease)}
+.trd{position:relative;flex:1;min-height:0}
+.trc{position:absolute;inset:0;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.35),0 0 0 .5px var(--line);display:flex;flex-direction:column;touch-action:pan-y;will-change:transform;--y:0;--n:0}
+.trc[data-k="1"]{transform:translateY(10px) scale(.95);opacity:.7}
+.trph{flex:1;min-height:0;background:var(--soft)}.trph img,.trph svg{width:100%;height:100%;object-fit:cover;display:block}
+.trtx{position:relative;padding:16px 18px 18px}.trtx b{display:block;font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.12}.trtx small{display:block;margin-top:6px;color:var(--mut);font-size:14px;font-weight:600}
+.trn{display:inline-block;margin-bottom:8px;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}.trn.p0{background:#7c3aed}.trn.p1{background:#db2777}
+.trl{position:absolute;top:-56px;font-style:normal;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:12px;border:2.5px solid;background:rgba(255,255,255,.9)}
+.trl-y{left:16px;color:#16a34a;opacity:var(--y);transform:rotate(-10deg)}.trl-n{right:16px;color:#e5484d;opacity:var(--n);transform:rotate(10deg)}
+.tra{display:flex;align-items:center;justify-content:center;gap:18px;padding-top:16px}
+.tra button{display:grid;place-items:center;border-radius:50%;box-shadow:var(--sh),0 0 0 .5px var(--line);background:var(--card)}
+.trno,.tryes{width:68px;height:68px}.trno{color:#e5484d}.trno svg{width:28px;height:28px}
+.tryes svg{width:30px;height:30px}.tryes.p0{color:#7c3aed}.tryes.p1{color:#db2777}.tryes svg path{fill:currentColor;stroke:currentColor}
+.trsk{width:auto!important;height:44px;border-radius:999px!important;padding:0 18px;font-size:14px;font-weight:700;color:var(--ink3)}
+.tra button:active{transform:scale(.9)}
+.trend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}.trend span{font-size:52px}.trend b{font-family:var(--serif);font-size:32px;font-weight:400}.trend p{color:var(--mut);margin:0 0 14px}
+[hidden]{display:none!important}
+
+/* Courses : plats avec personnes réglables et statut aux couleurs de la charte */
+.cdt{cursor:default}.cdt .th{display:block;padding:0;align-self:center}
+.cdn{display:block;width:100%;text-align:left;padding:0}
+.cdm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;flex-wrap:wrap}
+.cpp{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:2px}
+.cpp button{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:600;color:var(--ink);background:var(--card);box-shadow:0 0 0 .5px var(--line);touch-action:manipulation;position:relative}
+.cpp button::after{content:'';position:absolute;inset:-7px -4px}
+.cpp button:disabled{opacity:.35}.cpp b{font-size:13px;font-weight:650;padding:0 6px;font-variant-numeric:tabular-nums;color:var(--ink2,var(--ink))}
+.cst2{flex:none;display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.cst2.buy{background:var(--accsoft);color:var(--acc)}.cst2.hm{background:var(--homesoft);color:var(--home)}.cst2.wt{background:light-dark(#fdf1dc,#33260f);color:#c27a12}
+
+/* Charte unifiée : « à la maison » = bleu-vert partout, « il manque / à acheter » = orange */
+.mt .ok,.ing .hv{color:var(--home)!important}.tg3 .ok{background:var(--home)!important;color:var(--onacc)}
+.mt span:not(.ok){color:var(--acc)}
+
+.cmpk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--ink)}.cmpk .em,.cmpk img{width:20px;height:20px}
+/* Courses : statut sur la même ligne que les personnes, même style que sur les photos */
+.cdm{flex-wrap:nowrap}.cst2{min-height:26px;padding:0 10px}.cst2.hm{background:var(--home);color:var(--onacc)}.cst2.buy{background:var(--acc);color:var(--onacc)}
+.cdx .cdn b{display:-webkit-box}.cpp b{display:inline!important;-webkit-line-clamp:unset;white-space:nowrap;font-size:13px!important;line-height:1}.cpp,.cpp button{flex:none}.cdm .cst2{flex:none;width:auto;margin-left:auto}
+.cdm .cst2{align-self:center;margin-top:0}
+.phmode{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--soft2);border-radius:12px;padding:3px;margin:4px 0 10px}.phmode button{min-height:36px;border-radius:9px;font-size:13px;font-weight:650;color:var(--mut)}.phmode button[aria-pressed=true]{background:light-dark(#fff,#2c3848);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pcv video{transform-origin:50% 50%;transition:opacity .4s,transform .12s}.pcv{touch-action:none}
+.pcz{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;min-width:44px;height:32px;padding:0 10px;border-radius:999px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ffd60a;font-size:13px;font-weight:700}
+.chmic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink3);background:var(--card);box-shadow:inset 0 0 0 .5px var(--line)}.chmic svg{width:21px;height:21px}.chmic.rec{background:#e5484d;color:#fff;animation:micp 1.2s ease-in-out infinite}.chmic.busy{opacity:.5}@keyframes micp{50%{box-shadow:0 0 0 8px rgba(229,72,77,.18)}}
+#vfCam.busy{opacity:.5;pointer-events:none}
+
+/* Changement de niveau : le paquet glisse et se remet en place avec un léger rebond */
+.deck.lvout .pcard{transition:transform .16s ease-in,opacity .16s ease-in!important;opacity:0!important;transform:translateX(-26px) scale(.96)!important}
+.deck.lvin .pcard[data-k="0"]{animation:lvin0 .52s cubic-bezier(.2,1.25,.35,1) both}
+.deck.lvin .pcard[data-k="1"]{animation:lvin1 .56s cubic-bezier(.2,1.2,.35,1) .05s both}
+.deck.lvin .pcard[data-k="2"]{animation:lvin1 .6s cubic-bezier(.2,1.2,.35,1) .09s both}
+@keyframes lvin0{from{opacity:0;transform:translateX(34px) scale(.95)}}
+@keyframes lvin1{from{opacity:0}}

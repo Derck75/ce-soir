@@ -1,0 +1,19 @@
+// ---------- vide-frigo sans IA ----------
+const STARCH=[[/riz/i,'Riz','Riz express 2 min au micro-ondes, ou riz cuit 11 min à l\'eau salée.'],[/pâtes|spaghetti|penne|fusilli/i,'Pâtes','Pâtes dans l\'eau bouillante salée, temps du paquet.'],[/nouilles/i,'Nouilles','Nouilles 3 à 4 min dans l\'eau bouillante, égoutte, un filet d\'huile.'],[/semoule/i,'Semoule','Semoule : même volume d\'eau bouillante salée, couvre 5 min, égrène à la fourchette.'],[/frites/i,'Frites','Frites : tiroir du bas, AIR FRY 200 °C, 18 à 22 min, secoue 3 fois.'],[/rissolées|pommes de terre/i,'Pommes de terre','Rissolées : tiroir du bas, AIR FRY 200 °C, 18 à 20 min, 1 cs d\'huile, secoue 3 fois.'],[/patate douce/i,'Patate douce','Patate douce en cubes : tiroir du bas, AIR FRY 190 °C, 15 à 18 min, secoue 2 fois.'],[/gratin/i,'Gratin dauphinois','Gratin : tiroir du bas, BAKE 180 °C, 25 à 30 min.'],[/tortilla|wrap/i,'Tortillas','Tortillas : 20 s par face à la poêle sèche.'],[/pain|pita/i,'Pain','Pain : tiroir du haut, GRILL 220 °C, 2 à 4 min.']];
+const FLAV=[[/sauce soja|maggi/i,/miel/i,'asie','Sauce : 2 cs de sauce soja (ou Maggi) + 1 cs de miel, 1 min à la poêle, enrobe.'],[/lait de coco/i,/curry/i,'inde','Sauce : 20 cl de lait de coco + 2 cc de curry + sel, 4 min à frémir.'],[/pesto/i,null,'it','Sauce : 2 cs de pesto mélangées hors du feu.'],[/tomates concassées|coulis/i,null,'it','Sauce : coulis + 1 cc d\'origan + sel, 8 min à feu doux.'],[/skyr/i,/citron/i,'orient','Sauce : 150 g de skyr + jus de ½ citron + ail en poudre + sel.'],[/ketchup/i,null,'street','Sauce : ketchup et un trait de sauce soja.']];
+function homeHas(rx){return homeItems().some(([n,k])=>home[n]&&(rx.test(n)||k.source&&rx.test(k.source)))}
+// Étape lisible : « SAUMON » en titre, puis une phrase par ligne
+function vfStep(s){const m=/^([^:.]{2,40})\s*:\s*(.+)$/.exec(s);const lines=t=>t.split(/(?<=\.)\s+(?=[A-ZÀ-Ü0-9])/).map(esc).join('<br>');return m?`<b class="cmpk">${emi(m[1])||''} ${esc(m[1].toUpperCase())}</b><br>${lines(m[2])}`:lines(s)}
+function vfCompose(sel){const has=rx=>sel.some(n=>rx.test(n));
+ const P=PROT.filter(p=>!/Frites|Pommes de terre|Patate douce|Gratin|Légumes|Plat ou dessert|Gnocchis/.test(p.n)&&sel.some(n=>p.k.test(n)));
+ const V=PROT.find(p=>p.n==='Légumes'&&sel.some(n=>p.k.test(n)));
+ const S0=STARCH.find(([k])=>has(k));
+ const pref=S0&&/Riz|Nouilles/.test(S0[1])?['asie','inde']:S0&&/Pâtes|Pain/.test(S0[1])?['it','street']:S0&&/Semoule|Tortillas/.test(S0[1])?['orient','street']:['asie','it','orient','street','inde'];const FL=FLAV.filter(([a,b])=>homeHas(a)&&(!b||homeHas(b))).sort((x,y)=>(pref.indexOf(x[2])+9)%99-(pref.indexOf(y[2])+9)%99);const F=FL.sort((x,y)=>{const ix=pref.indexOf(x[2]),iy=pref.indexOf(y[2]);return(ix<0?99:ix)-(iy<0?99:iy)})[0]||[null,null,'fr','Assaisonnement : huile d\'olive, sel, poivre, un trait de citron ou de vinaigre balsamique.'];
+ if(!P.length&&!S0)return null;
+ const p=P[0],name=[p?.n,S0?.[1]?.toLowerCase(),V?'légumes':''].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase());
+ const s=[];if(S0&&/micro|eau|semoule/.test(S0[2]))s.push(S0[2]);
+ if(p)s.push(`${p.n} : tiroir du ${p.air.z}, ${p.air.f} ${p.air.t} °C, ${p.air.m}. ${p.air.g}`);
+ if(V)s.push(`Légumes : tiroir du ${p&&p.air.z==='haut'?'bas':'haut'}, ${V.air.f} ${V.air.t} °C, ${V.air.m}. Lance avec SYNC pour finir en même temps.`);
+ if(S0&&!/micro|eau|semoule/.test(S0[2]))s.push(S0[2]+(p?' Si le tiroir est pris, fais-le avant et garde au chaud.':''));
+ s.push(F[3]);s.push('Assemble dans les assiettes.');
+ return{id:'vf-'+Date.now().toString(36),t:name+(F[2]==='asie'?' façon teriyaki':F[2]==='inde'?' au curry coco':F[2]==='it'?' à l\'italienne':F[2]==='orient'?', sauce skyr citron':''),l:1,a:['air'],cu:F[2],tm:25,d:'Composé avec ce qui reste à la maison.',x:[],img:DEFIMG,i:sel.map(n=>[0,'',n,0]),s,tip:p?`C'est cuit quand… ${p.ok}`:'',own:1,vf:1}}

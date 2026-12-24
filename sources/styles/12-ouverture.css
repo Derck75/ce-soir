@@ -1,0 +1,26 @@
+/* écran de démarrage : le badge rebondit, glisse à gauche, « Ce soir » se forme lettre par lettre */
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);transition:opacity var(--t4) ease}
+#splash.out{opacity:0;pointer-events:none}#splash.out .spl{transform:scale(1.06);transition:transform var(--t4) var(--io)}
+.spl{display:flex;align-items:center;gap:14px;transform:translateX(var(--sh,90px));transition:transform .62s cubic-bezier(.34,1.5,.5,1)}
+#splash.two .spl{transform:none}
+.spb{width:88px;height:88px;flex:none;border-radius:26px;background:linear-gradient(145deg,#f2713a,#d9480f 55%,#c13f0c);box-shadow:0 18px 34px -10px rgba(217,72,15,.5),inset 0 1px 0 rgba(255,255,255,.3);display:grid;place-items:center;opacity:0;transform:translateY(-70px) scale(.15) rotate(-28deg)}
+.spb svg{width:70px;height:70px}
+#splash.go .spb{animation:spIn .95s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes spIn{0%{opacity:0;transform:translateY(-70px) scale(.15) rotate(-28deg)}18%{opacity:1}38%{transform:translateY(6px) scale(1.16) rotate(14deg)}56%{transform:translateY(-3px) scale(.92) rotate(-9deg)}72%{transform:translateY(1px) scale(1.05) rotate(4deg)}86%{transform:scale(.98) rotate(-1.5deg)}100%{opacity:1;transform:none}}
+#splash.two .spb{animation:spIn .95s cubic-bezier(.3,.7,.4,1) forwards,spSq .5s cubic-bezier(.34,1.5,.5,1) forwards}
+@keyframes spSq{0%{transform:none}35%{transform:scale(.86,.92) rotate(-4deg)}100%{transform:scale(.9)}}
+.spw{display:flex;font:400 52px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.spw i{font-style:normal;display:inline-block;opacity:0;filter:blur(8px);transform:translateY(var(--y)) scale(.3) rotate(var(--r))}
+#splash.two .spw i{animation:spL .62s cubic-bezier(.34,1.7,.5,1) forwards;animation-delay:calc(var(--i)*55ms)}
+@keyframes spL{0%{opacity:0;filter:blur(8px);transform:translateY(var(--y)) scale(.3) rotate(var(--r))}45%{opacity:1;filter:blur(0)}100%{opacity:1;filter:blur(0);transform:none}}
+#splash.rm .spb,#splash.rm .spw i{opacity:1;transform:none;filter:none;animation:none}#splash.rm .spl{transform:none}
+
+img.ic{display:block;width:1.55em;height:1.55em;object-fit:cover;border-radius:.42em;background:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06)}
+:is(.em,.ppi,.ppl i,.sbc i) img.ic{width:100%;height:100%;border-radius:inherit}
+.em2 img.ic{display:inline-block;vertical-align:-.45em;margin-right:2px}
+:is(.em,.ppi,.ppl i,.sbc i):has(img.ic){overflow:hidden;padding:0}
+.wka .btn{white-space:nowrap}
+.day .tt.mu{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .ib,.chav,.cbuy,.ing .nh,.ing .sbc,.ppx,.crx{position:relative}.day .ib::after,.chav::after,.cbuy::after,.ing .nh::after,.ing .sbc::after,.ppx::after,.crx::after{content:'';position:absolute;inset:-6px -3px}
+
