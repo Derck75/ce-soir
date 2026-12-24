@@ -13,13 +13,18 @@ async function bgImport(p,rid,auto){if(S.impBusy||LS.get('impJob',null)){toast('
 async function pollImp(){clearTimeout(impT);const J=LS.get('impJob',null);if(!J||!relOn())return;const st=impSteps(J);
  if(!S.job||S.job.done||S.job.err){S.job=null;prog(st,0);if(S.impResume){S.jobBg=true;drawBusy();drawPill()}}S.impResume=false;
  if(S.impPoll)return;S.impPoll=1;let s;try{s=await relay('/import?id='+J.id)}catch(e){S.impPoll=0;impErr++;const stop=/code refusé/.test(e.message)||Date.now()-J.at>(/connexion|introuvable/i.test(e.message)?24*60:15)*60e3;if(stop){LS.set('impJob',null);prog(st,S.job?.cur||0,e.message);return}if(impErr===5)toast('Import en attente : '+e.message);impT=setTimeout(pollImp,4000);return}S.impPoll=0;impErr=0;if(LS.get('impJob',null)?.id!==J.id)return;
- if(s.status==='complete'&&s.output){LS.set('impJob',null);try{const r=await impSave(s.output,J.rid);haptic();if(J.auto){jobEnd(()=>{render();toast('« '+r.t+' » a été relue et corrigée',()=>openR(r.id))})}else if($('eT'))jobEnd(()=>toast('« '+r.t+' » est ajoutée',()=>{closeR();S.tab='rec';render();openR(r.id)}));else jobEnd(()=>{S.tab='rec';S.rf='mine';render();openR(r.id);toast(J.rid?'Recette réimportée':'Recette ajoutée à Mes recettes')})}catch(e){prog(st,st.length-1,e.message)}return}
+ if(s.status==='complete'&&s.output){let r;try{r=await impSave(s.output,J.rid,J.id)}catch(e){LS.set('impJob',null);prog(st,st.length-1,e.message);return}
+  LS.set('impJob',null);haptic();
+  if(J.auto)jobEnd(()=>{render();toast('« '+r.t+' » a été relue et corrigée',()=>openR(r.id))});
+  else if($('eT'))jobEnd(()=>toast('« '+r.t+' » est ajoutée',()=>{closeR();S.tab='rec';render();openR(r.id)}));
+  else jobEnd(()=>{S.tab='rec';S.rf='mine';render();openR(r.id)});return}
  if(/errored|terminated/.test(s.status)||Date.now()-J.at>15*60e3){LS.set('impJob',null);prog(st,S.job?.cur||0,(s.error||'L\'import n\'a pas abouti.').replace(/^Error:\s*/,''));return}
  const cur=Math.max(0,Math.min(st.length-1,J.url?s.k:s.k-1));if(S.job&&cur!==S.job.cur)prog(st,cur);
  impT=setTimeout(pollImp,1500)}
-async function impSave(o,rid){const old=rid&&mine.find(m=>m.id===rid);const x=o.recipe||{};const b=fromAI(x);
+// tache : numéro de l'import. L'app fermée au mauvais moment refait l'enregistrement, sans créer de deuxième recette.
+async function impSave(o,rid,tache){const idN='perso-'+tache.replace(/^imp-/,''),old=mine.find(m=>m.id===(rid||idN));const x=o.recipe||{};const b=fromAI(x);
  let ph='';if(o.ph){try{ph=await urlToPh(o.ph)}catch(e){}}
- const r=Object.assign(b,{id:old?old.id:'perso-'+Date.now().toString(36),x:arr(x.x).filter(t=>XE[t]),img:DEFIMG,ta:Math.max(1,+x.ta||0)||undefined,v:+x.v||undefined,fz:x.fz?1:0,est:arr(x.est).map(t=>txt(t)),q:txt(x.q),src:o.src||'',ph,alts:(o.alts||[]).slice(0,9),vid:o.video||'',own:1,by:me()>=0?me():undefined,at:Date.now()});
+ const r=Object.assign(b,{id:old?old.id:idN,x:arr(x.x).filter(t=>XE[t]),img:DEFIMG,ta:Math.max(1,+x.ta||0)||undefined,v:+x.v||undefined,fz:x.fz?1:0,est:arr(x.est).map(t=>txt(t)),q:txt(x.q),src:o.src||'',ph,alts:(o.alts||[]).slice(0,9),vid:o.video||'',own:1,by:me()>=0?me():undefined,at:Date.now()});
  if(!r.s.length||!r.i.length)throw new Error('La recette lue est incomplète, réessaie.');
  if(old){if(!r.ph)r.ph=old.ph;if(old.by!=null)r.by=old.by}
  const put=()=>old?mine.map(m=>m.id===old.id?r:m):mine.concat(r);if(!LS.set('mine',put())){r.ph='';if(!LS.set('mine',put()))throw new Error(FULLMSG+'.')}

@@ -23,7 +23,8 @@ function tmPos(){const box=$('tms');if(!box||!timers.length)return;let y=null;
  addEventListener('touchend',e=>{const b=e.target.closest('#tms button');if(!b)return;const t=e.changedTouches[0];if(Math.hypot(t.clientX-sx,t.clientY-sy)>10)return;e.preventDefault();b.click()},{passive:false})})();
 setInterval(()=>{if(timers.length){drawTimers();tmPos()}},500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timers.length)drawTimers()});
-function tmStart(min,lab){requestAnimationFrame(tmPos);const [r,...st]=String(lab).split(' · ');const t={id:'t'+Date.now().toString(36),end:Date.now()+min*6e4,min,r:r||'',st:st.join(' · ').replace(/^étape/,'Étape')};
+// La même étape touchée deux fois de suite ne lance pas deux minuteurs
+function tmStart(min,lab){if(timers.some(t=>t.lab===lab&&t.min===min&&Date.now()-t.at<3000))return;requestAnimationFrame(tmPos);const [r,...st]=String(lab).split(' · ');const t={id:'t'+Date.now().toString(36),at:Date.now(),lab,end:Date.now()+min*6e4,min,r:r||'',st:st.join(' · ').replace(/^étape/,'Étape')};
  timers.push(t);tmSave();S.tmo=null;haptic();
  if(pushOk()&&Notification.permission==='default'&&!LS.get('tmAsked',0))S.tmAsk=1;drawTimers();tmPush(t)}
 const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&relOn()&&!!navigator.serviceWorker.controller;

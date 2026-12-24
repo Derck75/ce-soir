@@ -1,4 +1,6 @@
 // ---------- recettes retirées, recettes perso, vide-frigo, IA ----------
+// Repas mangé aujourd'hui : noté une seule fois par plat, retiré si on retouche le bouton
+function mange(id,oui){const d=today();if(oui===hist.some(x=>x.id===id&&x.d===d))return;hist=oui?[{id,d},...hist].slice(0,60):hist.filter(x=>x.id!==id||x.d!==d);LS.set('hist',hist)}
 let hist=LS.get('hist',[]),hidden=LS.get('hidden',[]),mine=LS.get('mine',[]),gk=LS.get('gk',''),gmodel=LS.get('gmodel','');
 CU.perso='Perso';
 const DEFIMG={b:'',m:[['chunks','#c98a4a',0,0]],g:['#3a7d44','#f6d365']};

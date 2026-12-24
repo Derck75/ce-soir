@@ -28,20 +28,22 @@
 function itemSwipe(el,c,key,del,v){LS.set('swHint',1);const W=el.offsetWidth;el.classList.add('gone',del?'sr':'sl','arm');el.style.setProperty('--p',1);
  c.style.transition='transform .22s cubic-bezier(.3,.6,.4,1)';c.style.transform=`translateX(${del?-W-24:W+24}px)`;
  setTimeout(()=>morph(()=>{if(!del){const b=document.createElement('button');b.dataset.hav=key;b.hidden=true;document.body.append(b);b.click();b.remove();return}
-  const G=cartGroups(cart.filter(x=>R.some(r=>r.id===x.id))),it=G.items.find(x=>x.key===key);let undo=()=>{};
-  if(key.startsWith('x:')){const n=key.slice(2),i=xtra.indexOf(n);xtra=xtra.filter(x=>x!==n);LS.set('xtra',xtra);undo=()=>{xtra.splice(Math.max(0,i),0,n);LS.set('xtra',xtra)}}
-  else if(key.startsWith('need:')){const n=key.slice(5);delete need[n];LS.set('need',need);undo=()=>{need[n]=1;LS.set('need',need)}}
-  else{const sk=LS.get('skip',{});sk[key]=it?it.dish:[];LS.set('skip',sk);undo=()=>{const s2=LS.get('skip',{});delete s2[key];LS.set('skip',s2)}}
+  const it=cartGroups(cart.filter(x=>R.some(r=>r.id===x.id))).items.find(x=>x.key===key),undo=defaisable(['xtra','need','skip'],()=>{
+   if(key.startsWith('x:')){xtra=xtra.filter(x=>x!==key.slice(2));LS.set('xtra',xtra)}
+   else if(key.startsWith('need:')){delete need[key.slice(5)];LS.set('need',need)}
+   else LS.set('skip',{...LS.get('skip',{}),[key]:it?it.dish:[]})});
   toast('',()=>morph(undo),'Annuler')}),130)}
+// Un plat quitte la liste, avec les articles qu'on avait écartés pour lui : remis plus tard, il revient entier. Rend de quoi annuler.
+function sortDesCourses(id){return defaisable(['cart','skip'],()=>{cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
+ const n={};for(const [k,L] of Object.entries(LS.get('skip',{}))){const r=L.filter(x=>x!==id);if(r.length)n[k]=r}LS.set('skip',n)})}
 function removeDish(el,c,id,v=0){
  const quick=matchMedia('(prefers-reduced-motion:reduce)').matches,W=el.offsetWidth;
- const ix=cart.findIndex(x=>x.id===id);if(ix<0)return;const was=cart[ix];
+ if(!cart.some(x=>x.id===id))return;
  el.classList.add('gone','sr','arm');el.style.setProperty('--p',1);el.style.setProperty('--gap',W+'px');el.querySelector('.cdb.r .cbi').style.transition=`width ${quick?0:220}ms cubic-bezier(.2,.8,.2,1)`;
  const left=Math.abs(-W-parseFloat((c.style.transform.match(/-?[\d.]+/)||[0])[0]));
  const t1=quick?0:Math.round(Math.max(160,Math.min(260,left/Math.max(.9,Math.abs(v)))));
  c.style.transition=`transform ${t1}ms cubic-bezier(.3,.6,.4,1)`;c.style.transform=`translateX(${-W-24}px)`;
- setTimeout(()=>morph(()=>{cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
-  toast('',()=>morph(()=>{if(cart.some(x=>x.id===id))return;cart.splice(Math.min(ix,cart.length),0,was);LS.set('cart',cart);haptic()}),'Annuler')}),Math.round(t1*.6));
+ setTimeout(()=>{let undo;morph(()=>{undo=sortDesCourses(id)});toast('',()=>{haptic();morph(undo)},'Annuler')},Math.round(t1*.6));
 }
 // Change la liste en douceur : ce qui disparaît s'efface en fondu pendant que la suite remonte, ce qui arrive fait l'inverse.
 // On compare la liste affichée à la prochaine : un plat retiré emporte ainsi ses ingrédients et les titres devenus inutiles.

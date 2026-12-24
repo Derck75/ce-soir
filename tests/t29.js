@@ -13,9 +13,9 @@ await p.route('https://relay.test/**',async rt=>{const u=new URL(rt.request().ur
 await p.goto('https://derck75.github.io/ce-soir/');await p.waitForTimeout(600);
 console.log('locked',await p.locator('.lockv').count(),'tabs hidden',await p.evaluate(()=>getComputedStyle(document.getElementById('tabs')).display));
 await p.screenshot({path:'/tmp/ce-soir-tests/lock.png'});
-await p.click('#goAct');await p.fill('#acU','relay.test');await p.fill('#acK','bad');await p.click('#acGo');await p.waitForTimeout(400);console.log('bad:',await p.textContent('#acM'));
+await p.fill('#acU','relay.test');await p.fill('#acK','bad');await p.click('#acGo');await p.waitForTimeout(400);console.log('bad:',await p.textContent('#acM'));
 await p.screenshot({path:'/tmp/ce-soir-tests/act.png'});
-await p.fill('#acK','secret');await p.click('#acGo');await p.waitForTimeout(500);console.log('unlocked',await p.locator('.lockv').count(),'tab',await p.locator('[aria-current=page]').textContent());
+await p.fill('#acK','secret');await p.click('#acGo');await p.click('#debGo');await p.waitForTimeout(300);console.log('unlocked',await p.locator('.lockv').count(),'tab',await p.locator('[aria-current=page]').textContent());
 // profil
 await p.click('#goSet');await p.screenshot({path:'/tmp/ce-soir-tests/settings.png'});await p.click('[data-sp="profil"]');await p.click('[data-me="1"]');await p.screenshot({path:'/tmp/ce-soir-tests/profil.png'});
 // import repris après fermeture

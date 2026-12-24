@@ -14,5 +14,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.ckm){S.mode=t.dataset.ckm;S.ckPick=false;haptic();drawCook('now');renderSheet();return}
  if(t.id==='ckX'){closeCook();return}
  if(t.id==='ckP'){ckGo(S.ck-1);return}
- if(t.id==='ckN'){const n=ckSteps(R.find(x=>x.id===S.open)).length;if(S.ck>=n-1){closeCook();toast('Bon appétit !')}else ckGo(S.ck+1);return}});
+ if(t.id==='ckN'){const n=ckSteps(R.find(x=>x.id===S.open)).length;if(S.ck>=n-1){closeCook();mange(S.open,true);S.ate=S.open;renderSheet();haptic();$('ateB')?.scrollIntoView({block:'center'})}else ckGo(S.ck+1);return}});
 

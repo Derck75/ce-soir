@@ -6,7 +6,7 @@ const cvTitle=c=>String(c.msgs.find(m=>m.role==='u')?.text||'Conversation').slic
 function cvSub(c){const a=[...c.msgs].reverse().find(m=>m.role==='a'),d=new Date(c.ts),t0=new Date();t0.setHours(0,0,0,0);const w=d>=t0?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):d>=new Date(t0-864e5)?'Hier':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});return w+(a&&a.text?' · '+a.text.slice(0,60):'')}
 function cvOpen(id){const c=S.cvs.find(x=>x.id===id);if(!c)return;S.cv=id;S.chat=c.msgs;chatOpen()}
 function cvDel(id,row){const i=S.cvs.findIndex(x=>x.id===id);if(i<0)return;const c=S.cvs[i];S.cvs.splice(i,1);LS.set('chats',S.cvs);if(S.cv===id){S.cv=null;S.chat=[]}
- const done=()=>{render();toast('Conversation supprimée',()=>{S.cvs.splice(i,0,c);LS.set('chats',S.cvs);render()},'Annuler')};
+ const done=()=>{render();toast('',()=>{S.cvs.splice(i,0,c);LS.set('chats',S.cvs);render()},'Annuler')};
  if(row){row.style.height=row.offsetHeight+'px';row.classList.add('gone');requestAnimationFrame(()=>{row.style.height='0px'});setTimeout(done,300)}else done()}
 function chatSave(){if(S.chat.length){let c=S.cvs.find(x=>x.id===S.cv);if(!c){c={id:'c'+Date.now().toString(36),ts:Date.now(),msgs:S.chat};S.cv=c.id;S.cvs.unshift(c)}c.msgs=S.chat=S.chat.slice(-40);c.ts=Date.now()}S.cvs=S.cvs.filter(x=>x.msgs.length).sort((a,b)=>b.ts-a.ts).slice(0,20);LS.set('chats',S.cvs)}
 function chatOpen(fresh){if(fresh){S.chat=[];S.cv=null}let c=$('chat');if(!c){c=document.createElement('div');c.id='chat';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');document.body.append(c)}
@@ -31,18 +31,24 @@ function chatA(m,i){const ok=id=>R.find(r=>r.id===id&&visible(r)),D=m.done||{};l
  if((m.finished||[]).length)h+=`<div class="mbx"><h5>Fini à la maison</h5><div class="mch">${m.finished.map(n=>`<span>${esc(n)}</span>`).join('')}</div><button class="mbtn${D.fin?' on':''}" data-cfin="${i}">${D.fin?'✓ Marqué à racheter':'Marquer à racheter'}</button></div>`;
  if(m.recipe)h+=`<div class="mbx"><h5>Nouvelle recette</h5><b class="mrt">${esc(m.recipe.t||'')}</b>${algNote({...fromAI(m.recipe),own:1})}<button class="mbtn${D.rec?' on':''}" data-crec="${i}">${D.rec?'✓ Gardée dans Mes recettes':'Garder la recette'}</button></div>`;
  return h+'</div>'}
+// Ce que l'IA lit du catalogue : les plats qui parlent de la demande, puis les plus faisables, de chaque niveau. 45 lignes au lieu de toutes : réponse plus rapide, quotas gratuits qui durent.
+function catalogueIA(q){const min=isoJ(jourPlus(-14)),mange=new Set(hist.filter(x=>x.d>=min).map(x=>x.id)),W=qParse(q).w,CL=cuiLike(),n=[0,24,12,9];
+ const L=R.filter(r=>visible(r)&&!isHidden(r)&&eqOk(r)).map(r=>{const foin=NORM(r.t+' '+(CU[r.cu]||'')+' '+r.i.map(x=>x[2]).join(' ')),mots=W.filter(w=>foin.includes(w)).length,m=stockScore(r).miss.length;
+  return{r,m,mots,note:9*mots+(favs.includes(r.id)?4:0)+(CL.has(r.cu)?1:0)-Math.min(m,4)-(mange.has(r.id)?6:0)}}).sort((a,b)=>b.note-a.note);
+ let mots=20;return L.filter(x=>x.mots&&mots-->0||n[x.r.l]-->0).map(({r,m})=>`${r.id}${r.own?' '+r.t:''}|${r.l}|${r.tm}|${m}${favs.includes(r.id)?'|★':''}`).join('\n')}
 async function chatSend(q){q=String(q||'').trim();if(!q||S.chatBusy)return;if(!$('chat'))chatOpen();S.chat.push({role:'u',text:q});S.chatBusy=true;chatSave();chatDraw();
- try{const cat=R.filter(r=>visible(r)&&!isHidden(r)).map(r=>`${r.id}|${r.t}|${LV[r.l].n}|${r.tm}min|manque ${stockScore(r).miss.length}`).join('\n');
-  const now=new Date(),day=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-  const hst=S.chat.slice(-9,-1).map(m=>m.role==='u'?'Toi : '+m.text:'Assistant : '+(m.text||'')+((m.picks||[]).length?' (propositions : '+m.picks.map(x=>R.find(r=>r.id===x.id)?.t||x.id).join(' ; ')+')':'')).join('\n');
-  const o=await gAsk([{text:`Tu es le chef perso de l'app de repas d'un couple, dans une conversation. Nous sommes ${day} (jour ${numJour(now)}, 0=lundi). ${ctxTastes()}.
-À la maison : ${homeItems().filter(([n])=>home[n]).map(([n])=>n).join(', ')}.
-Dîners déjà prévus : ${septJours().filter(x=>auMenu(x.k)).map(x=>DAYS[x.j].toLowerCase()+' '+week[x.k]).join(', ')||'aucun'}. Mangé récemment : ${hist.slice(0,10).map(x=>x.id+' '+x.d).join(', ')||'rien'}. Favoris : ${favs.join(', ')||'aucun'}.
-Catalogue (id|titre|niveau|total|ingrédients manquants) :
-${cat}
-${hst?'Conversation jusqu\'ici :\n'+hst+'\n':''}Nouveau message : « ${q} »
-Réponds en JSON : {"reply":"réponse naturelle, courte et précise, en français, sans liste à puces","picks":[{"id":"id du catalogue","why":"raison en 6 mots max"}],"plan":[{"day":0-6,"id":"id"}],"cart":["produit à acheter"],"finished":["nom exact d'un produit À la maison qui est fini"],"recipe":null ou une nouvelle recette si et seulement si on te demande d'en créer une}.
-Règles : champs vides si inutiles. "plan" UNIQUEMENT si on te demande de planifier ou remplir la semaine : un plat par jour, jours tous différents, seulement des jours libres à partir d'aujourd'hui. Pour une idée « ce soir », mets des picks et pas de plan. 3 picks maximum. Uniquement des id du catalogue. En semaine privilégie Flemme, le week-end Intermédiaire ou Élaboré. Évite ce qui a été mangé ces 4 derniers jours. Format de recipe : ${RSCHEMA}`}]);
+ try{const now=new Date(),day=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),court=(t,n)=>t.length>n?t.slice(0,n)+'…':t;
+  const hst=S.chat.slice(-7,-1).map(m=>(m.role==='u'?'Toi : ':'Assistant : ')+court(m.text||'',300)+((m.picks||[]).length?' (propositions : '+m.picks.map(x=>x.id).join(', ')+')':'')).join('\n');
+  // La forme d'une recette, longue à lire pour l'IA, ne part que si on parle d'en créer une
+  const creer=/invent|imagin|improvis|cr[ée]{1,2}|nouve|recette/i.test(S.chat.filter(m=>m.role==='u').slice(-2).map(m=>m.text).join(' '));
+  const o=await gAsk([{text:`Tu es le chef d'un foyer, dans une conversation. Nous sommes ${day} (jour ${numJour(now)}, 0=lundi). ${ctxTastes(creer)}.
+À la maison : ${homeItems().filter(([n])=>home[n]).map(([n])=>n).join(', ')||'rien de noté'}.
+Dîners prévus : ${septJours().filter(x=>auMenu(x.k)).map(x=>DAYS[x.j].toLowerCase()+' '+week[x.k]).join(', ')||'aucun'}. Mangé récemment : ${hist.slice(0,5).map(x=>x.id+' '+x.d).join(', ')||'rien'}.
+Catalogue, les plats les plus adaptés (id|niveau 1 flemme 2 moyen 3 élaboré|minutes|ingrédients manquants|★ favori) :
+${catalogueIA(q)}
+${hst?'Conversation :\n'+hst+'\n':''}Nouveau message : « ${court(q,1500)} »
+Réponds en JSON : {"reply":"réponse naturelle, courte, en français, sans liste à puces","picks":[{"id":"id du catalogue","why":"raison en 6 mots max"}],"plan":[{"day":0-6,"id":"id"}],"cart":["produit à acheter"],"finished":["produit À la maison qui est fini"],"recipe":${creer?'null, ou une nouvelle recette si on te demande d\'en créer une':'null'}}.
+Règles : champs vides si inutiles, 3 picks maximum, seulement des id du catalogue. "plan" seulement si on te demande de remplir la semaine : un plat par jour libre. Pour ce soir : des picks, pas de plan. En semaine plutôt niveau 1, le week-end 2 ou 3.${creer?' Forme de recipe : '+RSCHEMA:''}`}]);
   const seen=new Set();o.plan=arr(o.plan).filter(x=>x&&x.day>=0&&x.day<7&&!seen.has(+x.day)&&seen.add(+x.day)).sort((a,b)=>a.day-b.day);if(!/semaine|planning|planifi|jours|demain|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|week-end/i.test(q))o.plan=[];
   S.chat.push(cleanMsg({role:'a',text:o.reply,picks:arr(o.picks).slice(0,4),plan:o.plan,cart:o.cart,finished:o.finished,recipe:o.recipe}))}
  catch(e){S.chat.push({role:'a',text:'Je n\'ai pas pu répondre : '+e.message,done:{}})}

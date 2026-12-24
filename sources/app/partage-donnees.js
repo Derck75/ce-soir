@@ -39,6 +39,14 @@ const differences=(A,B)=>{const L=[];B.forEach((x,c)=>{if(A.get(c)!==x)L.push(c)
 function ecrireTout(o,ecrire){const av={};for(const k of Object.keys(o)){av[k]=localStorage.getItem('dinerApp.'+k);
   if(!ecrire(k,o[k])){Object.entries(av).forEach(([q,v])=>v==null?localStorage.removeItem('dinerApp.'+q):localStorage.setItem('dinerApp.'+q,v));return false}}
  return true}
+// Un geste qui se défait. « Annuler » ne remet que ce que ce geste a changé : ce qui a bougé depuis, ici ou sur l'autre téléphone, reste.
+function defaisable(cles,geste){const lire=k=>aplat(k,LS.get(k,null)),avant=cles.map(lire);geste();
+ const fait=cles.map((k,i)=>{const M=lire(k);return differences(avant[i],M).map(c=>[c,M.get(c)])});
+ return()=>{const neuf={};cles.forEach((k,i)=>{const M=lire(k),A=avant[i];let n=0;
+   fait[i].forEach(([c,x])=>{if(M.get(c)!==x)return;n++;A.has(c)?M.set(c,A.get(c)):M.delete(c)});if(!n)return;
+   // Chaque élément reprend sa place, ce qui est arrivé depuis se met à la suite
+   const v=rebati(k,new Map([...[...A.keys()].filter(c=>M.has(c)),...[...M.keys()].filter(c=>!A.has(c))].map(c=>[c,M.get(c)])));if(v!=null)neuf[k]=v});
+  if(ecrireTout(neuf,(k,v)=>LS.set(k,v)))for(const k in neuf)RELIRE[k]?.(neuf[k])}}
 const RELIRE={favs:v=>favs=v,hidden:v=>hidden=v,homeX:v=>homeX=v,xtra:v=>xtra=v,home:v=>home=v,need:v=>need=v,chk:v=>chk=v,gph:v=>gph=v,week:v=>week=v,vt:v=>vt=v,cart:v=>cart=v,hist:v=>hist=v,pf3:v=>pf=v,defPortions:v=>defP=v,mine:poserMiennes};
 // Recettes perso : la liste générale suit (ajoutées, remplacées, retirées)
 function poserMiennes(L){const avant=new Map(mine.map(m=>[m.id,m])),apres=new Map(L.map(m=>[m.id,m]));mine=L;ingIdx=null;
