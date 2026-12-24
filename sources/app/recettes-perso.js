@@ -3,14 +3,16 @@ let hist=LS.get('hist',[]),hidden=LS.get('hidden',[]),mine=LS.get('mine',[]),gk=
 CU.perso='Perso';const today=()=>new Date().toISOString().slice(0,10);
 const DEFIMG={b:'',m:[['chunks','#c98a4a',0,0]],g:['#3a7d44','#f6d365']};
 // Toute recette venue d'un fichier, de la synchro ou du stockage passe ici : types vérifiés, rien qui puisse s'exécuter
-const PHOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|https?:\/\/[^\s"'<>`]+|img\/[\w.-]+(\?v=\d+)?)$/i,IDOK=/^[\w-]{1,80}$/;
+const PHOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|img\/[\w.-]+(\?v=\w+)?|ph\/[\w-]+\.jpg(\?v=[\w.-]+)?)$/i,URLOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|https?:\/\/[^\s"'<>`]+)$/i,IDOK=/^[\w-]{1,80}$/;
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),arr=x=>Array.isArray(x)?x:[],txt=(v,n=4000)=>typeof v==='string'?v.slice(0,n):typeof v==='number'?String(v):'';
+// Un titre tient sur une ligne : il repart dans les demandes faites à l'IA
+const titre=t=>txt(t,300).replace(/\s+/g,' ').trim().slice(0,90)||'Sans titre';
 function cleanR(m){if(!isObj(m)||!IDOK.test(m.id))return null;const num=(v,a,b)=>+v>=a&&+v<=b?+v:undefined;
- const o={...m,t:txt(m.t,160)||'Sans titre',d:txt(m.d),l:[1,2,3].includes(+m.l)?+m.l:1,a:arr(m.a).filter(a=>Object.hasOwn(AP,a)),cu:Object.hasOwn(CU,m.cu)?m.cu:'perso',tm:num(m.tm,1,2880)||20,bx:m.bx?1:0,x:arr(m.x).filter(t=>Object.hasOwn(XE,t)),img:DEFIMG,
+ const o={...m,t:titre(m.t),d:txt(m.d),l:[1,2,3].includes(+m.l)?+m.l:1,a:arr(m.a).filter(a=>Object.hasOwn(AP,a)),cu:Object.hasOwn(CU,m.cu)?m.cu:'perso',tm:num(m.tm,1,2880)||20,bx:m.bx?1:0,x:arr(m.x).filter(t=>Object.hasOwn(XE,t)),img:DEFIMG,
   i:arr(m.i).filter(x=>Array.isArray(x)&&txt(x[2])).map(x=>[num(x[0],0,1e6)||0,/^[\p{L}. ]{0,20}$/u.test(x[1])?txt(x[1]):'',txt(x[2],200),x[3]?1:0]),s:arr(m.s).map(s=>txt(s)).filter(Boolean),tip:txt(m.tip),own:1};
  if(!o.a.length)o.a=['poele'];
  const opt=(k,v)=>{if(!(k in m))return;if(v===undefined)delete o[k];else o[k]=v};
- opt('ph',PHOK.test(m.ph)?m.ph:'');opt('src',txt(m.src,2000));opt('vid',txt(m.vid,2000));opt('q',txt(m.q,200));opt('est',arr(m.est).map(x=>txt(x,200)));opt('by',m.by===0||m.by===1?m.by:undefined);opt('from',IDOK.test(m.from)?m.from:undefined);opt('ta',num(m.ta,1,2880));opt('v',num(m.v,0,50));opt('fz',m.fz?1:0);opt('fixed',m.fixed?1:0);opt('pan',m.pan?1:0);opt('at',num(m.at,0,1e14));opt('alts',arr(m.alts).filter(x=>isObj(x)&&PHOK.test(x.thumb)&&PHOK.test(x.full)));return o}
+ const ph=txt(m.ph,3e6).replace(/^https?:\/\/[^/]+(?=\/ph\/[\w-]+\.jpg)\//i,'');opt('ph',PHOK.test(ph)?ph:'');opt('src',txt(m.src,2000));opt('vid',txt(m.vid,2000));opt('q',txt(m.q,200));opt('est',arr(m.est).map(x=>txt(x,200)));opt('by',m.by===0||m.by===1?m.by:undefined);opt('from',IDOK.test(m.from)?m.from:undefined);opt('ta',num(m.ta,1,2880));opt('v',num(m.v,0,50));opt('fz',m.fz?1:0);opt('fixed',m.fixed?1:0);opt('pan',m.pan?1:0);opt('at',num(m.at,0,1e14));opt('alts',arr(m.alts).filter(x=>isObj(x)&&URLOK.test(x.thumb)&&URLOK.test(x.full)));return o}
 // Réponse de l'assistant : listes toujours en listes, textes toujours en textes
 const cleanMsg=m=>{if(!isObj(m))return null;const ids=x=>arr(x).filter(y=>isObj(y)&&IDOK.test(y.id)),names=x=>arr(x).map(y=>txt(y,80).trim()).filter(Boolean);if(m.role==='u')return{role:'u',text:txt(m.text)};
  return{role:'a',text:txt(m.text),picks:ids(m.picks).map(x=>({id:x.id,why:txt(x.why,200)})),plan:ids(m.plan).filter(x=>[0,1,2,3,4,5,6].includes(+x.day)).map(x=>({day:+x.day,id:x.id})),cart:names(m.cart),finished:names(m.finished),recipe:isObj(m.recipe)?m.recipe:null,done:isObj(m.done)?m.done:{}}};

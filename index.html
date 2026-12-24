@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tDP+tb60Mm7EecpxaOfzXotV3ta+1lV7ifsUoQB/Yhs=' 'sha256-ErbMBaBDHoPKR6KhBrjBqvj/CqtxJm9stNoCWmK28sI='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1508,7 +1509,9 @@ function svgPic(r){const rand=rng(r.id),im=r.img;let o=`<svg viewBox="0 0 400 40
  for(const [s,c,x,y] of im.m)o+=SH[s](c,(s==='toast'?x:200+x),(s==='toast'?y:150+y),0,rand);
  for(let k=0;k<22;k++){const a=rand()*6.28,d=Math.sqrt(rand())*82;o+=`<circle cx="${200+Math.cos(a)*d}" cy="${150+Math.sin(a)*d*.88}" r="${1.8+rand()*2.4}" fill="${im.g[k%im.g.length]}"/>`}
  return o+'</g></svg>'}
-const pic=r=>gph[r.id]&&ai.u?`<img src="${ai.u.replace(/\/+$/,'')}/ph/${r.id}.jpg?v=${esc(gph[r.id])}" alt="${esc(r.t)}" loading="lazy" decoding="async">`:r.ph?`<img src="${r.ph}" alt="${esc(r.t)}">`:PH[r.id]?`<img src="img/${r.id}.jpg${r.pan?'?v=2':''}" alt="${esc(r.t)}" loading="lazy" decoding="async">`:svgPic(r);
+// r.ph : image gardée dans la recette (data:), photo du dépôt (img/) ou photo du relais (ph/, sans l'adresse)
+const phSrc=p=>/^ph\//.test(p)?ai.u+'/'+p:p;
+const pic=r=>gph[r.id]&&ai.u?`<img src="${esc(ai.u)}/ph/${r.id}.jpg?v=${esc(gph[r.id])}" alt="${esc(r.t)}" loading="lazy" decoding="async">`:r.ph?`<img src="${esc(phSrc(r.ph))}" alt="${esc(r.t)}">`:PH[r.id]?`<img src="img/${r.id}.jpg${r.pan?'?v=2':''}" alt="${esc(r.t)}" loading="lazy" decoding="async">`:svgPic(r);
 
 // ---------- état ----------
 const LS={get(k,d){try{const v=localStorage.getItem('dinerApp.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('dinerApp.'+k,JSON.stringify(v));return true}catch(e){lsFull();return false}}};
@@ -1612,14 +1615,16 @@ let hist=LS.get('hist',[]),hidden=LS.get('hidden',[]),mine=LS.get('mine',[]),gk=
 CU.perso='Perso';const today=()=>new Date().toISOString().slice(0,10);
 const DEFIMG={b:'',m:[['chunks','#c98a4a',0,0]],g:['#3a7d44','#f6d365']};
 // Toute recette venue d'un fichier, de la synchro ou du stockage passe ici : types vérifiés, rien qui puisse s'exécuter
-const PHOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|https?:\/\/[^\s"'<>`]+|img\/[\w.-]+(\?v=\d+)?)$/i,IDOK=/^[\w-]{1,80}$/;
+const PHOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|img\/[\w.-]+(\?v=\w+)?|ph\/[\w-]+\.jpg(\?v=[\w.-]+)?)$/i,URLOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|https?:\/\/[^\s"'<>`]+)$/i,IDOK=/^[\w-]{1,80}$/;
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),arr=x=>Array.isArray(x)?x:[],txt=(v,n=4000)=>typeof v==='string'?v.slice(0,n):typeof v==='number'?String(v):'';
+// Un titre tient sur une ligne : il repart dans les demandes faites à l'IA
+const titre=t=>txt(t,300).replace(/\s+/g,' ').trim().slice(0,90)||'Sans titre';
 function cleanR(m){if(!isObj(m)||!IDOK.test(m.id))return null;const num=(v,a,b)=>+v>=a&&+v<=b?+v:undefined;
- const o={...m,t:txt(m.t,160)||'Sans titre',d:txt(m.d),l:[1,2,3].includes(+m.l)?+m.l:1,a:arr(m.a).filter(a=>Object.hasOwn(AP,a)),cu:Object.hasOwn(CU,m.cu)?m.cu:'perso',tm:num(m.tm,1,2880)||20,bx:m.bx?1:0,x:arr(m.x).filter(t=>Object.hasOwn(XE,t)),img:DEFIMG,
+ const o={...m,t:titre(m.t),d:txt(m.d),l:[1,2,3].includes(+m.l)?+m.l:1,a:arr(m.a).filter(a=>Object.hasOwn(AP,a)),cu:Object.hasOwn(CU,m.cu)?m.cu:'perso',tm:num(m.tm,1,2880)||20,bx:m.bx?1:0,x:arr(m.x).filter(t=>Object.hasOwn(XE,t)),img:DEFIMG,
   i:arr(m.i).filter(x=>Array.isArray(x)&&txt(x[2])).map(x=>[num(x[0],0,1e6)||0,/^[\p{L}. ]{0,20}$/u.test(x[1])?txt(x[1]):'',txt(x[2],200),x[3]?1:0]),s:arr(m.s).map(s=>txt(s)).filter(Boolean),tip:txt(m.tip),own:1};
  if(!o.a.length)o.a=['poele'];
  const opt=(k,v)=>{if(!(k in m))return;if(v===undefined)delete o[k];else o[k]=v};
- opt('ph',PHOK.test(m.ph)?m.ph:'');opt('src',txt(m.src,2000));opt('vid',txt(m.vid,2000));opt('q',txt(m.q,200));opt('est',arr(m.est).map(x=>txt(x,200)));opt('by',m.by===0||m.by===1?m.by:undefined);opt('from',IDOK.test(m.from)?m.from:undefined);opt('ta',num(m.ta,1,2880));opt('v',num(m.v,0,50));opt('fz',m.fz?1:0);opt('fixed',m.fixed?1:0);opt('pan',m.pan?1:0);opt('at',num(m.at,0,1e14));opt('alts',arr(m.alts).filter(x=>isObj(x)&&PHOK.test(x.thumb)&&PHOK.test(x.full)));return o}
+ const ph=txt(m.ph,3e6).replace(/^https?:\/\/[^/]+(?=\/ph\/[\w-]+\.jpg)\//i,'');opt('ph',PHOK.test(ph)?ph:'');opt('src',txt(m.src,2000));opt('vid',txt(m.vid,2000));opt('q',txt(m.q,200));opt('est',arr(m.est).map(x=>txt(x,200)));opt('by',m.by===0||m.by===1?m.by:undefined);opt('from',IDOK.test(m.from)?m.from:undefined);opt('ta',num(m.ta,1,2880));opt('v',num(m.v,0,50));opt('fz',m.fz?1:0);opt('fixed',m.fixed?1:0);opt('pan',m.pan?1:0);opt('at',num(m.at,0,1e14));opt('alts',arr(m.alts).filter(x=>isObj(x)&&URLOK.test(x.thumb)&&URLOK.test(x.full)));return o}
 // Réponse de l'assistant : listes toujours en listes, textes toujours en textes
 const cleanMsg=m=>{if(!isObj(m))return null;const ids=x=>arr(x).filter(y=>isObj(y)&&IDOK.test(y.id)),names=x=>arr(x).map(y=>txt(y,80).trim()).filter(Boolean);if(m.role==='u')return{role:'u',text:txt(m.text)};
  return{role:'a',text:txt(m.text),picks:ids(m.picks).map(x=>({id:x.id,why:txt(x.why,200)})),plan:ids(m.plan).filter(x=>[0,1,2,3,4,5,6].includes(+x.day)).map(x=>({day:+x.day,id:x.id})),cart:names(m.cart),finished:names(m.finished),recipe:isObj(m.recipe)?m.recipe:null,done:isObj(m.done)?m.done:{}}};
@@ -1665,13 +1670,18 @@ function parseCaption(txt){const L=txt.split(/\n+/).map(s=>s.trim()).filter(Bool
  return out}
 async function compress(file,max=700){const url=URL.createObjectURL(file);const im=new Image();im.src=url;await im.decode();const sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL('image/jpeg',.72)}
 // ---------- IA : relais Cloudflare (Groq, Gemini, Cloudflare, NVIDIA) puis Gemini direct, avec bascule automatique ----------
-const ONLINE_OK=/github\.io$|localhost|^$/.test(location.hostname);const OFFMSG='L\'IA et la synchro ne marchent que dans l\'app ouverte depuis derck75.github.io/ce-soir, pas dans l\'aperçu Claude.';
+// L'aperçu Claude n'a pas de manifeste : il ne peut joindre ni le relais ni les autres téléphones
+const ONLINE_OK=!!document.querySelector('link[rel="manifest"]');
+// Vraie app en ligne (et pas un essai local) : verrouillée par le code, utilisable hors connexion
+const LOCKH=ONLINE_OK&&location.protocol==='https:';const OFFMSG='L\'IA et le partage ne marchent que dans l\'app installée, pas dans cet aperçu.';
 const netErr=e=>e instanceof TypeError?new Error(ONLINE_OK?'Pas de connexion à Internet, réessaie.':OFFMSG):e;
 let ai=LS.get('ai',{u:'',k:''})||{u:'',k:''};let aiLast=LS.get('aiLast','');
-if(ai.u&&!/^https?:\/\//i.test(ai.u))ai.u='https://'+ai.u.replace(/\s+/g,'');
+// Une adresse de relais n'est jamais recopiée telle quelle dans la page : elle est relue, sans identifiants ni guillemets, sinon refusée
+function relUrl(u){u=String(u||'').trim().replace(/\s+/g,'');if(!u)return'';try{const x=new URL(/^https?:\/\//i.test(u)?u:'https://'+u);return/^https?:$/.test(x.protocol)&&!x.username&&!x.password?x.origin+x.pathname.replace(/\/+$/,'').replace(/["'<>`]/g,''):''}catch(e){return''}}
+ai={u:relUrl(ai.u),k:String(ai.k||'')};
 const aiOn=()=>!!((ai.u&&ai.k)||gk);
 const GMODELS=['gemini-3.5-flash-lite','gemini-3.8-flash'];
-async function relay(path,body){let r;const base=ai.u.replace(/\/+$/,'');try{r=await fetch(base+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined})}catch(e){if(e instanceof TypeError&&navigator.onLine!==false){let h=base;try{h=new URL(base).host}catch(_){}throw new Error('Relais introuvable à l\'adresse « '+h+' ». Vérifie l\'adresse dans Réglages avancés (elle finit par .workers.dev).')}throw netErr(e)}
+async function relay(path,body){let r;const base=ai.u;try{r=await fetch(base+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined})}catch(e){if(e instanceof TypeError&&navigator.onLine!==false){let h=base;try{h=new URL(base).host}catch(_){}throw new Error('Relais introuvable à l\'adresse « '+h+' ». Vérifie l\'adresse dans Réglages > IA et import (elle finit souvent par .workers.dev).')}throw netErr(e)}
  const j=await r.json().catch(()=>({error:'Réponse illisible du relais ('+r.status+').'}));if(r.status===401)throw new Error('Relais trouvé, mais code refusé : le secret APP_TOKEN manque sur Cloudflare ou ne correspond pas au code saisi.');if(!r.ok||j.error)throw new Error(j.error||('Relais : erreur '+r.status));return j}
 async function gemDirect(parts,json){const errs=[];const ms=gmodel?[gmodel,...GMODELS.filter(m=>m!==gmodel)]:GMODELS;
  for(const m of ms){let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':gk},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:json?{responseMimeType:'application/json',temperature:.6}:{temperature:.7}})})}catch(e){throw netErr(e)}
@@ -1688,7 +1698,7 @@ async function findPhotos(q){if(ai.u&&ai.k){try{const j=await relay('/img?q='+en
  let r;try{r=await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&gsrsearch='+encodeURIComponent(q+' food'))}catch(e){throw netErr(e)}
  const j=await r.json();return Object.values(j.query?.pages||{}).filter(p=>/jpeg|png|webp/.test(p.imageinfo?.[0]?.mime)).map(p=>({thumb:p.imageinfo[0].thumburl,full:p.imageinfo[0].thumburl}))}
 async function urlToPh(u){if(/^data:/.test(u))return compress(await (await fetch(u)).blob(),900);
- let b;try{b=await (await fetch(u)).blob()}catch(e){if(ai.u&&ai.k)b=await (await fetch(ai.u.replace(/\/+$/,'')+'/raw?u='+encodeURIComponent(u),{headers:{'x-app-token':ai.k}})).blob();else throw e}
+ let b;try{b=await (await fetch(u)).blob()}catch(e){if(ai.u&&ai.k)b=await (await fetch(ai.u+'/raw?u='+encodeURIComponent(u),{headers:{'x-app-token':ai.k}})).blob();else throw e}
  return compress(b,900)}
 const RSCHEMA=`Réponds en JSON strict : {"t":titre court en français,"d":description en 1 phrase,"l":1|2|3 (1=flemme rapide, 2=intermédiaire, 3=élaboré),"a":["air"|"four"|"poele"|"zero"],"cu":"asie"|"fr"|"it"|"orient"|"inde"|"mex"|"street"|"dessert","tm":temps total en minutes (estime-le s'il n'est pas indiqué),"bx":true si ça se garde en gamelle,"i":[[quantité POUR 2 PERSONNES (nombre),"unité parmi g,kg,cl,l,cs,cc,pc ou vide","ingrédient",1 si sel/poivre/huile/épice de placard sinon 0]],"s":["étape précise et courte"],"tip":"astuce","est":["noms des ingrédients dont tu as estimé la quantité"],"q":"3 à 5 mots en anglais pour chercher une photo du plat"}. Français. Étapes précises : tiroir (haut 4,3 L ou bas 6,5 L avec double chauffe), mode (AIR FRY, ROAST, BAKE, GRILL), température et temps pour le air fryer Cosori Turbo Tower ; feu et durée pour la poêle.`;
 // Aucun prénom ne part vers une IA ; les allergies, elles, partent toujours
@@ -1720,7 +1730,7 @@ function vEdit(){const e=S.edit||{};const v=k=>esc(e[k]??'');
  ${!S.imp&&e.est&&e.est.length?`<p class="note">≈ Quantités estimées par l'IA : ${esc(e.est.join(', '))}. Vérifie-les avant d'enregistrer.</p>`:''}
  ${S.imp?vImport():''}
  ${S.imp?'':`<form id="edF" class="who">
- <label>Photo</label><div class="edph">${e.ph?`<img src="${e.ph}" alt="">`:''}<label class="btn s">${e.ph?'Changer':'Ajouter'} une photo<input type="file" id="edPh" accept="image/*" hidden></label><button type="button" class="btn s" id="edFind">${S.impVid?'Photos de la vidéo':'Trouver une photo'}</button></div>${S.phs?`<div class="phg">${S.phs.length?S.phs.map((x,k)=>`<button type="button" data-php="${k}"><img src="${x.v?x.thumb:esc(x.thumb)}" alt="" loading="lazy"${x.v?'':' crossorigin="anonymous"'}>${x.v?'<small class="vt">Vidéo</small>':''}</button>`).join(''):'<p class="sm">Recherche…</p>'}</div>`:''}<p id="phM" class="sm" aria-live="polite"></p>
+ <label>Photo</label><div class="edph">${e.ph?`<img src="${esc(phSrc(e.ph))}" alt="">`:''}<label class="btn s">${e.ph?'Changer':'Ajouter'} une photo<input type="file" id="edPh" accept="image/*" hidden></label><button type="button" class="btn s" id="edFind">${S.impVid?'Photos de la vidéo':'Trouver une photo'}</button></div>${S.phs?`<div class="phg">${S.phs.length?S.phs.map((x,k)=>`<button type="button" data-php="${k}"><img src="${x.v?x.thumb:esc(x.thumb)}" alt="" loading="lazy"${x.v?'':' crossorigin="anonymous"'}>${x.v?'<small class="vt">Vidéo</small>':''}</button>`).join(''):'<p class="sm">Recherche…</p>'}</div>`:''}<p id="phM" class="sm" aria-live="polite"></p>
  <label for="eT">Titre</label><input id="eT" value="${v('t')}" required>
  <label for="eD">En une phrase</label><input id="eD" value="${v('d')}">
  <label>Niveau</label><div class="ex pick">${[1,2,3].map(l=>`<button type="button" data-el="${l}" aria-pressed="${(e.l||1)===l}">${LV[l].n}</button>`).join('')}</div>
@@ -1741,7 +1751,7 @@ function keepDraft(){if(!S.edit)return;if($('impT')){S.impTx=$('impT').value;ret
 function editIng(e,base){const P=new Set((e.i||[]).filter(x=>x[3]).map(x=>canonIng(x[2])));return $('eI').value.split('\n').map(l=>parseIng(l,base)).filter(Boolean).map(x=>P.has(canonIng(x[2]))?[x[0],x[1],x[2],1]:x)}
 function saveEdit(){const e=S.edit||{};const base=+$('eN').value||2;
  const keep=Object.assign({},e);['base','phs','copyOf'].forEach(k=>delete keep[k]);
- const r={...keep,id:e.id||('perso-'+Date.now().toString(36)),by:e.by??(me()>=0?me():undefined),t:$('eT').value.trim()||'Sans titre',d:$('eD').value.trim(),l:e.l||1,a:(e.a&&e.a.length)?e.a:['poele'],cu:e.cu||'perso',tm:+$('eM').value||20,bx:e.bx?1:0,x:e.x||[],img:DEFIMG,
+ const r={...keep,id:e.id||('perso-'+Date.now().toString(36)),by:e.by??(me()>=0?me():undefined),t:titre($('eT').value),d:$('eD').value.trim(),l:e.l||1,a:(e.a&&e.a.length)?e.a:['poele'],cu:e.cu||'perso',tm:+$('eM').value||20,bx:e.bx?1:0,x:e.x||[],img:DEFIMG,
   i:editIng(e,base),s:$('eS').value.split('\n').map(s=>s.trim()).filter(Boolean),tip:$('eP').value.trim(),src:$('eU').value.trim(),ph:e.ph||'',est:e.est||[],own:1};
  const next=mine.filter(m=>m.id!==r.id).concat(r);if(!LS.set('mine',next))return;// plein : le formulaire reste ouvert, rien n'est perdu
  mine=next;const k=R.findIndex(x=>x.id===r.id);if(k>=0)R[k]=r;else R.push(r);
@@ -1766,7 +1776,7 @@ function vAI(){return`<div class="box who" id="aiBox"><h3>Intelligence artificie
  <div class="rw"><button class="btn" id="aiS">Enregistrer</button>${aiOn()?'<button class="btn s" id="aiT">Tester</button>':''}${gk||ai.u?'<button class="btn s" id="aiD">Effacer</button>':''}</div>
  <div id="aiM" class="sm" aria-live="polite">${aiLast?'Dernière IA utilisée : '+esc(aiLast):''}</div></div>`}
 async function aiTest(){const m=$('aiM');m.textContent='Test en cours…';const out=[];
- if(ai.u){try{const r=await fetch(ai.u.replace(/\/+$/,'')+'/');const j=await r.json();const pv=j.providers||[];const miss=['groq','gemini','nvidia'].filter(x=>!pv.includes(x));out.push(`<div><b>Relais</b> : trouvé ✓ · IA actives : ${esc(pv.join(', ')||'aucune')}${miss.length?' · clés absentes sur Cloudflare : '+miss.map(x=>({groq:'GROQ_KEY',gemini:'GEMINI_KEY',nvidia:'NVIDIA_KEY'})[x]).join(', '):''}</div>`);if(j.token===false){out.push('<div><b>Code</b> : le secret APP_TOKEN n\'existe pas sur Cloudflare. Ajoute-le dans Settings > Variables and Secrets.</div>');m.innerHTML=out.join('');return}}catch(e){out.push('<div><b>Relais</b> : introuvable. Vérifie l\'adresse (elle finit par .workers.dev).</div>');m.innerHTML=out.join('');return}}
+ if(ai.u){try{const r=await fetch(ai.u+'/');const j=await r.json();const pv=j.providers||[];const miss=['groq','gemini','nvidia'].filter(x=>!pv.includes(x));out.push(`<div><b>Relais</b> : trouvé ✓ · IA actives : ${esc(pv.join(', ')||'aucune')}${miss.length?' · clés absentes sur Cloudflare : '+miss.map(x=>({groq:'GROQ_KEY',gemini:'GEMINI_KEY',nvidia:'NVIDIA_KEY'})[x]).join(', '):''}</div>`);if(j.token===false){out.push('<div><b>Code</b> : le secret APP_TOKEN n\'existe pas sur Cloudflare. Ajoute-le dans Settings > Variables and Secrets.</div>');m.innerHTML=out.join('');return}}catch(e){out.push('<div><b>Relais</b> : introuvable. Vérifie l\'adresse (elle finit par .workers.dev).</div>');m.innerHTML=out.join('');return}}
  if(ai.u&&ai.k){try{const j=await relay('/test');Object.entries(j).forEach(([p,v])=>out.push(`<div><b>${esc(p)}</b> : ${esc(v)}</div>`))}catch(e){out.push('<div><b>Relais</b> : '+esc(e.message)+'</div>')}}
  if(gk){try{await gemDirect([{text:'Réponds juste OK'}],false);out.push('<div><b>Gemini direct</b> : OK ('+esc(gmodel)+')</div>')}catch(e){out.push('<div><b>Gemini direct</b> : '+esc(e.message)+'</div>')}}
  m.innerHTML=out.join('')}
@@ -1801,7 +1811,7 @@ async function doImport(file){let o;try{o=JSON.parse(await file.text())}catch(e)
  location.reload()}
 function keepEdit(){if(!$('eT'))return;const e=S.edit=S.edit||{};const base=+$('eN').value||2;
  Object.assign(e,{t:$('eT').value,d:$('eD').value,tm:+$('eM').value||20,base:2,i:editIng(e,base),s:$('eS').value.split('\n').map(s=>s.trim()).filter(Boolean),tip:$('eP').value,src:$('eU').value})}
-function fromAI(o){return{t:txt(o.t,160)||'Sans titre',d:txt(o.d),l:[1,2,3].includes(+o.l)?+o.l:1,a:arr(o.a).filter(a=>AP[a]),cu:CU[o.cu]?o.cu:'perso',tm:+o.tm||20,bx:o.bx?1:0,i:arr(o.i).map(normIng).filter(Boolean),s:arr(o.s).map(s=>txt(s)).filter(Boolean),tip:txt(o.tip)}}
+function fromAI(o){return{t:titre(o.t),d:txt(o.d),l:[1,2,3].includes(+o.l)?+o.l:1,a:arr(o.a).filter(a=>AP[a]),cu:CU[o.cu]?o.cu:'perso',tm:+o.tm||20,bx:o.bx?1:0,i:arr(o.i).map(normIng).filter(Boolean),s:arr(o.s).map(s=>txt(s)).filter(Boolean),tip:txt(o.tip)}}
 function vImport(){const on=aiOn(),rel=!!(ai.u&&ai.k);return`<div class="imp">
  <p class="sm">Colle le lien d'un post Instagram, d'un TikTok, d'une vidéo YouTube ou d'un site de recettes. L'IA remplit tout : temps, quantités pour 2, étapes et photo.</p>
  <button class="btn big" id="impPaste" ${rel?'':'disabled'}>Coller le lien copié</button>
@@ -1836,7 +1846,7 @@ async function edFind(){keepEdit();const e=S.edit;S.phs=[];renderSheetEdit();let
   const more=await findPhotos(q||e.t||'dinner');const seen=new Set(web.map(x=>x.full));web=web.concat(more.filter(x=>!seen.has(x.full)))}catch(x){err=x.message}
  if(pv)await pv;upd();if(!S.phs.length)$('phM').textContent=err?'Erreur : '+err:'Aucune photo trouvée.'}
 // Images tirées de la vidéo importée (plusieurs moments), via le relais
-async function vidFrames(u){if(S.vfr)return S.vfr;const r=await fetch(ai.u.replace(/\/+$/,'')+'/vid?u='+encodeURIComponent(u),{headers:{'x-app-token':ai.k}});if(!r.ok)throw new Error('vidéo '+r.status);
+async function vidFrames(u){if(S.vfr)return S.vfr;const r=await fetch(ai.u+'/vid?u='+encodeURIComponent(u),{headers:{'x-app-token':ai.k}});if(!r.ok)throw new Error('vidéo '+r.status);
  const url=URL.createObjectURL(new Blob([await r.blob()],{type:'video/mp4'}));const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;
  try{await new Promise((ok,ko)=>{v.onloadeddata=ok;v.onerror=()=>ko(new Error('vidéo illisible'));setTimeout(()=>ko(new Error('délai')),20000);v.load()});
   try{await v.play();v.pause()}catch(e){}
@@ -1858,7 +1868,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(t.id==='edFind'){edFind();return}
  if(t.dataset.php!=null){const x=S.phs[+t.dataset.php];keepEdit();if(x.v){S.edit.ph=await compress(await (await fetch(x.full)).blob(),900);renderSheetEdit();return}$('phM').textContent='Chargement…';try{S.edit.ph=await urlToPh(x.full);renderSheetEdit()}catch(err){try{S.edit.ph=await urlToPh(x.thumb);renderSheetEdit()}catch(e2){$('phM').textContent='Cette photo ne se charge pas, choisis-en une autre.'}}return}
  if(t.dataset.idea!=null){t.disabled=true;t.textContent='…';keepIdea(+t.dataset.idea);return}
- if(t.id==='aiS'){let u=$('aiU').value.trim().replace(/\s+/g,'').replace(/\/+$/,'');if(u&&!/^https?:\/\//i.test(u))u='https://'+u;ai={u,k:$('aiK').value.trim()};LS.set('ai',ai);gk=$('gkI').value.trim();gmodel='';LS.set('gk',gk);LS.set('gmodel','');render();setTimeout(()=>{$('aiBox')?.scrollIntoView({block:'center'});aiOn()&&aiTest()},60);return}
+ if(t.id==='aiS'){const u=relUrl($('aiU').value);if($('aiU').value.trim()&&!u){$('aiM').textContent='Cette adresse n\'est pas valable.';return}ai={u,k:$('aiK').value.trim()};LS.set('ai',ai);gk=$('gkI').value.trim();gmodel='';LS.set('gk',gk);LS.set('gmodel','');render();setTimeout(()=>{$('aiBox')?.scrollIntoView({block:'center'});aiOn()&&aiTest()},60);return}
  if(t.id==='aiT'){aiTest();return}
  if(t.id==='aiD'){ai={u:'',k:''};gk='';LS.set('ai',ai);LS.set('gk','');render();return}
 });
@@ -1910,20 +1920,20 @@ document.addEventListener('click',e=>{if(!e.target.closest('#vfCam'))return;let 
   catch(err){toast('Analyse impossible : '+String(err.message||err).slice(0,70))}finally{$('vfCam')?.classList.remove('busy')}});i.click()});
 
 // ---------- synchro entre téléphones (Firebase gratuit, REST, sans SDK) ----------
-const SK=['vt','skip','gph','eq','hist','favs','pf3','cart','chk','xtra','need','hav','defPortions','week','home','homeX','hidden','ai'];
+const SK=['vt','skip','gph','eq','hist','favs','pf3','cart','chk','xtra','need','hav','defPortions','week','home','homeX','hidden'];
 let sy=LS.get('sync',null),syncT=LS.get('syncT',{}),syncRH=LS.get('syncRH',{}),syncR=LS.get('syncR',{}),syTok=null,syBusy=false,syTimer=null,syMsg='';
 const _lsSet=LS.set.bind(LS);
 let dirty=LS.get('syncD',{});
 // Le contrôle au démarrage peut remettre une recette en forme : ce n'est pas une modification de l'utilisateur, ni une suppression
 arr(LS.get('mine',[])).forEach(o=>{const id=o?.id;if(!syncRH[id])return;const m=mine.find(x=>x.id===id);if(!m)delete syncRH[id];else if(syncRH[id]===syHash(JSON.stringify(o)))syncRH[id]=syHash(JSON.stringify(m))});
 // Mêmes contrôles que pour une sauvegarde : l'autre téléphone ou le foyer partagé peut envoyer n'importe quoi
-const syOk=(k,v)=>k==='ai'?(isObj(v)&&typeof v.u==='string'&&typeof v.k==='string'?{u:v.u,k:v.k}:null):k==='hav'?BK.home[0](v):BK[k][0](v);
+const syOk=(k,v)=>k==='hav'?BK.home[0](v):BK[k][0](v);
 const idOf=x=>x&&typeof x==='object'?(x.id?x.id+'|'+(x.d||''):JSON.stringify(x)):String(x);
-function recDiff(k,o,v){const D=dirty[k]=dirty[k]||{};
+function recDiff(k,o,v){if(k==='pf3'){dirty[k]={'=':{v}};return}const D=dirty[k]=dirty[k]||{};
  if(Array.isArray(v)||Array.isArray(o)){const A=new Map((o||[]).map(x=>[idOf(x),x])),B=new Map((v||[]).map(x=>[idOf(x),x]));B.forEach((x,i)=>{if(!A.has(i)||JSON.stringify(A.get(i))!==JSON.stringify(x)){D['+'+i]=x;delete D['-'+i]}});A.forEach((x,i)=>{if(!B.has(i)){D['-'+i]=1;delete D['+'+i]}})}
  else if(v&&typeof v==='object'){const ks=new Set([...Object.keys(o||{}),...Object.keys(v)]);ks.forEach(i=>{const a=JSON.stringify((o||{})[i]),b=JSON.stringify(v[i]);if(a!==b)D[i]=i in v?{s:1,v:v[i]}:{s:0}})}
  else{dirty[k]={'=':{v}}}}
-function applyD(k,r){const D=dirty[k];if(!D)return r;
+function applyD(k,r){const D=dirty[k];if(!D)return r;if(k==='pf3')return LS.get('pf3',r);
  if(Array.isArray(r)){let out=r.slice();Object.entries(D).forEach(([op,x])=>{const i=op.slice(1);out=out.filter(y=>idOf(y)!==i);if(op[0]==='+')out.unshift(x)});return out}
  if(D['=']) return D['='].v;
  const out=Object.assign({},r||{});Object.entries(D).forEach(([i,x])=>{if(x.s)out[i]=x.v;else delete out[i]});return out}
@@ -1953,16 +1963,16 @@ async function syPull(){let ch=false;const remote=LS.get('syncSent',{});
  // Plein : on oublie ce qu'on vient de recevoir au lieu de croire ensuite que l'utilisateur l'a supprimé
  if(ch&&!_lsSet('mine',mine)){mine=arr(LS.get('mine',[])).map(cleanR).filter(Boolean);syncR=LS.get('syncR',{});syncRH=LS.get('syncRH',{});syncT=LS.get('syncT',{});throw new Error(FULLMSG)}
  if(ch){_lsSet('syncT',syncT);_lsSet('syncR',syncR);_lsSet('syncRH',syncRH);_lsSet('syncSent',remote);
-  favs=LS.get('favs',[]);gph=LS.get('gph',{});vt=LS.get('vt',{});pf=LS.get('pf3',pf);cart=LS.get('cart',[]);chk=LS.get('chk',{});xtra=LS.get('xtra',[]);need=LS.get('need',{});hav=LS.get('hav',{});defP=LS.get('defPortions',2);week=LS.get('week',{});home=LS.get('home',{});homeX=LS.get('homeX',[]);hidden=LS.get('hidden',[]);hist=LS.get('hist',[]);ai=LS.get('ai',ai)||ai;havMig()}
+  favs=LS.get('favs',[]);gph=LS.get('gph',{});vt=LS.get('vt',{});pf=LS.get('pf3',pf);cart=LS.get('cart',[]);chk=LS.get('chk',{});xtra=LS.get('xtra',[]);need=LS.get('need',{});hav=LS.get('hav',{});defP=LS.get('defPortions',2);week=LS.get('week',{});home=LS.get('home',{});homeX=LS.get('homeX',[]);hidden=LS.get('hidden',[]);hist=LS.get('hist',[]);havMig()}
  return ch}
-async function syRun(push){if(!sy||syBusy)return;if(!navigator.onLine){syMsg='Pas de connexion Internet';return}syBusy=true;
+async function syRun(push){if(!sy||syBusy||LS.get('lock',0))return;if(!navigator.onLine){syMsg='Pas de connexion Internet';return}syBusy=true;
  try{const ch=await syPull();if(push!==false)await syPush();sy.last=Date.now();_lsSet('sync',sy);syMsg='';if(ch&&!S.open&&!S.edit&&!document.activeElement?.matches('input,textarea'))render()}
  catch(e){syMsg=e.message}finally{syBusy=false}}
 setInterval(()=>{if(sy&&document.visibilityState==='visible')syRun()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syRun()});
 const syCode=()=>btoa(JSON.stringify({k:sy.k,p:sy.p,f:sy.f}));
 function vSync(){return`<div class="box who"><h3>Synchroniser les deux téléphones</h3>${sy?`<p class="sm">Actif. Tous les téléphones activés avec le même code partagent automatiquement le stock, les courses, la semaine, les recettes et les avis (toutes les 20 s quand l'app est ouverte).${sy.last?' Dernière synchro : '+new Date(sy.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.':''}${syMsg?' <b style="color:var(--cor)">'+esc(syMsg)+'</b>':''}</p>
- <label>Code à coller sur l'autre téléphone</label><input readonly value="${esc(syCode())}" onfocus="this.select()"><div class="rw"><button class="btn" id="syCp">Copier le code</button><button class="btn s" id="syNow">Synchroniser</button><button class="btn s" id="syOff">Arrêter sur ce téléphone</button><span id="syM" class="sm" aria-live="polite" style="align-self:center"></span></div>`
+ <label>Code à coller sur l'autre téléphone</label><input readonly value="${esc(syCode())}"><div class="rw"><button class="btn" id="syCp">Copier le code</button><button class="btn s" id="syNow">Synchroniser</button><button class="btn s" id="syOff">Arrêter sur ce téléphone</button><span id="syM" class="sm" aria-live="polite" style="align-self:center"></span></div>`
  :`<p class="sm">Premier téléphone : colle la clé API et l'identifiant du projet Firebase, puis « Créer ». Deuxième téléphone : colle seulement le code affiché sur le premier.</p>
  <label for="syK">Clé API Firebase (apiKey)</label><input id="syK" autocomplete="off" placeholder="AIza…"><label for="syP">Identifiant du projet (projectId)</label><input id="syP" autocomplete="off" placeholder="ce-soir-1234">
  <div class="rw"><button class="btn" id="syNew">Créer</button></div><label for="syC">Ou code du premier téléphone</label><input id="syC" autocomplete="off"><div class="rw"><button class="btn s" id="syJoin">Rejoindre</button><span id="syM" class="sm" aria-live="polite" style="align-self:center"></span></div>`}</div>`}
@@ -1975,7 +1985,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='syJoin'){try{const c=JSON.parse(atob($('syC').value.trim()));if(c.k&&c.p&&c.f)syStart(c,false)}catch(err){$('syM').textContent='Code invalide'}}
  if(t.id==='syCp'){navigator.clipboard?.writeText(syCode()).then(()=>$('syM').textContent='Copié')}
  if(t.id==='syNow'){$('syM').textContent='…';(async()=>{while(syBusy)await new Promise(k=>setTimeout(k,200));await syRun(true)})().then(()=>{if($('syM'))$('syM').textContent=syMsg||'À jour'})}
- if(t.id==='syOff'){sy=null;_lsSet('sync',null);render()}});
+ if(t.id==='syOff'){syCoupe();render()}});
+// Couper : plus aucun échange, même celui qui était en cours d'attente
+function syCoupe(){clearTimeout(syTimer);sy=null;syTok=null;_lsSet('sync',null)}
 if(sy)setTimeout(()=>syRun(),800);
 
 // Synchro automatique : le relais garde le code du foyer ; un téléphone activé avec le même code le rejoint tout seul
@@ -2472,8 +2484,8 @@ document.addEventListener('click',e=>{const s=e.target.closest('#cook .cks:not(.
  addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>70&&Math.abs(dy)<45){const n=ckSteps(R.find(x=>x.id===S.open)).length;if(dx<0&&S.ck<n-1)ckGo(S.ck+1);else if(dx>0&&S.ck>0)ckGo(S.ck-1);else if(dx>0&&S.ck===0)closeCook()}},{passive:true});
  addEventListener('touchcancel',()=>{on=false},{passive:true})})();
 
-// hors connexion (seulement sur le site GitHub Pages)
-if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// hors connexion (partout où l'app est installée)
+if('serviceWorker' in navigator&&LOCKH)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 // barre du haut de la fiche : devient opaque avec le titre quand la photo est passée
 $('sheet').addEventListener('scroll',e=>{const b=$('shbar'),ph=e.target.querySelector('.sh-ph');if(!b||!ph)return;b.classList.toggle('solid',e.target.scrollTop>barAt(ph))},{passive:true});
@@ -2483,7 +2495,6 @@ function menu(items){let m=$('menu');if(m)m.remove();m=document.createElement('d
 document.addEventListener('click',e=>{const m=$('menu');if(!m)return;if(e.target===m||e.target.closest('#menu button')){m.classList.remove('on');setTimeout(()=>m.remove(),220)}});
 
 // ---------- Réglages en sous-pages, apparence, profil du téléphone, activation ----------
-const LOCKH=/github\.io$/.test(location.hostname);
 const activated=()=>!LOCKH||(!LS.get('lock',0)&&!!(ai.u&&ai.k));
 function applyLook(){const t=LS.get('theme','auto'),h=document.documentElement;if(t==='auto')delete h.dataset.theme;else h.dataset.theme=t;h.classList.toggle('calm',!!LS.get('calm',0));
  const dark=t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#12100e':'#f8f5f1')}
@@ -2538,7 +2549,7 @@ function vMe(){if(!activated()&&S.sp!=='look')S.sp='act';const sp=S.sp||'';
  <div class="glist">${row('act','🔐','#ffe3e0','Activation',activated()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',ai.u&&ai.k?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Synchronisation',syn?'Les deux téléphones sont reliés':'Non reliée')}${relOn()?row('ph','🖼️','#e6f0ff','Photos des recettes',phTodo().length?phTodo().length+' à refaire':'À jour'):''}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
  <p class="sm" style="text-align:center;margin:18px 0 8px">Ce soir on mange quoi · ${R.filter(r=>!isHidden(r)).length} recettes</p></div>`}
 function vLock(){return`<div class="lockv"><div class="lk-ic">🍽️</div><h1>Ce soir on mange quoi</h1><p>Application privée. Active-la avec votre code dans les réglages.</p><button class="btn big" id="goAct">Ouvrir les réglages</button></div>`}
-async function actGo(){let u=$('acU').value.trim().replace(/\/+$/,''),k=$('acK').value.trim(),M=$('acM');if(!u||!k){M.textContent='Remplis l\'adresse et le code.';return}if(!/^https?:\/\//.test(u))u='https://'+u;
+async function actGo(){const u=relUrl($('acU').value),k=$('acK').value.trim(),M=$('acM');if(!u||!k){M.textContent=k&&$('acU').value.trim()?'Cette adresse n\'est pas valable.':'Remplis l\'adresse et le code.';return}
  M.textContent='Vérification…';let r;try{r=await fetch(u+'/status',{headers:{'x-app-token':k}})}catch(e){M.textContent='Relais introuvable à cette adresse.';haptic();return}
  if(r.status===401){M.textContent='Code refusé.';haptic();return}if(!r.ok){M.textContent='Le relais répond mal ('+r.status+').';return}
  ai={u,k};LS.set('ai',ai);LS.set('lock',0);LS.set('syNoAuto',0);haptic();S.sp='';S.tab='home';render();appTop();toast('Application activée');setTimeout(()=>typeof syAuto==='function'&&syAuto(),800)}
@@ -2559,7 +2570,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='wakeT'){LS.set('wakeOff',LS.get('wakeOff',0)?0:1);haptic();render();return}
  if(t.id==='acGo'){actGo();return}
  if(d.reimp){const r=mine.find(m=>m.id===d.reimp);if(r){closeR();render();bgImport({url:r.src},r.id)}return}
- if(t.id==='acOff'){LS.set('lock',1);S.sp='';S.tab='home';render();return}});
+ if(t.id==='acOff'){verrouiller();return}});
+// Verrouiller coupe aussi le partage et oublie le code : le téléphone ne reçoit plus rien tant qu'on ne l'a pas retapé
+function verrouiller(){syCoupe();ai={u:ai.u,k:''};LS.set('ai',ai);LS.set('lock',1);S.sp='';S.tab='home';render()}
+// Changer l'adresse du relais efface le code affiché : il ne part jamais vers une adresse qu'il n'a pas connue
+document.addEventListener('input',e=>{if(e.target.id==='aiU'&&$('aiK')&&relUrl(e.target.value)!==ai.u&&$('aiK').value===ai.k)$('aiK').value=''});
 
 // Pas de zoom (pincement, double tap) : l'app reste à sa taille comme une app native
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();zoomPh(t,e)},{passive:false}));
@@ -3029,7 +3044,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#chMic');i
   rec.ondataavailable=ev=>ev.data.size&&ch.push(ev.data);
   rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());micR=null;const m=$('chMic');m&&m.classList.remove('rec');m&&m.classList.add('busy');
    try{const blob=new Blob(ch,{type:(rec.mimeType||'audio/webm').split(';')[0]});ch.length=0;if(blob.size<1500)return;
-    const r=await fetch(ai.u.replace(/\/+$/,'')+'/stt',{method:'POST',headers:{'content-type':blob.type,'x-app-token':ai.k},body:blob});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(r.status===401?'code du relais refusé':txt(j.error,80)||'erreur '+r.status);
+    const r=await fetch(ai.u+'/stt',{method:'POST',headers:{'content-type':blob.type,'x-app-token':ai.k},body:blob});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(r.status===401?'code du relais refusé':txt(j.error,80)||'erreur '+r.status);
     const t=$('chatI');if(j.text&&t){t.value=(t.value?t.value.trim()+' ':'')+j.text.trim();t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()}else toast('Je n\'ai rien entendu')}
    catch(err){toast('Dictée impossible : '+netErr(err).message)}finally{$('chMic')?.classList.remove('busy')}};
   rec.start();micR=rec;b.classList.add('rec');setTimeout(()=>{if(micR===rec)rec.stop()},60000)}
@@ -3060,7 +3075,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.unh){hidden=hidden.filter(x=>x!==d.unh);LS.set('hidden',hidden);if(vt[d.unh]){Object.keys(vt[d.unh]).forEach(p=>{if(vt[d.unh][p]===-1)delete vt[d.unh][p]});LS.set('vt',vt)}render();return}
  if(t.id==='newR'){edOpen({l:1,a:['air'],base:2},false);return}
  if(t.id==='impR'){edOpen({l:1,a:['air'],base:2},true);return}
- if(d.ed&&!mine.some(m=>m.id===d.ed)){const o=R.find(x=>x.id===d.ed);if(!o)return;const c=JSON.parse(JSON.stringify(o));c.id=o.id+'-v'+Date.now().toString(36).slice(-4);c.own=1;c.from=o.id;const mm=me();if(mm>=0)c.by=mm;if(!c.ph){const mm2=/src="([^"]+)"/.exec(pic(o));if(mm2)c.ph=mm2[1]}
+ if(d.ed&&!mine.some(m=>m.id===d.ed)){const o=R.find(x=>x.id===d.ed);if(!o)return;const c=JSON.parse(JSON.stringify(o));c.id=o.id+'-v'+Date.now().toString(36).slice(-4);c.own=1;c.from=o.id;const mm=me();if(mm>=0)c.by=mm;if(!c.ph){const mm2=/src="([^"]+)"/.exec(pic(o));if(mm2)c.ph=gph[o.id]&&ai.u?mm2[1].slice(ai.u.length+1):mm2[1]}
   c.base=2;c.copyOf=o.id;edOpen(c,false);return}
  if(d.ed){const r=mine.find(m=>m.id===d.ed);edOpen({...JSON.parse(JSON.stringify(r)),base:2},false,r.vid||'');return}
  if(t.id==='edX'){S.edit=null;S.impTx='';closeR();render();return}

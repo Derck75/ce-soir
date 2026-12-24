@@ -52,7 +52,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#chMic');i
   rec.ondataavailable=ev=>ev.data.size&&ch.push(ev.data);
   rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());micR=null;const m=$('chMic');m&&m.classList.remove('rec');m&&m.classList.add('busy');
    try{const blob=new Blob(ch,{type:(rec.mimeType||'audio/webm').split(';')[0]});ch.length=0;if(blob.size<1500)return;
-    const r=await fetch(ai.u.replace(/\/+$/,'')+'/stt',{method:'POST',headers:{'content-type':blob.type,'x-app-token':ai.k},body:blob});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(r.status===401?'code du relais refusé':txt(j.error,80)||'erreur '+r.status);
+    const r=await fetch(ai.u+'/stt',{method:'POST',headers:{'content-type':blob.type,'x-app-token':ai.k},body:blob});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(r.status===401?'code du relais refusé':txt(j.error,80)||'erreur '+r.status);
     const t=$('chatI');if(j.text&&t){t.value=(t.value?t.value.trim()+' ':'')+j.text.trim();t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()}else toast('Je n\'ai rien entendu')}
    catch(err){toast('Dictée impossible : '+netErr(err).message)}finally{$('chMic')?.classList.remove('busy')}};
   rec.start();micR=rec;b.classList.add('rec');setTimeout(()=>{if(micR===rec)rec.stop()},60000)}

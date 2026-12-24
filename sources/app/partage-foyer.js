@@ -1,18 +1,18 @@
 // ---------- synchro entre téléphones (Firebase gratuit, REST, sans SDK) ----------
-const SK=['vt','skip','gph','eq','hist','favs','pf3','cart','chk','xtra','need','hav','defPortions','week','home','homeX','hidden','ai'];
+const SK=['vt','skip','gph','eq','hist','favs','pf3','cart','chk','xtra','need','hav','defPortions','week','home','homeX','hidden'];
 let sy=LS.get('sync',null),syncT=LS.get('syncT',{}),syncRH=LS.get('syncRH',{}),syncR=LS.get('syncR',{}),syTok=null,syBusy=false,syTimer=null,syMsg='';
 const _lsSet=LS.set.bind(LS);
 let dirty=LS.get('syncD',{});
 // Le contrôle au démarrage peut remettre une recette en forme : ce n'est pas une modification de l'utilisateur, ni une suppression
 arr(LS.get('mine',[])).forEach(o=>{const id=o?.id;if(!syncRH[id])return;const m=mine.find(x=>x.id===id);if(!m)delete syncRH[id];else if(syncRH[id]===syHash(JSON.stringify(o)))syncRH[id]=syHash(JSON.stringify(m))});
 // Mêmes contrôles que pour une sauvegarde : l'autre téléphone ou le foyer partagé peut envoyer n'importe quoi
-const syOk=(k,v)=>k==='ai'?(isObj(v)&&typeof v.u==='string'&&typeof v.k==='string'?{u:v.u,k:v.k}:null):k==='hav'?BK.home[0](v):BK[k][0](v);
+const syOk=(k,v)=>k==='hav'?BK.home[0](v):BK[k][0](v);
 const idOf=x=>x&&typeof x==='object'?(x.id?x.id+'|'+(x.d||''):JSON.stringify(x)):String(x);
-function recDiff(k,o,v){const D=dirty[k]=dirty[k]||{};
+function recDiff(k,o,v){if(k==='pf3'){dirty[k]={'=':{v}};return}const D=dirty[k]=dirty[k]||{};
  if(Array.isArray(v)||Array.isArray(o)){const A=new Map((o||[]).map(x=>[idOf(x),x])),B=new Map((v||[]).map(x=>[idOf(x),x]));B.forEach((x,i)=>{if(!A.has(i)||JSON.stringify(A.get(i))!==JSON.stringify(x)){D['+'+i]=x;delete D['-'+i]}});A.forEach((x,i)=>{if(!B.has(i)){D['-'+i]=1;delete D['+'+i]}})}
  else if(v&&typeof v==='object'){const ks=new Set([...Object.keys(o||{}),...Object.keys(v)]);ks.forEach(i=>{const a=JSON.stringify((o||{})[i]),b=JSON.stringify(v[i]);if(a!==b)D[i]=i in v?{s:1,v:v[i]}:{s:0}})}
  else{dirty[k]={'=':{v}}}}
-function applyD(k,r){const D=dirty[k];if(!D)return r;
+function applyD(k,r){const D=dirty[k];if(!D)return r;if(k==='pf3')return LS.get('pf3',r);
  if(Array.isArray(r)){let out=r.slice();Object.entries(D).forEach(([op,x])=>{const i=op.slice(1);out=out.filter(y=>idOf(y)!==i);if(op[0]==='+')out.unshift(x)});return out}
  if(D['=']) return D['='].v;
  const out=Object.assign({},r||{});Object.entries(D).forEach(([i,x])=>{if(x.s)out[i]=x.v;else delete out[i]});return out}
@@ -42,16 +42,16 @@ async function syPull(){let ch=false;const remote=LS.get('syncSent',{});
  // Plein : on oublie ce qu'on vient de recevoir au lieu de croire ensuite que l'utilisateur l'a supprimé
  if(ch&&!_lsSet('mine',mine)){mine=arr(LS.get('mine',[])).map(cleanR).filter(Boolean);syncR=LS.get('syncR',{});syncRH=LS.get('syncRH',{});syncT=LS.get('syncT',{});throw new Error(FULLMSG)}
  if(ch){_lsSet('syncT',syncT);_lsSet('syncR',syncR);_lsSet('syncRH',syncRH);_lsSet('syncSent',remote);
-  favs=LS.get('favs',[]);gph=LS.get('gph',{});vt=LS.get('vt',{});pf=LS.get('pf3',pf);cart=LS.get('cart',[]);chk=LS.get('chk',{});xtra=LS.get('xtra',[]);need=LS.get('need',{});hav=LS.get('hav',{});defP=LS.get('defPortions',2);week=LS.get('week',{});home=LS.get('home',{});homeX=LS.get('homeX',[]);hidden=LS.get('hidden',[]);hist=LS.get('hist',[]);ai=LS.get('ai',ai)||ai;havMig()}
+  favs=LS.get('favs',[]);gph=LS.get('gph',{});vt=LS.get('vt',{});pf=LS.get('pf3',pf);cart=LS.get('cart',[]);chk=LS.get('chk',{});xtra=LS.get('xtra',[]);need=LS.get('need',{});hav=LS.get('hav',{});defP=LS.get('defPortions',2);week=LS.get('week',{});home=LS.get('home',{});homeX=LS.get('homeX',[]);hidden=LS.get('hidden',[]);hist=LS.get('hist',[]);havMig()}
  return ch}
-async function syRun(push){if(!sy||syBusy)return;if(!navigator.onLine){syMsg='Pas de connexion Internet';return}syBusy=true;
+async function syRun(push){if(!sy||syBusy||LS.get('lock',0))return;if(!navigator.onLine){syMsg='Pas de connexion Internet';return}syBusy=true;
  try{const ch=await syPull();if(push!==false)await syPush();sy.last=Date.now();_lsSet('sync',sy);syMsg='';if(ch&&!S.open&&!S.edit&&!document.activeElement?.matches('input,textarea'))render()}
  catch(e){syMsg=e.message}finally{syBusy=false}}
 setInterval(()=>{if(sy&&document.visibilityState==='visible')syRun()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syRun()});
 const syCode=()=>btoa(JSON.stringify({k:sy.k,p:sy.p,f:sy.f}));
 function vSync(){return`<div class="box who"><h3>Synchroniser les deux téléphones</h3>${sy?`<p class="sm">Actif. Tous les téléphones activés avec le même code partagent automatiquement le stock, les courses, la semaine, les recettes et les avis (toutes les 20 s quand l'app est ouverte).${sy.last?' Dernière synchro : '+new Date(sy.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.':''}${syMsg?' <b style="color:var(--cor)">'+esc(syMsg)+'</b>':''}</p>
- <label>Code à coller sur l'autre téléphone</label><input readonly value="${esc(syCode())}" onfocus="this.select()"><div class="rw"><button class="btn" id="syCp">Copier le code</button><button class="btn s" id="syNow">Synchroniser</button><button class="btn s" id="syOff">Arrêter sur ce téléphone</button><span id="syM" class="sm" aria-live="polite" style="align-self:center"></span></div>`
+ <label>Code à coller sur l'autre téléphone</label><input readonly value="${esc(syCode())}"><div class="rw"><button class="btn" id="syCp">Copier le code</button><button class="btn s" id="syNow">Synchroniser</button><button class="btn s" id="syOff">Arrêter sur ce téléphone</button><span id="syM" class="sm" aria-live="polite" style="align-self:center"></span></div>`
  :`<p class="sm">Premier téléphone : colle la clé API et l'identifiant du projet Firebase, puis « Créer ». Deuxième téléphone : colle seulement le code affiché sur le premier.</p>
  <label for="syK">Clé API Firebase (apiKey)</label><input id="syK" autocomplete="off" placeholder="AIza…"><label for="syP">Identifiant du projet (projectId)</label><input id="syP" autocomplete="off" placeholder="ce-soir-1234">
  <div class="rw"><button class="btn" id="syNew">Créer</button></div><label for="syC">Ou code du premier téléphone</label><input id="syC" autocomplete="off"><div class="rw"><button class="btn s" id="syJoin">Rejoindre</button><span id="syM" class="sm" aria-live="polite" style="align-self:center"></span></div>`}</div>`}
@@ -64,7 +64,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='syJoin'){try{const c=JSON.parse(atob($('syC').value.trim()));if(c.k&&c.p&&c.f)syStart(c,false)}catch(err){$('syM').textContent='Code invalide'}}
  if(t.id==='syCp'){navigator.clipboard?.writeText(syCode()).then(()=>$('syM').textContent='Copié')}
  if(t.id==='syNow'){$('syM').textContent='…';(async()=>{while(syBusy)await new Promise(k=>setTimeout(k,200));await syRun(true)})().then(()=>{if($('syM'))$('syM').textContent=syMsg||'À jour'})}
- if(t.id==='syOff'){sy=null;_lsSet('sync',null);render()}});
+ if(t.id==='syOff'){syCoupe();render()}});
+// Couper : plus aucun échange, même celui qui était en cours d'attente
+function syCoupe(){clearTimeout(syTimer);sy=null;syTok=null;_lsSet('sync',null)}
 if(sy)setTimeout(()=>syRun(),800);
 
 // Synchro automatique : le relais garde le code du foyer ; un téléphone activé avec le même code le rejoint tout seul

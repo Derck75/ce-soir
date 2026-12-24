@@ -5,7 +5,7 @@ function vEdit(){const e=S.edit||{};const v=k=>esc(e[k]??'');
  ${!S.imp&&e.est&&e.est.length?`<p class="note">≈ Quantités estimées par l'IA : ${esc(e.est.join(', '))}. Vérifie-les avant d'enregistrer.</p>`:''}
  ${S.imp?vImport():''}
  ${S.imp?'':`<form id="edF" class="who">
- <label>Photo</label><div class="edph">${e.ph?`<img src="${e.ph}" alt="">`:''}<label class="btn s">${e.ph?'Changer':'Ajouter'} une photo<input type="file" id="edPh" accept="image/*" hidden></label><button type="button" class="btn s" id="edFind">${S.impVid?'Photos de la vidéo':'Trouver une photo'}</button></div>${S.phs?`<div class="phg">${S.phs.length?S.phs.map((x,k)=>`<button type="button" data-php="${k}"><img src="${x.v?x.thumb:esc(x.thumb)}" alt="" loading="lazy"${x.v?'':' crossorigin="anonymous"'}>${x.v?'<small class="vt">Vidéo</small>':''}</button>`).join(''):'<p class="sm">Recherche…</p>'}</div>`:''}<p id="phM" class="sm" aria-live="polite"></p>
+ <label>Photo</label><div class="edph">${e.ph?`<img src="${esc(phSrc(e.ph))}" alt="">`:''}<label class="btn s">${e.ph?'Changer':'Ajouter'} une photo<input type="file" id="edPh" accept="image/*" hidden></label><button type="button" class="btn s" id="edFind">${S.impVid?'Photos de la vidéo':'Trouver une photo'}</button></div>${S.phs?`<div class="phg">${S.phs.length?S.phs.map((x,k)=>`<button type="button" data-php="${k}"><img src="${x.v?x.thumb:esc(x.thumb)}" alt="" loading="lazy"${x.v?'':' crossorigin="anonymous"'}>${x.v?'<small class="vt">Vidéo</small>':''}</button>`).join(''):'<p class="sm">Recherche…</p>'}</div>`:''}<p id="phM" class="sm" aria-live="polite"></p>
  <label for="eT">Titre</label><input id="eT" value="${v('t')}" required>
  <label for="eD">En une phrase</label><input id="eD" value="${v('d')}">
  <label>Niveau</label><div class="ex pick">${[1,2,3].map(l=>`<button type="button" data-el="${l}" aria-pressed="${(e.l||1)===l}">${LV[l].n}</button>`).join('')}</div>
@@ -26,7 +26,7 @@ function keepDraft(){if(!S.edit)return;if($('impT')){S.impTx=$('impT').value;ret
 function editIng(e,base){const P=new Set((e.i||[]).filter(x=>x[3]).map(x=>canonIng(x[2])));return $('eI').value.split('\n').map(l=>parseIng(l,base)).filter(Boolean).map(x=>P.has(canonIng(x[2]))?[x[0],x[1],x[2],1]:x)}
 function saveEdit(){const e=S.edit||{};const base=+$('eN').value||2;
  const keep=Object.assign({},e);['base','phs','copyOf'].forEach(k=>delete keep[k]);
- const r={...keep,id:e.id||('perso-'+Date.now().toString(36)),by:e.by??(me()>=0?me():undefined),t:$('eT').value.trim()||'Sans titre',d:$('eD').value.trim(),l:e.l||1,a:(e.a&&e.a.length)?e.a:['poele'],cu:e.cu||'perso',tm:+$('eM').value||20,bx:e.bx?1:0,x:e.x||[],img:DEFIMG,
+ const r={...keep,id:e.id||('perso-'+Date.now().toString(36)),by:e.by??(me()>=0?me():undefined),t:titre($('eT').value),d:$('eD').value.trim(),l:e.l||1,a:(e.a&&e.a.length)?e.a:['poele'],cu:e.cu||'perso',tm:+$('eM').value||20,bx:e.bx?1:0,x:e.x||[],img:DEFIMG,
   i:editIng(e,base),s:$('eS').value.split('\n').map(s=>s.trim()).filter(Boolean),tip:$('eP').value.trim(),src:$('eU').value.trim(),ph:e.ph||'',est:e.est||[],own:1};
  const next=mine.filter(m=>m.id!==r.id).concat(r);if(!LS.set('mine',next))return;// plein : le formulaire reste ouvert, rien n'est perdu
  mine=next;const k=R.findIndex(x=>x.id===r.id);if(k>=0)R[k]=r;else R.push(r);

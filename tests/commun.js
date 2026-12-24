@@ -1,4 +1,5 @@
-// Outils partagés par les tests récents : petit serveur local, page façon iPhone avec un état de départ, bilan
+// Outils partagés par les tests récents : petit serveur local, page façon iPhone avec un état de départ, bilan.
+// Rien ne sort sur Internet : toute adresse extérieure est coupée, sauf si le test répond à sa place.
 const {chromium,devices}=require('playwright');const fs=require('fs'),path=require('path'),http=require('http');
 const TYPES={'.html':'text/html','.js':'text/javascript','.json':'application/json','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png'};
 module.exports=async()=>{const bad=[],b=await chromium.launch();
@@ -6,7 +7,7 @@ module.exports=async()=>{const bad=[],b=await chromium.launch();
  await new Promise(k=>srv.listen(0,k));const url='http://localhost:'+srv.address().port+'/index.html';
  return{b,url,ok:(c,m)=>{if(!c)bad.push(m)},
   // init : valeurs de départ (sans le préfixe « dinerApp. »), opt : réglages du navigateur
-  page:async(init={},opt={})=>{const {ctx,...o}=opt,c=ctx||await b.newContext({...devices['iPhone 15'],deviceScaleFactor:1,serviceWorkers:'block',...o});const p=await c.newPage();p.setDefaultTimeout(4000);p.on('pageerror',e=>bad.push('erreur JS : '+e.message));
+  page:async(init={},opt={})=>{const {ctx,...o}=opt,c=ctx||await b.newContext({...devices['iPhone 15'],deviceScaleFactor:1,serviceWorkers:'block',...o});if(!ctx)await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(4000);p.on('pageerror',e=>bad.push('erreur JS : '+e.message));
    await p.addInitScript(o=>{if(!localStorage.getItem('ok')){localStorage.setItem('ok','1');for(const k in o)localStorage.setItem('dinerApp.'+k,JSON.stringify(o[k]))}},{instX:1,...init});await p.goto(url);await p.waitForTimeout(300);return p},
   ls:(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('dinerApp.'+k)),k),
   rec:(id,i,o={})=>({id,t:id,d:'',l:1,a:['poele'],cu:'fr',tm:10,bx:0,x:[],i,s:['Cuire.'],tip:'',own:1,...o}),

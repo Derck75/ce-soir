@@ -1,6 +1,6 @@
 function keepEdit(){if(!$('eT'))return;const e=S.edit=S.edit||{};const base=+$('eN').value||2;
  Object.assign(e,{t:$('eT').value,d:$('eD').value,tm:+$('eM').value||20,base:2,i:editIng(e,base),s:$('eS').value.split('\n').map(s=>s.trim()).filter(Boolean),tip:$('eP').value,src:$('eU').value})}
-function fromAI(o){return{t:txt(o.t,160)||'Sans titre',d:txt(o.d),l:[1,2,3].includes(+o.l)?+o.l:1,a:arr(o.a).filter(a=>AP[a]),cu:CU[o.cu]?o.cu:'perso',tm:+o.tm||20,bx:o.bx?1:0,i:arr(o.i).map(normIng).filter(Boolean),s:arr(o.s).map(s=>txt(s)).filter(Boolean),tip:txt(o.tip)}}
+function fromAI(o){return{t:titre(o.t),d:txt(o.d),l:[1,2,3].includes(+o.l)?+o.l:1,a:arr(o.a).filter(a=>AP[a]),cu:CU[o.cu]?o.cu:'perso',tm:+o.tm||20,bx:o.bx?1:0,i:arr(o.i).map(normIng).filter(Boolean),s:arr(o.s).map(s=>txt(s)).filter(Boolean),tip:txt(o.tip)}}
 function vImport(){const on=aiOn(),rel=!!(ai.u&&ai.k);return`<div class="imp">
  <p class="sm">Colle le lien d'un post Instagram, d'un TikTok, d'une vidéo YouTube ou d'un site de recettes. L'IA remplit tout : temps, quantités pour 2, étapes et photo.</p>
  <button class="btn big" id="impPaste" ${rel?'':'disabled'}>Coller le lien copié</button>
@@ -35,7 +35,7 @@ async function edFind(){keepEdit();const e=S.edit;S.phs=[];renderSheetEdit();let
   const more=await findPhotos(q||e.t||'dinner');const seen=new Set(web.map(x=>x.full));web=web.concat(more.filter(x=>!seen.has(x.full)))}catch(x){err=x.message}
  if(pv)await pv;upd();if(!S.phs.length)$('phM').textContent=err?'Erreur : '+err:'Aucune photo trouvée.'}
 // Images tirées de la vidéo importée (plusieurs moments), via le relais
-async function vidFrames(u){if(S.vfr)return S.vfr;const r=await fetch(ai.u.replace(/\/+$/,'')+'/vid?u='+encodeURIComponent(u),{headers:{'x-app-token':ai.k}});if(!r.ok)throw new Error('vidéo '+r.status);
+async function vidFrames(u){if(S.vfr)return S.vfr;const r=await fetch(ai.u+'/vid?u='+encodeURIComponent(u),{headers:{'x-app-token':ai.k}});if(!r.ok)throw new Error('vidéo '+r.status);
  const url=URL.createObjectURL(new Blob([await r.blob()],{type:'video/mp4'}));const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;
  try{await new Promise((ok,ko)=>{v.onloadeddata=ok;v.onerror=()=>ko(new Error('vidéo illisible'));setTimeout(()=>ko(new Error('délai')),20000);v.load()});
   try{await v.play();v.pause()}catch(e){}
