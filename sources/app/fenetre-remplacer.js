@@ -1,5 +1,5 @@
 // ---------- Mini fenêtre « Remplacer » : liste claire des remplaçants, avec infos ----------
-function subPop(ix){const r=R.find(x=>x.id===S.open);if(!r)return;const it=r.i[ix];if(!it)return;const t=subOf(it[2],r),O=subOpts(t),cur=S.miss.get(ix);
+function subPop(ix){const r=R.find(x=>x.id===S.open);if(!r)return;const it=r.i[ix];if(!it)return;const t=subOf(it[2],r),O=subOpts(t),cur=S.miss.get(ix);O.o=O.o.filter(o=>!algNom(o.full||o.n));if(!O.o.length&&!O.note)O.none=1;
  let b=$('sbp');if(!b){b=document.createElement('div');b.id='sbp';b.className='pop';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');document.body.append(b)}
  S.sbi=ix;S.sbo=O.o;
  b.innerHTML=`<div class="pp"><i class="grab" aria-hidden="true"></i><div class="pph"><span class="ppi">${emi(it[2])||'•'}</span><div><small>À remplacer</small><b>${esc((x=>x.charAt(0).toUpperCase()+x.slice(1))(nm(it[2]).replace(/\s*\(.*?\)/g,'')))}</b></div><button class="ppx" id="sbX" aria-label="Fermer">×</button></div>

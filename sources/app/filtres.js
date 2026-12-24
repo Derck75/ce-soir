@@ -1,5 +1,5 @@
 // ---------- filtres ----------
-function visible(r){const ex=excluded();return !r.x.some(t=>ex.includes(t))}
+function visible(r){return!ecarts().some(([t,s])=>contient(r,t,s))}
 const NORM=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const STOPW=new Set(['avec','pour','des','les','une','quelque','chose','dans','sans','faire','fais','moi','envie','manger','soir','recette','recettes','qui','que','quoi','minutes','minute','min','max','moins','plus','rapide','vite']);
 function qParse(q){const n=NORM(q);const m=n.match(/(\d+)\s*(?:min|minutes|mn|')/);const max=m?+m[1]:/rapide|vite/.test(n)?15:0;const w=n.replace(/\d+\s*(min\w*|mn|')?/g,' ').split(/[^a-z]+/).filter(x=>x.length>2&&!STOPW.has(x)).map(x=>x.replace(/(x|s)$/,''));return{max,w}}

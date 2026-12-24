@@ -22,7 +22,7 @@ function chatDraw(scroll=true){const l=$('chl');if(!l)return;const n2=$('chatNew
  l.innerHTML=S.chat.length?S.chat.map((m,i)=>m.role==='u'?`<div class="msg u"><p>${esc(m.text)}</p></div>`:chatA(m,i)).join('')+(S.chatBusy?'<div class="msg a typing"><i></i><i></i><i></i></div>':'')
  :`<div class="che"><span>👋</span><h2>Tu cherches une idée&nbsp;?</h2><div class="hqa">${QA.map(([k,e,t])=>`<button class="hq" data-qa="${k}"><i>${e}</i><b>${t}</b></button>`).join('')}</div></div>`;
  if(scroll)requestAnimationFrame(()=>{l.scrollTop=l.scrollHeight})}
-function chatA(m,i){const ok=id=>R.find(r=>r.id===id),D=m.done||{};let h=`<div class="msg a" data-mi="${i}">${m.text?`<p>${esc(m.text)}</p>`:''}`;
+function chatA(m,i){const ok=id=>R.find(r=>r.id===id&&visible(r)),D=m.done||{};let h=`<div class="msg a" data-mi="${i}">${m.text?`<p>${esc(deNom(m.text))}</p>`:''}`;
  const P=(m.picks||[]).filter(x=>ok(x.id));
  if(P.length)h+=`<div class="mpk">${P.map(x=>{const r=ok(x.id),st=D['p'+r.id]||'';return`<div class="mp"><button class="mpo" data-o="${r.id}"><span class="th">${pic(r)}</span><span class="mpt"><b>${esc(r.t)}</b><small>${fmtT(r.tm)}${x.why?' · '+esc(x.why):''}</small></span></button>
   <div class="mpa"><button data-ct="${i}|${r.id}"${st==='soir'?' class="on"':''}>${st==='soir'?'✓ Ce soir':'Ce soir'}</button><button data-cw="${i}|${r.id}"${/^j/.test(st)?' class="on"':''}>${/^j/.test(st)?'✓ '+DSHORT[+st.slice(1)]:'Planifier'}</button><button data-cc="${i}|${r.id}"${D['c'+r.id]?' class="on"':''}>${D['c'+r.id]?'✓ Courses':'Courses'}</button></div>
@@ -31,7 +31,7 @@ function chatA(m,i){const ok=id=>R.find(r=>r.id===id),D=m.done||{};let h=`<div c
  if(PL.length)h+=`<div class="mbx"><h5>Planning proposé</h5>${PL.map(x=>`<div class="mpr"><span>${DSHORT[x.day]}</span><b>${esc(ok(x.id).t)}</b></div>`).join('')}<button class="mbtn${D.plan?' on':''}" data-cpl="${i}">${D.plan?'✓ Ajouté au planning':'Ajouter au planning'}</button></div>`;
  if((m.cart||[]).length)h+=`<div class="mbx"><h5>À acheter</h5><div class="mch">${m.cart.map(n=>`<span>${emi(n)||''}${esc(n)}</span>`).join('')}</div><button class="mbtn${D.cart?' on':''}" data-ccart="${i}">${D.cart?'✓ Ajouté aux courses':'Ajouter aux courses'}</button></div>`;
  if((m.finished||[]).length)h+=`<div class="mbx"><h5>Fini à la maison</h5><div class="mch">${m.finished.map(n=>`<span>${esc(n)}</span>`).join('')}</div><button class="mbtn${D.fin?' on':''}" data-cfin="${i}">${D.fin?'✓ Marqué à racheter':'Marquer à racheter'}</button></div>`;
- if(m.recipe)h+=`<div class="mbx"><h5>Nouvelle recette</h5><b class="mrt">${esc(m.recipe.t||'')}</b><button class="mbtn${D.rec?' on':''}" data-crec="${i}">${D.rec?'✓ Gardée dans Mes recettes':'Garder la recette'}</button></div>`;
+ if(m.recipe)h+=`<div class="mbx"><h5>Nouvelle recette</h5><b class="mrt">${esc(m.recipe.t||'')}</b>${algNote({...fromAI(m.recipe),own:1})}<button class="mbtn${D.rec?' on':''}" data-crec="${i}">${D.rec?'✓ Gardée dans Mes recettes':'Garder la recette'}</button></div>`;
  return h+'</div>'}
 async function chatSend(q){q=String(q||'').trim();if(!q||S.chatBusy)return;if(!$('chat'))chatOpen();S.chat.push({role:'u',text:q});S.chatBusy=true;chatSave();chatDraw();
  try{const cat=R.filter(r=>visible(r)&&!isHidden(r)).map(r=>`${r.id}|${r.t}|${LV[r.l].n}|${r.tm}min|manque ${stockScore(r).miss.length}`).join('\n');

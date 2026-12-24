@@ -15,7 +15,7 @@ const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphon
  gph:[o=>mapOf(o,(k,v)=>IDOK.test(k)&&/^[\w.-]{1,40}$/.test(v),v=>v),merge],
  eq:[o=>mapOf(o,(k,v)=>/^\w{1,20}$/.test(k)&&(v===0||v===1),v=>v)],
  defPortions:[o=>NP.includes(o)?o:null],
- pf3:[o=>Array.isArray(o)&&o.length===2&&o.every(isObj)?o.map((p,i)=>({...DEF_PF[i],name:txt(p.name,40),love:txt(p.love,600),allergy:txt(p.allergy,300),excl:arr(p.excl).filter(x=>Object.hasOwn(XE,x)),lf:!!p.lf,...(Array.isArray(p.cui)?{cui:p.cui.filter(x=>/^\w{1,20}$/.test(x))}:{})})):null],
+ pf3:[o=>Array.isArray(o)&&o.length===2&&o.every(isObj)?o.map((p,i)=>({...DEF_PF[i],name:txt(p.name,40),love:txt(p.love,600),allergy:txt(p.allergy,300),excl:arr(p.excl).filter(x=>Object.hasOwn(XE,x)),lf:!!p.lf,...(Array.isArray(p.alg)?{alg:p.alg.filter(x=>ALGK.has(x))}:{}),...(Array.isArray(p.cui)?{cui:p.cui.filter(x=>/^\w{1,20}$/.test(x))}:{})})):null],
  chats:[cleanChats,(a,b)=>uniqBy([...b,...arr(a)],x=>x.id).sort((x,y)=>y.ts-x.ts).slice(0,20)]};
 function bkData(){const o={v:2,at:new Date().toISOString()};Object.keys(BK).forEach(k=>o[k]=LS.get(k,null));return o}
 function doExport(){const b=new Blob([JSON.stringify(bkData())],{type:'application/json'});const f=new File([b],'ce-soir-sauvegarde.json',{type:'application/json'});

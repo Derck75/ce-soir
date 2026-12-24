@@ -2,7 +2,6 @@ Object.keys(need).forEach(k=>{if(/^\d+:\d+$/.test(k))delete need[k]});
 S.pp=defP;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const excluded=()=>[...new Set(pf.flatMap(p=>p.excl))];
 const lf=()=>pf.some(p=>p.lf);
 const fmtT=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 const NP=[2,3,4,6];
