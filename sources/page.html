@@ -696,18 +696,19 @@ img.ic{display:block;width:1.55em;height:1.55em;object-fit:cover;border-radius:.
 .dz.roll .die{animation:dieR .6s cubic-bezier(.34,1.4,.5,1)}
 @keyframes dieR{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-200deg) scale(.8)}70%{transform:rotate(-340deg) scale(1.12)}100%{transform:rotate(-360deg) scale(1)}}
 /* barre du bas : plus grande, pastille qui glisse, « + » avec halo */
-.tabs{padding:6px;bottom:calc(8px + var(--sab))}
-.tabs .tind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:16px;background:var(--accsoft);transform:translateX(calc(var(--ti,0)*100%));transition:transform .26s cubic-bezier(.3,1.15,.45,1),opacity .15s;pointer-events:none}
+.tabs{padding:5px;bottom:calc(8px + var(--sab));border-radius:22px}
+.tabs .tind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/5);border-radius:17px;background:var(--accsoft);transform:translateX(calc(var(--ti,0)*100%));transition:transform .26s cubic-bezier(.3,1.15,.45,1),opacity .15s;pointer-events:none}
 .tabs.noind .tind{opacity:0}
-.tabs button{z-index:1;min-height:58px;gap:3px;background:none!important;transition:color .15s}
+.tabs button{z-index:1;min-height:48px;gap:1px;background:none!important;transition:color .15s}
 .tabs button:active:not(:disabled){transform:none}
 .tabs .tic{display:grid;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .tabs button:active .tic{transform:scale(.88)}
 .tabs button[aria-current=page] .tic{transform:translateY(-1px) scale(1.06)}
-.tabs svg{width:26px;height:26px}
+.tabs svg{width:24px;height:24px}
 .tabs .tl{font-size:11px;font-weight:600;letter-spacing:.01em}
 .badge.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{40%{transform:scale(1.35)}}
-.tplus i{width:56px;height:56px;position:relative;transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+/* le + dépasse de la barre sans la grandir : la marge négative le sort du flux */
+.tplus i{width:54px;height:54px;margin-top:-26px;position:relative;transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
 .tplus i::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 38%,transparent),transparent);opacity:0;transform:scale(.7);transition:opacity .3s,transform .4s}
 .tplus i::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);opacity:0}
 .tplus:active i{transform:scale(.9)}
@@ -953,7 +954,7 @@ body.camon .tabs{opacity:0;pointer-events:none}
 .tabs .tplus{order:-1;margin-bottom:12px;background:var(--acc)!important;color:var(--onacc)}
 .tabs .tplus[aria-current=page]{background:var(--acc)!important;color:var(--onacc);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
 .tabs .tplus .tl{display:block}
-.tabs .tplus i,.tabs .tplus[aria-current=page] i{width:22px;height:22px;background:none;box-shadow:none;color:inherit;transform:none;animation:none}
+.tabs .tplus i,.tabs .tplus[aria-current=page] i{width:22px;height:22px;margin:0;background:none;box-shadow:none;color:inherit;transform:none;animation:none}
 .tabs .badge{position:static;margin-left:auto}
 body[data-tab=home] #app .wrap,body[data-tab=week] #app .wrap,body[data-tab=cart] #app .wrap,body[data-tab=ai] #app .wrap,body[data-tab=me] #app .wrap{max-width:800px}
 .deck{max-height:56vh}
