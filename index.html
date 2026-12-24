@@ -581,7 +581,7 @@ body.locked #tabmask,body.kb #tabmask{display:none}
 /* barre du bas : gros + au centre */
 .tabs .tplus{background:none!important}
 .tplus i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--onacc);box-shadow:0 8px 18px -6px light-dark(rgba(217,72,15,.6),rgba(0,0,0,.6));transition:transform var(--t2) var(--spring)}
-.tplus i svg{width:26px;height:26px}.tplus[aria-current=page] i{transform:scale(1.06)}
+.tplus i svg{width:30px;height:30px}.tplus[aria-current=page] i{transform:scale(1.06)}
 /* page Ajouter (import + assistant) */
 .hub h1{margin-bottom:14px}
 .hcard{border-radius:24px;padding:18px 18px 16px;margin-bottom:14px}
@@ -708,7 +708,7 @@ img.ic{display:block;width:1.55em;height:1.55em;object-fit:cover;border-radius:.
 .tabs .tl{font-size:11px;font-weight:600;letter-spacing:.01em}
 .badge.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{40%{transform:scale(1.35)}}
 /* le + dépasse de la barre sans la grandir : la marge négative le sort du flux */
-.tplus i{width:54px;height:54px;margin-top:-26px;position:relative;transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.tplus i{width:62px;height:62px;margin-top:-20px;position:relative;transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
 .tplus i::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 38%,transparent),transparent);opacity:0;transform:scale(.7);transition:opacity .3s,transform .4s}
 .tplus i::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);opacity:0}
 .tplus:active i{transform:scale(.9)}
@@ -953,7 +953,7 @@ body.camon .tabs{opacity:0;pointer-events:none}
 .tabs svg{width:22px;height:22px}.tabs .tl{font-size:15px;letter-spacing:0}
 .tabs .tplus{order:-1;margin-bottom:12px;background:var(--acc)!important;color:var(--onacc)}
 .tabs .tplus[aria-current=page]{background:var(--acc)!important;color:var(--onacc);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
-.tabs .tplus .tl{display:block}
+.tabs .tplus .tl{display:block}.tabs .tplus i svg{width:22px;height:22px}
 .tabs .tplus i,.tabs .tplus[aria-current=page] i{width:22px;height:22px;margin:0;background:none;box-shadow:none;color:inherit;transform:none;animation:none}
 .tabs .badge{position:static;margin-left:auto}
 body[data-tab=home] #app .wrap,body[data-tab=week] #app .wrap,body[data-tab=cart] #app .wrap,body[data-tab=ai] #app .wrap,body[data-tab=me] #app .wrap{max-width:800px}
