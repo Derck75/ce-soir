@@ -8,8 +8,6 @@ function cvOpen(id){const c=S.cvs.find(x=>x.id===id);if(!c)return;S.cv=id;S.chat
 function cvDel(id,row){const i=S.cvs.findIndex(x=>x.id===id);if(i<0)return;const c=S.cvs[i];S.cvs.splice(i,1);LS.set('chats',S.cvs);if(S.cv===id){S.cv=null;S.chat=[]}
  const done=()=>{render();toast('Conversation supprimée',()=>{S.cvs.splice(i,0,c);LS.set('chats',S.cvs);render()},'Annuler')};
  if(row){row.style.height=row.offsetHeight+'px';row.classList.add('gone');requestAnimationFrame(()=>{row.style.height='0px'});setTimeout(done,300)}else done()}
-const DSHORT=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
-const todayIdx=()=>(new Date().getDay()+6)%7;
 function chatSave(){if(S.chat.length){let c=S.cvs.find(x=>x.id===S.cv);if(!c){c={id:'c'+Date.now().toString(36),ts:Date.now(),msgs:S.chat};S.cv=c.id;S.cvs.unshift(c)}c.msgs=S.chat=S.chat.slice(-40);c.ts=Date.now()}S.cvs=S.cvs.filter(x=>x.msgs.length).sort((a,b)=>b.ts-a.ts).slice(0,20);LS.set('chats',S.cvs)}
 function chatOpen(fresh){if(fresh){S.chat=[];S.cv=null}let c=$('chat');if(!c){c=document.createElement('div');c.id='chat';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');document.body.append(c)}
  c.innerHTML=`<div class="chh"><button class="ib" id="chatX" aria-label="Fermer">${IC.back}</button><b>Assistant</b><button class="chn" id="chatNew2"${S.chat.length?'':' hidden'}>${IC.plus}Nouvelle</button></div><div class="chl" id="chl"></div>
@@ -26,7 +24,7 @@ function chatA(m,i){const ok=id=>R.find(r=>r.id===id&&visible(r)),D=m.done||{};l
  const P=(m.picks||[]).filter(x=>ok(x.id));
  if(P.length)h+=`<div class="mpk">${P.map(x=>{const r=ok(x.id),st=D['p'+r.id]||'';return`<div class="mp"><button class="mpo" data-o="${r.id}"><span class="th">${pic(r)}</span><span class="mpt"><b>${esc(r.t)}</b><small>${fmtT(r.tm)}${x.why?' · '+esc(x.why):''}</small></span></button>
   <div class="mpa"><button data-ct="${i}|${r.id}"${st==='soir'?' class="on"':''}>${st==='soir'?'✓ Ce soir':'Ce soir'}</button><button data-cw="${i}|${r.id}"${/^j/.test(st)?' class="on"':''}>${/^j/.test(st)?'✓ '+DSHORT[+st.slice(1)]:'Planifier'}</button><button data-cc="${i}|${r.id}"${D['c'+r.id]?' class="on"':''}>${D['c'+r.id]?'✓ Courses':'Courses'}</button></div>
-  ${S.cwOpen===i+'|'+r.id?`<div class="mpd">${DSHORT.map((d,k)=>`<button data-cd="${i}|${r.id}|${k}"${week[k]?' class="busy"':''}>${d}${week[k]?'<i></i>':''}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
+  ${S.cwOpen===i+'|'+r.id?`<div class="mpd">${septJours().map(({k,j})=>`<button data-cd="${i}|${r.id}|${k}"${auMenu(k)?' class="busy"':''}>${DSHORT[j]}${auMenu(k)?'<i></i>':''}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
  const PL=(m.plan||[]).filter(x=>ok(x.id));
  if(PL.length)h+=`<div class="mbx"><h5>Planning proposé</h5>${PL.map(x=>`<div class="mpr"><span>${DSHORT[x.day]}</span><b>${esc(ok(x.id).t)}</b></div>`).join('')}<button class="mbtn${D.plan?' on':''}" data-cpl="${i}">${D.plan?'✓ Ajouté au planning':'Ajouter au planning'}</button></div>`;
  if((m.cart||[]).length)h+=`<div class="mbx"><h5>À acheter</h5><div class="mch">${m.cart.map(n=>`<span>${emi(n)||''}${esc(n)}</span>`).join('')}</div><button class="mbtn${D.cart?' on':''}" data-ccart="${i}">${D.cart?'✓ Ajouté aux courses':'Ajouter aux courses'}</button></div>`;
@@ -37,9 +35,9 @@ async function chatSend(q){q=String(q||'').trim();if(!q||S.chatBusy)return;if(!$
  try{const cat=R.filter(r=>visible(r)&&!isHidden(r)).map(r=>`${r.id}|${r.t}|${LV[r.l].n}|${r.tm}min|manque ${stockScore(r).miss.length}`).join('\n');
   const now=new Date(),day=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
   const hst=S.chat.slice(-9,-1).map(m=>m.role==='u'?'Toi : '+m.text:'Assistant : '+(m.text||'')+((m.picks||[]).length?' (propositions : '+m.picks.map(x=>R.find(r=>r.id===x.id)?.t||x.id).join(' ; ')+')':'')).join('\n');
-  const o=await gAsk([{text:`Tu es le chef perso de l'app de repas d'un couple, dans une conversation. Nous sommes ${day} (jour ${todayIdx()}, 0=lundi). ${ctxTastes()}.
+  const o=await gAsk([{text:`Tu es le chef perso de l'app de repas d'un couple, dans une conversation. Nous sommes ${day} (jour ${numJour(now)}, 0=lundi). ${ctxTastes()}.
 À la maison : ${homeItems().filter(([n])=>home[n]).map(([n])=>n).join(', ')}.
-Planning actuel (0=lundi … 6=dimanche) : ${JSON.stringify(week)}. Mangé récemment : ${hist.slice(0,10).map(x=>x.id+' '+x.d).join(', ')||'rien'}. Favoris : ${favs.join(', ')||'aucun'}.
+Dîners déjà prévus : ${septJours().filter(x=>auMenu(x.k)).map(x=>DAYS[x.j].toLowerCase()+' '+week[x.k]).join(', ')||'aucun'}. Mangé récemment : ${hist.slice(0,10).map(x=>x.id+' '+x.d).join(', ')||'rien'}. Favoris : ${favs.join(', ')||'aucun'}.
 Catalogue (id|titre|niveau|total|ingrédients manquants) :
 ${cat}
 ${hst?'Conversation jusqu\'ici :\n'+hst+'\n':''}Nouveau message : « ${q} »
@@ -61,11 +59,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.cv){if(Date.now()-(S.cvSw||0)>400)cvOpen(t.dataset.cv);return}
  if(!$('chat')?.contains(t))return;
  const ap=s=>s.split('|');
- if(d.ct){const[i,id]=ap(d.ct);week[todayIdx()]=id;LS.set('week',week);chatMark(+i,'p'+id,'soir');toast('Prévu pour ce soir');return}
+ if(d.ct){const[i,id]=ap(d.ct);week[today()]=id;LS.set('week',week);chatMark(+i,'p'+id,'soir');toast('Prévu pour ce soir');return}
  if(d.cw){S.cwOpen=S.cwOpen===d.cw?'':d.cw;const l=$('chl'),y=l.scrollTop;chatDraw(false);l.scrollTop=y;return}
- if(d.cd){const[i,id,k]=ap(d.cd);week[+k]=id;LS.set('week',week);S.cwOpen='';chatMark(+i,'p'+id,'j'+k);toast('Prévu '+DAYS[+k].toLowerCase());return}
+ if(d.cd){const[i,id,k]=ap(d.cd);week[k]=id;LS.set('week',week);S.cwOpen='';const j=numJour(jourDe(k));chatMark(+i,'p'+id,'j'+j);toast('Prévu '+DAYS[j].toLowerCase());return}
  if(d.cc){const[i,id]=ap(d.cc);if(!cart.some(x=>x.id===id)){cart.push({id,p:defP});LS.set('cart',cart)}chatMark(+i,'c'+id,1);toast('Ajouté aux courses');return}
- if(d.cpl){const m=S.chat[+d.cpl];(m.plan||[]).forEach(x=>{if(R.find(r=>r.id===x.id))week[x.day]=x.id});LS.set('week',week);chatMark(+d.cpl,'plan',1);toast('Planning mis à jour');return}
+ if(d.cpl){const m=S.chat[+d.cpl];(m.plan||[]).forEach(x=>{if(R.find(r=>r.id===x.id))week[dateDuJour(x.day)]=x.id});LS.set('week',week);chatMark(+d.cpl,'plan',1);toast('Planning mis à jour');return}
  if(d.ccart){const m=S.chat[+d.ccart];m.cart.forEach(toBuy);LS.set('home',home);LS.set('need',need);chatMark(+d.ccart,'cart',1);return}
  if(d.cfin){const m=S.chat[+d.cfin];(m.finished||[]).forEach(n=>{if(home[n]){delete home[n];need[n]=1}});LS.set('home',home);LS.set('need',need);chatMark(+d.cfin,'fin',1);return}
  if(d.crec){const m=S.chat[+d.crec];if(m.done?.rec)return;const r=Object.assign(fromAI(m.recipe),{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});if(!addMine(r))return;chatMark(+d.crec,'rec',1);toast('Gardée dans Mes recettes');return}

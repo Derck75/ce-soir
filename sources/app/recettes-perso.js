@@ -1,6 +1,6 @@
 // ---------- recettes retirées, recettes perso, vide-frigo, IA ----------
 let hist=LS.get('hist',[]),hidden=LS.get('hidden',[]),mine=LS.get('mine',[]),gk=LS.get('gk',''),gmodel=LS.get('gmodel','');
-CU.perso='Perso';const today=()=>new Date().toISOString().slice(0,10);
+CU.perso='Perso';
 const DEFIMG={b:'',m:[['chunks','#c98a4a',0,0]],g:['#3a7d44','#f6d365']};
 // Toute recette venue d'un fichier, de la synchro ou du stockage passe ici : types vérifiés, rien qui puisse s'exécuter
 const PHOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|img\/[\w.-]+(\?v=\w+)?|ph\/[\w-]+\.jpg(\?v=[\w.-]+)?)$/i,URLOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|https?:\/\/[^\s"'<>`]+)$/i,IDOK=/^[\w-]{1,80}$/;

@@ -8,7 +8,7 @@ const deckKey=()=>[S.lv,S.fz,hidden.length,R.length,ecarts().join(),SESS,S.shuf|
 const deckM={};
 function getDeck(){const CL=cuiLike(),k=deckKey();
  if(k!==deckK&&deckM[k]){deck=deckM[k];delete deckM[k];deckK=k;S.pi=0;seenAdd(deck[0]);return deck}
- if(k!==deckK){const L=homeL().filter(eqOk),seen=LS.get('seenD',[]),pos=new Map(seen.map((id,i)=>[id,i]));const ate=new Set(hist.filter(x=>Date.now()-new Date(x.d)<5*864e5).map(x=>x.id));
+ if(k!==deckK){const L=homeL().filter(eqOk),seen=LS.get('seenD',[]),pos=new Map(seen.map((id,i)=>[id,i]));const min=isoJ(jourPlus(-14)),ate=new Set(hist.filter(x=>x.d>=min).map(x=>x.id));
   const w=r=>Math.random()+.35*Math.min(stockScore(r).miss.length,2)+(pos.has(r.id)?1.2+pos.get(r.id)/Math.max(seen.length,1)*.8:0)+(ate.has(r.id)?3:0)-(CL.has(r.cu)?.3:0);
   deck=L.map(r=>[r,w(r)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);deckK=k;S.pi=0;seenAdd(deck[0])}
  return deck}

@@ -33,12 +33,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='instX'){LS.set('instX',1);render();return}
  if(t.id==='wkGo'){S.tab='week';render();appTop();return}
  if(d.tm){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}tmStart(+d.tm,d.tl||'');return}
- if(d.pl!==undefined){const i=+d.pl;week[i]===S.open?delete week[i]:week[i]=S.open;LS.set('week',week);renderSheet();return}
- if(d.rw!==undefined){const r=pickFor(+d.rw,week[d.rw]);if(r){week[d.rw]=r.id;LS.set('week',week)}render();return}
- if(d.xw!==undefined){delete week[d.xw];LS.set('week',week);render();return}
- if(t.id==='fillW'){for(let i=0;i<7;i++)if(!week[i]){const r=pickFor(i);if(r)week[i]=r.id}LS.set('week',week);render();return}
- if(t.id==='clrW'){week={};LS.set('week',week);render();return}
- if(t.id==='cartW'){Object.values(week).forEach(id=>{if(!cart.find(c=>c.id===id))cart.push({id,p:defP})});LS.set('cart',cart);render();haptic();toast('Semaine ajoutée aux courses',()=>{S.tab='cart';render();appTop()});return}
+ if(d.pl){const k=d.pl;week[k]===S.open?delete week[k]:week[k]=S.open;LS.set('week',week);renderSheet();return}
  if(t.id==='back'){closeR();return}
  if(t.id==='pm'||t.id==='pp'){const i=NP.indexOf(S.pp)+(t.id==='pp'?1:-1);if(NP[i]){S.pp=NP[i];renderSheet();snap()}return}
  if(d.v){S.view=d.v;renderSheet();snap();return}

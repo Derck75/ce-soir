@@ -9,7 +9,7 @@ const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphon
  favs:[idList,join2],hidden:[idList,join2],homeX:[names,join2],xtra:[names,join2],
  home:[flags,merge],need:[flags,merge],chk:[flags],
  cart:[o=>Array.isArray(o)?uniqBy(o.filter(x=>isObj(x)&&IDOK.test(x.id)).map(x=>({id:x.id,p:Math.max(1,Math.min(12,Math.round(+x.p)||2)),...(x.off?{off:1}:{})})),x=>x.id):null],
- week:[o=>mapOf(o,(k,v)=>/^[0-6]$/.test(k)&&IDOK.test(v),v=>v)],
+ week:[o=>isObj(o)?mapOf(semaineIso(o),(k,v)=>IDOK.test(v),v=>v):null],
  skip:[o=>mapOf(o,(k,v)=>nameOk(k)&&Array.isArray(v),idList)],
  vt:[o=>mapOf(o,(k,v)=>IDOK.test(k)&&isObj(v),v=>mapOf(v,(p,x)=>/^[01]$/.test(p)&&(x===1||x===-1),x=>x)),merge],
  gph:[o=>mapOf(o,(k,v)=>IDOK.test(k)&&/^[\w.-]{1,40}$/.test(v),v=>v),merge],

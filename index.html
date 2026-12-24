@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24Pzdj+REOSDSnNWeT07rcCWGUNIY8qFkt260RNGg7I=' 'sha256-jyIwJ5gsIheIQCkGtAsOBv1InG5/PneYaaHVt+qjrSM='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24Pzdj+REOSDSnNWeT07rcCWGUNIY8qFkt260RNGg7I=' 'sha256-qiX1lFMFAT+/Zdok0yg8tnM4JB3hhY7zsP7nzELX1E4='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="version" content="ce-soir-v31">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -350,7 +350,7 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .empty2{text-align:center;padding:38px 16px 10px}.empty2 span{font-size:46px}.empty2 b{display:block;font-size:20px;margin:8px 0 4px}.empty2 p{margin:0 auto;max-width:300px;color:var(--ink3);font-size:15px}
 #menu{position:fixed;inset:0;z-index:96;background:rgba(8,12,18,.4);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(10px + var(--sab));opacity:0;transition:opacity var(--t2)}
 #menu.on{opacity:1}#menu .mn{width:min(520px,100%);transform:translateY(30px);transition:transform var(--t3) var(--spring)}#menu.on .mn{transform:none}
-#menu .mg{background:light-dark(rgba(255,255,255,.92),rgba(30,38,50,.92));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:16px;overflow:hidden;margin-bottom:8px}
+#menu .mg{background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:16px;overflow:hidden;margin-bottom:8px}
 #menu .mg button{display:block;width:100%;min-height:56px;font-size:17px;font-weight:500;color:var(--acc);border-top:.5px solid var(--line)}#menu .mg button:first-child{border-top:0}#menu .mg button.dg{color:#e5484d}
 #menu .mc{font-weight:700!important;background:var(--card)}
 #ovl{position:fixed;inset:0;overflow:hidden;z-index:66;pointer-events:none;contain:layout paint}
@@ -420,7 +420,7 @@ body.locked #tabmask,body.kb #tabmask{display:none}
 .day{height:76px;min-height:76px!important;padding:8px 8px 8px 4px!important}
 .day .th.em0{display:grid;place-items:center;font-size:22px;background:var(--soft)}
 .day .tt.mu{color:var(--mut);font-weight:600}
-.day .wb{display:flex;gap:6px;flex:none;width:120px;justify-content:flex-end}
+.day .wb{display:flex;gap:8px;flex:none}.day .tt .evite{color:var(--acc);font-weight:600}
 .day .ib{display:grid;place-items:center}.day .ib svg{width:16px;height:16px}
 .day.td{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),var(--sh)}
 #wkp{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--sat) + 56px) 12px 12px;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity var(--t2)}
@@ -834,7 +834,7 @@ body.camon .tabs{opacity:0;pointer-events:none}
 /* ---------- Zones de toucher de 44 px sans grossir le dessin ---------- */
 .chip,.hplus,.hidb,.day .ib,.swh button{position:relative}
 .chip::after,.hplus::after,.hidb::after,.day .ib::after,.swh button::after{content:'';position:absolute;inset:-4px -2px}
-.day .ib::after{inset:-4px}.day .wb{gap:8px;width:128px}.swh button::after{inset:-12px -8px}
+.day .ib::after{inset:-4px}.swh button::after{inset:-12px -8px}
 .tplus .tl{display:none}
 /* ---------- Mac : barre latérale, largeur de lecture, fiche en deux colonnes ---------- */
 @media(min-width:900px){
@@ -1524,6 +1524,18 @@ const pic=(r,g)=>{const u=phUrl(r,g);return u?`<img src="${esc(u)}" data-r="${es
 document.addEventListener('error',e=>{const im=e.target,r=im.tagName==='IMG'&&im.dataset.r&&R.find(x=>x.id===im.dataset.r);if(!r)return;
  if(/^img\/p\//.test(im.getAttribute('src')))im.src=phUrl(r,1);else im.outerHTML=svgPic(r)},true);
 
+// ---------- Dates : celles du téléphone, jamais l'heure universelle. Le planning est rangé par date (AAAA-MM-JJ) ----------
+const DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],DSHORT=DAYS.map(d=>d.slice(0,3));
+const isoJ=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,today=()=>isoJ(new Date());
+const numJour=d=>(d.getDay()+6)%7;// 0 = lundi
+// Dans n jours, pris à midi : un changement d'heure ne fait pas sauter de jour
+const jourPlus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d},jourDe=k=>new Date(k+'T12:00');
+// Les sept dîners affichés, d'aujourd'hui à dans six jours ; et la date du prochain lundi, mardi… (0 à 6)
+const septJours=()=>Array.from({length:7},(_,n)=>{const d=jourPlus(n);return{k:isoJ(d),d,j:numJour(d)}});
+const dateDuJour=j=>isoJ(jourPlus((+j-numJour(new Date())+7)%7));
+// Ancien planning (0 = lundi … 6 = dimanche) : rangé aux dates de la semaine en cours. Au-delà de deux semaines, on oublie.
+function semaineIso(w){const o={},min=isoJ(jourPlus(-14)),l=numJour(new Date());
+ for(const [k,v] of Object.entries(w||{})){const c=/^[0-6]$/.test(k)?isoJ(jourPlus(k-l)):k;if(/^\d{4}-\d\d-\d\d$/.test(c)&&c>=min)o[c]=v}return o}
 // ---------- état ----------
 const LS={get(k,d){try{const v=localStorage.getItem('dinerApp.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('dinerApp.'+k,JSON.stringify(v));return true}catch(e){lsFull();return false}}};
 // Stockage plein : on le dit (après la bulle de l'action en cours, pour ne pas être recouvert)
@@ -1531,7 +1543,8 @@ let lsT=0;const FULLMSG='Pas enregistré : le stockage du téléphone est plein'
 let gph=LS.get('gph',{});
 const DEF_PF=[{name:'Lui',love:'Ketchup, huile d\'olive et balsamique, magret, maïs-thon, pâtes, riz',excl:['poivron'],allergy:'Sans lactose (lait et crème sans lactose)',lf:true},{name:'Elle',love:'Cuisine asiatique, sauce Maggi, teriyaki, phở, riz coco, chocolat',excl:['grosse pièce rouge'],allergy:'',lf:false}];
 let S={fz:'',tab:'rec',lv:1,q:'',open:'',pp:2,view:'ing',miss:new Map(),mode:''};
-let week=LS.get('week',{}),timers=[],need=LS.get('need',{}),favs=LS.get('favs',[]),pf=LS.get('pf3',DEF_PF),cart=LS.get('cart',[]),chk=LS.get('chk',{}),xtra=LS.get('xtra',[]),hav=LS.get('hav',{}),defP=LS.get('defPortions',2);
+let week=semaineIso(LS.get('week',{})),timers=[],need=LS.get('need',{}),favs=LS.get('favs',[]),pf=LS.get('pf3',DEF_PF),cart=LS.get('cart',[]),chk=LS.get('chk',{}),xtra=LS.get('xtra',[]),hav=LS.get('hav',{}),defP=LS.get('defPortions',2);
+if(JSON.stringify(week)!==JSON.stringify(LS.get('week',{})))LS.set('week',week);
 // ---------- cuisson : air fryer Cosori Turbo Tower 10,8 L / poêle ----------
 // z:'bas' = tiroir 6,5 L avec chauffe haut + bas ; 'haut' = tiroir 4,3 L
 const PROT=[
@@ -1623,7 +1636,7 @@ const META={"repas-flemme":[3,2],"pates-ketchup-serrano":[8,3],"bowl-riz-steak":
 const ta=r=>(META[r.id]||[])[0]||r.ta||Math.min(r.tm,10),vx=r=>(META[r.id]||[])[1]??r.v??2;
 // ---------- recettes retirées, recettes perso, vide-frigo, IA ----------
 let hist=LS.get('hist',[]),hidden=LS.get('hidden',[]),mine=LS.get('mine',[]),gk=LS.get('gk',''),gmodel=LS.get('gmodel','');
-CU.perso='Perso';const today=()=>new Date().toISOString().slice(0,10);
+CU.perso='Perso';
 const DEFIMG={b:'',m:[['chunks','#c98a4a',0,0]],g:['#3a7d44','#f6d365']};
 // Toute recette venue d'un fichier, de la synchro ou du stockage passe ici : types vérifiés, rien qui puisse s'exécuter
 const PHOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|img\/[\w.-]+(\?v=\w+)?|ph\/[\w-]+\.jpg(\?v=[\w.-]+)?)$/i,URLOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|https?:\/\/[^\s"'<>`]+)$/i,IDOK=/^[\w-]{1,80}$/;
@@ -1802,7 +1815,7 @@ const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphon
  favs:[idList,join2],hidden:[idList,join2],homeX:[names,join2],xtra:[names,join2],
  home:[flags,merge],need:[flags,merge],chk:[flags],
  cart:[o=>Array.isArray(o)?uniqBy(o.filter(x=>isObj(x)&&IDOK.test(x.id)).map(x=>({id:x.id,p:Math.max(1,Math.min(12,Math.round(+x.p)||2)),...(x.off?{off:1}:{})})),x=>x.id):null],
- week:[o=>mapOf(o,(k,v)=>/^[0-6]$/.test(k)&&IDOK.test(v),v=>v)],
+ week:[o=>isObj(o)?mapOf(semaineIso(o),(k,v)=>IDOK.test(v),v=>v):null],
  skip:[o=>mapOf(o,(k,v)=>nameOk(k)&&Array.isArray(v),idList)],
  vt:[o=>mapOf(o,(k,v)=>IDOK.test(k)&&isObj(v),v=>mapOf(v,(p,x)=>/^[01]$/.test(p)&&(x===1||x===-1),x=>x)),merge],
  gph:[o=>mapOf(o,(k,v)=>IDOK.test(k)&&/^[\w.-]{1,40}$/.test(v),v=>v),merge],
@@ -2014,7 +2027,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const lf=()=>pf.some(p=>p.lf);
 const fmtT=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 const NP=[2,3,4,6];
-const DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 const FR={0.25:'¼',0.5:'½',0.75:'¾'};
 function qty(q,u,p,fixed){if(!q)return'';let v=fixed?q:q*p/2;
  if(u==='g'||u==='ml'){v=v<50?Math.round(v/5)*5:v<300?Math.round(v/10)*10:Math.round(v/25)*25;return v>=1000&&u==='g'?(v/1000).toLocaleString('fr-FR')+' kg':v+' '+u}
@@ -2035,7 +2047,7 @@ me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
 heart:on=>`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.2 12 20 12 20z" fill="${on?'currentColor':'rgba(0,0,0,.15)'}" stroke="currentColor" stroke-width="2"/></svg>`,
 srch:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>',
-check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>'};IC.plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';IC.up='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';IC.scan='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/></svg>';IC.pics='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15l-4.5-4-8 8"/></svg>';IC.txt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9.5 4V3h5v1"/><path d="M9 10h6M9 14h4"/></svg>';IC.pen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V12"/><path d="M17.5 3.5l3 3L12 15H9v-3z"/></svg>';IC.bsk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.6 8.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M9 10l3-5 3 5M9.5 14v2.5M14.5 14v2.5"/></svg>';IC.cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.6A2.6 2.6 0 0 1 6.1 6h1.6l1.5-2.1h5.6L16.3 6h1.6a2.6 2.6 0 0 1 2.6 2.6v8.3a2.6 2.6 0 0 1-2.6 2.6H6.1a2.6 2.6 0 0 1-2.6-2.6z"/><circle cx="12" cy="12.6" r="3.7"/></svg>';IC.die='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8.6 4.7L12 12 3.4 7.3z" fill="currentColor"/><path d="M3.4 7.3L12 12v9.4l-8.6-4.7z" fill="currentColor" opacity=".78"/><path d="M12 12l8.6-4.7v9.4L12 21.4z" fill="currentColor" opacity=".6"/><ellipse cx="12" cy="7.3" rx="1.7" ry="1" fill="#fff"/><circle cx="6.1" cy="11.6" r="1.15" fill="#fff"/><circle cx="9.4" cy="17.1" r="1.15" fill="#fff"/><circle cx="14.2" cy="13.2" r="1.05" fill="#fff"/><circle cx="16.3" cy="14.4" r="1.05" fill="#fff"/><circle cx="18.4" cy="15.5" r="1.05" fill="#fff"/></svg>';IC.trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';IC.pause='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';IC.homeS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.8V19h12V9.8"/></svg><span>On l\'a</span>';
+more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>'};IC.plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';IC.up='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';IC.scan='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/></svg>';IC.pics='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15l-4.5-4-8 8"/></svg>';IC.txt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9.5 4V3h5v1"/><path d="M9 10h6M9 14h4"/></svg>';IC.pen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V12"/><path d="M17.5 3.5l3 3L12 15H9v-3z"/></svg>';IC.bsk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.6 8.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M9 10l3-5 3 5M9.5 14v2.5M14.5 14v2.5"/></svg>';IC.cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.6A2.6 2.6 0 0 1 6.1 6h1.6l1.5-2.1h5.6L16.3 6h1.6a2.6 2.6 0 0 1 2.6 2.6v8.3a2.6 2.6 0 0 1-2.6 2.6H6.1a2.6 2.6 0 0 1-2.6-2.6z"/><circle cx="12" cy="12.6" r="3.7"/></svg>';IC.die='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8.6 4.7L12 12 3.4 7.3z" fill="currentColor"/><path d="M3.4 7.3L12 12v9.4l-8.6-4.7z" fill="currentColor" opacity=".78"/><path d="M12 12l8.6-4.7v9.4L12 21.4z" fill="currentColor" opacity=".6"/><ellipse cx="12" cy="7.3" rx="1.7" ry="1" fill="#fff"/><circle cx="6.1" cy="11.6" r="1.15" fill="#fff"/><circle cx="9.4" cy="17.1" r="1.15" fill="#fff"/><circle cx="14.2" cy="13.2" r="1.05" fill="#fff"/><circle cx="16.3" cy="14.4" r="1.05" fill="#fff"/><circle cx="18.4" cy="15.5" r="1.05" fill="#fff"/></svg>';IC.trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';IC.pause='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';IC.homeS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.8V19h12V9.8"/></svg><span>On l\'a</span>';
 
 // ---------- Allergies et aliments écartés : lus dans les ingrédients, pas seulement dans les étiquettes ----------
 // Une étiquette oubliée (recette importée, inventée par l'IA ou mal saisie) ne doit jamais laisser passer un allergène.
@@ -2153,7 +2165,7 @@ function vSheet(){
  <div class="sh-bd"><div class="pills"><span class="pill l${r.l}">${LV[r.l].n}</span> <span class="pill">${CU[r.cu]}</span>${likedBy(r).map(p=>` <span class="pill pp${p}">${esc(pn(p))}</span>`).join('')}${r.pan?` <span class="pill pan">Un seul bac</span>`:''}${r.bx?' <span class="pill" style="background:var(--grn);color:var(--onacc)">Gamelle</span>':''}${r.l===1&&(r.fz||FZ.has(r.id))?' <span class="pill" style="background:var(--ink);color:var(--bg)">Zéro effort</span>':''}</div>
  <h2 class="sht">${esc(r.t)}</h2><p class="shd">${esc(r.d)}</p>
  <div class="acts2"><button class="btn cook" id="ckGo">${IC.play} Cuisiner</button><button class="btn crb${cart.find(c=>c.id===r.id)?' on':''}" id="addC" aria-label="${cart.find(c=>c.id===r.id)?'Retirer des courses':'Ajouter aux courses'}">${cart.find(c=>c.id===r.id)?IC.ok+'Ajouté':IC.cart+'Courses'}</button><button class="ib${S.planOn?' on':''}" id="planT" aria-label="Planifier" aria-expanded="${!!S.planOn}">${IC.week}</button></div>
- ${S.planOn?`<div class="planbox"><span class="sm">Planifier pour</span><div class="plan">${DAYS.map((d,i)=>`<button data-pl="${i}" aria-pressed="${week[i]===r.id}">${d.slice(0,3)}</button>`).join('')}</div></div>`:''}
+ ${S.planOn?`<div class="planbox"><span class="sm">Planifier pour</span><div class="plan">${septJours().map(({k,j})=>`<button data-pl="${k}" aria-pressed="${week[k]===r.id}">${DSHORT[j]}</button>`).join('')}</div></div>`:''}
  <div class="stats"><div><span>Total</span><b>${fmtT(r.tm)}</b></div><div><span>Prépa</span><b>${ta(r)} min</b></div><div><span>À laver</span><b>${vx(r)}</b></div></div>
  ${algNote(r)}${r.own&&r.src&&r.i.filter(x=>!/[a-zà-ÿ]{2}/i.test(x[2])).length>=2?`<button class="note warn bad" data-reimp="${r.id}">Les ingrédients ont été mal lus. Touche ici pour réimporter la recette.</button>`:''}${hasLF?`<div class="note">Version sans lactose pour ${esc(pf.find(x=>x.lf)?.name||'')} : crème, lait et beurre sans lactose.</div>`:''}
  <div class="ctl"><span class="ctlL">Portions</span><div class="step"><button id="pm" aria-label="Moins" ${p===2?'disabled':''}>−</button><b>${p} pers.</b><button id="pp" aria-label="Plus" ${p===6?'disabled':''}>+</button></div></div>
@@ -2167,14 +2179,29 @@ function vSheet(){
  ${S.ate===r.id?`<div class="box"><h3>Bon appétit !</h3><p class="sm">Touche ce qui est fini : ça part dans les courses.</p><div class="ex pick">${r.i.filter(x=>!x[3]).map(x=>haveOf(x[2])).filter((x,i,a)=>x&&a.findIndex(y=>y&&y.name===x.name)===i).map(x=>`<button data-fin="${esc(x.name)}" aria-pressed="${!home[x.name]}">${esc(x.name)}${!home[x.name]?' · fini':''}</button>`).join('')||'<span class="sm">Rien à mettre à jour.</span>'}</div></div>`:''}
  <div class="rw" style="margin-top:18px"><button class="btn" data-ate="${r.id}">${hist.some(x=>x.id===r.id&&x.d===today())?'✓ Mangé aujourd\'hui':'On l\'a mangé'}</button><button class="btn s" data-ed="${r.id}">Modifier</button>${r.own&&/^https?:/.test(r.src||'')&&relOn()?`<button class="btn s" data-reimp="${r.id}">Réimporter</button>`:''}<span class="hidw">${relOn()?`<button class="hidb" data-gph="${r.id}" aria-label="Nouvelle photo">${IC.cam}Photo</button>`:''}${r.own?'':`<button class="hidb" data-hide="${r.id}" aria-label="Retirer cette recette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.3 9.5 6a14 14 0 0 1-2.9 3.4M6.5 7.6C4.6 8.9 3.2 10.7 2.5 12c1 1.7 4.5 6 9.5 6a9.5 9.5 0 0 0 4.2-1M9.9 10a3 3 0 0 0 4.1 4.1"/></svg>Retirer</button>`}</span></div></div></div>`}
 
-function vWeek(){
- const t=new Date(),dow=(t.getDay()+6)%7,mon=new Date(t);mon.setDate(t.getDate()-dow);
- const n=Object.keys(week).length;
+// ---------- Semaine : les dîners d'aujourd'hui à dans six jours ----------
+const auMenu=k=>R.find(r=>r.id===week[k]);
+function vWeek(){const J=septJours(),n=J.filter(x=>auMenu(x.k)).length;
  return`<div class="wrap pg"><h1>La semaine</h1>
- <div class="wka"><button class="btn" id="fillW">✦ ${n?'Compléter':'Remplir'}</button><button class="btn s" id="cartW" ${n?'':'disabled'}>${IC.cart} Courses</button><button class="btn s" id="clrW" ${n?'':'disabled'}>Vider</button></div>
- ${DAYS.map((d,i)=>{const r=R.find(x=>x.id===week[i]);const dt=new Date(mon);dt.setDate(mon.getDate()+i);return`<div class="day${i>4?' we':''}${i===dow?' td':''}"><div class="dn">${d.slice(0,3)}<small>${dt.getDate()}</small></div>${r?`<button class="th" data-o="${r.id}" aria-label="Ouvrir">${pic(r)}</button><button class="tt" data-o="${r.id}"><span class="tl">${esc(r.t)}</span><small>${LV[r.l].n} · ${fmtT(r.tm)}</small></button>`:`<span class="th em0">🍽️</span><span class="tt mu">Rien de prévu</span>`}<span class="wb"><button class="ib" data-rw="${i}" aria-label="${r?'Autre idée':'Proposer une idée'}">${r?'↻':'✦'}</button><button class="ib ch" data-wp="${i}" aria-label="Choisir moi-même">${IC.srch}</button>${r?`<button class="ib" data-xw="${i}" aria-label="Retirer">×</button>`:''}</span></div>`}).join('')}
+ <div class="wka"><button class="btn" id="fillW"${n===7?' disabled':''}>✦ ${n?'Compléter':'Remplir'}</button><button class="btn s" id="cartW" ${n?'':'disabled'}>${IC.cart} Courses</button><button class="btn s" id="clrW" ${n?'':'disabled'}>Vider</button></div>
+ ${J.map(({k,d,j},i)=>{const r=auMenu(k),evite=r?conflit(r):[];return`<div class="day${j>4?' we':''}${i?'':' td'}"><div class="dn">${DSHORT[j]}<small>${d.getDate()}</small></div>${r?`<button class="th" data-o="${r.id}" aria-label="Ouvrir">${pic(r)}</button><button class="tt" data-o="${r.id}"><span class="tl">${esc(r.t)}</span><small${evite.length?' class="evite"':''}>${evite.length?'Contient : '+esc(evite.join(', ')):LV[r.l].n+' · '+fmtT(r.tm)}</small></button>`:`<span class="th em0">🍽️</span><span class="tt mu">Rien de prévu</span>`}<span class="wb">${r?`<button class="ib" data-wm="${k}" aria-label="Changer ou retirer">${IC.more}</button>`:`<button class="ib" data-rw="${k}" aria-label="Proposer une idée">✦</button><button class="ib ch" data-wp="${k}" aria-label="Choisir moi-même">${IC.srch}</button>`}</span></div>`}).join('')}
  </div>`}
-function pickFor(i,avoid){const lv=i>4?(Math.random()<.5?2:3):1;let L=R.filter(r=>r.l===lv&&visible(r)&&!isHidden(r)&&r.cu!=='dessert'&&!Object.values(week).includes(r.id)&&r.id!==avoid);const H=L.filter(r=>stockScore(r).miss.length<=1);if(H.length>=4&&Math.random()<.7)L=H;const F=L.filter(r=>favs.includes(r.id));if(F.length&&Math.random()<.7)L=F;return L[Math.floor(Math.random()*L.length)]}
+const nivJour=k=>numJour(jourDe(k))>4?[2,3]:[1];
+// Plats possibles : goûts, allergies et équipements respectés, rien de mangé ni de prévu à deux semaines près (sauf s'il reste trop peu de choix)
+function possibles(lv,sauf){const min=isoJ(jourPlus(-14)),V=new Set([...hist.filter(x=>x.d>=min).map(x=>x.id),...Object.values(week)]);
+ const L=R.filter(r=>(!lv||lv.includes(r.l))&&visible(r)&&!isHidden(r)&&eqOk(r)&&r.cu!=='dessert'&&r.id!==sauf),N=L.filter(r=>!V.has(r.id));return N.length>2?N:L}
+function pickFor(k,sauf){const lv=nivJour(k);let L=possibles([lv[Math.random()*lv.length|0]],sauf);const H=L.filter(r=>stockScore(r).miss.length<=1);if(H.length>=4&&Math.random()<.7)L=H;const F=L.filter(r=>favs.includes(r.id));if(F.length&&Math.random()<.7)L=F;return L[Math.floor(Math.random()*L.length)]}
+const weekSave=()=>{LS.set('week',week);render()};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.wm){S.wk=d.wm;menu([['wkAlt','Autre idée'],['wkPick','Choisir un plat'],['wkDel','Retirer',1]]);return}
+ if(d.rw||t.id==='wkAlt'){const k=d.rw||S.wk,r=pickFor(k,week[k]);if(r){week[k]=r.id;weekSave()}haptic();return}
+ if(t.id==='wkPick'){wkOpen(S.wk);return}
+ if(t.id==='wkDel'){const k=S.wk,id=week[k];delete week[k];weekSave();toast('',()=>{if(!week[k]){week[k]=id;weekSave()}},'Annuler');return}
+ if(t.id==='fillW'){for(const {k} of septJours())if(!auMenu(k)){const r=pickFor(k);if(r)week[k]=r.id}weekSave();return}
+ // Vider ne touche que les jours affichés ; annuler ne remplace pas ce qui aurait été prévu entre-temps
+ if(t.id==='clrW'){const av={};for(const {k} of septJours())if(week[k]){av[k]=week[k];delete week[k]}weekSave();toast('',()=>{for(const k in av)if(!week[k])week[k]=av[k];weekSave()},'Annuler');return}
+ if(t.id==='cartW'){const ids=[...new Set(septJours().map(x=>auMenu(x.k)?.id).filter(id=>id&&!cart.some(c=>c.id===id)))];ids.forEach(id=>cart.push({id,p:defP}));LS.set('cart',cart);render();haptic();
+  toast(ids.length?'Semaine ajoutée aux courses':'Déjà dans les courses',()=>{S.tab='cart';render();appTop()})}});
 function render(){if(S.hold)return;
  const ae=document.activeElement,wasQ=ae&&ae.id==='q',pos=wasQ?ae.selectionStart:0;
  document.body.classList.toggle('locked',!activated());$('app').innerHTML=!activated()&&S.tab!=='me'?vLock():S.tab==='home'?vHome():S.tab==='rec'?vRecipes():S.tab==='ai'?vAssistant():S.tab==='week'?vWeek():S.tab==='cart'?vCart():vMe();
@@ -2302,7 +2329,7 @@ const deckKey=()=>[S.lv,S.fz,hidden.length,R.length,ecarts().join(),SESS,S.shuf|
 const deckM={};
 function getDeck(){const CL=cuiLike(),k=deckKey();
  if(k!==deckK&&deckM[k]){deck=deckM[k];delete deckM[k];deckK=k;S.pi=0;seenAdd(deck[0]);return deck}
- if(k!==deckK){const L=homeL().filter(eqOk),seen=LS.get('seenD',[]),pos=new Map(seen.map((id,i)=>[id,i]));const ate=new Set(hist.filter(x=>Date.now()-new Date(x.d)<5*864e5).map(x=>x.id));
+ if(k!==deckK){const L=homeL().filter(eqOk),seen=LS.get('seenD',[]),pos=new Map(seen.map((id,i)=>[id,i]));const min=isoJ(jourPlus(-14)),ate=new Set(hist.filter(x=>x.d>=min).map(x=>x.id));
   const w=r=>Math.random()+.35*Math.min(stockScore(r).miss.length,2)+(pos.has(r.id)?1.2+pos.get(r.id)/Math.max(seen.length,1)*.8:0)+(ate.has(r.id)?3:0)-(CL.has(r.cu)?.3:0);
   deck=L.map(r=>[r,w(r)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);deckK=k;S.pi=0;seenAdd(deck[0])}
  return deck}
@@ -2610,12 +2637,12 @@ function zoomPh(t,e){if(t==='gesturestart'){zph=e.target.closest?.('.sh-ph')?.qu
 function appTop(){const a=$('app');if(a)a.scrollTop=0}
 
 // ---------- Semaine : choisir soi-même un plat (mini fenêtre) ----------
-function wkSugg(i){const lv=i>4?[2,3]:[1];const ok=r=>visible(r)&&!isHidden(r)&&r.cu!=='dessert'&&!Object.values(week).includes(r.id);
+function wkSugg(k){const lv=nivJour(k);
  const sc=r=>(favs.includes(r.id)?3:0)+(lv.includes(r.l)?2:0)+(stockScore(r).miss.length<=1?1:0)+(r.own?1:0)+Math.random()*1.5;
- return R.filter(ok).map(r=>[r,sc(r)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0])}
+ return possibles().map(r=>[r,sc(r)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0])}
 function wkCards(L){return L.map(r=>`<button data-wpick="${r.id}"><div class="ph">${pic(r)}</div><span>${esc(r.t)}</span><small>${LV[r.l].n} · ${fmtT(r.tm)}</small></button>`).join('')}
-function wkOpen(i){let b=$('wkp');if(!b){b=document.createElement('div');b.id='wkp';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');document.body.append(b)}
- S.wpi=i;S.wsug=wkSugg(i);b.innerHTML=`<div class="wk"><div class="wkh"><b>${DAYS[i]}</b><button id="wpX" aria-label="Fermer">×</button></div>
+function wkOpen(k){let b=$('wkp');if(!b){b=document.createElement('div');b.id='wkp';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');document.body.append(b)}
+ S.wk=k;S.wsug=wkSugg(k);b.innerHTML=`<div class="wk"><div class="wkh"><b>${DAYS[numJour(jourDe(k))]} ${jourDe(k).getDate()}</b><button id="wpX" aria-label="Fermer">×</button></div>
  <label class="srch">${IC.srch}<input id="wpQ" type="search" placeholder="Chercher un plat…" autocomplete="off" enterkeyhint="search"></label>
  <div class="wks" id="wpT">Suggestions</div><div class="wkg" id="wpG">${wkCards(S.wsug)}</div></div>`;
  requestAnimationFrame(()=>b.classList.add('on'));haptic()}
@@ -2623,9 +2650,9 @@ function wkClose(){const b=$('wkp');if(b){b.classList.remove('on');document.acti
 document.addEventListener('input',e=>{if(e.target.id!=='wpQ')return;const q=e.target.value.trim();const Q=qParse(q.toLowerCase());
  const L=q?R.filter(r=>visible(r)&&!isHidden(r)&&qMatch(r,Q)).slice(0,30):S.wsug;$('wpT').textContent=q?(L.length?L.length+' résultat'+(L.length>1?'s':''):'Aucun plat trouvé'):'Suggestions';$('wpG').innerHTML=wkCards(L)});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(e.target.id==='wkp'){wkClose();return}if(!t)return;const d=t.dataset;
- if(d.wp!==undefined){wkOpen(+d.wp);return}
+ if(d.wp){wkOpen(d.wp);return}
  if(t.id==='wpX'){wkClose();return}
- if(d.wpick){week[S.wpi]=d.wpick;LS.set('week',week);wkClose();haptic();render();return}});
+ if(d.wpick){week[S.wk]=d.wpick;wkClose();haptic();weekSave();return}});
 
 // ---------- Mini fenêtre « Remplacer » : liste claire des remplaçants, avec infos ----------
 function subPop(ix){const r=R.find(x=>x.id===S.open);if(!r)return;const it=r.i[ix];if(!it)return;const t=subOf(it[2],r),O=subOpts(t),cur=S.miss.get(ix);O.o=O.o.filter(o=>!algNom(o.full||o.n));if(!O.o.length&&!O.note)O.none=1;
@@ -2838,8 +2865,6 @@ function cvOpen(id){const c=S.cvs.find(x=>x.id===id);if(!c)return;S.cv=id;S.chat
 function cvDel(id,row){const i=S.cvs.findIndex(x=>x.id===id);if(i<0)return;const c=S.cvs[i];S.cvs.splice(i,1);LS.set('chats',S.cvs);if(S.cv===id){S.cv=null;S.chat=[]}
  const done=()=>{render();toast('Conversation supprimée',()=>{S.cvs.splice(i,0,c);LS.set('chats',S.cvs);render()},'Annuler')};
  if(row){row.style.height=row.offsetHeight+'px';row.classList.add('gone');requestAnimationFrame(()=>{row.style.height='0px'});setTimeout(done,300)}else done()}
-const DSHORT=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
-const todayIdx=()=>(new Date().getDay()+6)%7;
 function chatSave(){if(S.chat.length){let c=S.cvs.find(x=>x.id===S.cv);if(!c){c={id:'c'+Date.now().toString(36),ts:Date.now(),msgs:S.chat};S.cv=c.id;S.cvs.unshift(c)}c.msgs=S.chat=S.chat.slice(-40);c.ts=Date.now()}S.cvs=S.cvs.filter(x=>x.msgs.length).sort((a,b)=>b.ts-a.ts).slice(0,20);LS.set('chats',S.cvs)}
 function chatOpen(fresh){if(fresh){S.chat=[];S.cv=null}let c=$('chat');if(!c){c=document.createElement('div');c.id='chat';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');document.body.append(c)}
  c.innerHTML=`<div class="chh"><button class="ib" id="chatX" aria-label="Fermer">${IC.back}</button><b>Assistant</b><button class="chn" id="chatNew2"${S.chat.length?'':' hidden'}>${IC.plus}Nouvelle</button></div><div class="chl" id="chl"></div>
@@ -2856,7 +2881,7 @@ function chatA(m,i){const ok=id=>R.find(r=>r.id===id&&visible(r)),D=m.done||{};l
  const P=(m.picks||[]).filter(x=>ok(x.id));
  if(P.length)h+=`<div class="mpk">${P.map(x=>{const r=ok(x.id),st=D['p'+r.id]||'';return`<div class="mp"><button class="mpo" data-o="${r.id}"><span class="th">${pic(r)}</span><span class="mpt"><b>${esc(r.t)}</b><small>${fmtT(r.tm)}${x.why?' · '+esc(x.why):''}</small></span></button>
   <div class="mpa"><button data-ct="${i}|${r.id}"${st==='soir'?' class="on"':''}>${st==='soir'?'✓ Ce soir':'Ce soir'}</button><button data-cw="${i}|${r.id}"${/^j/.test(st)?' class="on"':''}>${/^j/.test(st)?'✓ '+DSHORT[+st.slice(1)]:'Planifier'}</button><button data-cc="${i}|${r.id}"${D['c'+r.id]?' class="on"':''}>${D['c'+r.id]?'✓ Courses':'Courses'}</button></div>
-  ${S.cwOpen===i+'|'+r.id?`<div class="mpd">${DSHORT.map((d,k)=>`<button data-cd="${i}|${r.id}|${k}"${week[k]?' class="busy"':''}>${d}${week[k]?'<i></i>':''}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
+  ${S.cwOpen===i+'|'+r.id?`<div class="mpd">${septJours().map(({k,j})=>`<button data-cd="${i}|${r.id}|${k}"${auMenu(k)?' class="busy"':''}>${DSHORT[j]}${auMenu(k)?'<i></i>':''}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
  const PL=(m.plan||[]).filter(x=>ok(x.id));
  if(PL.length)h+=`<div class="mbx"><h5>Planning proposé</h5>${PL.map(x=>`<div class="mpr"><span>${DSHORT[x.day]}</span><b>${esc(ok(x.id).t)}</b></div>`).join('')}<button class="mbtn${D.plan?' on':''}" data-cpl="${i}">${D.plan?'✓ Ajouté au planning':'Ajouter au planning'}</button></div>`;
  if((m.cart||[]).length)h+=`<div class="mbx"><h5>À acheter</h5><div class="mch">${m.cart.map(n=>`<span>${emi(n)||''}${esc(n)}</span>`).join('')}</div><button class="mbtn${D.cart?' on':''}" data-ccart="${i}">${D.cart?'✓ Ajouté aux courses':'Ajouter aux courses'}</button></div>`;
@@ -2867,9 +2892,9 @@ async function chatSend(q){q=String(q||'').trim();if(!q||S.chatBusy)return;if(!$
  try{const cat=R.filter(r=>visible(r)&&!isHidden(r)).map(r=>`${r.id}|${r.t}|${LV[r.l].n}|${r.tm}min|manque ${stockScore(r).miss.length}`).join('\n');
   const now=new Date(),day=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
   const hst=S.chat.slice(-9,-1).map(m=>m.role==='u'?'Toi : '+m.text:'Assistant : '+(m.text||'')+((m.picks||[]).length?' (propositions : '+m.picks.map(x=>R.find(r=>r.id===x.id)?.t||x.id).join(' ; ')+')':'')).join('\n');
-  const o=await gAsk([{text:`Tu es le chef perso de l'app de repas d'un couple, dans une conversation. Nous sommes ${day} (jour ${todayIdx()}, 0=lundi). ${ctxTastes()}.
+  const o=await gAsk([{text:`Tu es le chef perso de l'app de repas d'un couple, dans une conversation. Nous sommes ${day} (jour ${numJour(now)}, 0=lundi). ${ctxTastes()}.
 À la maison : ${homeItems().filter(([n])=>home[n]).map(([n])=>n).join(', ')}.
-Planning actuel (0=lundi … 6=dimanche) : ${JSON.stringify(week)}. Mangé récemment : ${hist.slice(0,10).map(x=>x.id+' '+x.d).join(', ')||'rien'}. Favoris : ${favs.join(', ')||'aucun'}.
+Dîners déjà prévus : ${septJours().filter(x=>auMenu(x.k)).map(x=>DAYS[x.j].toLowerCase()+' '+week[x.k]).join(', ')||'aucun'}. Mangé récemment : ${hist.slice(0,10).map(x=>x.id+' '+x.d).join(', ')||'rien'}. Favoris : ${favs.join(', ')||'aucun'}.
 Catalogue (id|titre|niveau|total|ingrédients manquants) :
 ${cat}
 ${hst?'Conversation jusqu\'ici :\n'+hst+'\n':''}Nouveau message : « ${q} »
@@ -2891,11 +2916,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.cv){if(Date.now()-(S.cvSw||0)>400)cvOpen(t.dataset.cv);return}
  if(!$('chat')?.contains(t))return;
  const ap=s=>s.split('|');
- if(d.ct){const[i,id]=ap(d.ct);week[todayIdx()]=id;LS.set('week',week);chatMark(+i,'p'+id,'soir');toast('Prévu pour ce soir');return}
+ if(d.ct){const[i,id]=ap(d.ct);week[today()]=id;LS.set('week',week);chatMark(+i,'p'+id,'soir');toast('Prévu pour ce soir');return}
  if(d.cw){S.cwOpen=S.cwOpen===d.cw?'':d.cw;const l=$('chl'),y=l.scrollTop;chatDraw(false);l.scrollTop=y;return}
- if(d.cd){const[i,id,k]=ap(d.cd);week[+k]=id;LS.set('week',week);S.cwOpen='';chatMark(+i,'p'+id,'j'+k);toast('Prévu '+DAYS[+k].toLowerCase());return}
+ if(d.cd){const[i,id,k]=ap(d.cd);week[k]=id;LS.set('week',week);S.cwOpen='';const j=numJour(jourDe(k));chatMark(+i,'p'+id,'j'+j);toast('Prévu '+DAYS[j].toLowerCase());return}
  if(d.cc){const[i,id]=ap(d.cc);if(!cart.some(x=>x.id===id)){cart.push({id,p:defP});LS.set('cart',cart)}chatMark(+i,'c'+id,1);toast('Ajouté aux courses');return}
- if(d.cpl){const m=S.chat[+d.cpl];(m.plan||[]).forEach(x=>{if(R.find(r=>r.id===x.id))week[x.day]=x.id});LS.set('week',week);chatMark(+d.cpl,'plan',1);toast('Planning mis à jour');return}
+ if(d.cpl){const m=S.chat[+d.cpl];(m.plan||[]).forEach(x=>{if(R.find(r=>r.id===x.id))week[dateDuJour(x.day)]=x.id});LS.set('week',week);chatMark(+d.cpl,'plan',1);toast('Planning mis à jour');return}
  if(d.ccart){const m=S.chat[+d.ccart];m.cart.forEach(toBuy);LS.set('home',home);LS.set('need',need);chatMark(+d.ccart,'cart',1);return}
  if(d.cfin){const m=S.chat[+d.cfin];(m.finished||[]).forEach(n=>{if(home[n]){delete home[n];need[n]=1}});LS.set('home',home);LS.set('need',need);chatMark(+d.cfin,'fin',1);return}
  if(d.crec){const m=S.chat[+d.crec];if(m.done?.rec)return;const r=Object.assign(fromAI(m.recipe),{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});if(!addMine(r))return;chatMark(+d.crec,'rec',1);toast('Gardée dans Mes recettes');return}
@@ -3103,12 +3128,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='instX'){LS.set('instX',1);render();return}
  if(t.id==='wkGo'){S.tab='week';render();appTop();return}
  if(d.tm){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}tmStart(+d.tm,d.tl||'');return}
- if(d.pl!==undefined){const i=+d.pl;week[i]===S.open?delete week[i]:week[i]=S.open;LS.set('week',week);renderSheet();return}
- if(d.rw!==undefined){const r=pickFor(+d.rw,week[d.rw]);if(r){week[d.rw]=r.id;LS.set('week',week)}render();return}
- if(d.xw!==undefined){delete week[d.xw];LS.set('week',week);render();return}
- if(t.id==='fillW'){for(let i=0;i<7;i++)if(!week[i]){const r=pickFor(i);if(r)week[i]=r.id}LS.set('week',week);render();return}
- if(t.id==='clrW'){week={};LS.set('week',week);render();return}
- if(t.id==='cartW'){Object.values(week).forEach(id=>{if(!cart.find(c=>c.id===id))cart.push({id,p:defP})});LS.set('cart',cart);render();haptic();toast('Semaine ajoutée aux courses',()=>{S.tab='cart';render();appTop()});return}
+ if(d.pl){const k=d.pl;week[k]===S.open?delete week[k]:week[k]=S.open;LS.set('week',week);renderSheet();return}
  if(t.id==='back'){closeR();return}
  if(t.id==='pm'||t.id==='pp'){const i=NP.indexOf(S.pp)+(t.id==='pp'?1:-1);if(NP[i]){S.pp=NP[i];renderSheet();snap()}return}
  if(d.v){S.view=d.v;renderSheet();snap();return}

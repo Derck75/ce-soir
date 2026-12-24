@@ -5,7 +5,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const lf=()=>pf.some(p=>p.lf);
 const fmtT=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 const NP=[2,3,4,6];
-const DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 const FR={0.25:'¼',0.5:'½',0.75:'¾'};
 function qty(q,u,p,fixed){if(!q)return'';let v=fixed?q:q*p/2;
  if(u==='g'||u==='ml'){v=v<50?Math.round(v/5)*5:v<300?Math.round(v/10)*10:Math.round(v/25)*25;return v>=1000&&u==='g'?(v/1000).toLocaleString('fr-FR')+' kg':v+' '+u}

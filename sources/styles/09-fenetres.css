@@ -9,7 +9,7 @@ body.locked #tabmask,body.kb #tabmask{display:none}
 .day{height:76px;min-height:76px!important;padding:8px 8px 8px 4px!important}
 .day .th.em0{display:grid;place-items:center;font-size:22px;background:var(--soft)}
 .day .tt.mu{color:var(--mut);font-weight:600}
-.day .wb{display:flex;gap:6px;flex:none;width:120px;justify-content:flex-end}
+.day .wb{display:flex;gap:8px;flex:none}.day .tt .evite{color:var(--acc);font-weight:600}
 .day .ib{display:grid;place-items:center}.day .ib svg{width:16px;height:16px}
 .day.td{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),var(--sh)}
 #wkp{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--sat) + 56px) 12px 12px;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity var(--t2)}

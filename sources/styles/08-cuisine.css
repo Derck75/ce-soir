@@ -97,7 +97,7 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .empty2{text-align:center;padding:38px 16px 10px}.empty2 span{font-size:46px}.empty2 b{display:block;font-size:20px;margin:8px 0 4px}.empty2 p{margin:0 auto;max-width:300px;color:var(--ink3);font-size:15px}
 #menu{position:fixed;inset:0;z-index:96;background:rgba(8,12,18,.4);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(10px + var(--sab));opacity:0;transition:opacity var(--t2)}
 #menu.on{opacity:1}#menu .mn{width:min(520px,100%);transform:translateY(30px);transition:transform var(--t3) var(--spring)}#menu.on .mn{transform:none}
-#menu .mg{background:light-dark(rgba(255,255,255,.92),rgba(30,38,50,.92));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:16px;overflow:hidden;margin-bottom:8px}
+#menu .mg{background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:16px;overflow:hidden;margin-bottom:8px}
 #menu .mg button{display:block;width:100%;min-height:56px;font-size:17px;font-weight:500;color:var(--acc);border-top:.5px solid var(--line)}#menu .mg button:first-child{border-top:0}#menu .mg button.dg{color:#e5484d}
 #menu .mc{font-weight:700!important;background:var(--card)}
 #ovl{position:fixed;inset:0;overflow:hidden;z-index:66;pointer-events:none;contain:layout paint}

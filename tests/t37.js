@@ -22,9 +22,9 @@ const un=async([w,cs])=>{
  // semaine : ajouter / retirer un plat ne doit rien déplacer
  await click('[data-t="week"]');await p.waitForTimeout(300);
  const pos=()=>p.evaluate(()=>[...document.querySelectorAll('.day')].map(d=>Math.round(d.getBoundingClientRect().top)).join(','));
- const before=await pos();await click('[data-rw="2"]','semaine ↻');await p.waitForTimeout(500);const after=await pos();if(before!==after)bad.push(`semaine @${w}/${cs} : les jours bougent quand on ajoute un plat`);
- await click('[data-wp="3"]','semaine choisir');await audit('fenêtre choisir un plat');await p.keyboard.press('Escape');await p.evaluate(()=>wkClose&&wkClose());await p.waitForTimeout(300);
- const b2=await pos();await click('[data-xw="2"]','semaine ×');await p.waitForTimeout(400);if(b2!==await pos())bad.push(`semaine @${w}/${cs} : les jours bougent quand on retire un plat`);
+ const before=await pos();await click('.day:nth-of-type(4) [data-rw]','semaine ✦');await p.waitForTimeout(500);const after=await pos();if(before!==after)bad.push(`semaine @${w}/${cs} : les jours bougent quand on ajoute un plat`);
+ await click('.day:nth-of-type(5) [data-wp]','semaine choisir');await audit('fenêtre choisir un plat');await p.keyboard.press('Escape');await p.evaluate(()=>wkClose&&wkClose());await p.waitForTimeout(300);
+ const b2=await pos();await click('[data-wm]','semaine ⋯');await audit('menu du jour');await click('#wkDel','semaine retirer');await p.waitForTimeout(400);if(b2!==await pos())bad.push(`semaine @${w}/${cs} : les jours bougent quand on retire un plat`);
  // courses
  await click('[data-t="cart"]');await audit('courses');await click('[data-cs="home"]');await audit('stock maison');await click('[data-cs="list"]');
  await click('#cartMenu');await audit('menu courses');await click('#menuX');await p.waitForTimeout(300);
