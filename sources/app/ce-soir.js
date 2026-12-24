@@ -32,6 +32,6 @@ function vHome(){const D=getDeck(),n=D.length,i=((S.pi||0)%Math.max(n,1)+n)%Math
  <div class="wrap">
  ${showInst()?`<div class="inst"><span>Pour l'avoir comme une vraie app : bouton Partager, puis « Sur l'écran d'accueil ».</span><button id="instX" aria-label="Masquer">×</button></div>`:''}
  ${r?`<div class="deck" id="deck">${[3,2,1,0].filter(k=>k<n).map(k=>deckCard(D[deckIdx(k)],k)).join('')}</div>
- <div class="pact"><button class="btn s dz" id="pNext"><i class="die" aria-hidden="true">${IC.die}</i>Autre idée</button><button class="btn" data-o="${r.id}" id="pGo">${IC.play} Cuisiner ça</button></div>`:`<div class="empty">Aucune recette pour ce niveau avec vos goûts. Change de niveau ou regarde les réglages.</div>`}
+ <div class="pact"><button class="btn s dz" id="pNext"><i class="die" aria-hidden="true">${IC.die}</i>Autre idée</button><button class="btn" data-o="${r.id}" id="pGo">${IC.play} Cuisiner ça</button></div>`:`<div class="empty">Aucune recette de ce niveau ne va avec les goûts notés.<button class="btn s" data-sp="gouts">Nos goûts</button></div>`}
  <div class="tiles"><button class="tile" id="vfGo"><i class="te">🥕</i><b>J'ai que ça</b><span>Un plat avec ce qui reste</span></button><button class="tile" id="wkGo"><i class="te">🗓️</i><b>La semaine</b><span>Planifier les dîners</span></button></div>
  </div>`}

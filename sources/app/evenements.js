@@ -47,6 +47,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.cpp){const c=cart.find(x=>x.id===d.cpp);if(!c)return;c.p=Math.max(1,Math.min(12,c.p+ +d.dv));LS.set('cart',cart);haptic();const y=$('app').scrollTop;render();$('app').scrollTop=y;return}
  if(t.id==='hmTg'){S.hmOpen=!S.hmOpen;haptic();render();return}
  if(t.id==='swHintX'){LS.set('swHint',1);S.swKeep=0;t.closest('.swh')?.remove();return}
+ if(t.id==='rcTout'){S.q='';S.rf='all';render();return}
  if(t.id==='cartDone'){const G=cartGroups(cart.filter(c=>R.some(r=>r.id===c.id))),undo=defaisable(['home','need','homeX','xtra','chk'],()=>{G.items.filter(x=>x.on).forEach(x=>{if(x.x)xtra=xtra.filter(n=>n!==x.n);else toStock(x);delete chk[x.key]});LS.set('home',home);LS.set('need',need);LS.set('xtra',xtra);LS.set('chk',chk)});haptic();render();toast('',()=>morph(undo),'Annuler');return}
  if(t.id==='cartMenu'){menu([['phGo','Mettre à jour avec des photos'],['noteGo','Envoyer dans la note partagée'],['clrChk','Tout décocher'],['clrAll','Vider la liste',1]]);return}
  if(t.id==='clrChk'||t.id==='clrAll'){const undo=defaisable(['chk','cart','need','xtra','skip'],()=>{chk={};LS.set('chk',chk);if(t.id==='clrChk')return;cart=[];need={};xtra=[];LS.set('cart',cart);LS.set('need',need);LS.set('xtra',xtra);LS.set('skip',{})});render();toast('',()=>morph(undo),'Annuler');return}
@@ -59,6 +60,5 @@ document.addEventListener('submit',e=>{if(e.target.id==='edF'){e.preventDefault(
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='hIn'){const q=canonIng(t.value);let n=0;document.querySelectorAll('#hList .box').forEach(b=>{let k=0;b.querySelectorAll('.hr').forEach(r=>{const ok=!q||canonIng(r.textContent).includes(q);r.hidden=!ok;if(ok)k++});b.hidden=!k;n+=k});const no=$('hNone');if(no)no.hidden=!!n;return}if(t.id==='q'){S.q=t.value;render();return}if(t.dataset.k){pf[+t.dataset.i][t.dataset.k]=t.value;LS.set('pf3',pf)}});
 // « Allergie aux noix » écrit à la main coche aussi la case
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.k!=='allergy')return;const p=pf[+t.dataset.i],A=[...new Set([...algDe(p),...algTexte(t.value)])];if(A.length===algDe(p).length)return;p.alg=A;LS.set('pf3',pf);render()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&S.open)closeR()});
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(R.some(r=>r.id===id))openR(id)});
 

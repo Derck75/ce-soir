@@ -56,7 +56,7 @@
 .hqh{margin:22px 2px 10px;font-size:17px;font-weight:650;color:var(--ink3)}
 .hqa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hq{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:104px;padding:14px;border-radius:20px;background:var(--card);box-shadow:var(--sh),inset 0 0 0 .5px var(--line);text-align:left}
-.hq i{font-style:normal;font-size:28px;line-height:1}.hq b{font-size:16px;font-weight:650;line-height:1.2;letter-spacing:-.01em}.hq:disabled{opacity:.45}
+.hq i{font-style:normal;font-size:28px;line-height:1}.hq b{font-size:16px;font-weight:650;line-height:1.2;letter-spacing:-.01em}
 /* Partage en panne ou hors connexion : une ligne discrète sous le titre, rien quand tout va bien */
 .fyl{margin:-2px 0 12px;font-size:13px;color:var(--ink3)}
 .fyl[hidden]{display:none}

@@ -26,13 +26,13 @@ body.camon .tabs{opacity:0;pointer-events:none}
 .pchd{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 12px;min-height:48px}
 .pchd b{text-align:center;font-size:17px;font-weight:650}
 .pcx{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff}.pcx svg{width:18px;height:18px}
-.pcv{position:relative;flex:1;min-height:0;margin:6px 12px 0;border-radius:24px;overflow:hidden;background:#15191f}
+.pcv{position:relative;flex:1;min-height:0;margin:6px 12px 0;border-radius:24px;overflow:hidden;background:#171310}
 .pcv video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
 #phc.live .pcv video{opacity:1}
 .pcopen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:17px}
 .pcopen svg{width:54px;height:54px;padding:16px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.1)}
 #phc.nocam .pcopen{display:flex}#phc.nocam .pctip{top:auto}
-.pctip{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(10,12,16,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:opacity .35s,transform .35s}
+.pctip{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(20,14,9,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:opacity .35s,transform .35s}
 .pctip.gone{opacity:0;transform:translateY(10px);pointer-events:none}
 .pctip i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--acc);display:grid;place-items:center}.pctip i svg{width:22px;height:22px;color:#fff}
 .pctip p{margin:0;font-size:14px;line-height:1.4;color:rgba(255,255,255,.82)}.pctip b{display:block;font-size:16px;color:#fff;margin-bottom:2px}

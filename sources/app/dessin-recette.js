@@ -12,6 +12,6 @@ const phDepot=(id,g)=>`img/${g?id+'.jpg':'p/'+id+'.webp'}?v=${PH[id]}`;
 const phSrc=(p,g)=>{const m=/^img\/([\w-]+)\.jpg/.exec(p);return m&&PH[m[1]]?phDepot(m[1],g):/^ph\//.test(p)?ai.u&&ai.u+'/'+p:/^f:/.test(p)?ai.u&&ai.u+'/photo/'+p.slice(2):p};
 const phUrl=(r,g)=>gph[r.id]&&ai.u?`${ai.u}/ph/${r.id}.jpg?v=${encodeURIComponent(gph[r.id])}`:r.ph?phSrc(r.ph,g):PH[r.id]?phDepot(r.id,g):'';
 const pic=(r,g)=>{const u=phUrl(r,g);return u?`<img src="${esc(u)}" data-r="${esc(r.id)}" alt="${esc(r.t)}"${/^https?:/.test(u)?' crossorigin="anonymous"':''}${u.startsWith('data:')?'':' loading="lazy"'} decoding="async">`:svgPic(r)};
-// Photo introuvable ou hors connexion : la miniature cède la place à la grande photo, puis au dessin du plat. Jamais d'image cassée.
+// Photo introuvable ou hors connexion : celle du relais cède la place à celle de l'app, la miniature à la grande, puis vient le dessin du plat. Jamais d'image cassée.
 document.addEventListener('error',e=>{const im=e.target,r=im.tagName==='IMG'&&im.dataset.r&&R.find(x=>x.id===im.dataset.r);if(!r)return;
- if(/^img\/p\//.test(im.getAttribute('src')))im.src=phUrl(r,1);else im.outerHTML=svgPic(r)},true);
+ const s=im.getAttribute('src');if(!s.startsWith('img/')&&PH[r.id])im.src=phDepot(r.id,1);else if(s.startsWith('img/p/'))im.src=phUrl(r,1);else im.outerHTML=svgPic(r)},true);

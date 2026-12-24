@@ -21,7 +21,7 @@
 .tmk{display:flex;gap:6px;animation:tmk .3s var(--ease)}@keyframes tmk{from{opacity:0;transform:scale(.6)}}
 .tmr{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;touch-action:manipulation;transition:transform .15s}
 .tmr:active{transform:scale(.9)}.tmr svg{width:19px;height:19px}.tmr.x{background:rgba(255,105,97,.2);color:#ff8a80}.tmr.ok{background:#fff;color:var(--acc)}
-.tmc.done{background:var(--acc)}.tmc.done .tmp i{color:#fff}
+.tmc.done{background:var(--acc);color:var(--onacc)}.tmc.done .tmp i{color:inherit}
 @media(prefers-reduced-motion:no-preference){.tmc.done:not(.open){animation:tmring 1.2s ease-in-out infinite}@keyframes tmring{0%,100%{transform:none}10%{transform:rotate(-4deg) scale(1.05)}20%{transform:rotate(4deg) scale(1.05)}30%{transform:none}}}
 .tmask{pointer-events:auto;margin-top:6px;flex-basis:100%;background:var(--card);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 14px 36px -10px rgba(0,0,0,.35),0 0 0 .5px var(--line);animation:tmd .3s var(--ease)}
 .tmask b{display:block;font-size:15px;font-weight:700}.tmask p{margin:3px 0 10px;font-size:13.5px;color:var(--mut);line-height:1.35}

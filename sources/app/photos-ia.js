@@ -8,11 +8,10 @@ async function phBatch(){if(S.phB)return;S.phB={n:0,err:''};phRef();
  const n=S.phB?.n||0,err=S.phB?.err||'';S.phB=null;phRef();if(n)toast(`${n} nouvelle${n>1?'s':''} photo${n>1?'s':''}`);if(err)S.phErr=err;phRef()}
 function phRef(){if(S.tab==='me'&&S.sp==='ph'){const y=$('app').scrollTop;render();$('app').scrollTop=y}}
 function vPhotos(){const todo=phTodo(),done=Object.keys(gph).filter(id=>R.some(r=>r.id===id)&&phNew(id)),B=S.phB,tot=Object.keys(PHP).length;
- return`<p>Les photos qui ne ressemblaient pas au plat sont recréées par l'IA, façon photo prise à la maison. Touche une photo pour la refaire ou revenir à l'ancienne.</p>
- <div class="box"><div class="phst"><b>${done.length}</b><span>sur ${tot} photos refaites</span></div><div class="phbar"><i style="width:${Math.round(done.length/Math.max(tot,1)*100)}%"></i></div>
- ${B?`<p class="sm" style="margin-top:10px"><span class="spin"></span> Création en arrière-plan…</p><button class="btn s" id="phStop" style="margin-top:10px;width:100%">Mettre en pause</button>`:todo.length?`<button class="btn" id="phAll" style="margin-top:12px;width:100%">Créer les ${todo.length} photo${todo.length>1?'s':''} restante${todo.length>1?'s':''}</button>`:'<p class="sm" style="margin-top:10px">Toutes les photos signalées sont refaites.</p>'}
+ return`<div class="box"><div class="phst"><b>${done.length}</b><span>sur ${tot} photos refaites</span></div><div class="phbar"><i style="width:${Math.round(done.length/Math.max(tot,1)*100)}%"></i></div>
+ ${B?`<p class="sm" style="margin-top:10px"><span class="spin"></span> Création en arrière-plan…</p><button class="btn s" id="phStop" style="margin-top:10px;width:100%">Mettre en pause</button>`:todo.length?`<button class="btn" id="phAll" style="margin-top:12px;width:100%">${todo.length>1?`Refaire les ${todo.length} photos restantes`:'Refaire la dernière photo'}</button>`:'<p class="sm" style="margin-top:10px">Toutes les photos signalées sont refaites.</p>'}
  ${S.phErr?`<p class="note warn" style="margin-top:10px">${esc(S.phErr)}</p>`:''}</div>
- ${done.length?`<div class="phgr">${done.map(id=>{const r=R.find(x=>x.id===id);return`<button data-phx="${id}" aria-label="${esc(r.t)}">${pic(r)}<span>${esc(r.t)}</span></button>`}).join('')}</div>`:''}`}
+ ${done.length?`<p class="sm">Touche une photo pour la refaire ou revenir à l'ancienne.</p><div class="phgr">${done.map(id=>{const r=R.find(x=>x.id===id);return`<button data-phx="${id}" aria-label="${esc(r.t)}">${pic(r)}<span>${esc(r.t)}</span></button>`}).join('')}</div>`:''}`}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(t.id==='phAll'){S.phErr='';phBatch();return}
  if(t.id==='phStop'){if(S.phB)S.phB.stop=1;return}

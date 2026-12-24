@@ -6,7 +6,7 @@ function noteGo(){const txt=cartText();if(!txt){toast('Rien à acheter pour l\'i
  if(sc){location.href='shortcuts://run-shortcut?name='+encodeURIComponent(sc)+'&input=text&text='+encodeURIComponent(txt);return}noteSetup()}
 function noteSetup(){let b=$('ntp');if(!b){b=document.createElement('div');b.id='ntp';b.className='pop';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');document.body.append(b)}
  b.innerHTML=`<div class="pp"><i class="grab" aria-hidden="true"></i><div class="pph"><span class="ppi">📝</span><div><small>Une seule fois</small><b>Note partagée</b></div><button class="ppx" id="ntX" aria-label="Fermer">×</button></div>
- <ol class="nsteps"><li>Ouvre l'app <b>Raccourcis</b>, touche <b>＋</b>.</li><li>Ajoute l'action <b>Ajouter à la note</b> (app Notes).</li><li>Choisis votre <b>note partagée</b>, et en texte : <b>Entrée du raccourci</b>.</li><li>Nomme le raccourci <b>Courses</b>, puis reviens ici.</li></ol>
+ <ol class="nsteps"><li>Ouvre l'app <b>Raccourcis</b>, touche <b>＋</b>.</li><li>Ajoute l'action <b>Ajouter à la note</b> (app Notes).</li><li>Choisis la <b>note partagée</b>, et en texte : <b>Entrée du raccourci</b>.</li><li>Nomme le raccourci <b>Courses</b>, puis reviens ici.</li></ol>
  <div class="nin"><input id="ntN" value="${esc(LS.get('scName','')||'Courses')}" aria-label="Nom du raccourci" autocomplete="off"></div>
  <button class="ppgo" id="ntGo">Envoyer la liste</button><button class="ppk" id="ntShare">Plutôt partager une fois</button></div>`;popOpen(b)}
 document.addEventListener('click',e=>{const t=e.target.closest('button');const b=$('ntp');

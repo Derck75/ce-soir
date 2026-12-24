@@ -20,7 +20,7 @@ Réponds en JSON strict, sans texte autour :
 "ta":minutes de travail actif (éplucher, couper, paner, surveiller la poêle),
 "v":nombre d'ustensiles à laver,
 "bx":true si ça se garde bien en gamelle le lendemain,
-"fz":true si ce sont surtout des surgelés qui vont directement au air fryer,
+"fz":true si ce sont surtout des surgelés qui vont directement à l'air fryer,
 "x":[étiquettes parmi "poisson","fruits de mer","porc","agneau","canard","grosse pièce rouge","fromage","lactose","gluten","œufs","piquant","champignons","coriandre","alcool","poivron","arachides","lait","fruits à coque","sésame","soja","moutarde","céleri","crustacés","mollusques" ; compte aussi ce que cache un produit tout prêt (pesto, bouillon, sauce)],
 "i":[{"q":quantité POUR 2 PERSONNES (nombre, 0 si « à volonté »),"u":"g"|"kg"|"cl"|"l"|"cs"|"cc"|"pc"|"","n":"nom de l'ingrédient en français, précis, SANS la quantité (ex. « filets de saumon surgelés »)","p":1 si placard (sel, poivre, huile, épices, sauces de base) sinon 0}] — un objet par ingrédient, TOUS les ingrédients de la recette,
 "s":["étapes"],
@@ -30,7 +30,7 @@ Réponds en JSON strict, sans texte autour :
 
 ÉTAPES (champ s) : 5 à 9 étapes, chacune commence par un verbe, une seule action principale, avec quantités, feu, température, durée et le signe que c'est prêt. Si le plat gagne à mariner, ajoute une étape de marinade au début (ingrédients, durée minimum, et « ou la veille au frigo » si c'est mieux). Si des éléments peuvent cuire en même temps, dis-le.
 
-CUISSON : suis l'équipement décrit dans FOYER, et sa façon d'écrire les étapes au air fryer. S'ils ont un air fryer : pas de préchauffage, 2 cs d'huile maximum, secouer à mi-cuisson ; quand une étape au four peut s'y faire, convertis-la (environ 20 °C de moins et 20 % de temps en moins) et ne mets pas "four" dans a ; les surgelés y vont sans décongeler (ajoute 2 à 4 min). N'utilise jamais un appareil qu'ils n'ont pas. Garde la poêle ou la casserole pour les sauces, pâtes, riz, nouilles, en donnant le feu (doux, moyen, vif) et la durée. Prends les temps de la vidéo s'ils sont plausibles, sinon donne les bons temps toi-même : jamais d'étape de cuisson sans température ni durée.
+CUISSON : suis l'équipement décrit dans FOYER, et sa façon d'écrire les étapes à l'air fryer. S'ils ont un air fryer : pas de préchauffage, 2 cs d'huile maximum, secouer à mi-cuisson ; quand une étape au four peut s'y faire, convertis-la (environ 20 °C de moins et 20 % de temps en moins) et ne mets pas "four" dans a ; les surgelés y vont sans décongeler (ajoute 2 à 4 min). N'utilise jamais un appareil qu'ils n'ont pas. Garde la poêle ou la casserole pour les sauces, pâtes, riz, nouilles, en donnant le feu (doux, moyen, vif) et la durée. Prends les temps de la vidéo s'ils sont plausibles, sinon donne les bons temps toi-même : jamais d'étape de cuisson sans température ni durée.
 
 DIFFICULTÉ (champ l), calcule des points :
 +1 si travail actif > 10 min, +2 si > 20 min ;
@@ -38,7 +38,7 @@ DIFFICULTÉ (champ l), calcule des points :
 +1 si deux appareils (poêle, casserole, four, air fryer, mixeur), +2 si trois ou plus ;
 +1 s'il faut éplucher ou émincer plus de deux légumes, ou parer une viande ;
 +1 pour une technique (pâte, panure maison, farce, sauce montée, marinade longue) ;
--1 si ce sont des surgelés directement au air fryer.
+-1 si ce sont des surgelés directement à l'air fryer.
 Total 0 ou 1 → 1 (Flemme) ; 2 ou 3 → 2 (Intermédiaire) ; 4 et plus → 3 (Élaboré). Un plat long est plus pénible qu'un plat court, plusieurs appareils sont plus pénibles qu'un seul.
 
 QUANTITÉS : toujours pour 2 personnes, ajuste si la source est pour 4 ou plus. Si une quantité manque, estime-la et mets l'ingrédient dans est.

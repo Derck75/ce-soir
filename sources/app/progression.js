@@ -13,8 +13,7 @@ function drawBusy(){let b=$('busy');if(!b){b=document.createElement('div');b.id=
  const j=S.job;b.classList.toggle('on',!!j&&!S.jobBg);b.classList.toggle('min',!!j&&!!S.jobBg);if(!j)return;
  const p=Math.round(jobPct()*100);
  b.querySelector('.bz').innerHTML=`<div class="ring${j.err?' ko':j.done?' ok':''}"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle class="arc" cx="24" cy="24" r="20"/></svg><span>${j.err?'!':j.done?'✓':IC.ai}</span></div>
- <h3>${j.err?'Ça n\'a pas marché':j.done?'C\'est prêt':'La recette arrive'}</h3><p class="sm">${j.err?esc(j.err):j.done?'Bonne cuisine !':'L\'IA travaille, la barre avance avec elle.'}</p>
- <div class="bar"><i style="width:${p}%"></i></div><div class="pct" aria-hidden="true">${p} %</div>
+ <h3>${j.err?'Ça n\'a pas marché':j.done?'C\'est prêt':'La recette arrive'}</h3>${j.err?`<p class="sm">${esc(j.err)}</p>`:`<div class="bar"><i style="width:${p}%"></i></div><div class="pct" aria-hidden="true">${p} %</div>`}
  <ol class="bst">${j.steps.map((t,k)=>`<li class="${k<j.cur?'ok':k===j.cur?(j.err?'ko':'on'):''}">${esc(t)}</li>`).join('')}</ol>
  ${j.done?'':`<button class="btn s big" id="${j.err?'jobX':'jobBg'}">${j.err?'Fermer':'Continuer à utiliser l\'app'}</button>`}`}
 function drawPill(){let b=$('jobPill');const j=S.job,show=!!j&&!!S.jobBg;

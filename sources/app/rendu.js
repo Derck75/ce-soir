@@ -7,7 +7,7 @@ function render(){if(S.hold)return;
 const TABS=[['home','Ce soir'],['rec','Recettes'],['ai',''],['week','Semaine'],['cart','Courses']];
 function drawTabs(n){const tb=$('tabs'),cur=S.tab==='me'?'home':S.tab;
  document.body.dataset.tab=S.tab;if(S.tab!=='cart')S.swKeep=0;
- if(!tb.querySelector('.tind'))tb.innerHTML='<i class="tind" aria-hidden="true"></i>'+TABS.map(([k,l])=>k==='ai'?`<button data-t="ai" class="tplus" aria-label="Ajouter ou demander à l'assistant"><i>${IC.plus}</i><span class="tl">Ajouter</span></button>`:`<button data-t="${k}"><span class="tic">${IC[k]}</span><span class="tl">${l}</span></button>`).join('');
+ if(!tb.querySelector('.tind'))tb.innerHTML='<i class="tind" aria-hidden="true"></i>'+TABS.map(([k,l])=>k==='ai'?`<button data-t="ai" class="tplus" title="Touche N" aria-label="Ajouter ou demander à l'assistant"><i>${IC.plus}</i><span class="tl">Ajouter</span></button>`:`<button data-t="${k}" title="Touche ${{home:1,rec:2,week:3,cart:4}[k]}"><span class="tic">${IC[k]}</span><span class="tl">${l}</span></button>`).join('');
  const ix=TABS.findIndex(([k])=>k===cur);tb.querySelectorAll('button').forEach(b=>{if(b.dataset.t===cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  tb.style.setProperty('--ti',Math.max(ix,0));tb.classList.toggle('noind',cur==='ai');
  const cb=tb.querySelector('[data-t="cart"]');let bd=cb.querySelector('.badge');if(n){if(!bd){bd=document.createElement('span');bd.className='badge';cb.append(bd)}if(bd.textContent!==String(n)){bd.textContent=n;bd.classList.remove('bump');void bd.offsetWidth;bd.classList.add('bump')}}else bd?.remove()}

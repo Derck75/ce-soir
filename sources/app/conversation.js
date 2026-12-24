@@ -20,7 +20,7 @@ function chatDraw(scroll=true){const l=$('chl');if(!l)return;const n2=$('chatNew
  l.innerHTML=S.chat.length?S.chat.map((m,i)=>m.role==='u'?`<div class="msg u"><p>${esc(m.text)}</p></div>`:chatA(m,i)).join('')+(S.chatBusy?'<div class="msg a typing"><i></i><i></i><i></i></div>':'')
  :`<div class="che"><span>👋</span><h2>Tu cherches une idée&nbsp;?</h2><div class="hqa">${QA.map(([k,e,t])=>`<button class="hq" data-qa="${k}"><i>${e}</i><b>${t}</b></button>`).join('')}</div></div>`;
  if(scroll)requestAnimationFrame(()=>{l.scrollTop=l.scrollHeight})}
-function chatA(m,i){const ok=id=>R.find(r=>r.id===id&&visible(r)),D=m.done||{};let h=`<div class="msg a" data-mi="${i}">${m.text?`<p>${esc(deNom(m.text))}</p>`:''}`;
+function chatA(m,i){const ok=id=>R.find(r=>r.id===id&&visible(r)),D=m.done||{};let h=`<div class="msg a" data-mi="${i}">${m.text?`<p>${esc(deNom(m.text))}</p>`:''}${m.err&&i===S.chat.length-1&&!S.chatBusy?'<button class="mbtn" id="chatEnc">Réessayer</button>':''}`;
  const P=(m.picks||[]).filter(x=>ok(x.id));
  if(P.length)h+=`<div class="mpk">${P.map(x=>{const r=ok(x.id),st=D['p'+r.id]||'';return`<div class="mp"><button class="mpo" data-o="${r.id}"><span class="th">${pic(r)}</span><span class="mpt"><b>${esc(r.t)}</b><small>${fmtT(r.tm)}${x.why?' · '+esc(x.why):''}</small></span></button>
   <div class="mpa"><button data-ct="${i}|${r.id}"${st==='soir'?' class="on"':''}>${st==='soir'?'✓ Ce soir':'Ce soir'}</button><button data-cw="${i}|${r.id}"${/^j/.test(st)?' class="on"':''}>${/^j/.test(st)?'✓ '+DSHORT[+st.slice(1)]:'Planifier'}</button><button data-cc="${i}|${r.id}"${D['c'+r.id]?' class="on"':''}>${D['c'+r.id]?'✓ Courses':'Courses'}</button></div>
@@ -38,7 +38,7 @@ function catalogueIA(q){const min=isoJ(jourPlus(-14)),mange=new Set(hist.filter(
  let mots=20;return L.filter(x=>x.mots&&mots-->0||n[x.r.l]-->0).map(({r,m})=>`${r.id}${r.own?' '+r.t:''}|${r.l}|${r.tm}|${m}${favs.includes(r.id)?'|★':''}`).join('\n')}
 async function chatSend(q){q=String(q||'').trim();if(!q||S.chatBusy)return;if(!$('chat'))chatOpen();S.chat.push({role:'u',text:q});S.chatBusy=true;chatSave();chatDraw();
  try{const now=new Date(),day=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),court=(t,n)=>t.length>n?t.slice(0,n)+'…':t;
-  const hst=S.chat.slice(-7,-1).map(m=>(m.role==='u'?'Toi : ':'Assistant : ')+court(m.text||'',300)+((m.picks||[]).length?' (propositions : '+m.picks.map(x=>x.id).join(', ')+')':'')).join('\n');
+  const hst=S.chat.slice(0,-1).filter(m=>!m.err).slice(-6).map(m=>(m.role==='u'?'Toi : ':'Assistant : ')+court(m.text||'',300)+((m.picks||[]).length?' (propositions : '+m.picks.map(x=>x.id).join(', ')+')':'')).join('\n');
   // La forme d'une recette, longue à lire pour l'IA, ne part que si on parle d'en créer une
   const creer=/invent|imagin|improvis|cr[ée]{1,2}|nouve|recette/i.test(S.chat.filter(m=>m.role==='u').slice(-2).map(m=>m.text).join(' '));
   const o=await gAsk([{text:`Tu es le chef d'un foyer, dans une conversation. Nous sommes ${day} (jour ${numJour(now)}, 0=lundi). ${ctxTastes(creer)}.
@@ -51,7 +51,7 @@ Réponds en JSON : {"reply":"réponse naturelle, courte, en français, sans list
 Règles : champs vides si inutiles, 3 picks maximum, seulement des id du catalogue. "plan" seulement si on te demande de remplir la semaine : un plat par jour libre. Pour ce soir : des picks, pas de plan. En semaine plutôt niveau 1, le week-end 2 ou 3.${creer?' Forme de recipe : '+RSCHEMA:''}`}]);
   const seen=new Set();o.plan=arr(o.plan).filter(x=>x&&x.day>=0&&x.day<7&&!seen.has(+x.day)&&seen.add(+x.day)).sort((a,b)=>a.day-b.day);if(!/semaine|planning|planifi|jours|demain|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|week-end/i.test(q))o.plan=[];
   S.chat.push(cleanMsg({role:'a',text:o.reply,picks:arr(o.picks).slice(0,4),plan:o.plan,cart:o.cart,finished:o.finished,recipe:o.recipe}))}
- catch(e){S.chat.push({role:'a',text:'Je n\'ai pas pu répondre : '+e.message,done:{}})}
+ catch(e){S.chat.push({role:'a',text:'Je n\'ai pas pu répondre : '+e.message,err:1,done:{}})}
  S.chatBusy=false;chatSave();chatDraw();haptic()}
 function chatMark(i,k,v){const m=S.chat[i];if(!m)return;m.done=m.done||{};m.done[k]=v;chatSave();const l=$('chl'),y=l?.scrollTop;chatDraw(false);if(l)l.scrollTop=y}
 document.addEventListener('submit',e=>{if(e.target.id==='chatF'){e.preventDefault();if(S.chatBusy){toast('Attends la fin de la réponse');return}const t=$('chatI');const q=t.value;t.value='';t.style.height='';chatSend(q)}});
@@ -60,6 +60,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='chatI'&&e.key==='Enter
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(t.id==='chatNew'||t.id==='chatNew2'){chatOpen(true);setTimeout(()=>$('chatI')?.focus(),350);return}
  if(t.id==='chatX'){chatClose();return}
+ if(t.id==='chatEnc'){const q=S.chat.findLast(m=>m.role==='u');if(q){S.chat=S.chat.slice(0,S.chat.lastIndexOf(q));chatSend(q.text)}return}
  if(d.qa){const k=d.qa;if(k==='fridge'){if($('chat'))chatClose();openFridge();return}if(k==='stock'){phOpen();return}chatSend(QAQ[k]);return}
  if(t.id==='hubLink'){const I=$('hubLI'),typed=(I?.value||'').trim();if(/^https?:\/\//.test(typed)){importLink(typed);return}(async()=>{let v='';try{v=await navigator.clipboard.readText()}catch(x){}v=(v.match(/https?:\/\/\S+/)||[''])[0];if(v){if(I)I.value=v;haptic();importLink(v)}else{I?.focus();toast('Rien à coller : écris ou colle le lien dans la case')}})();return}
  if(t.dataset.cv){if(Date.now()-(S.cvSw||0)>400)cvOpen(t.dataset.cv);return}

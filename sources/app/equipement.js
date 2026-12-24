@@ -10,7 +10,7 @@ const aPour=m=>eqA(m==='air'?'air':'plaq');
 function modeDe(r){const M=modes(r);return M.alt&&!aPour(M.base)&&aPour(M.alt)?M.alt:M.base}
 const deuxCuissons=r=>{const M=modes(r);return!!M.alt&&aPour(M.base)&&aPour(M.alt)};
 // Sans les deux tiroirs du Cosori : ni tiroir, ni nom de mode, juste la température et le temps
-const pourIci=s=>cosori()?s:s.replace(/(?<!le )tiroir du (?:haut|bas),? ?(?:AIR FRY |ROAST |BAKE |GRILL )?/gi,m=>(m[0]==='T'?'A':'a')+'ir fryer ').replace(/le tiroir du (?:haut|bas)/gi,'le air fryer').replace(/ : appuie sur SYNC[^.]*/g,'').replace(/ avec SYNC\b/g,'').replace(/\b(AIR FRY|ROAST|BAKE|GRILL) (?=\d)/g,'');
+const pourIci=s=>cosori()?s:s.replace(/(?<!le )tiroir du (?:haut|bas),? ?(?:AIR FRY |ROAST |BAKE |GRILL )?/gi,m=>(m[0]==='T'?'A':'a')+'ir fryer ').replace(/le tiroir du (?:haut|bas)/gi,'l\'air fryer').replace(/ : appuie sur SYNC[^.]*/g,'').replace(/ avec SYNC\b/g,'').replace(/\b(AIR FRY|ROAST|BAKE|GRILL) (?=\d)/g,'');
 const auAir=a=>cosori()?`tiroir du ${a.z}, ${a.f} ${a.t} °C, ${a.m}`:`air fryer ${a.t} °C, ${a.m}`;
 const conseilIci=g=>cosori()?g:g.split(/(?<=\.) /).filter(s=>!/tiroir|double chauffe|crisper|\bbas\b/i.test(s)).join(' ');
 // Pour l'IA : comment parler de l'air fryer, et ce que la maison n'a pas

@@ -2,7 +2,6 @@
 .pg h1{font-size:42px;line-height:1.02;letter-spacing:-.01em}
 .hd .ttl{font-size:clamp(38px,10.6vw,52px);line-height:1}
 .sht{font-size:clamp(34px,9.4vw,46px)!important;line-height:1.02}
-.pcard h3{font-size:1.32em;line-height:1.08}
 .sh-bd>h2{font-family:var(--serif);font-weight:400;font-size:38px}
 .ing li{grid-template-columns:34px minmax(0,1fr) auto!important;column-gap:12px!important;padding:10px 2px!important}
 .ing li>span{font-size:15px;line-height:1.35}.ing li>span>b{min-width:0!important;margin-right:2px}
@@ -95,7 +94,7 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .addx{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;box-shadow:var(--sh),inset 0 0 0 .5px var(--line);padding:4px 14px;margin:14px 0}
 .addx span{color:var(--acc);font-weight:800;font-size:20px}.addx input{flex:1;border:0;background:none;min-height:46px;font-size:16px;padding:0;outline:none;box-shadow:none}
 .empty2{text-align:center;padding:38px 16px 10px}.empty2 span{font-size:46px}.empty2 b{display:block;font-size:20px;margin:8px 0 4px}.empty2 p{margin:0 auto;max-width:300px;color:var(--ink3);font-size:15px}
-#menu{position:fixed;inset:0;z-index:96;background:rgba(8,12,18,.4);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(10px + var(--sab));opacity:0;transition:opacity var(--t2)}
+#menu{position:fixed;inset:0;z-index:96;background:rgba(20,14,9,.4);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(10px + var(--sab));opacity:0;transition:opacity var(--t2)}
 #menu.on{opacity:1}#menu .mn{width:min(520px,100%);transform:translateY(30px);transition:transform var(--t3) var(--spring)}#menu.on .mn{transform:none}
 #menu .mg{background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:16px;overflow:hidden;margin-bottom:8px}
 #menu .mg button{display:block;width:100%;min-height:56px;font-size:17px;font-weight:500;color:var(--acc);border-top:.5px solid var(--line)}#menu .mg button:first-child{border-top:0}#menu .mg button.dg{color:#e5484d}

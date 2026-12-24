@@ -52,7 +52,7 @@ function vMe(){const sp=S.sp||'';
 // L'app est d'ordinaire servie par son propre relais : le code suffit. Sur GitHub Pages, il faut aussi l'adresse du relais.
 const relaisIci=()=>!/\.github\.io$/i.test(location.hostname);
 function formAct(bouton){return`${S.acU||!relaisIci()||ai.u&&ai.u!==location.origin?`<label for="acU">Adresse du relais</label><input id="acU" value="${esc(ai.u)}" placeholder="ce-soir-ia.….workers.dev" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">`:''}
- <label for="acK">Code</label><input id="acK" type="password" placeholder="Le même sur tous vos téléphones" autocomplete="current-password">
+ <label for="acK">Code</label><input id="acK" type="password" placeholder="Le même sur chaque téléphone" autocomplete="current-password">
  <button class="btn" id="acGo" style="margin-top:14px">${bouton}</button><p id="acM" class="sm" aria-live="polite"></p>`}
 // iPhone : l'app de l'écran d'accueil a son propre rangement, ce qui est tapé dans Safari n'y arrive pas
 function vLock(){return`<div class="lockv"><div class="lk-ic">🍽️</div><h1>Ce soir on mange quoi</h1>${navigator.standalone===false&&!S.safari?`<p>Ajoute d'abord l'app à l'écran d'accueil&nbsp;: touche Partager, puis «&nbsp;Sur l'écran d'accueil&nbsp;».</p><button class="lnk" id="lkSaf">Continuer dans Safari</button>`:`<div class="who">${formAct('Activer')}</div>`}</div>`}
