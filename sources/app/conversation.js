@@ -55,7 +55,6 @@ document.addEventListener('input',e=>{if(e.target.id==='chatI'){const t=e.target
 document.addEventListener('keydown',e=>{if(e.target.id==='chatI'&&e.key==='Enter'&&!e.shiftKey&&!/iPhone|iPad/.test(navigator.userAgent)){e.preventDefault();$('chatF').requestSubmit()}});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(t.id==='chatNew'||t.id==='chatNew2'){chatOpen(true);setTimeout(()=>$('chatI')?.focus(),350);return}
- if(t.id==='chatOpen'){chatOpen();return}
  if(t.id==='chatX'){chatClose();return}
  if(d.qa){const k=d.qa;if(k==='fridge'){if($('chat'))chatClose();openFridge();return}if(k==='stock'){phOpen();return}chatSend(QAQ[k]);return}
  if(t.id==='hubLink'){const I=$('hubLI'),typed=(I?.value||'').trim();if(/^https?:\/\//.test(typed)){importLink(typed);return}(async()=>{let v='';try{v=await navigator.clipboard.readText()}catch(x){}v=(v.match(/https?:\/\/\S+/)||[''])[0];if(v){if(I)I.value=v;haptic();importLink(v)}else{I?.focus();toast('Rien à coller : écris ou colle le lien dans la case')}})();return}
@@ -71,7 +70,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.cfin){const m=S.chat[+d.cfin];(m.finished||[]).forEach(n=>{if(home[n]){delete home[n];need[n]=1}});LS.set('home',home);LS.set('need',need);chatMark(+d.cfin,'fin',1);return}
  if(d.crec){const m=S.chat[+d.crec];if(m.done?.rec)return;const r=Object.assign(fromAI(m.recipe),{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});if(!addMine(r))return;chatMark(+d.crec,'rec',1);toast('Gardée dans Mes recettes');return}
  if(t.classList.contains('mpo')){chatClose()}});
-document.addEventListener('change',async e=>{const t=e.target;if((t.id==='hubScan'||t.id==='hubPh')&&t.files.length){const fs=[...t.files].slice(0,6);t.value='';const parts=[];for(const f of fs){const d=await compress(f,relOn()?1000:1400);parts.push({inline_data:{mime_type:'image/jpeg',data:d.split(',')[1]}})}aiImport(parts)}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==='hubPh'&&t.files.length){const fs=[...t.files].slice(0,6);t.value='';const parts=[];for(const f of fs){const d=await compress(f,relOn()?1000:1400);parts.push({inline_data:{mime_type:'image/jpeg',data:d.split(',')[1]}})}aiImport(parts)}});
 
 document.addEventListener('pointerdown',e=>{const t=e.target.closest('.tplus');if(!t)return;t.classList.remove('ping');void t.offsetWidth;t.classList.add('ping');clearTimeout(t._p);t._p=setTimeout(()=>t.classList.remove('ping'),800)},{passive:true});
 

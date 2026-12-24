@@ -13,4 +13,3 @@
 .chip::after,.hplus::after,.hidb::after,.day .ib::after,.swh button::after{content:'';position:absolute;inset:-4px -2px}
 .day .ib::after{inset:-4px}.day .wb{gap:8px;width:128px}.swh button::after{inset:-12px -8px}
 .tplus .tl{display:none}
-

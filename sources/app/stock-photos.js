@@ -71,7 +71,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.id==='pcShot'){pcShot();return}
   if(t.id==='pcOpen'){pcPick(true);return}
   if(t.id==='pcGal'){pcPick(false);return}
-  if(t.id==='pcFull'){S.ph.full=!S.ph.full;t.setAttribute('aria-checked',S.ph.full);haptic();return}
   if(t.dataset.pcd!=null){S.ph.shots[+t.dataset.pcd]=null;t.classList.add('bye');setTimeout(()=>t.remove(),220);pcCount();haptic();return}
   if(t.id==='pcGo'){const imgs=S.ph.shots.filter(Boolean);pcClose();phRun(imgs);return}
   return}

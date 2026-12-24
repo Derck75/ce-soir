@@ -50,4 +50,3 @@
 .tplus[aria-current=page] i{transform:rotate(45deg)}
 #app.pgin>*{animation:pgin .2s var(--ease) both}
 @keyframes pgin{from{opacity:0;transform:translateY(10px) scale(.995)}}
-

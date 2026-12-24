@@ -1,6 +1,6 @@
 // ---------- Ce soir : niveau puis une proposition à faire glisser ----------
 let deckK='',deck=[];
-function homeL(){const q=S.q,h=S.home;S.q='';S.home=false;const L=list().filter(r=>r.cu!=='dessert');S.q=q;S.home=h;return L}
+function homeL(){return R.filter(r=>r.l===S.lv&&r.cu!=='dessert'&&(S.lv!==1||!S.fz||(S.fz==='zero')===!!zeroEffort(r))&&visible(r)&&!isHidden(r))}
 const SESS=Math.random()*1e9|0;
 function cuiLike(){return new Set(pf.flatMap(p=>p.cui||[]))}
 function eqOk(r){const q=LS.get('eq',{});return!(r.a==='four'&&q.four===0)&&!(r.a==='air'&&q.air===0&&!r.alts)}

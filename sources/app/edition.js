@@ -1,6 +1,4 @@
 // ---------- vues ----------
-function vMine(){return`<div class="rw"><button class="btn" id="newR">＋ Créer une recette</button><button class="btn s" id="impR">Importer (Instagram, texte, capture)</button></div>
- <div class="grid">${mine.length?mine.map(card).join(''):'<div class="empty">Vos recettes à vous : créez-en une, ou importez la légende d\'un post Instagram.</div>'}</div>`}
 function vEdit(){const e=S.edit||{};const v=k=>esc(e[k]??'');
  return`<div class="sh-in"><div class="sh-bd" style="margin-top:0;padding-top:calc(16px + var(--sat))"><button class="backl" id="edX">${IC.back} Annuler</button>
  <h2>${S.imp?'Importer une recette':e.id&&mine.find(m=>m.id===e.id)?'Modifier la recette':'Nouvelle recette'}</h2>
@@ -19,7 +17,6 @@ function vEdit(){const e=S.edit||{};const v=k=>esc(e[k]??'');
  <label for="eP">Astuce</label><input id="eP" value="${v('tip')}">
  <label for="eU">Lien d'origine (Instagram…)</label><input id="eU" value="${v('src')}" inputmode="url">
  <div class="rw"><button class="btn" type="submit">Enregistrer</button>${e.id&&mine.find(m=>m.id===e.id)?`<button class="btn s" type="button" id="edDel">Supprimer</button>`:''}</div></form>`}</div></div>`}
-function fillEdit(o){S.edit=Object.assign({},S.edit||{},o);if(o.base)S.edit.base=2;renderSheetEdit()}
 function renderSheetEdit(){const sh=$('sheet');window.swipeReset&&swipeReset();sh.classList.add('on');sh.innerHTML=vEdit();$('cta').innerHTML='';if(S.edSig==null)S.edSig=edSig()}
 // Fermer sans enregistrer garde un brouillon, proposé tout de suite puis à la prochaine ouverture du formulaire
 const edSig=()=>['eT','eD','eM','eN','eI','eS','eP','eU'].map(i=>$(i)?.value||'').join('\n')+(S.edit?.ph||'').length+(S.edit?.l||1)+(S.edit?.a||[]).join();

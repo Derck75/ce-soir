@@ -1,7 +1,7 @@
 // ---------- Minuteurs : pastille discrète, détail au toucher, alerte même app fermée (notification via le relais) ----------
 const TPLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',TPAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>',TX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',TOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const TCLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg>',TBEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
-timers=LS.get('tmrs',[]);
+let actx;timers=LS.get('tmrs',[]);
 const tmSave=()=>LS.set('tmrs',timers);
 const tmLeft=t=>t.paused?t.left:Math.max(0,t.end-Date.now());
 const fmtS=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -37,7 +37,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');
  const T=id=>timers.find(x=>x.id===id);
  if(d.tmx){const x=T(d.tmx);if(x)tmUnpush(x);timers=timers.filter(y=>y.id!==d.tmx);S.tmo=null;tmSave();haptic();drawTimers();return}
  if(d.tmz){const x=T(d.tmz);if(!x)return;if(x.paused){x.end=Date.now()+x.left;x.paused=false;tmPush(x)}else{x.left=tmLeft(x);x.paused=true;tmUnpush(x)}tmSave();haptic();drawTimers();return}
- if(d.tma){const x=T(d.tma);if(!x)return;if(x.paused)x.left+=6e4;else{x.end+=6e4;tmUnpush(x);tmPush(x)}tmSave();haptic();drawTimers();return}
  if(t.id==='tmAskNo'){S.tmAsk=0;LS.set('tmAsked',1);drawTimers();return}
  if(t.id==='tmAskOk'){S.tmAsk=0;LS.set('tmAsked',1);drawTimers();Notification.requestPermission().then(p=>{if(p==='granted'){Promise.all(timers.filter(x=>!x.pid&&!x.paused).map(tmPush)).then(L=>toast(L.every(Boolean)?'Tu seras prévenu même app fermée':'Alerte non programmée : garde l\'app ouverte'))}});return}
  if(S.tmo&&!t.closest('#tms')){S.tmo=null;drawTimers()}});

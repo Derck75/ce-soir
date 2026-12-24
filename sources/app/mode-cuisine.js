@@ -1,7 +1,7 @@
 // ---------- mode cuisine : une étape en grand, les autres visibles en petit ----------
 const CKSTOP=new Set(['surgelé','surgelés','surgelée','surgelées','congélo','picard','frais','fraîche','fraîches','poudre','petit','petite','petits','grosse','gros','sans','lactose','pour','avec','bien','tranches','morceaux','boîte','bocal','sachet','feuilles','cuillère','environ','émincé','émincés','râpé','râpée','haché','hachés','hachée','prédécoupées','mélange']);
 function ckSteps(r){if(!r)return[];const md=S.mode||modes(r).base;return[{h:'Avant de commencer',s:'Sors tout ce qu\'il faut et prépare ton plan de travail.',mep:1},...stepsFor(r,md)]}
-function ckIng(r,st){const pp=S.pp+(S.box&&r.bx?1:0);const t=(st.s||'').toLowerCase();
+function ckIng(r,st){const pp=S.pp;const t=(st.s||'').toLowerCase();
  return r.i.filter(([q,u,n,pa])=>{if(st.mep)return!pa;const w=nm(n).toLowerCase().replace(/\(.*?\)/g,' ').split(/[^a-zà-ÿœæ-]+/).filter(x=>x.length>3&&!CKSTOP.has(x));return w.some(x=>t.includes(x.length>5?x.slice(0,x.length-1):x))})
   .map(([q,u,n,pa])=>({e:emi(n),q:qty(q,u,pp,r.fixed&&!pa&&n===r.i[0][2]),n:nm(n).replace(/\s*\((surgel|congélo|picard)[^)]*\)/i,'')}))}
 const CKOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';

@@ -14,7 +14,6 @@
 #splash.two .spw i{animation:spL .62s cubic-bezier(.34,1.7,.5,1) forwards;animation-delay:calc(var(--i)*55ms)}
 @keyframes spL{0%{opacity:0;filter:blur(8px);transform:translateY(var(--y)) scale(.3) rotate(var(--r))}45%{opacity:1;filter:blur(0)}100%{opacity:1;filter:blur(0);transform:none}}
 #splash.rm .spb,#splash.rm .spw i{opacity:1;transform:none;filter:none;animation:none}#splash.rm .spl{transform:none}
-
 img.ic{display:block;width:1.55em;height:1.55em;object-fit:cover;border-radius:.42em;background:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06)}
 :is(.em,.ppi,.ppl i,.sbc i) img.ic{width:100%;height:100%;border-radius:inherit}
 .em2 img.ic{display:inline-block;vertical-align:-.45em;margin-right:2px}
@@ -22,5 +21,4 @@ img.ic{display:block;width:1.55em;height:1.55em;object-fit:cover;border-radius:.
 .wka .btn{white-space:nowrap}
 .day .tt.mu{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.day .ib,.chav,.cbuy,.ing .nh,.ing .sbc,.ppx,.crx{position:relative}.day .ib::after,.chav::after,.cbuy::after,.ing .nh::after,.ing .sbc::after,.ppx::after,.crx::after{content:'';position:absolute;inset:-6px -3px}
-
+.day .ib,.cbuy,.ing .nh,.ing .sbc,.ppx,.crx{position:relative}.day .ib::after,.cbuy::after,.ing .nh::after,.ing .sbc::after,.ppx::after,.crx::after{content:'';position:absolute;inset:-6px -3px}

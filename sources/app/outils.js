@@ -16,5 +16,4 @@ function qty(q,u,p,fixed){if(!q)return'';let v=fixed?q:q*p/2;
  return u==='pc'?s:s+' '+({cs:'c.s.',cc:'c.c.',cm:'cm'}[u]||u)}
 const LFRX=/^(crème|lait(?! de coco)|beurre|yaourt)/i;
 const nm=n=>lf()&&LFRX.test(n)?n+' sans lactose':n;
-const people=()=>pf.map(p=>p.name).filter(Boolean).join(' & ');
 
