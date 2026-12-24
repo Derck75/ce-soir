@@ -12,7 +12,7 @@
 .tabs .tplus{order:-1;margin-bottom:12px;background:var(--acc)!important;color:var(--onacc)}
 .tabs .tplus[aria-current=page]{background:var(--acc)!important;color:var(--onacc);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
 .tabs .tplus .tl{display:block}
-.tabs .tplus i,.tabs .tplus[aria-current=page] i{width:22px;height:22px;background:none;box-shadow:none;color:inherit;transform:none;animation:none}
+.tabs .tplus i,.tabs .tplus[aria-current=page] i{width:22px;height:22px;margin:0;background:none;box-shadow:none;color:inherit;transform:none;animation:none}
 .tabs .badge{position:static;margin-left:auto}
 body[data-tab=home] #app .wrap,body[data-tab=week] #app .wrap,body[data-tab=cart] #app .wrap,body[data-tab=ai] #app .wrap,body[data-tab=me] #app .wrap{max-width:800px}
 .deck{max-height:56vh}
