@@ -11,7 +11,7 @@
 .ck[aria-checked=true] span{text-decoration:line-through;color:var(--ink3)}
 .btn{min-height:48px;border-radius:16px;padding:0 18px;font-size:15px;font-weight:650;background:var(--acc);color:var(--onacc)}
 .btn.s{background:var(--soft2);color:var(--ink)}
-.rw{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.rw{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.box>.rw:last-child,.box>.rw:has(+:empty:last-child){margin-bottom:0}.box>.seg3{margin-top:10px}
 .x{width:36px;height:36px;border-radius:50%;background:var(--soft);font-size:18px}
 .who label{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}.who>label:first-child{margin-top:0}
 .who input,.who textarea,.imp input,.imp textarea,#vfF input{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft);color:var(--ink)}

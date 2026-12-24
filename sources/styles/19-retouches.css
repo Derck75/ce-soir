@@ -11,8 +11,8 @@
 .acts2 .ib:not(.on),.ing .nh{background:none;box-shadow:inset 0 0 0 1px var(--line)}
 .day .ib,.day .th.em0{background:none}.day .ib{box-shadow:inset 0 0 0 1px var(--line)}
 .chip:not([aria-pressed=true]):not(.on),.btn.s{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
-.ts,.mode,.lvseg{background:light-dark(#f2ece5,#221e1a);box-shadow:inset 0 0 0 1px light-dark(#ebe4db,#2d2723)}
-.ts button[aria-selected=true],.mode button[aria-pressed=true],.lvseg .thumb{background:light-dark(#fff,#3b342e)}
+.ts,.mode,.seg3,.lvseg{background:light-dark(#f2ece5,#221e1a);box-shadow:inset 0 0 0 1px light-dark(#ebe4db,#2d2723)}
+.ts button[aria-selected=true],.mode button[aria-pressed=true],.seg3 button[aria-pressed=true],.lvseg .thumb{background:light-dark(#fff,#3b342e)}
 /* La fiche gère elle-même l'étirement du haut (voir tirerFiche) : le rebond du système, décalé d'une image, faisait trembler la photo */
 .sheet{overscroll-behavior-y:none}.sh-ph{transform-origin:50% 0}
 #toast.mini{padding:0;border-radius:999px}#toast.mini button{display:flex;align-items:center;gap:8px;margin:0;padding:0 18px 0 15px;color:inherit}#toast.mini svg{width:18px;height:18px}

@@ -4,7 +4,8 @@ function applyLook(){const t=LS.get('theme','auto'),h=document.documentElement;i
  const dark=t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#12100e':'#f8f5f1')}
 applyLook();matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyLook);
 const SPT={ph:'Photos des recettes',profil:'Profil',gouts:'Nos goûts',cuisine:'Cuisine',look:'Apparence',act:'Activation',ai:'IA et import',sync:'Partage',save:'Sauvegarde',hid:'Recettes retirées'};
-const swr=(id,on,b,sm)=>`<button class="tg" id="${id}" role="switch" aria-checked="${!!on}"><span class="sw"></span><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span></button>`;
+// Ligne à interrupteur. attr : id ou donnée lue par les gestes ; ic : icône, '' pour l'alignement seul
+const swr=(attr,on,b,sm,ic)=>`<button class="gl int${ic==null?' ni':''}" ${attr} role="switch" aria-checked="${!!on}">${ic==null?'':`<i class="e">${ic}</i>`}<span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span><span class="sw"></span></button>`;
 const GST={reg:'Allergies et régime',excl:'Aliments non consommés',cui:'Cuisine préférée',eq:'Équipements'};
 const GCU=[['asie','Asiatique','Pad thaï, teriyaki, bibimbap','pad-thai'],['fr','Française','Bourguignon, magret, gratins','bourguignon'],['it','Italienne','Carbonara, pesto, risotto','carbonara-volaille'],['orient','Orientale','Couscous, chorba, kefta','couscous'],['inde','Indienne','Butter chicken, tikka, naan','butter-chicken'],['mex','Mexicaine','Fajitas, tacos, burrito bowl','fajitas-poulet'],['street','Street food','Smash burger, kebab, wraps','smash-burger']];
 const XIC={'poivron':'poivron','grosse pièce rouge':'boeuf','porc':'lardons','agneau':'agneau','canard':'canard','alcool':'vin','poisson':'bar','fruits de mer':'crevette','champignons':'champignon','fromage':'emmental','lactose':'lait','gluten':'pain','œufs':'oeuf','piquant':'piment','coriandre':'coriandre','arachides':'cacahuete'};
@@ -14,15 +15,14 @@ const icImg=k=>`<img class="ic" src="img/ic/${k}.jpg?v=2" alt="" decoding="async
 function gpI(){if(S.gp==null)S.gp=Math.max(me(),0);return S.gp}
 function vGouts(){const i=gpI(),p=pf[i],gs=S.gs;
  const seg=`<div class="seg3 gpseg" role="group" aria-label="Personne">${pf.map((q,j)=>`<button data-gp="${j}" aria-pressed="${i===j}">${esc(q.name||'Personne '+(j+1))}</button>`).join('')}</div>`;
- if(gs==='reg')return seg+`<div class="box">${`<button class="tg" data-lf="${i}" role="switch" aria-checked="${!!p.lf}"><span class="sw"></span><span><b>Sans lactose</b><small>Crème, lait et beurre remplacés par du sans lactose</small></span></button>`}</div>
+ if(gs==='reg')return seg+`<div class="glist">${swr(`data-lf="${i}"`,p.lf,'Sans lactose','Crème, lait et beurre remplacés par du sans lactose')}</div>
  <h3 class="glh">Allergies</h3><div class="pickg">${ALG.map(([k,n,ic])=>`<button data-alg="${k}" data-i="${i}" aria-pressed="${algDe(p).includes(k)}"><i>${ic?icImg(ic):XE[k]}</i><span>${n}</span></button>`).join('')}</div>
  <p class="sm">Les traces ne sont pas lues : vérifie l'emballage.</p>
  <div class="box who"><label for="al${i}">Autre régime</label><input id="al${i}" data-k="allergy" data-i="${i}" value="${esc(p.allergy||'')}" placeholder="Ex. : sans sel, peu épicé">
  <label for="lo${i}">Adore</label><textarea id="lo${i}" rows="3" data-k="love" data-i="${i}" placeholder="Plats, sauces, ingrédients préférés">${esc(p.love||'')}</textarea><p class="sm" style="margin-top:8px">L'IA lit ces deux lignes, sans vos prénoms.</p></div>`;
  if(gs==='excl')return seg+`<div class="pickg">${EXCL.filter(t=>!JAMAIS.has(t)||p.excl.includes(t)).map(t=>`<button data-x="${t}" data-i="${i}" aria-pressed="${p.excl.includes(t)}"><i>${XIC[t]?icImg(XIC[t]):XE[t]||''}</i><span>${esc(xlab(t))}</span></button>`).join('')}</div>`;
  if(gs==='cui'){const c=p.cui||[];return seg+`<div class="pickg one">${GCU.map(([k,n,sm,im])=>`<button data-cu="${k}" data-i="${i}" aria-pressed="${c.includes(k)}"><i><img src="${phDepot(im)}" alt="" loading="lazy" decoding="async"></i><span><b>${n}</b><small>${sm}</small></span></button>`).join('')}</div>`}
- if(gs==='eq'){const q=LS.get('eq',{}),li=(k,e,n,on,sm='')=>`<button class="gl int" data-eq="${k}" role="switch" aria-checked="${on}"><i class="e">${e}</i><span><b>${n}</b>${sm?`<small>${sm}</small>`:''}</span><span class="sw"></span></button>`;
-  return`<div class="glist">${EQL.map(([k,e,n])=>li(k,e,n,eqA(k,q))+(k==='air'&&eqA('air',q)?li('cosori','','Cosori Turbo Tower',q.cosori===1,'Réglages pour ses deux tiroirs'):'')).join('')}</div>`}
+ if(gs==='eq'){const q=LS.get('eq',{});return`<div class="glist">${EQL.map(([k,e,n])=>swr(`data-eq="${k}"`,eqA(k,q),n,'',e)+(k==='air'&&eqA('air',q)?swr('data-eq="cosori"',q.cosori===1,'Cosori Turbo Tower','Réglages pour ses deux tiroirs',''):'')).join('')}</div>`}
  const row=(k,ic,b,sm)=>`<button class="gl" data-gs="${k}"><i class="e ph">${ic}</i><span><b>${b}</b>${sm?`<small>${esc(sm)}</small>`:''}</span>${IC.chev}</button>`;
  const q=LS.get('eq',{}),eqn=EQL.filter(([k])=>q[k]!==0).map(x=>x[2]),cu=(p.cui||[]).map(k=>(GCU.find(x=>x[0]===k)||[])[1]).filter(Boolean);
  return seg+`<div class="box who"><label for="n${i}">Prénom</label><input id="n${i}" data-k="name" data-i="${i}" value="${esc(p.name)}"></div>
@@ -32,9 +32,9 @@ const SPV={
  profil:()=>{const m=me();return`<div class="pfp">${[0,1].map(i=>`<button data-me="${i}" aria-pressed="${m===i}"><span class="av">${esc((pn(i)||'?').charAt(0).toUpperCase())}</span><b>${esc(pn(i))}</b>${m===i?'<small>Ce téléphone</small>':''}</button>`).join('')}</div>${S.debut?'':'<p class="sm">Les prénoms se changent dans Nos goûts.</p>'}`},
  gouts:()=>vGouts(),
  cuisine:()=>`<div class="box"><h3>Portions par défaut</h3><div class="seg3 seg4" role="group">${NP.map(n=>`<button data-dp="${n}" aria-pressed="${defP===n}">${n} pers.</button>`).join('')}</div></div>
- <div class="box">${swr('wakeT',!LS.get('wakeOff',0),'Écran toujours allumé','Pendant les étapes et en mode Cuisiner')}</div>`,
+ <div class="glist">${swr('id="wakeT"',!LS.get('wakeOff',0),'Écran toujours allumé','Pendant les étapes et en mode Cuisiner')}</div>`,
  look:()=>{const t=LS.get('theme','auto');return`<div class="box"><h3>Thème</h3><div class="seg3" role="group" aria-label="Thème">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,n])=>`<button data-th="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div></div>
- <div class="box">${swr('hapT',!LS.get('hapOff',0),'Vibrations','Petit retour quand on touche, coche ou valide')}${swr('calmT',LS.get('calm',0),'Animations réduites','Moins de mouvements à l\'écran')}</div>`},
+ <div class="glist">${swr('id="hapT"',!LS.get('hapOff',0),'Vibrations')}${swr('id="calmT"',LS.get('calm',0),'Animations réduites')}</div>`},
  act:()=>`<div class="box who">${formAct('Vérifier')}</div>${LOCKH?'<button class="lnk" id="acOff" style="display:block;margin:6px auto">Verrouiller ce téléphone</button>':''}`,
  ph:()=>vPhotos(),
  ai:()=>vAI(),sync:()=>vSync(),save:()=>vBackup(),hid:()=>vHidden()||'<div class="empty2"><span>🙈</span><b>Aucune recette retirée</b><p>Dans une recette, « Retirer cette recette » la cache ici.</p></div>'};
