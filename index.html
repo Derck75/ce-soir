@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24Pzdj+REOSDSnNWeT07rcCWGUNIY8qFkt260RNGg7I=' 'sha256-qiX1lFMFAT+/Zdok0yg8tnM4JB3hhY7zsP7nzELX1E4='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24Pzdj+REOSDSnNWeT07rcCWGUNIY8qFkt260RNGg7I=' 'sha256-o+SfuTeM2w9pmVhAwmqGBCrQoV/xLLUmE+6PIO8ZGG0='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="version" content="ce-soir-v31">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -524,6 +524,11 @@ body.locked #tabmask,body.kb #tabmask{display:none}
 .hqa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hq{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:104px;padding:14px;border-radius:20px;background:var(--card);box-shadow:var(--sh),inset 0 0 0 .5px var(--line);text-align:left}
 .hq i{font-style:normal;font-size:28px;line-height:1}.hq b{font-size:16px;font-weight:650;line-height:1.2;letter-spacing:-.01em}.hq:disabled{opacity:.45}
+/* Partage en panne ou hors connexion : une ligne discrète sous le titre, rien quand tout va bien */
+.fyl{margin:-2px 0 12px;font-size:13px;color:var(--ink3)}
+.fyl[hidden]{display:none}
+.fyl::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--warn,#b45309);vertical-align:1px}
+#fyE small{font-size:13px;font-weight:400;color:var(--ink3)}
 /* conversation */
 #chat{position:fixed;left:0;right:0;top:0;height:100%;z-index:85;display:flex;flex-direction:column;background:var(--bg);opacity:0;transform:translateY(24px);transition:opacity var(--t2) ease,transform var(--t3) var(--in);pointer-events:none}
 #chat.on{opacity:1;transform:none;pointer-events:auto}
@@ -1515,9 +1520,9 @@ function svgPic(r){const rand=rng(r.id),im=r.img;let o=`<svg viewBox="0 0 400 40
  for(let k=0;k<22;k++){const a=rand()*6.28,d=Math.sqrt(rand())*82;o+=`<circle cx="${200+Math.cos(a)*d}" cy="${150+Math.sin(a)*d*.88}" r="${1.8+rand()*2.4}" fill="${im.g[k%im.g.length]}"/>`}
  return o+'</g></svg>'}
 // Photo d'un plat ('' = dessin). Les grilles et listes prennent la miniature, la fiche et les grandes cartes la photo entière (g).
-// r.ph : image gardée dans la recette (data:), photo du dépôt (img/, avec son empreinte) ou photo du relais (ph/, sans l'adresse)
+// r.ph : image gardée dans la recette (data:), photo du dépôt (img/, avec son empreinte) ou du relais, sans l'adresse (ph/ : faite par l'IA ; f: : photo d'une recette perso)
 const phDepot=(id,g)=>`img/${g?id+'.jpg':'p/'+id+'.webp'}?v=${PH[id]}`;
-const phSrc=(p,g)=>{const m=/^img\/([\w-]+)\.jpg/.exec(p);return m&&PH[m[1]]?phDepot(m[1],g):/^ph\//.test(p)?ai.u+'/'+p:p};
+const phSrc=(p,g)=>{const m=/^img\/([\w-]+)\.jpg/.exec(p);return m&&PH[m[1]]?phDepot(m[1],g):/^ph\//.test(p)?ai.u&&ai.u+'/'+p:/^f:/.test(p)?ai.u&&ai.u+'/photo/'+p.slice(2):p};
 const phUrl=(r,g)=>gph[r.id]&&ai.u?`${ai.u}/ph/${r.id}.jpg?v=${encodeURIComponent(gph[r.id])}`:r.ph?phSrc(r.ph,g):PH[r.id]?phDepot(r.id,g):'';
 const pic=(r,g)=>{const u=phUrl(r,g);return u?`<img src="${esc(u)}" data-r="${esc(r.id)}" alt="${esc(r.t)}"${/^https?:/.test(u)?' crossorigin="anonymous"':''}${u.startsWith('data:')?'':' loading="lazy"'} decoding="async">`:svgPic(r)};
 // Photo introuvable ou hors connexion : la miniature cède la place à la grande photo, puis au dessin du plat. Jamais d'image cassée.
@@ -1543,7 +1548,7 @@ let lsT=0;const FULLMSG='Pas enregistré : le stockage du téléphone est plein'
 let gph=LS.get('gph',{});
 const DEF_PF=[{name:'Lui',love:'Ketchup, huile d\'olive et balsamique, magret, maïs-thon, pâtes, riz',excl:['poivron'],allergy:'Sans lactose (lait et crème sans lactose)',lf:true},{name:'Elle',love:'Cuisine asiatique, sauce Maggi, teriyaki, phở, riz coco, chocolat',excl:['grosse pièce rouge'],allergy:'',lf:false}];
 let S={fz:'',tab:'rec',lv:1,q:'',open:'',pp:2,view:'ing',miss:new Map(),mode:''};
-let week=semaineIso(LS.get('week',{})),timers=[],need=LS.get('need',{}),favs=LS.get('favs',[]),pf=LS.get('pf3',DEF_PF),cart=LS.get('cart',[]),chk=LS.get('chk',{}),xtra=LS.get('xtra',[]),hav=LS.get('hav',{}),defP=LS.get('defPortions',2);
+let week=semaineIso(LS.get('week',{})),timers=[],need=LS.get('need',{}),favs=LS.get('favs',[]),pf=LS.get('pf3',DEF_PF),cart=LS.get('cart',[]),chk=LS.get('chk',{}),xtra=LS.get('xtra',[]),defP=LS.get('defPortions',2);
 if(JSON.stringify(week)!==JSON.stringify(LS.get('week',{})))LS.set('week',week);
 // ---------- cuisson : air fryer Cosori Turbo Tower 10,8 L / poêle ----------
 // z:'bas' = tiroir 6,5 L avec chauffe haut + bas ; 'haut' = tiroir 4,3 L
@@ -1639,7 +1644,7 @@ let hist=LS.get('hist',[]),hidden=LS.get('hidden',[]),mine=LS.get('mine',[]),gk=
 CU.perso='Perso';
 const DEFIMG={b:'',m:[['chunks','#c98a4a',0,0]],g:['#3a7d44','#f6d365']};
 // Toute recette venue d'un fichier, de la synchro ou du stockage passe ici : types vérifiés, rien qui puisse s'exécuter
-const PHOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|img\/[\w.-]+(\?v=\w+)?|ph\/[\w-]+\.jpg(\?v=[\w.-]+)?)$/i,URLOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|https?:\/\/[^\s"'<>`]+)$/i,IDOK=/^[\w-]{1,80}$/;
+const PHOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|img\/[\w.-]+(\?v=\w+)?|ph\/[\w-]+\.jpg(\?v=[\w.-]+)?|f:[0-9a-f]{64})$/i,URLOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|https?:\/\/[^\s"'<>`]+)$/i,IDOK=/^[\w-]{1,80}$/;
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),arr=x=>Array.isArray(x)?x:[],txt=(v,n=4000)=>typeof v==='string'?v.slice(0,n):typeof v==='number'?String(v):'';
 // Un titre tient sur une ligne : il repart dans les demandes faites à l'IA
 const titre=t=>txt(t,300).replace(/\s+/g,' ').trim().slice(0,90)||'Sans titre';
@@ -1705,7 +1710,9 @@ function relUrl(u){u=String(u||'').trim().replace(/\s+/g,'');if(!u)return'';try{
 ai={u:relUrl(ai.u),k:String(ai.k||'')};
 const aiOn=()=>!!((ai.u&&ai.k)||gk);
 const GMODELS=['gemini-3.5-flash-lite','gemini-3.8-flash'];
-async function relay(path,body){let r;const base=ai.u;try{r=await fetch(base+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined})}catch(e){if(e instanceof TypeError&&navigator.onLine!==false){let h=base;try{h=new URL(base).host}catch(_){}throw new Error('Relais introuvable à l\'adresse « '+h+' ». Vérifie l\'adresse dans Réglages > IA et import (elle finit souvent par .workers.dev).')}throw netErr(e)}
+// Chaque demande a une fin : 20 s, ou 90 s quand une IA travaille derrière
+const LENT=/^\/(ai|link|gen|test|img|import)\b/;
+async function relay(path,body){let r;const base=ai.u;try{r=await fetch(base+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(LENT.test(path)?9e4:2e4)})}catch(e){if(e.name==='TimeoutError')throw new Error('Le relais ne répond pas, réessaie.');if(e instanceof TypeError&&navigator.onLine!==false){let h=base;try{h=new URL(base).host}catch(_){}throw new Error('Relais introuvable à l\'adresse « '+h+' ». Vérifie l\'adresse dans Réglages > IA et import (elle finit souvent par .workers.dev).')}throw netErr(e)}
  const j=await r.json().catch(()=>({error:'Réponse illisible du relais ('+r.status+').'}));if(r.status===401)throw new Error('Relais trouvé, mais code refusé : le secret APP_TOKEN manque sur Cloudflare ou ne correspond pas au code saisi.');if(!r.ok||j.error)throw new Error(j.error||('Relais : erreur '+r.status));return j}
 async function gemDirect(parts,json){const errs=[];const ms=gmodel?[gmodel,...GMODELS.filter(m=>m!==gmodel)]:GMODELS;
  for(const m of ms){let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':gk},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:json?{responseMimeType:'application/json',temperature:.6}:{temperature:.7}})})}catch(e){throw netErr(e)}
@@ -1799,12 +1806,14 @@ function vAI(){return`<div class="box who" id="aiBox"><h3>Intelligence artificie
  <h4>Gemini direct (secours)</h4><label for="gkI">Clé API Gemini</label><input id="gkI" type="password" value="${esc(gk)}" autocomplete="off" placeholder="Facultatif, reste sur ce téléphone">
  <div class="rw"><button class="btn" id="aiS">Enregistrer</button>${aiOn()?'<button class="btn s" id="aiT">Tester</button>':''}${gk||ai.u?'<button class="btn s" id="aiD">Effacer</button>':''}</div>
  <div id="aiM" class="sm" aria-live="polite">${aiLast?'Dernière IA utilisée : '+esc(aiLast):''}</div></div>`}
+// État public du relais ; un relais d'avant cette version ne répond qu'à la racine
+async function etatRelais(){for(const c of ['/api/','/']){const r=await fetch(ai.u+c,{signal:AbortSignal.timeout(15000)});if(r.ok)return r.json()}throw new Error('muet')}
 async function aiTest(){const m=$('aiM');m.textContent='Test en cours…';const out=[];
- if(ai.u){try{const r=await fetch(ai.u+'/');const j=await r.json();const pv=j.providers||[];const miss=['groq','gemini','nvidia'].filter(x=>!pv.includes(x));out.push(`<div><b>Relais</b> : trouvé ✓ · IA actives : ${esc(pv.join(', ')||'aucune')}${miss.length?' · clés absentes sur Cloudflare : '+miss.map(x=>({groq:'GROQ_KEY',gemini:'GEMINI_KEY',nvidia:'NVIDIA_KEY'})[x]).join(', '):''}</div>`);if(j.token===false){out.push('<div><b>Code</b> : le secret APP_TOKEN n\'existe pas sur Cloudflare. Ajoute-le dans Settings > Variables and Secrets.</div>');m.innerHTML=out.join('');return}}catch(e){out.push('<div><b>Relais</b> : introuvable. Vérifie l\'adresse (elle finit par .workers.dev).</div>');m.innerHTML=out.join('');return}}
+ if(ai.u){try{const j=await etatRelais();const pv=j.providers||[];const miss=['groq','gemini','nvidia'].filter(x=>!pv.includes(x));out.push(`<div><b>Relais</b> : trouvé ✓ · IA actives : ${esc(pv.join(', ')||'aucune')}${miss.length?' · clés absentes sur Cloudflare : '+miss.map(x=>({groq:'GROQ_KEY',gemini:'GEMINI_KEY',nvidia:'NVIDIA_KEY'})[x]).join(', '):''}</div>`);if(j.token===false){out.push('<div><b>Code</b> : le secret APP_TOKEN n\'existe pas sur Cloudflare. Ajoute-le dans Settings > Variables and Secrets.</div>');m.innerHTML=out.join('');return}if(j.court)out.push('<div><b>Code</b> : trop court. Prends au moins 16 caractères au hasard, sinon il peut être deviné.</div>')}catch(e){out.push('<div><b>Relais</b> : introuvable. Vérifie l\'adresse (elle finit par .workers.dev).</div>');m.innerHTML=out.join('');return}}
  if(ai.u&&ai.k){try{const j=await relay('/test');Object.entries(j).forEach(([p,v])=>out.push(`<div><b>${esc(p)}</b> : ${esc(v)}</div>`))}catch(e){out.push('<div><b>Relais</b> : '+esc(e.message)+'</div>')}}
  if(gk){try{await gemDirect([{text:'Réponds juste OK'}],false);out.push('<div><b>Gemini direct</b> : OK ('+esc(gmodel)+')</div>')}catch(e){out.push('<div><b>Gemini direct</b> : '+esc(e.message)+'</div>')}}
  m.innerHTML=out.join('')}
-function vBackup(){return`<div class="box"><h3>Transférer sur l'autre téléphone</h3><p class="sm">Tout est enregistré sur ce téléphone. Exporte un fichier (recettes perso, stock, favoris, semaine, goûts) et ouvre-le dans l'app sur l'autre téléphone.</p><div class="rw"><button class="btn" id="bkE">Exporter</button><label class="btn s" style="display:inline-flex;align-items:center">Importer<input type="file" id="bkI" accept="application/json,.json" hidden></label><span id="bkM" class="sm" aria-live="polite" style="align-self:center"></span></div></div>`}
+function vBackup(){return`<div class="box"><h3>Un fichier avec tout dedans</h3><p class="sm">Recettes et leurs photos, stock, courses, semaine, goûts et conversations. À garder, ou à ouvrir dans l'app sur un autre téléphone.</p><div class="rw"><button class="btn" id="bkE">Exporter</button><label class="btn s" style="display:inline-flex;align-items:center">Importer<input type="file" id="bkI" accept="application/json,.json" hidden></label><span id="bkM" class="sm" aria-live="polite" style="align-self:center"></span></div></div>`}
 // Chaque donnée exportée a son contrôle à l'import : ce qui n'a pas la bonne forme est écarté, rien n'est écrit si le fichier n'est pas une sauvegarde
 const nameOk=n=>typeof n==='string'&&!!n.trim()&&n.length<=120,mapOf=(o,ok,f)=>isObj(o)?Object.fromEntries(Object.entries(o).filter(([k,v])=>ok(k,v)).map(([k,v])=>[k,f(v)])):null;
 const flags=o=>mapOf(o,(k,v)=>nameOk(k)&&!!v,()=>1),names=o=>Array.isArray(o)?[...new Set(o.filter(nameOk))]:null,idList=o=>Array.isArray(o)?[...new Set(o.filter(x=>IDOK.test(x)))]:null;
@@ -1824,14 +1833,20 @@ const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphon
  pf3:[o=>Array.isArray(o)&&o.length===2&&o.every(isObj)?o.map((p,i)=>({...DEF_PF[i],name:txt(p.name,40),love:txt(p.love,600),allergy:txt(p.allergy,300),excl:arr(p.excl).filter(x=>Object.hasOwn(XE,x)),lf:!!p.lf,...(Array.isArray(p.alg)?{alg:p.alg.filter(x=>ALGK.has(x))}:{}),...(Array.isArray(p.cui)?{cui:p.cui.filter(x=>/^\w{1,20}$/.test(x))}:{})})):null],
  chats:[cleanChats,(a,b)=>uniqBy([...b,...arr(a)],x=>x.id).sort((x,y)=>y.ts-x.ts).slice(0,20)]};
 function bkData(){const o={v:2,at:new Date().toISOString()};Object.keys(BK).forEach(k=>o[k]=LS.get(k,null));return o}
-function doExport(){const b=new Blob([JSON.stringify(bkData())],{type:'application/json'});const f=new File([b],'ce-soir-sauvegarde.json',{type:'application/json'});
- if(navigator.canShare?.({files:[f]}))navigator.share({files:[f],title:'Ce soir : sauvegarde'}).catch(()=>{});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}}
+// Le fichier est prêt avant qu'on touche Exporter : iOS n'ouvre le partage que dans la foulée du geste. Les photos gardées au relais y reviennent.
+let bkF=null,bkT=0;
+async function bkPrepare(){bkF=null;const o=bkData();if(o.mine)o.mine=await Promise.all(o.mine.map(async m=>({...m,ph:await photoIci(m.ph)})));bkT=Date.now();return bkF=new File([JSON.stringify(o)],'ce-soir-sauvegarde.json',{type:'application/json'})}
+async function doExport(){const m=$('bkM');if(m)m.textContent='';let f=bkF;if(!f||Date.now()-bkT>6e4){if(m)m.textContent='Préparation…';f=await bkPrepare();if(m)m.textContent=''}
+ if(navigator.canShare?.({files:[f]}))navigator.share({files:[f],title:'Ce soir : sauvegarde'}).catch(e=>{if(e.name==='NotAllowedError'&&m)m.textContent='Le fichier est prêt, touche encore Exporter.'});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}
 async function doImport(file){let o;try{o=JSON.parse(await file.text())}catch(e){throw new Error('Ce fichier est illisible.')}
  if(!isObj(o)||!o.v||!o.at)throw new Error('Ce n\'est pas une sauvegarde de Ce soir.');
  const out={};Object.entries(BK).forEach(([k,[ok,mix]])=>{if(o[k]==null)return;const v=ok(o[k]);if(v==null)return;out[k]=mix?mix(LS.get(k,null),v):v});
  if(!Object.keys(out).length)throw new Error('Cette sauvegarde est vide.');
  if(out.home&&out.need)Object.keys(out.home).forEach(k=>delete out.need[k]);
- const old={},sD=JSON.stringify(dirty),sT=JSON.stringify(syncT);for(const k of Object.keys(out)){old[k]=localStorage.getItem('dinerApp.'+k);if(!LS.set(k,out[k])){Object.entries(old).forEach(([q,v])=>v==null?localStorage.removeItem('dinerApp.'+q):localStorage.setItem('dinerApp.'+q,v));dirty=JSON.parse(sD);syncT=JSON.parse(sT);_lsSet('syncD',dirty);_lsSet('syncT',syncT);throw new Error('Stockage plein : rien n\'a été importé.')}}
+ // Les photos vont au relais quand il y en a un. Sans lui elles restent dans le téléphone ; s'il est plein, mieux vaut les recettes sans leurs photos que rien.
+ if(out.mine&&partageOn())for(const m of out.mine)if(/^data:/.test(m.ph||'')&&!mine.some(x=>x.id===m.id))try{m.ph=await photoAuRelais(m.ph)}catch(e){break}
+ let sans=0;if(!ecrireTout(out,LS.set)){const av=new Set(mine.map(m=>m.id));if(out.mine)out.mine=out.mine.map(m=>/^data:/.test(m.ph||'')&&!av.has(m.id)?(sans++,{...m,ph:''}):m);if(!sans||!ecrireTout(out,LS.set))throw new Error('Stockage plein : rien n\'a été importé.')}
+ LS.set('reprise',{at:Date.now(),tab:'me',sp:'save',msg:sans?`Importé, mais sans ${sans} photo${sans>1?'s':''} : le téléphone est plein`:'Sauvegarde importée'});
  location.reload()}
 function keepEdit(){if(!$('eT'))return;const e=S.edit=S.edit||{};const base=+$('eN').value||2;
  Object.assign(e,{t:$('eT').value,d:$('eD').value,tm:+$('eM').value||20,base:2,i:editIng(e,base),s:$('eS').value.split('\n').map(s=>s.trim()).filter(Boolean),tip:$('eP').value,src:$('eU').value})}
@@ -1943,82 +1958,218 @@ document.addEventListener('click',e=>{if(!e.target.closest('#vfCam'))return;let 
    S.vf=[...new Set([...(S.vf||[]),...got])];openFridge();toast(got.length?`${got.length} aliment${got.length>1?'s':''} trouvé${got.length>1?'s':''}`:'Rien reconnu, essaie plus près')}
   catch(err){toast('Analyse impossible : '+String(err.message||err).slice(0,70))}finally{$('vfCam')?.classList.remove('busy')}});i.click()});
 
-// ---------- synchro entre téléphones (Firebase gratuit, REST, sans SDK) ----------
-const SK=['vt','skip','gph','eq','hist','favs','pf3','cart','chk','xtra','need','hav','defPortions','week','home','homeX','hidden'];
-let sy=LS.get('sync',null),syncT=LS.get('syncT',{}),syncRH=LS.get('syncRH',{}),syncR=LS.get('syncR',{}),syTok=null,syBusy=false,syTimer=null,syMsg='';
-const _lsSet=LS.set.bind(LS);
-let dirty=LS.get('syncD',{});
-// Le contrôle au démarrage peut remettre une recette en forme : ce n'est pas une modification de l'utilisateur, ni une suppression
-arr(LS.get('mine',[])).forEach(o=>{const id=o?.id;if(!syncRH[id])return;const m=mine.find(x=>x.id===id);if(!m)delete syncRH[id];else if(syncRH[id]===syHash(JSON.stringify(o)))syncRH[id]=syHash(JSON.stringify(m))});
-// Mêmes contrôles que pour une sauvegarde : l'autre téléphone ou le foyer partagé peut envoyer n'importe quoi
-const syOk=(k,v)=>k==='hav'?BK.home[0](v):BK[k][0](v);
-const idOf=x=>x&&typeof x==='object'?(x.id?x.id+'|'+(x.d||''):JSON.stringify(x)):String(x);
-function recDiff(k,o,v){if(k==='pf3'){dirty[k]={'=':{v}};return}const D=dirty[k]=dirty[k]||{};
- if(Array.isArray(v)||Array.isArray(o)){const A=new Map((o||[]).map(x=>[idOf(x),x])),B=new Map((v||[]).map(x=>[idOf(x),x]));B.forEach((x,i)=>{if(!A.has(i)||JSON.stringify(A.get(i))!==JSON.stringify(x)){D['+'+i]=x;delete D['-'+i]}});A.forEach((x,i)=>{if(!B.has(i)){D['-'+i]=1;delete D['+'+i]}})}
- else if(v&&typeof v==='object'){const ks=new Set([...Object.keys(o||{}),...Object.keys(v)]);ks.forEach(i=>{const a=JSON.stringify((o||{})[i]),b=JSON.stringify(v[i]);if(a!==b)D[i]=i in v?{s:1,v:v[i]}:{s:0}})}
- else{dirty[k]={'=':{v}}}}
-function applyD(k,r){const D=dirty[k];if(!D)return r;if(k==='pf3')return LS.get('pf3',r);
- if(Array.isArray(r)){let out=r.slice();Object.entries(D).forEach(([op,x])=>{const i=op.slice(1);out=out.filter(y=>idOf(y)!==i);if(op[0]==='+')out.unshift(x)});return out}
- if(D['=']) return D['='].v;
- const out=Object.assign({},r||{});Object.entries(D).forEach(([i,x])=>{if(x.s)out[i]=x.v;else delete out[i]});return out}
-LS.set=(k,v)=>{const old=sy&&SK.includes(k)?LS.get(k,null):null;if(!_lsSet(k,v))return false;if(!sy)return true;if(SK.includes(k)){try{recDiff(k,old,v);_lsSet('syncD',dirty)}catch(e){}}if(SK.includes(k)){syncT[k]=Date.now();_lsSet('syncT',syncT);syPushSoon()}else if(k==='mine')syPushSoon();return true};
-const syBase=()=>`https://firestore.googleapis.com/v1/projects/${sy.p}/databases/(default)/documents/foyers/${sy.f}`;
-const sf=async(u,o)=>{try{return await fetch(u,o)}catch(e){throw netErr(e)}};
-async function syAuth(){if(syTok&&syTok.exp>Date.now()+60000)return syTok.id;
- let j;if(sy.rt){const r=await sf(`https://securetoken.googleapis.com/v1/token?key=${sy.k}`,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(sy.rt)});j=await r.json();if(!j.error){syTok={id:j.id_token,exp:Date.now()+(+j.expires_in)*1000};sy.rt=j.refresh_token;_lsSet('sync',sy);return syTok.id}}
- const r=await sf(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${sy.k}`,{method:'POST',headers:{'content-type':'application/json'},body:'{"returnSecureToken":true}'});j=await r.json();if(j.error)throw new Error(/ADMIN_ONLY|OPERATION_NOT_ALLOWED/.test(j.error.message)?'Active la connexion Anonyme dans Firebase Authentication':j.error.message);
- syTok={id:j.idToken,exp:Date.now()+(+j.expiresIn)*1000};sy.rt=j.refreshToken;_lsSet('sync',sy);return syTok.id}
-async function syReq(path,opt={}){const tk=await syAuth();let r;try{r=await fetch(syBase()+path,{...opt,headers:{'content-type':'application/json',authorization:'Bearer '+tk}})}catch(e){throw netErr(e)}const j=await r.json().catch(()=>({}));if(!r.ok&&r.status!==404)throw new Error(j.error?.message||('Erreur '+r.status));return r.status===404?null:j}
-const syDoc=(v,t,del)=>JSON.stringify({fields:{v:{stringValue:v},t:{integerValue:String(t)},del:{booleanValue:!!del}}});
-function syHash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h+':'+s.length}
-function syPushSoon(){clearTimeout(syTimer);syTimer=setTimeout(()=>syRun(true),1500)}
-async function syPush(){const remote=LS.get('syncSent',{});
- for(const k of SK){const t=syncT[k]||0;if(t&&t!==remote[k]&&LS.get(k,null)!==null){await syReq('/k/'+k,{method:'PATCH',body:syDoc(JSON.stringify(LS.get(k,null)),t)});remote[k]=t;delete dirty[k];_lsSet('syncD',dirty)}else if(remote[k]===t&&dirty[k]){delete dirty[k];_lsSet('syncD',dirty)}}
- const ids=new Set();for(const m of mine){ids.add(m.id);const h=syHash(JSON.stringify(m));if(syncRH[m.id]!==h){syncR[m.id]=Date.now();await syReq('/r/'+m.id,{method:'PATCH',body:syDoc(JSON.stringify(m),syncR[m.id])});syncRH[m.id]=h}}
- for(const id of Object.keys(syncRH))if(!ids.has(id)){syncR[id]=Date.now();await syReq('/r/'+id,{method:'PATCH',body:syDoc('',syncR[id],true)});delete syncRH[id]}
- _lsSet('syncSent',remote);_lsSet('syncR',syncR);_lsSet('syncRH',syncRH)}
-async function syPull(){let ch=false;const remote=LS.get('syncSent',{});
- const K=await syReq('/k?pageSize=100');for(const d of K?.documents||[]){const k=d.name.split('/').pop(),t=+d.fields.t.integerValue;let val=null;try{val=JSON.parse(d.fields.v.stringValue||'null')}catch(e){}if(SK.includes(k)&&val!==null)val=syOk(k,val);if(SK.includes(k)&&t>(remote[k]||0)&&val!==null){const dv=dirty[k]&&Object.keys(dirty[k]).length;if(!_lsSet(k,dv?applyD(k,val):val))continue;/* plein : on réessaiera */syncT[k]=dv?Date.now():t;remote[k]=t;ch=true}}
- let tok='';do{const Rr=await syReq('/r?pageSize=100'+(tok?'&pageToken='+tok:''));tok=Rr?.nextPageToken||'';
-  for(const d of Rr?.documents||[]){const id=d.name.split('/').pop(),t=+d.fields.t.integerValue;if(t<=(syncR[id]||0))continue;syncR[id]=t;ch=true;
-   const lo=mine.find(m=>m.id===id);if(lo&&syncRH[id]&&syncRH[id]!==syHash(JSON.stringify(lo)))continue;// modifiée ici et pas encore envoyée : on garde la nôtre, elle part juste après
-   if(d.fields.del?.booleanValue){mine=mine.filter(m=>m.id!==id);delete syncRH[id];const i=R.findIndex(x=>x.id===id);if(i>=0)R.splice(i,1)}
-   else{const m=cleanR(JSON.parse(d.fields.v.stringValue));if(!m)continue;mine=mine.filter(x=>x.id!==id).concat(m);syncRH[id]=syHash(JSON.stringify(m));const i=R.findIndex(x=>x.id===id);if(i>=0)R[i]=m;else R.push(m)}}}while(tok);
- // Plein : on oublie ce qu'on vient de recevoir au lieu de croire ensuite que l'utilisateur l'a supprimé
- if(ch&&!_lsSet('mine',mine)){mine=arr(LS.get('mine',[])).map(cleanR).filter(Boolean);syncR=LS.get('syncR',{});syncRH=LS.get('syncRH',{});syncT=LS.get('syncT',{});throw new Error(FULLMSG)}
- if(ch){_lsSet('syncT',syncT);_lsSet('syncR',syncR);_lsSet('syncRH',syncRH);_lsSet('syncSent',remote);
-  favs=LS.get('favs',[]);gph=LS.get('gph',{});vt=LS.get('vt',{});pf=LS.get('pf3',pf);cart=LS.get('cart',[]);chk=LS.get('chk',{});xtra=LS.get('xtra',[]);need=LS.get('need',{});hav=LS.get('hav',{});defP=LS.get('defPortions',2);week=LS.get('week',{});home=LS.get('home',{});homeX=LS.get('homeX',[]);hidden=LS.get('hidden',[]);hist=LS.get('hist',[]);havMig()}
- return ch}
-async function syRun(push){if(!sy||syBusy||LS.get('lock',0))return;if(!navigator.onLine){syMsg='Pas de connexion Internet';return}syBusy=true;
- try{const ch=await syPull();if(push!==false)await syPush();sy.last=Date.now();_lsSet('sync',sy);syMsg='';if(ch&&!S.open&&!S.edit&&!document.activeElement?.matches('input,textarea'))render()}
- catch(e){syMsg=e.message}finally{syBusy=false}}
-setInterval(()=>{if(sy&&document.visibilityState==='visible')syRun()},20000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syRun()});
-const syCode=()=>btoa(JSON.stringify({k:sy.k,p:sy.p,f:sy.f}));
-function vSync(){return`<div class="box who"><h3>Synchroniser les deux téléphones</h3>${sy?`<p class="sm">Actif. Tous les téléphones activés avec le même code partagent automatiquement le stock, les courses, la semaine, les recettes et les avis (toutes les 20 s quand l'app est ouverte).${sy.last?' Dernière synchro : '+new Date(sy.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.':''}${syMsg?' <b style="color:var(--cor)">'+esc(syMsg)+'</b>':''}</p>
- <label>Code à coller sur l'autre téléphone</label><input readonly value="${esc(syCode())}"><div class="rw"><button class="btn" id="syCp">Copier le code</button><button class="btn s" id="syNow">Synchroniser</button><button class="btn s" id="syOff">Arrêter sur ce téléphone</button><span id="syM" class="sm" aria-live="polite" style="align-self:center"></span></div>`
- :`<p class="sm">Premier téléphone : colle la clé API et l'identifiant du projet Firebase, puis « Créer ». Deuxième téléphone : colle seulement le code affiché sur le premier.</p>
- <label for="syK">Clé API Firebase (apiKey)</label><input id="syK" autocomplete="off" placeholder="AIza…"><label for="syP">Identifiant du projet (projectId)</label><input id="syP" autocomplete="off" placeholder="ce-soir-1234">
- <div class="rw"><button class="btn" id="syNew">Créer</button></div><label for="syC">Ou code du premier téléphone</label><input id="syC" autocomplete="off"><div class="rw"><button class="btn s" id="syJoin">Rejoindre</button><span id="syM" class="sm" aria-live="polite" style="align-self:center"></span></div>`}</div>`}
-async function syStart(cfg,fresh){if(!ONLINE_OK){const m=$('syM');if(m)m.textContent=OFFMSG;return}sy=cfg;syTok=null;_lsSet('sync',sy);const m=$('syM');if(m)m.textContent='Connexion…';
- try{if(fresh){const now=Date.now();SK.forEach(k=>syncT[k]=syncT[k]||now);_lsSet('syncT',syncT);syncRH={};}else{syncT={};syncR={};syncRH={};_lsSet('syncT',{});_lsSet('syncSent',{})}
-  await syAuth();await syRun(true);render()}catch(e){sy=null;_lsSet('sync',null);if(m)m.textContent='Erreur : '+e.message}}
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.id==='syNew'){const k=$('syK').value.trim(),p=$('syP').value.trim();if(!k||!p)return;const a=new Uint8Array(15);crypto.getRandomValues(a);const f=[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,24);syStart({k,p,f},true).then(()=>{if(sy&&relOn())relay('/sync/cfg',{code:syCode(),force:1}).then(()=>LS.set('syPub',syCode())).catch(()=>{})})}
- if(t.id==='syOff')LS.set('syNoAuto',1);
- if(t.id==='syJoin'){try{const c=JSON.parse(atob($('syC').value.trim()));if(c.k&&c.p&&c.f)syStart(c,false)}catch(err){$('syM').textContent='Code invalide'}}
- if(t.id==='syCp'){navigator.clipboard?.writeText(syCode()).then(()=>$('syM').textContent='Copié')}
- if(t.id==='syNow'){$('syM').textContent='…';(async()=>{while(syBusy)await new Promise(k=>setTimeout(k,200));await syRun(true)})().then(()=>{if($('syM'))$('syM').textContent=syMsg||'À jour'})}
- if(t.id==='syOff'){syCoupe();render()}});
-// Couper : plus aucun échange, même celui qui était en cours d'attente
-function syCoupe(){clearTimeout(syTimer);sy=null;syTok=null;_lsSet('sync',null)}
-if(sy)setTimeout(()=>syRun(),800);
+// ---------- Ce que les téléphones partagent, mis à plat : un chemin par élément (["favs","bo-bun"], ["week","2026-12-25"], ["r","perso-1"]…) ----------
+// On n'échange que l'élément touché : deux téléphones qui changent deux choses différentes ne s'effacent jamais l'un l'autre.
+// Restent sur le téléphone : le relais et son code, le profil choisi, les conversations, l'apparence.
+const PARTAGE=['mine','favs','hidden','homeX','xtra','home','need','chk','gph','eq','week','skip','vt','cart','hist','pf3','defPortions'];
+const LISTES=new Set(['favs','hidden','homeX','xtra']),CHPF=['name','love','excl','allergy','lf','cui','alg'];
+const cleDe=p=>p[0]==='r'?'mine':p[0];
+// Même contenu, même écriture : l'ordre des champs ne compte pas
+const range=x=>Array.isArray(x)?x.map(range):isObj(x)?Object.fromEntries(Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>[k,range(x[k])])):x;
+// Recette telle qu'elle voyage : sans le dessin (toujours le même), ni les photos pas encore déposées au relais
+const legere=m=>{const {img,own,...o}=m;if(/^data:/.test(o.ph||''))delete o.ph;if(o.alts)o.alts=o.alts.filter(x=>!/^data:/.test(x.thumb+x.full));return range(o)};
+// Une donnée de l'app (clé k) vers ses chemins : Map(chemin → valeur), tout en texte pour comparer simplement
+function aplat(k,v,M=new Map()){const met=(p,x)=>M.set(JSON.stringify(p),JSON.stringify(x));
+ if(v==null)return M;
+ if(k==='mine')arr(v).forEach(m=>met(['r',m.id],legere(m)));
+ else if(LISTES.has(k))arr(v).forEach(x=>met([k,String(x)],1));
+ else if(k==='cart')arr(v).forEach(x=>met([k,x.id],{p:x.p,...(x.off?{off:1}:{})}));
+ else if(k==='hist')arr(v).forEach(x=>met([k,x.d+'|'+x.id],1));
+ else if(k==='vt')Object.entries(v).forEach(([id,o])=>Object.entries(o||{}).forEach(([p,x])=>met([k,id,p],x)));
+ else if(k==='pf3')arr(v).forEach((o,i)=>CHPF.forEach(c=>{if(o[c]!==undefined)met([k,String(i),c],o[c])}));
+ else if(k==='defPortions')met([k],v);
+ else Object.entries(v).forEach(([c,x])=>{if(x||k==='eq')met([k,c],x)});// équipement à 0 : « on n'en a pas »
+ return M}
+const toutAplat=(lire=k=>k==='mine'?mine:LS.get(k,null))=>{const M=new Map();PARTAGE.forEach(k=>aplat(k,lire(k),M));return M};
+// L'inverse, avec les mêmes contrôles qu'à l'import d'une sauvegarde : ce qui n'a pas la bonne forme est écarté
+function rebati(k,M){const E=[...M].map(([c,x])=>[JSON.parse(c).slice(1),JSON.parse(x)]);let v;
+ if(k==='mine')v=E.map(([[id],m])=>({...m,id}));
+ else if(LISTES.has(k))v=E.map(([[x]])=>x);
+ else if(k==='cart')v=E.map(([[id],o])=>({...o,id}));
+ else if(k==='hist')v=E.map(([[x]])=>({d:x.slice(0,10),id:x.slice(11)})).sort((a,b)=>a.d<b.d?1:-1).slice(0,60);
+ else if(k==='vt'){v=Object.create(null);E.forEach(([[id,p],x])=>{(v[id]=v[id]||Object.create(null))[p]=x})}
+ else if(k==='pf3'){v=[{},{}];E.forEach(([[i,c],x])=>{if(CHPF.includes(c))v[+i===1?1:0][c]=x})}
+ else if(k==='defPortions')v=E.length?E[0][1]:2;
+ else v=Object.fromEntries(E.map(([[c],x])=>[c,x]));
+ return BK[k][0](v)}
+// Chemins dont la valeur n'est pas la même dans A et dans B
+const differences=(A,B)=>{const L=[];B.forEach((x,c)=>{if(A.get(c)!==x)L.push(c)});A.forEach((x,c)=>{if(!B.has(c))L.push(c)});return L};
 
-// Synchro automatique : le relais garde le code du foyer ; un téléphone activé avec le même code le rejoint tout seul
-async function syAuto(){try{if(typeof relOn!=='function'||!relOn()||!ONLINE_OK)return;
- if(sy){if(LS.get('syPub','')!==syCode()){await relay('/sync/cfg',{code:syCode()});LS.set('syPub',syCode())}return}
- if(LS.get('syNoAuto',0))return;const o=await relay('/sync/cfg');if(!o.code)return;const c=JSON.parse(atob(o.code));if(c.k&&c.p&&c.f){await syStart(c,false);toast('Synchro activée avec les autres téléphones')}}catch(e){}}
-setTimeout(syAuto,2500);
+// ---------- Écrire plusieurs données d'un coup : tout ou rien, puis l'app relit ce qui a changé ----------
+function ecrireTout(o,ecrire){const av={};for(const k of Object.keys(o)){av[k]=localStorage.getItem('dinerApp.'+k);
+  if(!ecrire(k,o[k])){Object.entries(av).forEach(([q,v])=>v==null?localStorage.removeItem('dinerApp.'+q):localStorage.setItem('dinerApp.'+q,v));return false}}
+ return true}
+const RELIRE={favs:v=>favs=v,hidden:v=>hidden=v,homeX:v=>homeX=v,xtra:v=>xtra=v,home:v=>home=v,need:v=>need=v,chk:v=>chk=v,gph:v=>gph=v,week:v=>week=v,vt:v=>vt=v,cart:v=>cart=v,hist:v=>hist=v,pf3:v=>pf=v,defPortions:v=>defP=v,mine:poserMiennes};
+// Recettes perso : la liste générale suit (ajoutées, remplacées, retirées)
+function poserMiennes(L){const avant=new Map(mine.map(m=>[m.id,m])),apres=new Map(L.map(m=>[m.id,m]));mine=L;ingIdx=null;
+ avant.forEach((m,id)=>{if(!apres.has(id)){const i=R.findIndex(r=>r.id===id);if(i>=0&&R[i].own)R.splice(i,1)}});
+ apres.forEach((m,id)=>{if(avant.get(id)===m)return;panNorm(m);const i=R.findIndex(r=>r.id===id);if(i<0)R.push(m);else R[i]=m})}
+// ---------- Partage entre téléphones : un foyer par relais (relais/foyer.js). On envoie ce qui a changé ici, on reçoit ce qui a changé ailleurs ----------
+// Rangé sur le téléphone :
+//  fy  = {ep, n, at} : le foyer rejoint, le dernier changement reçu, l'heure du dernier échange
+//  fyq = chemins changés ici et pas encore envoyés ; leur valeur est lue au moment de l'envoi
+//  fyp = envoi en cours ; sans réponse il repart tel quel, et le relais ne l'applique jamais deux fois
+//  fyOff = partage arrêté sur ce téléphone
+const _lsSet=LS.set.bind(LS),oublier=(...L)=>L.forEach(k=>localStorage.removeItem('dinerApp.'+k));
+const partageOn=()=>ONLINE_OK&&!!(ai.u&&ai.k)&&!LS.get('fyOff',0)&&!LS.get('lock',0);
+// Chaque enregistrement note ce qui change. La note est écrite avant la donnée : un arrêt brutal ne fait jamais oublier un envoi.
+LS.set=(k,v)=>{if(!PARTAGE.includes(k)||!partageOn())return _lsSet(k,v);
+ const q=LS.get('fyq',[]),neufs=differences(aplat(k,LS.get(k,null)),aplat(k,v)).filter(c=>!q.includes(c));
+ if(neufs.length&&!_lsSet('fyq',q.concat(neufs)))return false;
+ if(!_lsSet(k,v)){if(neufs.length)_lsSet('fyq',q);return false}
+ bientot();return true};
+
+const DEV=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
+let numLot=0,enCours=null,essais=0,plusTard=0,dernier=0,refuse='',fyMsg='',minuterie=0;
+const bientot=()=>{clearTimeout(minuterie);minuterie=setTimeout(()=>partager(),1000)};
+const souci=(texte,st=0)=>Object.assign(new Error(texte),{st});
+async function envoyer(chemin,corps,ms=8000,fin=0){const photo=corps instanceof Blob,b=photo?corps:JSON.stringify(corps);let r;
+ try{r=await fetch(ai.u+chemin,{method:'POST',headers:{'x-app-token':ai.k,'content-type':photo?corps.type:'application/json'},body:b,signal:AbortSignal.timeout(ms),keepalive:!!fin&&b.length<6e4})}
+ catch(e){throw souci(e.name==='TimeoutError'?'Le relais ne répond pas':navigator.onLine===false?'Pas de connexion Internet':'Relais injoignable')}
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401)throw souci('Code refusé par le relais',401);
+ if(r.status===404||r.status===501||r.ok&&!photo&&!j.ep&&!j.ok)throw souci('Le relais doit être mis à jour',404);
+ if(!r.ok)throw souci(j.error||'Le relais répond mal ('+r.status+')',r.status);return j}
+
+// Un seul échange à la fois, même si l'app est ouverte dans deux onglets
+function partager({force=0,fin=0}={}){if(enCours||!partageOn()||!force&&(Date.now()<plusTard||refuse===ai.u+ai.k))return enCours;
+ const va=()=>tour(fin).then(()=>{essais=plusTard=0;refuse=fyMsg='';dernier=Date.now()},e=>{fyMsg=e.message;essais++;if(e.st===401)refuse=ai.u+ai.k;
+  plusTard=Date.now()+(e.st===429?6e5:e.st===404?3e5:Math.min(3e5,1e4*2**essais));if(!('st' in e))console.error(e)});
+ return enCours=Promise.resolve(navigator.locks?navigator.locks.request('ce-soir-partage',{ifAvailable:true},l=>l&&va()):va()).finally(()=>{enCours=null;etatMaj()})}
+async function tour(fin){if(navigator.onLine===false)throw souci('Pas de connexion Internet');
+ if(!LS.get('fy',null)){if(fin)return;if(!await rejoindre())return}
+ for(let k=0;k<50;k++){if(!fin)await deposerPhotos();
+  const f=LS.get('fy',null),r=await envoyer('/api/foyer',{ep:f.ep,n:f.n,...prendreLot()},8000,fin);
+  if(r.ferme)return fermeAilleurs();
+  if(r.autre){if(!await rejoindre())return;continue}// foyer recréé, ou autre relais
+  recevoir(r.set);_lsSet('fy',{ep:r.ep,n:r.n,at:Date.now()});oublier('fyp');
+  if(fin||!LS.get('fyq',[]).length)return}}
+// Le prochain envoi : au plus 300 changements et 900 Ko, avec leur valeur du moment (null = effacé)
+function prendreLot(){const deja=LS.get('fyp',null);if(deja)return deja;const q=LS.get('fyq',[]);if(!q.length)return null;
+ const vu={},ops=[];let poids=0;for(const c of q){const p=JSON.parse(c),k=cleDe(p),x=(vu[k]=vu[k]||aplat(k,k==='mine'?mine:LS.get(k,null))).get(c)??'null';
+  if(ops.length&&(ops.length===300||poids+x.length>9e5))break;poids+=x.length;ops.push([p,JSON.parse(x)])}
+ const l={dev:DEV,lot:++numLot,ops};if(!_lsSet('fyp',l))throw souci(FULLMSG);_lsSet('fyq',q.slice(ops.length));return l}
+// Changements venus d'ailleurs. Ce qu'on vient de toucher ici et pas encore envoyé garde notre valeur : elle part juste après.
+function recevoir(set){const q=new Set(LS.get('fyq',[])),neuf={},M={};
+ for(const [p,v] of set||[]){const c=JSON.stringify(p),k=cleDe(p);if(q.has(c)||!PARTAGE.includes(k))continue;
+  if(k==='mine')neuf.mine=poseRecette(neuf.mine||mine,p[1],v);
+  else{const m=M[k]=M[k]||aplat(k,LS.get(k,null));v==null?m.delete(c):m.set(c,JSON.stringify(v))}}
+ for(const k in M){const v=rebati(k,M[k]);if(v!=null)neuf[k]=v}
+ if(!Object.keys(neuf).length)return;
+ if(!ecrireTout(neuf,_lsSet))throw souci(FULLMSG);
+ for(const k in neuf)RELIRE[k]?.(neuf[k]);redessiner()}
+// Une photo restée sur ce téléphone (pas encore déposée) n'est pas perdue quand la recette revient sans elle
+function poseRecette(L,id,v){if(v==null)return L.filter(m=>m.id!==id);const m=isObj(v)&&cleanR({...v,id});if(!m)return L;
+ const i=L.findIndex(x=>x.id===id);if(i<0)return L.concat(m);if(!m.ph&&/^data:/.test(L[i].ph||''))m.ph=L[i].ph;return L.with?L.with(i,m):L.map((x,j)=>j===i?m:x)}
+
+// Premier contact, ou foyer recréé. Foyer vide : ce téléphone y met ses données. Sinon le foyer fait foi et ce téléphone y ajoute ce qu'il est seul à avoir :
+// ses recettes, favoris, avis, repas mangés et produits du stock. S'il vient de l'ancien partage, il y ajoute tout ce qu'il a changé depuis.
+let rouvrir=0;// « Activer le partage » après un effacement : ce téléphone remplit de nouveau le foyer
+async function rejoindre(){const demander=()=>envoyer('/api/foyer',{ep:'',n:0,ref:1},3e4),paires=M=>[...M].map(([c,x])=>[JSON.parse(c),JSON.parse(x)]),plat=L=>new Map(L.map(([p,v])=>[JSON.stringify(p),JSON.stringify(range(v))]));
+ let r=await demander();if(r.ferme&&!rouvrir){fermeAilleurs();return false}
+ const avant=typeof ancienPartage==='function'?await ancienPartage(!r.n):null;await deposerPhotos();
+ if(!r.n){oublier('fyp');_lsSet('fyq',[]);// ce qui change pendant l'envoi est noté et part juste après
+  const s=await envoyer('/api/foyer',{semis:1,ouvrir:rouvrir,ops:paires(toutAplat()),...(avant?{depart:paires(avant)}:{})},6e4);
+  if(s.seme){if(!_lsSet('fy',{ep:s.ep,n:s.n,at:Date.now()}))throw souci(FULLMSG);rouvrir=0;ancienFini();return true}
+  r=await demander()}
+ const F=plat(r.set),ici=toutAplat(),miens=avant&&r.ref?differences(ancienneSemaine(plat(r.ref)),ici):[...ici.keys()].filter(c=>!F.has(c)&&/^\["(r|favs|vt|hist|homeX)"/.test(c));
+ miens.forEach(c=>ici.has(c)?F.set(c,ici.get(c)):F.delete(c));
+ const par={},neuf={};PARTAGE.forEach(k=>par[k]=new Map());F.forEach((x,c)=>par[cleDe(JSON.parse(c))]?.set(c,x));
+ for(const k of PARTAGE){if(k==='mine')neuf.mine=[...par.mine].reduce((L,[c,x])=>poseRecette(L,JSON.parse(c)[1],JSON.parse(x)),mine.filter(m=>par.mine.has(JSON.stringify(['r',m.id]))));
+  else if(par[k].size||!['pf3','defPortions'].includes(k)){const v=rebati(k,par[k]);if(v!=null)neuf[k]=v}}
+ if(!ecrireTout({...neuf,fyq:miens,fyp:null,fy:{ep:r.ep,n:r.n,at:Date.now()}},_lsSet))throw souci(FULLMSG);
+ for(const k in neuf)RELIRE[k]?.(neuf[k]);ancienFini();redessiner();return true}
+function ancienFini(){if(typeof ancienPartage==='function')oublier('sync','syncT','syncR','syncRH','syncSent','syncD','syPub')}
+
+// Les photos des recettes perso quittent le stockage du téléphone (5 Mo en tout) pour le relais ; une copie reste ici, hors connexion
+const sansDepot=new Set();
+async function deposerPhotos(){for(const {id,ph} of mine.filter(m=>/^data:/.test(m.ph||'')&&!sansDepot.has(m.id))){
+  let p;try{p=await photoAuRelais(ph)}catch(e){if(![413,415,507].includes(e.st))throw e;sansDepot.add(id);continue}
+  const m=mine.find(x=>x.id===id);if(m?.ph===ph){m.ph=p;if(!LS.set('mine',mine)){m.ph=ph;throw souci(FULLMSG)}}}}
+async function photoAuRelais(ph){const b=await (await fetch(ph)).blob(),{id}=await envoyer('/api/photo',b,3e4);
+ try{await (await caches.open('ce-soir-img')).put(`${ai.u}/photo/${id}`,new Response(b,{headers:{'content-type':b.type}}))}catch(e){}return'f:'+id}
+// L'inverse, avant d'effacer le relais ou pour une sauvegarde : la photo revient dans la recette. Introuvable : la recette garde son dessin.
+const enDonnees=b=>new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=ko;f.readAsDataURL(b)});
+async function photoIci(ph){if(!/^f:/.test(ph||''))return ph;const u=phSrc(ph);try{const r=(await globalThis.caches?.match(u))||await fetch(u,{signal:AbortSignal.timeout(15000)});if(r.ok)return await enDonnees(await r.blob())}catch(e){}return ph}
+async function reprendrePhotos(){const L=[];for(const m of mine)L.push({...m,ph:await photoIci(m.ph)});const v=L.map(cleanR);if(!_lsSet('mine',v))return false;poserMiennes(v);return true}
+
+// Arrêter : ce téléphone garde ses données et n'échange plus rien
+function arreter(){clearTimeout(minuterie);_lsSet('fyOff',1);oublier('fy','fyq','fyp');fyMsg=''}
+async function fermeAilleurs(){arreter();fyMsg='Partage effacé depuis un autre téléphone. Tes données sont toujours ici.';await reprendrePhotos();redessiner()}
+
+// L'écran ne bouge pas sous le doigt : si quelque chose est ouvert ou en train d'être touché, la suite s'affiche juste après
+let doigt=0,redT=0;['touchstart','pointerdown'].forEach(t=>addEventListener(t,()=>{doigt=1},{passive:true,capture:true}));['touchend','touchcancel','pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{doigt=0},{passive:true,capture:true}));
+function redessiner(){clearTimeout(redT);if(doigt||S.open||S.edit||S.vfOn||S.hold||document.querySelector('.pop.on,.sht.on,#menu,#phc,#fzp')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)){redT=setTimeout(redessiner,700);return}
+ const y=$('app').scrollTop;render();$('app').scrollTop=y}
+
+// Quand : à l'ouverture, au retour dans l'app ou du réseau, juste après un changement, en partant ; sinon toutes les 20 s (6 s dans Courses), app visible seulement
+setInterval(()=>{if(!document.hidden&&Date.now()-dernier>(S.tab==='cart'?6e3:2e4))partager()},3000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(LS.get('fyq',[]).length)partager({fin:1})}else{plusTard=0;partager()}});
+addEventListener('online',()=>{plusTard=0;partager()});addEventListener('offline',()=>etatMaj());
+// Une autre fenêtre de l'app (Mac) a changé une donnée : celle-ci la relit, sinon elle l'effacerait au prochain enregistrement
+addEventListener('storage',e=>{const k=(e.key||'').replace('dinerApp.','');if(!RELIRE[k]||!e.newValue)return;const v=LS.get(k,null);if(v==null)return;RELIRE[k](k==='mine'?arr(v).map(cleanR).filter(Boolean):v);redessiner()});
+setTimeout(()=>partager(),500);
+// ---------- Ancien partage (Firebase) : lu une dernière fois au premier contact avec le foyer, jamais réécrit ----------
+// À retirer à la prochaine version, avec « /sync/cfg » dans relais/worker.js et l'appel dans partage.js : tous les téléphones seront passés au nouveau.
+if(LS.get('syNoAuto',0)){_lsSet('fyOff',1);oublier('syNoAuto')}
+// Plus ancien encore : des articles « à la maison » rangés dans une liste cachée (hav) reviennent dans le stock visible
+{const K=Object.keys(LS.get('hav',null)||{});if(K.length){K.forEach(k=>{const b=k.replace(/^m:/,'').split('|')[0];let raw='';R.some(r=>r.i.some(x=>canonIng(x[2])===b&&(raw=x[2])));if(raw&&!haveOf(raw))toStock({raw})});LS.set('home',home);LS.set('need',need);LS.set('hav',{})}}
+// Rend l'état laissé dans l'ancien partage (mis à plat), après l'avoir fondu dans ce téléphone. Rien si la maison n'en avait pas.
+async function ancienPartage(vide){let c=LS.get('sync',null);
+ if(!c&&vide){const o=await relay('/sync/cfg');try{c=JSON.parse(atob(o.code||''))}catch(e){}}
+ if(!c?.k||!c.p||!c.f)return null;
+ // Refus définitif (projet supprimé, clé changée) : on s'en passe. Panne ou quota : on réessaiera plus tard.
+ const lire=async(u,o)=>{let r;try{r=await fetch(u,{...o,signal:AbortSignal.timeout(20000)})}catch(e){throw souci('L\'ancien partage ne répond pas')}
+  if(r.status===404)return{};if(r.status===429||r.status>=500)throw souci('L\'ancien partage ne répond pas');const j=await r.json().catch(()=>({}));return r.ok&&!j.error?j:null};
+ const jeton=c.rt&&await lire(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(c.k)}`,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(c.rt)});
+ const id=jeton?.id_token||(await lire(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(c.k)}`,{method:'POST',headers:{'content-type':'application/json'},body:'{"returnSecureToken":true}'}))?.idToken;
+ if(!id)return null;
+ const docs=async d=>{const L=[];let t='';do{const j=await lire(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.p)}/databases/(default)/documents/foyers/${encodeURIComponent(c.f)}/${d}?pageSize=100${t?'&pageToken='+encodeURIComponent(t):''}`,{headers:{authorization:'Bearer '+id}});if(!j)return null;L.push(...j.documents||[]);t=j.nextPageToken||''}while(t);return L.map(x=>({id:x.name.split('/').pop(),t:+x.fields?.t?.integerValue||0,v:x.fields?.v?.stringValue||'',del:!!x.fields?.del?.booleanValue}))};
+ const K=await docs('k'),Rr=await docs('r');if(!K||!Rr)return null;
+ const lu=x=>{try{return JSON.parse(x.v||'null')}catch(e){return null}},F={},neuf={},vus=LS.get('syncSent',{}),aEnvoyer=LS.get('syncD',{});
+ for(const d of K){if(!PARTAGE.includes(d.id)||!BK[d.id])continue;const v=lu(d);if(v==null)continue;const x=BK[d.id][0](v);if(x==null)continue;F[d.id]=x;
+  if(d.t>(vus[d.id]||0)){const y=BK[d.id][0](ancienReste(d.id,v,aEnvoyer[d.id]));if(y!=null)neuf[d.id]=y}}
+ const vuR=LS.get('syncR',{}),empr=LS.get('syncRH',{}),hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h+':'+s.length},brut=new Map(arr(LS.get('mine',[])).map(m=>[m?.id,JSON.stringify(m)]));
+ let L=mine;F.mine=[];
+ for(const d of Rr){const m=d.del?null:cleanR(lu(d));if(!d.del&&!m)continue;if(m)F.mine.push(m);
+  // Déjà reçue, ou modifiée ici depuis : la nôtre reste
+  if(d.t<=(vuR[d.id]||0)||brut.has(d.id)&&empr[d.id]&&empr[d.id]!==hash(brut.get(d.id)))continue;
+  L=poseRecette(L,d.id,m)}
+ if(L!==mine)neuf.mine=L;
+ if(!ecrireTout(neuf,_lsSet))throw souci(FULLMSG);for(const k in neuf)RELIRE[k]?.(neuf[k]);
+ // Les photos portent le nom qu'elles auront au relais : la même photo n'est donc pas prise pour un changement
+ for(const m of F.mine)if(/^data:/.test(m.ph||''))m.ph='f:'+[...new Uint8Array(await crypto.subtle.digest('SHA-256',await (await fetch(m.ph)).arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ return toutAplat(k=>F[k])}
+// Ce que ce téléphone avait changé sans avoir pu l'envoyer (ancien format : {'+x':v}, {'-x':1}, {x:{s,v}}, {'=':{v}}), remis par-dessus ce qui est reçu
+function ancienReste(k,v,D){if(!D||!Object.keys(D).length)return v;if(k==='pf3')return LS.get('pf3',v);if(D['='])return D['='].v;const idDe=x=>x&&typeof x==='object'?(x.id?x.id+'|'+(x.d||''):JSON.stringify(x)):String(x);
+ if(Array.isArray(v)){let o=v.slice();for(const [op,x] of Object.entries(D)){o=o.filter(y=>idDe(y)!==op.slice(1));if(op[0]==='+')o.unshift(x)}return o}
+ const o={...v};for(const [i,x] of Object.entries(D))if(x.s)o[i]=x.v;else delete o[i];return o}
+// Le planning de départ a pu être daté une autre semaine : on le compare jour de la semaine par jour de la semaine
+function ancienneSemaine(M){const w={};for(const c of [...M.keys()]){const p=JSON.parse(c);if(p[0]==='week'){w[numJour(jourDe(p[1]))]=JSON.parse(M.get(c));M.delete(c)}}return aplat('week',semaineIso(w),M)}
+// ---------- Réglages > Partage, et la ligne « Hors connexion » de Courses et de Semaine ----------
+const enAttente=()=>LS.get('fyq',[]).length+(LS.get('fyp',null)?.ops?.length||0);
+function etatPartage(){const n=enAttente(),s=n?` · ${n} changement${n>1?'s':''} à envoyer`:'';
+ if(!(ai.u&&ai.k))return{t:'Relais non branché'};
+ if(LS.get('fyOff',0))return{t:fyMsg||'Arrêté sur ce téléphone'};
+ if(navigator.onLine===false)return{t:'Hors connexion'+s,ko:1};
+ if(fyMsg)return{t:fyMsg+s,ko:1};
+ const f=LS.get('fy',null);return f?{t:n?'Envoi en cours':'À jour',at:f.at,ok:1}:{t:'Connexion…'}}
+// Affichée seulement quand le partage devrait marcher et ne marche pas
+function lignePartage(){const e=etatPartage();return`<p class="fyl" data-fy${partageOn()&&e.ko?'':' hidden'}>${esc(e.t)}</p>`}
+function etatMaj(){const e=etatPartage(),c=document.querySelector('[data-fy]');if(c){c.hidden=!(partageOn()&&e.ko);c.textContent=e.t}const p=$('fyE');if(p)p.innerHTML=etatHtml()}
+const etatHtml=()=>{const e=etatPartage();return`${e.ok?'✓ ':''}${esc(e.t)}${e.ok&&e.at?` <small>${new Date(e.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</small>`:''}`};
+function vSync(){const on=partageOn(),relie=!!(ai.u&&ai.k);
+ return`<div class="box"><h3 id="fyE" aria-live="polite">${etatHtml()}</h3>${ONLINE_OK?'':`<p class="note warn">${OFFMSG}</p>`}
+ <p class="sm">${relie?'Courses, stock, semaine, recettes et avis sont les mêmes sur tous les téléphones activés avec cette adresse et ce code.':'Branche d\'abord le relais dans Activation.'}</p>
+ ${relie?`<div class="rw">${on?'<button class="btn" id="fyNow">Synchroniser</button><button class="btn s" id="fyStop">Arrêter sur ce téléphone</button>':'<button class="btn" id="fyGo">Activer le partage</button>'}</div>`:''}</div>
+ ${on?'<button class="lnk" id="fyDel" style="display:block;margin:6px auto">Tout effacer du relais</button>':''}`}
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='fyNow'){haptic();t.disabled=true;await enCours;await partager({force:1});if(t.isConnected)t.disabled=false;return}
+ if(t.id==='fyStop'){haptic();arreter();render();return}
+ if(t.id==='fyGo'){haptic();oublier('fyOff');fyMsg='';rouvrir=1;render();await partager({force:1});if(S.sp==='sync')render();return}
+ // Deux touches pour effacer : la première demande confirmation sur le bouton même
+ if(t.id==='fyDel'){haptic();if(!t.dataset.ok){t.dataset.ok=1;t.textContent='Toucher encore pour effacer';setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.textContent='Tout effacer du relais'}},4000);return}
+  t.disabled=true;t.textContent='Effacement…';try{if(!await reprendrePhotos())throw new Error('Pas assez de place pour reprendre les photos ici : exporte d\'abord une sauvegarde.');await envoyer('/api/foyer/effacer',{},15000);arreter();fyMsg='Relais effacé. Tes données sont toujours sur ce téléphone.'}catch(x){toast(x.message)}render()}});
 
 Object.keys(need).forEach(k=>{if(/^\d+:\d+$/.test(k))delete need[k]});
 S.pp=defP;
@@ -2116,11 +2267,11 @@ function vCart(){
  S.cnB=cartGroups(C).items.filter(x=>!x.on).length;
  const seg=`<div class="mode cmode" role="group" aria-label="Vue">${[['list','À acheter',IC.bsk],['home','À la maison',IC.homeS.replace(/<span>.*<\/span>/,'')]].map(([k,n,ic])=>`<button data-cs="${k}" class="cm-${k}" aria-pressed="${(S.cs||'list')===k}"><span class="cmi">${ic}${n}${k==='list'&&S.cnB?`<em class="cmn">${S.cnB}</em>`:''}</span></button>`).join('')}</div>`;
  const hacts=`<div class="hacts"><button class="hb" id="copyAll" aria-label="Partager la liste">${IC.share}</button><button class="hb" id="cartMenu" aria-label="Plus d'options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>`;
- if(S.cs==='home')return`<div class="wrap pg"><div class="pgh"><h1>Courses</h1>${hacts}</div>${seg}
+ if(S.cs==='home')return`<div class="wrap pg"><div class="pgh"><h1>Courses</h1>${hacts}</div>${lignePartage()}${seg}
  <form id="addH" class="hadd" autocomplete="off"><label class="hfield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input id="hIn" placeholder="Chercher ou ajouter" aria-label="Chercher ou ajouter au stock" enterkeyhint="done"></label><button class="btn hab">Ajouter</button><button type="button" class="phcam" id="phGo2" aria-label="Mettre à jour le stock avec des photos">${IC.cam}</button></form>
  <div id="hList">${HOME.map(([g,L])=>`<div class="box"><h3>${g}</h3>${L.map(([n])=>hrow(n)).join('')}${homeX.filter(n=>zoneOf(n)===g).map(n=>hrow(n,1)).join('')}</div>`).join('')}</div><p class="hnone" id="hNone" hidden>Pas dans le stock. Touche Ajouter si une recette l'utilise.</p></div>`;
  const G=cartGroups(C),buy=G.items.filter(x=>!x.on),inb=G.items.filter(x=>x.on),N=G.items.length,act=C.filter(c=>!c.off).length;
- return`<div class="wrap pg"><div class="pgh"><h1>Courses</h1>${hacts}</div>${seg}
+ return`<div class="wrap pg"><div class="pgh"><h1>Courses</h1>${hacts}</div>${lignePartage()}${seg}
  ${C.length||N||G.home.length?`${N?`<div class="cprog"><span><b>${inb.length}</b> / ${N} dans le panier</span><i><u style="width:${Math.round(inb.length/N*100)}%"></u></i></div>`:''}`:''}
  ${C.length?`<h2 class="csec">Plats</h2><div class="cdl">${C.map(c=>{const r=R.find(x=>x.id===c.id),m=G.per[c.id]||0;return`<div class="cdw${c.off?' off':''}" data-sw="${c.id}"><div class="cdb l"><div class="cbi"><i>${IC.pause}</i><span>${c.off?'Remettre':'En attente'}</span></div></div><div class="cdb r"><div class="cbi"><i>${IC.trash}</i><span>Retirer</span></div></div><div class="cd"><div class="cdt"><button class="th" data-o="${r.id}" aria-label="${esc(r.t)}">${pic(r)}</button><div class="cdx"><button class="cdn" data-o="${r.id}"><b>${esc(r.t)}</b></button><div class="cdm"><span class="cpp"><button data-cpp="${r.id}" data-dv="-1" aria-label="Une personne de moins"${c.p<=1?' disabled':''}>−</button><b>${c.p} personne${c.p>1?'s':''}</b><button data-cpp="${r.id}" data-dv="1" aria-label="Une personne de plus"${c.p>=12?' disabled':''}>+</button></span>${c.off?'<span class="cst2 wt">En attente</span>':m?`<span class="cst2 buy">${m} à acheter</span>`:'<span class="cst2 hm">✓ À la maison</span>'}</div></div></div></div></div>`}).join('')}</div>`:''}
  ${!C.length&&!N?`<div class="empty2"><span>🛒</span><b>Liste vide</b><button class="btn" data-t="rec">Choisir une recette</button></div>`:''}
@@ -2141,8 +2292,6 @@ function qtySum(v,u){const n=(x,k)=>(Math.round(x*k)/k).toLocaleString('fr-FR'),
 function canonIng(n){return String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,' ').replace(/\b(emincee?s?|hachee?s?|surgelee?s?|congelee?s?|fraiche?s?|frais|jaunes?|rouges?|blanche?s?|moyens?|moyennes?|gros|grosses?|petite?s?|finement|en des|en morceaux|bio|picard|congelo)\b/g,' ').replace(/[^a-z' ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>w.length>3?w.replace(/[sx]$/,''):w).join(' ').trim()}
 // Un article de la liste entre dans le stock, même s'il n'y était pas encore : il reste visible dans « À la maison »
 function toStock(it){let n=it.hv;if(!n){n=homeX.find(x=>wordsRx(x).test(it.raw||it.n));if(!n){n=String(it.raw||it.n).replace(/\s*\(.*?\)/g,'').trim();n=n.charAt(0).toUpperCase()+n.slice(1);homeX.push(n);LS.set('homeX',homeX)}}home[n]=1;delete need[n]}
-// Avant, ces articles allaient dans une liste cachée (hav) : on les remet dans le stock visible
-function havMig(){const K=Object.keys(hav);if(!K.length)return;K.forEach(k=>{const b=k.replace(/^m:/,'').split('|')[0];let raw='';R.some(r=>r.i.some(x=>canonIng(x[2])===b&&(raw=x[2])));if(!raw)return;const h=haveOf(raw);if(!h)toStock({raw})});hav={};LS.set('home',home);LS.set('need',need);LS.set('hav',hav)}
 // Produit à racheter : s'il est noté « à la maison », il en sort, sinon il n'apparaîtrait pas dans la liste
 function toBuy(n){n=String(n).trim();if(!n)return;const k=homeItems().map(x=>x[0]).find(x=>x.toLowerCase()===n.toLowerCase())||n;delete home[k];need[k]=1}
 function cartGroups(C){const M=new Map(),H=new Map(),per={};const short=t=>t.length>26?t.slice(0,24).replace(/\s+\S*$/,'')+'…':t;
@@ -2182,7 +2331,7 @@ function vSheet(){
 // ---------- Semaine : les dîners d'aujourd'hui à dans six jours ----------
 const auMenu=k=>R.find(r=>r.id===week[k]);
 function vWeek(){const J=septJours(),n=J.filter(x=>auMenu(x.k)).length;
- return`<div class="wrap pg"><h1>La semaine</h1>
+ return`<div class="wrap pg"><h1>La semaine</h1>${lignePartage()}
  <div class="wka"><button class="btn" id="fillW"${n===7?' disabled':''}>✦ ${n?'Compléter':'Remplir'}</button><button class="btn s" id="cartW" ${n?'':'disabled'}>${IC.cart} Courses</button><button class="btn s" id="clrW" ${n?'':'disabled'}>Vider</button></div>
  ${J.map(({k,d,j},i)=>{const r=auMenu(k),evite=r?conflit(r):[];return`<div class="day${j>4?' we':''}${i?'':' td'}"><div class="dn">${DSHORT[j]}<small>${d.getDate()}</small></div>${r?`<button class="th" data-o="${r.id}" aria-label="Ouvrir">${pic(r)}</button><button class="tt" data-o="${r.id}"><span class="tl">${esc(r.t)}</span><small${evite.length?' class="evite"':''}>${evite.length?'Contient : '+esc(evite.join(', ')):LV[r.l].n+' · '+fmtT(r.tm)}</small></button>`:`<span class="th em0">🍽️</span><span class="tt mu">Rien de prévu</span>`}<span class="wb">${r?`<button class="ib" data-wm="${k}" aria-label="Changer ou retirer">${IC.more}</button>`:`<button class="ib" data-rw="${k}" aria-label="Proposer une idée">✦</button><button class="ib ch" data-wp="${k}" aria-label="Choisir moi-même">${IC.srch}</button>`}</span></div>`}).join('')}
  </div>`}
@@ -2534,7 +2683,7 @@ const activated=()=>!LOCKH||(!LS.get('lock',0)&&!!(ai.u&&ai.k));
 function applyLook(){const t=LS.get('theme','auto'),h=document.documentElement;if(t==='auto')delete h.dataset.theme;else h.dataset.theme=t;h.classList.toggle('calm',!!LS.get('calm',0));
  const dark=t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#12100e':'#f8f5f1')}
 applyLook();matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyLook);
-const SPT={ph:'Photos des recettes',profil:'Profil',gouts:'Nos goûts',cuisine:'Cuisine',look:'Apparence',act:'Activation',ai:'IA et import',sync:'Synchronisation',save:'Sauvegarde',hid:'Recettes retirées'};
+const SPT={ph:'Photos des recettes',profil:'Profil',gouts:'Nos goûts',cuisine:'Cuisine',look:'Apparence',act:'Activation',ai:'IA et import',sync:'Partage',save:'Sauvegarde',hid:'Recettes retirées'};
 const swr=(id,on,b,sm)=>`<button class="tg" id="${id}" role="switch" aria-checked="${!!on}"><span class="sw"></span><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span></button>`;
 const GST={reg:'Allergies et régime',excl:'Aliments non consommés',cui:'Cuisine préférée',eq:'Équipements'};
 const GCU=[['asie','Asiatique','Pad thaï, teriyaki, bibimbap','pad-thai'],['fr','Française','Bourguignon, magret, gratins','bourguignon'],['it','Italienne','Carbonara, pesto, risotto','carbonara-volaille'],['orient','Orientale','Couscous, chorba, kefta','couscous'],['inde','Indienne','Butter chicken, tikka, naan','butter-chicken'],['mex','Mexicaine','Fajitas, tacos, burrito bowl','fajitas-poulet'],['street','Street food','Smash burger, kebab, wraps','smash-burger']];
@@ -2576,20 +2725,20 @@ const SPV={
 function vMe(){if(!activated()&&S.sp!=='look')S.sp='act';const sp=S.sp||'';
  if(sp==='gouts'&&S.gs)return`<div class="wrap pg"><button class="backl" id="gsBack">${IC.back} Nos goûts</button><h1>${GST[S.gs]}</h1>${SPV.gouts()}</div>`;
  if(sp)return`<div class="wrap pg"><button class="backl" id="${activated()?'spBack':'setBack'}">${IC.back} ${activated()?'Réglages':'Retour'}</button><h1>${SPT[sp]}</h1>${SPV[sp]()}</div>`;
- const m=me(),th={auto:'Auto',light:'Clair',dark:'Sombre'}[LS.get('theme','auto')],nh=R.filter(isHidden).length,syn=!!sy;
+ const m=me(),th={auto:'Auto',light:'Clair',dark:'Sombre'}[LS.get('theme','auto')],nh=R.filter(isHidden).length;
  const row=(k,e,c,b,sm)=>`<button class="gl" data-sp="${k}"><i class="e" style="background:${c}">${e}</i><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span>${IC.chev}</button>`;
  return`<div class="wrap pg"><button class="backl" id="setBack">${IC.back} Ce soir</button><h1>Réglages</h1>
  <div class="glist">${row('profil','👤','#dbe7ff','Profil de ce téléphone',m>=0?esc(pn(m)):'Pas encore choisi')}${row('gouts','🥗','#dff3e4','Nos goûts',esc(pf.map(p=>p.name).join(' et ')))}${row('cuisine','🍳','#fff0d9','Cuisine',defP+' personnes par défaut')}</div>
  <div class="glist">${row('look','🌗','#ece6ff','Apparence',th)}</div>
- <div class="glist">${row('act','🔐','#ffe3e0','Activation',activated()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',ai.u&&ai.k?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Synchronisation',syn?'Les deux téléphones sont reliés':'Non reliée')}${relOn()?row('ph','🖼️','#e6f0ff','Photos des recettes',phTodo().length?phTodo().length+' à refaire':'À jour'):''}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
+ <div class="glist">${row('act','🔐','#ffe3e0','Activation',activated()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',ai.u&&ai.k?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Partage entre téléphones',esc(etatPartage().t))}${relOn()?row('ph','🖼️','#e6f0ff','Photos des recettes',phTodo().length?phTodo().length+' à refaire':'À jour'):''}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
  <p class="sm vrs">Version ${VERSION}</p>${swReg?.waiting?'<button class="btn s" id="majGo">Installer la nouvelle version</button>':''}</div>`}
 function vLock(){return`<div class="lockv"><div class="lk-ic">🍽️</div><h1>Ce soir on mange quoi</h1><p>Application privée. Active-la avec votre code dans les réglages.</p><button class="btn big" id="goAct">Ouvrir les réglages</button></div>`}
 async function actGo(){const u=relUrl($('acU').value),k=$('acK').value.trim(),M=$('acM');if(!u||!k){M.textContent=k&&$('acU').value.trim()?'Cette adresse n\'est pas valable.':'Remplis l\'adresse et le code.';return}
  M.textContent='Vérification…';let r;try{r=await fetch(u+'/status',{headers:{'x-app-token':k}})}catch(e){M.textContent='Relais introuvable à cette adresse.';haptic();return}
  if(r.status===401){M.textContent='Code refusé.';haptic();return}if(!r.ok){M.textContent='Le relais répond mal ('+r.status+').';return}
- ai={u,k};LS.set('ai',ai);LS.set('lock',0);LS.set('syNoAuto',0);haptic();S.sp='';S.tab='home';render();appTop();toast('Application activée');setTimeout(()=>typeof syAuto==='function'&&syAuto(),800)}
+ ai={u,k};LS.set('ai',ai);LS.set('lock',0);oublier('fyOff');haptic();S.sp='';S.tab='home';render();appTop();toast('Application activée');partager()}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.sp){S.tab='me';S.sp=d.sp;render();appTop();pgIn();haptic();return}
+ if(d.sp){S.tab='me';S.sp=d.sp;if(d.sp==='save')bkPrepare();render();appTop();pgIn();haptic();return}
  if(t.id==='spBack'){S.sp='';S.gs='';render();appTop();pgIn();return}
  if(t.id==='gsBack'){S.gs='';render();appTop();pgIn();return}
  if(d.gs){S.gs=d.gs;render();appTop();pgIn();haptic();return}
@@ -2607,7 +2756,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.reimp){const r=mine.find(m=>m.id===d.reimp);if(r){closeR();render();bgImport({url:r.src},r.id)}return}
  if(t.id==='acOff'){verrouiller();return}});
 // Verrouiller coupe aussi le partage et oublie le code : le téléphone ne reçoit plus rien tant qu'on ne l'a pas retapé
-function verrouiller(){syCoupe();ai={u:ai.u,k:''};LS.set('ai',ai);LS.set('lock',1);S.sp='';S.tab='home';render()}
+function verrouiller(){ai={u:ai.u,k:''};LS.set('ai',ai);LS.set('lock',1);S.sp='';S.tab='home';render()}
 // Changer l'adresse du relais efface le code affiché : il ne part jamais vers une adresse qu'il n'a pas connue
 document.addEventListener('input',e=>{if(e.target.id==='aiU'&&$('aiK')&&relUrl(e.target.value)!==ai.u&&$('aiK').value===ai.k)$('aiK').value=''});
 
@@ -3145,7 +3294,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='cartDone'){LS.set('skip',{});const G=cartGroups(cart.filter(c=>R.some(r=>r.id===c.id)));G.items.filter(x=>x.on).forEach(x=>{if(x.x)xtra=xtra.filter(n=>n!==x.n);else toStock(x);delete chk[x.key]});LS.set('home',home);LS.set('need',need);LS.set('xtra',xtra);LS.set('chk',chk);haptic();render();toast('Rangé à la maison');return}
  if(t.id==='cartMenu'){menu([['phGo','Mettre à jour avec des photos'],['noteGo','Envoyer dans la note partagée'],['clrChk','Tout décocher'],['clrAll','Vider la liste',1]]);return}
  if(t.id==='clrChk'){chk={};LS.set('chk',chk);render();return}
- if(t.id==='clrAll'){cart=[];chk={};need={};xtra=[];hav={};LS.set('hav',hav);LS.set('xtra',xtra);LS.set('need',need);LS.set('cart',cart);LS.set('chk',chk);render();return}
+ if(t.id==='clrAll'){cart=[];chk={};need={};xtra=[];LS.set('xtra',xtra);LS.set('need',need);LS.set('cart',cart);LS.set('chk',chk);render();return}
  if(t.id==='copyAll'){const G=cartGroups(cart.filter(c=>R.some(r=>r.id===c.id)));const txt='Courses\n'+G.rayons.map(([ry,L])=>{const T=L.filter(x=>!x.on);return T.length?ry.replace(/^\S+\s/,'')+'\n'+T.map(x=>'- '+(x.q?x.q+' ':'')+x.n).join('\n'):''}).filter(Boolean).join('\n\n');if(navigator.share)navigator.share({title:'Courses',text:txt}).catch(()=>{});else navigator.clipboard?.writeText(txt).then(()=>toast('Liste copiée'),()=>{});return}
  if(d.x){const p=pf[+d.i];p.excl=p.excl.includes(d.x)?p.excl.filter(v=>v!==d.x):[...p.excl,d.x];LS.set('pf3',pf);t.setAttribute('aria-pressed',p.excl.includes(d.x));return}
  if(d.lf!==undefined){const p=pf[+d.lf];p.lf=!p.lf;LS.set('pf3',pf);t.setAttribute('aria-checked',p.lf);return}
@@ -3173,9 +3322,9 @@ if('serviceWorker' in navigator&&LOCKH){
   if(Date.now()-partiA>3e5&&!occupe()&&appliquer())return;
   if(Date.now()-verifA>9e5){verifA=Date.now();swReg?.update().catch(()=>{})}});
  document.addEventListener('click',e=>{if(e.target.closest('#majGo'))appliquer()})}
-function start(d){d={...d,...reprise()};havMig();Object.assign(S,{fz:d.fz||'',tab:d.tab||'home',sp:d.sp||'',lv:d.lv||1,q:d.q||'',cs:d.cs||S.cs});render();if(d.y)$('app').scrollTop=d.y;
+function start(d){d={...d,...reprise()};Object.assign(S,{fz:d.fz||'',tab:d.tab||'home',sp:d.sp||'',lv:d.lv||1,q:d.q||'',cs:d.cs||S.cs});render();if(d.y)$('app').scrollTop=d.y;if(d.msg)setTimeout(()=>toast(d.msg),400);
  const id=d.open||location.hash.slice(1);if(R.some(r=>r.id===id)){openR(id);if(d.pp)S.pp=d.pp;S.view=d.view||'ing';renderSheet()}}
-window.__d={doImport:(...a)=>doImport(...a),importLink:(...a)=>importLink(...a),chatSend:(...a)=>chatSend(...a),R,SH,pic,subOf,subChips,subOpts,normIng,emo,get favs(){return favs},get cart(){return cart}};
+window.__d={doImport:(...a)=>doImport(...a),bkPrepare:()=>bkPrepare(),importLink:(...a)=>importLink(...a),chatSend:(...a)=>chatSend(...a),R,SH,pic,subOf,subChips,subOpts,normIng,emo,get favs(){return favs},get cart(){return cart}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>

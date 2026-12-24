@@ -3,7 +3,7 @@ const activated=()=>!LOCKH||(!LS.get('lock',0)&&!!(ai.u&&ai.k));
 function applyLook(){const t=LS.get('theme','auto'),h=document.documentElement;if(t==='auto')delete h.dataset.theme;else h.dataset.theme=t;h.classList.toggle('calm',!!LS.get('calm',0));
  const dark=t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches;document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#12100e':'#f8f5f1')}
 applyLook();matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyLook);
-const SPT={ph:'Photos des recettes',profil:'Profil',gouts:'Nos goûts',cuisine:'Cuisine',look:'Apparence',act:'Activation',ai:'IA et import',sync:'Synchronisation',save:'Sauvegarde',hid:'Recettes retirées'};
+const SPT={ph:'Photos des recettes',profil:'Profil',gouts:'Nos goûts',cuisine:'Cuisine',look:'Apparence',act:'Activation',ai:'IA et import',sync:'Partage',save:'Sauvegarde',hid:'Recettes retirées'};
 const swr=(id,on,b,sm)=>`<button class="tg" id="${id}" role="switch" aria-checked="${!!on}"><span class="sw"></span><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span></button>`;
 const GST={reg:'Allergies et régime',excl:'Aliments non consommés',cui:'Cuisine préférée',eq:'Équipements'};
 const GCU=[['asie','Asiatique','Pad thaï, teriyaki, bibimbap','pad-thai'],['fr','Française','Bourguignon, magret, gratins','bourguignon'],['it','Italienne','Carbonara, pesto, risotto','carbonara-volaille'],['orient','Orientale','Couscous, chorba, kefta','couscous'],['inde','Indienne','Butter chicken, tikka, naan','butter-chicken'],['mex','Mexicaine','Fajitas, tacos, burrito bowl','fajitas-poulet'],['street','Street food','Smash burger, kebab, wraps','smash-burger']];
@@ -45,20 +45,20 @@ const SPV={
 function vMe(){if(!activated()&&S.sp!=='look')S.sp='act';const sp=S.sp||'';
  if(sp==='gouts'&&S.gs)return`<div class="wrap pg"><button class="backl" id="gsBack">${IC.back} Nos goûts</button><h1>${GST[S.gs]}</h1>${SPV.gouts()}</div>`;
  if(sp)return`<div class="wrap pg"><button class="backl" id="${activated()?'spBack':'setBack'}">${IC.back} ${activated()?'Réglages':'Retour'}</button><h1>${SPT[sp]}</h1>${SPV[sp]()}</div>`;
- const m=me(),th={auto:'Auto',light:'Clair',dark:'Sombre'}[LS.get('theme','auto')],nh=R.filter(isHidden).length,syn=!!sy;
+ const m=me(),th={auto:'Auto',light:'Clair',dark:'Sombre'}[LS.get('theme','auto')],nh=R.filter(isHidden).length;
  const row=(k,e,c,b,sm)=>`<button class="gl" data-sp="${k}"><i class="e" style="background:${c}">${e}</i><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span>${IC.chev}</button>`;
  return`<div class="wrap pg"><button class="backl" id="setBack">${IC.back} Ce soir</button><h1>Réglages</h1>
  <div class="glist">${row('profil','👤','#dbe7ff','Profil de ce téléphone',m>=0?esc(pn(m)):'Pas encore choisi')}${row('gouts','🥗','#dff3e4','Nos goûts',esc(pf.map(p=>p.name).join(' et ')))}${row('cuisine','🍳','#fff0d9','Cuisine',defP+' personnes par défaut')}</div>
  <div class="glist">${row('look','🌗','#ece6ff','Apparence',th)}</div>
- <div class="glist">${row('act','🔐','#ffe3e0','Activation',activated()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',ai.u&&ai.k?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Synchronisation',syn?'Les deux téléphones sont reliés':'Non reliée')}${relOn()?row('ph','🖼️','#e6f0ff','Photos des recettes',phTodo().length?phTodo().length+' à refaire':'À jour'):''}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
+ <div class="glist">${row('act','🔐','#ffe3e0','Activation',activated()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',ai.u&&ai.k?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Partage entre téléphones',esc(etatPartage().t))}${relOn()?row('ph','🖼️','#e6f0ff','Photos des recettes',phTodo().length?phTodo().length+' à refaire':'À jour'):''}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
  <p class="sm vrs">Version ${VERSION}</p>${swReg?.waiting?'<button class="btn s" id="majGo">Installer la nouvelle version</button>':''}</div>`}
 function vLock(){return`<div class="lockv"><div class="lk-ic">🍽️</div><h1>Ce soir on mange quoi</h1><p>Application privée. Active-la avec votre code dans les réglages.</p><button class="btn big" id="goAct">Ouvrir les réglages</button></div>`}
 async function actGo(){const u=relUrl($('acU').value),k=$('acK').value.trim(),M=$('acM');if(!u||!k){M.textContent=k&&$('acU').value.trim()?'Cette adresse n\'est pas valable.':'Remplis l\'adresse et le code.';return}
  M.textContent='Vérification…';let r;try{r=await fetch(u+'/status',{headers:{'x-app-token':k}})}catch(e){M.textContent='Relais introuvable à cette adresse.';haptic();return}
  if(r.status===401){M.textContent='Code refusé.';haptic();return}if(!r.ok){M.textContent='Le relais répond mal ('+r.status+').';return}
- ai={u,k};LS.set('ai',ai);LS.set('lock',0);LS.set('syNoAuto',0);haptic();S.sp='';S.tab='home';render();appTop();toast('Application activée');setTimeout(()=>typeof syAuto==='function'&&syAuto(),800)}
+ ai={u,k};LS.set('ai',ai);LS.set('lock',0);oublier('fyOff');haptic();S.sp='';S.tab='home';render();appTop();toast('Application activée');partager()}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.sp){S.tab='me';S.sp=d.sp;render();appTop();pgIn();haptic();return}
+ if(d.sp){S.tab='me';S.sp=d.sp;if(d.sp==='save')bkPrepare();render();appTop();pgIn();haptic();return}
  if(t.id==='spBack'){S.sp='';S.gs='';render();appTop();pgIn();return}
  if(t.id==='gsBack'){S.gs='';render();appTop();pgIn();return}
  if(d.gs){S.gs=d.gs;render();appTop();pgIn();haptic();return}
@@ -76,7 +76,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.reimp){const r=mine.find(m=>m.id===d.reimp);if(r){closeR();render();bgImport({url:r.src},r.id)}return}
  if(t.id==='acOff'){verrouiller();return}});
 // Verrouiller coupe aussi le partage et oublie le code : le téléphone ne reçoit plus rien tant qu'on ne l'a pas retapé
-function verrouiller(){syCoupe();ai={u:ai.u,k:''};LS.set('ai',ai);LS.set('lock',1);S.sp='';S.tab='home';render()}
+function verrouiller(){ai={u:ai.u,k:''};LS.set('ai',ai);LS.set('lock',1);S.sp='';S.tab='home';render()}
 // Changer l'adresse du relais efface le code affiché : il ne part jamais vers une adresse qu'il n'a pas connue
 document.addEventListener('input',e=>{if(e.target.id==='aiU'&&$('aiK')&&relUrl(e.target.value)!==ai.u&&$('aiK').value===ai.k)$('aiK').value=''});
 

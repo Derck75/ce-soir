@@ -50,7 +50,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='cartDone'){LS.set('skip',{});const G=cartGroups(cart.filter(c=>R.some(r=>r.id===c.id)));G.items.filter(x=>x.on).forEach(x=>{if(x.x)xtra=xtra.filter(n=>n!==x.n);else toStock(x);delete chk[x.key]});LS.set('home',home);LS.set('need',need);LS.set('xtra',xtra);LS.set('chk',chk);haptic();render();toast('Rangé à la maison');return}
  if(t.id==='cartMenu'){menu([['phGo','Mettre à jour avec des photos'],['noteGo','Envoyer dans la note partagée'],['clrChk','Tout décocher'],['clrAll','Vider la liste',1]]);return}
  if(t.id==='clrChk'){chk={};LS.set('chk',chk);render();return}
- if(t.id==='clrAll'){cart=[];chk={};need={};xtra=[];hav={};LS.set('hav',hav);LS.set('xtra',xtra);LS.set('need',need);LS.set('cart',cart);LS.set('chk',chk);render();return}
+ if(t.id==='clrAll'){cart=[];chk={};need={};xtra=[];LS.set('xtra',xtra);LS.set('need',need);LS.set('cart',cart);LS.set('chk',chk);render();return}
  if(t.id==='copyAll'){const G=cartGroups(cart.filter(c=>R.some(r=>r.id===c.id)));const txt='Courses\n'+G.rayons.map(([ry,L])=>{const T=L.filter(x=>!x.on);return T.length?ry.replace(/^\S+\s/,'')+'\n'+T.map(x=>'- '+(x.q?x.q+' ':'')+x.n).join('\n'):''}).filter(Boolean).join('\n\n');if(navigator.share)navigator.share({title:'Courses',text:txt}).catch(()=>{});else navigator.clipboard?.writeText(txt).then(()=>toast('Liste copiée'),()=>{});return}
  if(d.x){const p=pf[+d.i];p.excl=p.excl.includes(d.x)?p.excl.filter(v=>v!==d.x):[...p.excl,d.x];LS.set('pf3',pf);t.setAttribute('aria-pressed',p.excl.includes(d.x));return}
  if(d.lf!==undefined){const p=pf[+d.lf];p.lf=!p.lf;LS.set('pf3',pf);t.setAttribute('aria-checked',p.lf);return}

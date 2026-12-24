@@ -7,9 +7,9 @@ function svgPic(r){const rand=rng(r.id),im=r.img;let o=`<svg viewBox="0 0 400 40
  for(let k=0;k<22;k++){const a=rand()*6.28,d=Math.sqrt(rand())*82;o+=`<circle cx="${200+Math.cos(a)*d}" cy="${150+Math.sin(a)*d*.88}" r="${1.8+rand()*2.4}" fill="${im.g[k%im.g.length]}"/>`}
  return o+'</g></svg>'}
 // Photo d'un plat ('' = dessin). Les grilles et listes prennent la miniature, la fiche et les grandes cartes la photo entière (g).
-// r.ph : image gardée dans la recette (data:), photo du dépôt (img/, avec son empreinte) ou photo du relais (ph/, sans l'adresse)
+// r.ph : image gardée dans la recette (data:), photo du dépôt (img/, avec son empreinte) ou du relais, sans l'adresse (ph/ : faite par l'IA ; f: : photo d'une recette perso)
 const phDepot=(id,g)=>`img/${g?id+'.jpg':'p/'+id+'.webp'}?v=${PH[id]}`;
-const phSrc=(p,g)=>{const m=/^img\/([\w-]+)\.jpg/.exec(p);return m&&PH[m[1]]?phDepot(m[1],g):/^ph\//.test(p)?ai.u+'/'+p:p};
+const phSrc=(p,g)=>{const m=/^img\/([\w-]+)\.jpg/.exec(p);return m&&PH[m[1]]?phDepot(m[1],g):/^ph\//.test(p)?ai.u&&ai.u+'/'+p:/^f:/.test(p)?ai.u&&ai.u+'/photo/'+p.slice(2):p};
 const phUrl=(r,g)=>gph[r.id]&&ai.u?`${ai.u}/ph/${r.id}.jpg?v=${encodeURIComponent(gph[r.id])}`:r.ph?phSrc(r.ph,g):PH[r.id]?phDepot(r.id,g):'';
 const pic=(r,g)=>{const u=phUrl(r,g);return u?`<img src="${esc(u)}" data-r="${esc(r.id)}" alt="${esc(r.t)}"${/^https?:/.test(u)?' crossorigin="anonymous"':''}${u.startsWith('data:')?'':' loading="lazy"'} decoding="async">`:svgPic(r)};
 // Photo introuvable ou hors connexion : la miniature cède la place à la grande photo, puis au dessin du plat. Jamais d'image cassée.

@@ -1,4 +1,4 @@
-function vBackup(){return`<div class="box"><h3>Transférer sur l'autre téléphone</h3><p class="sm">Tout est enregistré sur ce téléphone. Exporte un fichier (recettes perso, stock, favoris, semaine, goûts) et ouvre-le dans l'app sur l'autre téléphone.</p><div class="rw"><button class="btn" id="bkE">Exporter</button><label class="btn s" style="display:inline-flex;align-items:center">Importer<input type="file" id="bkI" accept="application/json,.json" hidden></label><span id="bkM" class="sm" aria-live="polite" style="align-self:center"></span></div></div>`}
+function vBackup(){return`<div class="box"><h3>Un fichier avec tout dedans</h3><p class="sm">Recettes et leurs photos, stock, courses, semaine, goûts et conversations. À garder, ou à ouvrir dans l'app sur un autre téléphone.</p><div class="rw"><button class="btn" id="bkE">Exporter</button><label class="btn s" style="display:inline-flex;align-items:center">Importer<input type="file" id="bkI" accept="application/json,.json" hidden></label><span id="bkM" class="sm" aria-live="polite" style="align-self:center"></span></div></div>`}
 // Chaque donnée exportée a son contrôle à l'import : ce qui n'a pas la bonne forme est écarté, rien n'est écrit si le fichier n'est pas une sauvegarde
 const nameOk=n=>typeof n==='string'&&!!n.trim()&&n.length<=120,mapOf=(o,ok,f)=>isObj(o)?Object.fromEntries(Object.entries(o).filter(([k,v])=>ok(k,v)).map(([k,v])=>[k,f(v)])):null;
 const flags=o=>mapOf(o,(k,v)=>nameOk(k)&&!!v,()=>1),names=o=>Array.isArray(o)?[...new Set(o.filter(nameOk))]:null,idList=o=>Array.isArray(o)?[...new Set(o.filter(x=>IDOK.test(x)))]:null;
@@ -18,12 +18,18 @@ const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphon
  pf3:[o=>Array.isArray(o)&&o.length===2&&o.every(isObj)?o.map((p,i)=>({...DEF_PF[i],name:txt(p.name,40),love:txt(p.love,600),allergy:txt(p.allergy,300),excl:arr(p.excl).filter(x=>Object.hasOwn(XE,x)),lf:!!p.lf,...(Array.isArray(p.alg)?{alg:p.alg.filter(x=>ALGK.has(x))}:{}),...(Array.isArray(p.cui)?{cui:p.cui.filter(x=>/^\w{1,20}$/.test(x))}:{})})):null],
  chats:[cleanChats,(a,b)=>uniqBy([...b,...arr(a)],x=>x.id).sort((x,y)=>y.ts-x.ts).slice(0,20)]};
 function bkData(){const o={v:2,at:new Date().toISOString()};Object.keys(BK).forEach(k=>o[k]=LS.get(k,null));return o}
-function doExport(){const b=new Blob([JSON.stringify(bkData())],{type:'application/json'});const f=new File([b],'ce-soir-sauvegarde.json',{type:'application/json'});
- if(navigator.canShare?.({files:[f]}))navigator.share({files:[f],title:'Ce soir : sauvegarde'}).catch(()=>{});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}}
+// Le fichier est prêt avant qu'on touche Exporter : iOS n'ouvre le partage que dans la foulée du geste. Les photos gardées au relais y reviennent.
+let bkF=null,bkT=0;
+async function bkPrepare(){bkF=null;const o=bkData();if(o.mine)o.mine=await Promise.all(o.mine.map(async m=>({...m,ph:await photoIci(m.ph)})));bkT=Date.now();return bkF=new File([JSON.stringify(o)],'ce-soir-sauvegarde.json',{type:'application/json'})}
+async function doExport(){const m=$('bkM');if(m)m.textContent='';let f=bkF;if(!f||Date.now()-bkT>6e4){if(m)m.textContent='Préparation…';f=await bkPrepare();if(m)m.textContent=''}
+ if(navigator.canShare?.({files:[f]}))navigator.share({files:[f],title:'Ce soir : sauvegarde'}).catch(e=>{if(e.name==='NotAllowedError'&&m)m.textContent='Le fichier est prêt, touche encore Exporter.'});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}
 async function doImport(file){let o;try{o=JSON.parse(await file.text())}catch(e){throw new Error('Ce fichier est illisible.')}
  if(!isObj(o)||!o.v||!o.at)throw new Error('Ce n\'est pas une sauvegarde de Ce soir.');
  const out={};Object.entries(BK).forEach(([k,[ok,mix]])=>{if(o[k]==null)return;const v=ok(o[k]);if(v==null)return;out[k]=mix?mix(LS.get(k,null),v):v});
  if(!Object.keys(out).length)throw new Error('Cette sauvegarde est vide.');
  if(out.home&&out.need)Object.keys(out.home).forEach(k=>delete out.need[k]);
- const old={},sD=JSON.stringify(dirty),sT=JSON.stringify(syncT);for(const k of Object.keys(out)){old[k]=localStorage.getItem('dinerApp.'+k);if(!LS.set(k,out[k])){Object.entries(old).forEach(([q,v])=>v==null?localStorage.removeItem('dinerApp.'+q):localStorage.setItem('dinerApp.'+q,v));dirty=JSON.parse(sD);syncT=JSON.parse(sT);_lsSet('syncD',dirty);_lsSet('syncT',syncT);throw new Error('Stockage plein : rien n\'a été importé.')}}
+ // Les photos vont au relais quand il y en a un. Sans lui elles restent dans le téléphone ; s'il est plein, mieux vaut les recettes sans leurs photos que rien.
+ if(out.mine&&partageOn())for(const m of out.mine)if(/^data:/.test(m.ph||'')&&!mine.some(x=>x.id===m.id))try{m.ph=await photoAuRelais(m.ph)}catch(e){break}
+ let sans=0;if(!ecrireTout(out,LS.set)){const av=new Set(mine.map(m=>m.id));if(out.mine)out.mine=out.mine.map(m=>/^data:/.test(m.ph||'')&&!av.has(m.id)?(sans++,{...m,ph:''}):m);if(!sans||!ecrireTout(out,LS.set))throw new Error('Stockage plein : rien n\'a été importé.')}
+ LS.set('reprise',{at:Date.now(),tab:'me',sp:'save',msg:sans?`Importé, mais sans ${sans} photo${sans>1?'s':''} : le téléphone est plein`:'Sauvegarde importée'});
  location.reload()}

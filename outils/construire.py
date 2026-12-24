@@ -2,7 +2,7 @@
 """Assemble sources/ en index.html. Usage : python3 outils/construire.py [--apercu sortie.html]
 On modifie sources/, jamais index.html directement. L'ordre des fichiers est celui des repères /*@ … */ de sources/page.html.
 --apercu écrit en plus la version pour l'aperçu Claude : sans manifeste ni règle de sécurité (CSP), que l'aperçu fournit lui-même."""
-import base64, hashlib, json, re, sys
+import base64, hashlib, json, re, shutil, subprocess, sys
 from pathlib import Path
 sys.dont_write_bytecode = True
 import photos
@@ -33,6 +33,11 @@ liste = Path('/mnt/project-files/app-recettes/prenoms-interdits.txt')
 if not liste.exists(): print('Prénoms non vérifiés : liste absente de cette machine')
 for nom in liste.read_text(encoding='utf-8').split() if liste.exists() else []:
     if re.search(rf'\b{re.escape(nom)}\b', public, re.I): sys.exit('Un prénom est présent dans les fichiers publics : construction refusée')
+# Une faute de syntaxe se voit ici, pas sur un écran blanc (deux fichiers qui prennent le même nom, une accolade oubliée…)
+if shutil.which('node'):
+    for s in re.findall(r'<script>(.*?)</script>', page, re.S):
+        r = subprocess.run(['node', '--check', '-'], input=s, capture_output=True, text=True, encoding='utf-8')
+        if r.returncode: sys.exit('Le code assemblé a une faute :\n' + '\n'.join(l[:200] for l in r.stderr.splitlines()[:5]))
 (D / 'index.html').write_text(page, encoding='utf-8')
 if '--apercu' in sys.argv: Path(sys.argv[sys.argv.index('--apercu') + 1]).write_text(apercu, encoding='utf-8')
 print('index.html :', version, '·', len(page), 'caractères ·', len(cites), 'fichiers')

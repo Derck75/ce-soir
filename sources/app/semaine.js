@@ -1,7 +1,7 @@
 // ---------- Semaine : les dîners d'aujourd'hui à dans six jours ----------
 const auMenu=k=>R.find(r=>r.id===week[k]);
 function vWeek(){const J=septJours(),n=J.filter(x=>auMenu(x.k)).length;
- return`<div class="wrap pg"><h1>La semaine</h1>
+ return`<div class="wrap pg"><h1>La semaine</h1>${lignePartage()}
  <div class="wka"><button class="btn" id="fillW"${n===7?' disabled':''}>✦ ${n?'Compléter':'Remplir'}</button><button class="btn s" id="cartW" ${n?'':'disabled'}>${IC.cart} Courses</button><button class="btn s" id="clrW" ${n?'':'disabled'}>Vider</button></div>
  ${J.map(({k,d,j},i)=>{const r=auMenu(k),evite=r?conflit(r):[];return`<div class="day${j>4?' we':''}${i?'':' td'}"><div class="dn">${DSHORT[j]}<small>${d.getDate()}</small></div>${r?`<button class="th" data-o="${r.id}" aria-label="Ouvrir">${pic(r)}</button><button class="tt" data-o="${r.id}"><span class="tl">${esc(r.t)}</span><small${evite.length?' class="evite"':''}>${evite.length?'Contient : '+esc(evite.join(', ')):LV[r.l].n+' · '+fmtT(r.tm)}</small></button>`:`<span class="th em0">🍽️</span><span class="tt mu">Rien de prévu</span>`}<span class="wb">${r?`<button class="ib" data-wm="${k}" aria-label="Changer ou retirer">${IC.more}</button>`:`<button class="ib" data-rw="${k}" aria-label="Proposer une idée">✦</button><button class="ib ch" data-wp="${k}" aria-label="Choisir moi-même">${IC.srch}</button>`}</span></div>`}).join('')}
  </div>`}

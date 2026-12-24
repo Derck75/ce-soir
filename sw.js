@@ -28,7 +28,8 @@ const garde = async (cle, r) => (await caches.match(cle, { cacheName: V })) || f
 async function image(e, r) {
   const c = await caches.open(IMG), x = await c.match(r); if (x) return x;
   const res = await fetch(r);
-  if (res.ok) { const copie = res.clone(); e.waitUntil(c.delete(r, { ignoreSearch: true }).then(() => c.put(r, copie))); }
+  // « no-store » : le relais n'a pas encore la photo demandée (juste refaite), on ne garde pas l'ancienne sous sa nouvelle adresse
+  if (res.ok && !/no-store/.test(res.headers.get('cache-control') || '')) { const copie = res.clone(); e.waitUntil(c.delete(r, { ignoreSearch: true }).then(() => c.put(r, copie))); }
   return res;
 }
 // Minuteur : la notification arrive même app fermée (Web Push envoyé par le relais).

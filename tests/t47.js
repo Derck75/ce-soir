@@ -2,10 +2,10 @@
 const {chromium,devices}=require('playwright');
 (async()=>{const b=await chromium.launch({});const bad=[];const ok=(c,m)=>{if(!c)bad.push(m)};
 for(const dark of [0,1]){const c=await b.newContext({...devices['iPhone 15'],deviceScaleFactor:1,colorScheme:dark?'dark':'light'});const p=await c.newPage();let errs=0;p.on('pageerror',e=>{errs++;console.log('ERR',e.message)});
-let cfgGet=0;await p.route('https://relais.test/**',r=>{const u=r.request().url();const H={'access-control-allow-origin':'*','access-control-allow-headers':'*'};if(u.endsWith('/sync/cfg'))cfgGet++;r.fulfill({status:200,contentType:'application/json',headers:H,body:JSON.stringify(u.endsWith('/sync/cfg')?{code:''}:{})})});
+let foyer=0;await p.route('https://relais.test/**',r=>{const u=r.request().url();const H={'access-control-allow-origin':'*','access-control-allow-headers':'*'};if(u.endsWith('/api/foyer'))foyer++;r.fulfill({status:200,contentType:'application/json',headers:H,body:'{}'})});
 await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.waitForTimeout(300);
 await p.evaluate(()=>{localStorage.setItem('dinerApp.instX','1');localStorage.setItem('dinerApp.me','0');localStorage.setItem('dinerApp.ai',JSON.stringify({u:'https://relais.test',k:'x'}));localStorage.setItem('dinerApp.cart',JSON.stringify([{id:'gnocchis-lardons-creme',p:2},{id:'pho',p:2}]))});
-await p.reload();await p.waitForTimeout(3200);ok(cfgGet>=1,'synchro auto interroge le relais');
+await p.reload();await p.waitForTimeout(3200);ok(foyer===1,'le partage démarre tout seul, sans insister si le relais est ancien : '+foyer);
 // Flemme : le menu reste ouvert
 await p.click('[data-l="1"]');await p.waitForTimeout(400);ok(await p.$('#fzp.on'),'menu Flemme ouvert');await p.waitForTimeout(400);ok(await p.$('#fzp.on'),'menu Flemme reste ouvert');await p.click('[data-fz="zero"]');await p.waitForTimeout(300);
 // Courses : glisser un article
