@@ -26,6 +26,15 @@ class_name = "TimerFlow"
 binding = "JOBS"
 id = "481d2398fe784fb1b8152177fa2f4f7a"
 
+# Données partagées par les téléphones de la maison (relais/foyer.js)
+[[durable_objects.bindings]]
+name = "FOYER"
+class_name = "Foyer"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Foyer"]
+
 # Essais de code du relais : au-delà de 20 codes faux par minute, l'adresse est bloquée (voir verifierCode)
 [[ratelimits]]
 name = "ESSAIS"
