@@ -2,10 +2,9 @@ function keepEdit(){if(!$('eT'))return;const e=S.edit=S.edit||{};const base=+$('
  Object.assign(e,{t:$('eT').value,d:$('eD').value,tm:+$('eM').value||20,base:2,i:editIng(e,base),s:$('eS').value.split('\n').map(s=>s.trim()).filter(Boolean),tip:$('eP').value,src:$('eU').value})}
 function fromAI(o){return{t:titre(o.t),d:txt(o.d),l:[1,2,3].includes(+o.l)?+o.l:1,a:arr(o.a).filter(a=>AP[a]),cu:CU[o.cu]?o.cu:'perso',tm:+o.tm||20,bx:o.bx?1:0,i:arr(o.i).map(normIng).filter(Boolean),s:arr(o.s).map(s=>txt(s)).filter(Boolean),tip:txt(o.tip)}}
 function vImport(){const on=aiOn(),rel=!!(ai.u&&ai.k);return`<div class="imp">
- <p class="sm">Colle le lien d'un post Instagram, d'un TikTok, d'une vidéo YouTube ou d'un site de recettes. L'IA remplit tout : temps, quantités pour 2, étapes et photo.</p>
  <button class="btn big" id="impPaste" ${rel?'':'disabled'}>Coller le lien copié</button>
  <div class="rw"><input id="impU" placeholder="https://www.instagram.com/reel/…" inputmode="url" autocomplete="off" style="flex:1"><button class="btn s" id="impLink" ${rel?'':'disabled'}>Importer</button></div>
- ${rel?'':`<p class="sm">${on?'Pour lire les liens, ajoute le relais IA dans Réglages > IA et import. En attendant, utilise une capture ou le texte.':'Pour importer avec l\'IA, configure-la dans Réglages > IA et import.'}</p>`}
+ ${rel?'':'<button type="button" class="lnk" data-sp="act">Brancher le relais pour lire les liens</button>'}
  <div class="or"><span>ou</span></div>
  <label class="btn s big" ${on?'':'aria-disabled="true"'}>Depuis des captures d'écran<input type="file" id="impImg" accept="image/*" multiple hidden ${on?'':'disabled'}></label>
  <div class="or"><span>ou</span></div>
@@ -21,13 +20,13 @@ async function importLink(u){u=(u||'').trim().match(/https?:\/\/\S+/)?.[0];if(!u
  try{const d=await relay('/link',{url:u});S.impVid=d.video||'';S.vfr=null;k=1;prog(st,1);
   const parts=[{text:`Source : ${u}\nTitre : ${d.title||''}\nTexte du post :\n${d.text||'(pas de légende)'}${d.transcript?'\nCe qui est dit dans la vidéo :\n'+d.transcript:''}`}];
   if(d.image)parts.push({inline_data:{mime_type:'image/jpeg',data:(await compress(await (await fetch(d.image)).blob(),900)).split(',')[1]}});
-  await aiImport(parts,{src:u,image:d.image,st,noText:!d.text&&!d.transcript})}catch(e){prog(st,k,e.message)}}
+  await aiImport(parts,{src:u,image:d.image,st,noText:!d.text&&!d.transcript})}catch(e){prog(st,k,e.message,()=>importLink(u))}}
 async function aiImport(parts,o={}){if(relOn()&&!o.st){const imgs=parts.filter(x=>x.inline_data).map(x=>x.inline_data.data).slice(0,3),text=parts.filter(x=>x.text).map(x=>x.text).join('\n');return bgImport({text,imgs})}S.edit=S.edit||{l:1,a:['air'],base:2};const st=o.st||['L\'IA lit la recette','Recherche de la photo'];const k0=o.st?1:0;prog(st,k0);
  try{keepEdit();const r=await gAsk([...parts,{text:'Extrait la recette de ce contenu (post Instagram, TikTok, capture, page web ou texte). '+RSCHEMA+' '+ctxTastes()+'. Garde la recette d\'origine, n\'invente pas un autre plat. Si le temps total manque, estime-le. Si des quantités manquent, estime-les pour 2 personnes et liste ces ingrédients dans "est". Si les étapes manquent, écris-les de façon précise.'+(o.noText?' Il n\'y a pas de légende : déduis la recette du titre et de l\'image, et mets tous les ingrédients dans "est".':'')}]);
   const src=o.src||S.edit.src;Object.assign(S.edit,fromAI(r),{est:arr(r.est).map(x=>txt(x)),q:txt(r.q),src});S.edSig='';
   prog(st,k0+1);
   if(o.image)S.edit.ph=await urlToPh(o.image);else if(r.q){try{const L=await findPhotos(r.q);S.phs=L;if(L[0])S.edit.ph=await urlToPh(L[0].full)}catch(e){}}
-  S.imp=false;jobEnd(()=>renderSheetEdit())}catch(e){prog(st,k0,e.message)}}
+  S.imp=false;jobEnd(()=>renderSheetEdit())}catch(e){prog(st,k0,e.message,()=>aiImport(parts,o))}}
 async function edFind(){keepEdit();const e=S.edit;S.phs=[];renderSheetEdit();let fr=[],web=[],err='';const upd=()=>{S.phs=[...fr,...web];renderSheetEdit()};
  if(e.alts?.length){web=e.alts.slice();upd()}
  const pv=S.impVid&&ai.u&&ai.k?vidFrames(S.impVid).then(L=>{fr=L;upd()}).catch(()=>{}):null;

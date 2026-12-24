@@ -12,8 +12,7 @@ function etatMaj(){const e=etatPartage(),c=document.querySelector('[data-fy]');i
 const etatHtml=()=>{const e=etatPartage();return`${e.ok?'✓ ':''}${esc(e.t)}${e.ok&&e.at?` <small>${new Date(e.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</small>`:''}`};
 function vSync(){const on=partageOn(),relie=!!(ai.u&&ai.k);
  return`<div class="box"><h3 id="fyE" aria-live="polite">${etatHtml()}</h3>${ONLINE_OK?'':`<p class="note warn">${OFFMSG}</p>`}
- <p class="sm">${relie?'Courses, stock, semaine, recettes et avis sont les mêmes sur tous les téléphones activés avec cette adresse et ce code.':'Branche d\'abord le relais dans Activation.'}</p>
- ${relie?`<div class="rw">${on?'<button class="btn" id="fyNow">Synchroniser</button><button class="btn s" id="fyStop">Arrêter sur ce téléphone</button>':'<button class="btn" id="fyGo">Activer le partage</button>'}</div>`:''}</div>
+ ${relie?`<div class="rw">${on?'<button class="btn" id="fyNow">Synchroniser</button><button class="btn s" id="fyStop">Arrêter sur ce téléphone</button>':'<button class="btn" id="fyGo">Activer le partage</button>'}</div>`:'<div class="rw"><button class="btn" data-sp="act">Brancher le relais</button></div>'}</div>
  ${on?'<button class="lnk" id="fyDel" style="display:block;margin:6px auto">Tout effacer du relais</button>':''}`}
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
  if(t.id==='fyNow'){haptic();t.disabled=true;await enCours;await partager({force:1});if(t.isConnected)t.disabled=false;return}
@@ -21,4 +20,4 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(t.id==='fyGo'){haptic();oublier('fyOff');fyMsg='';rouvrir=1;render();await partager({force:1});if(S.sp==='sync')render();return}
  // Deux touches pour effacer : la première demande confirmation sur le bouton même
  if(t.id==='fyDel'){haptic();if(!t.dataset.ok){t.dataset.ok=1;t.textContent='Toucher encore pour effacer';setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.textContent='Tout effacer du relais'}},4000);return}
-  t.disabled=true;t.textContent='Effacement…';try{if(!await reprendrePhotos())throw new Error('Pas assez de place pour reprendre les photos ici : exporte d\'abord une sauvegarde.');await envoyer('/api/foyer/effacer',{},15000);arreter();fyMsg='Relais effacé. Tes données sont toujours sur ce téléphone.'}catch(x){toast(x.message)}render()}});
+  t.disabled=true;t.textContent='Effacement…';try{if(!await reprendrePhotos())throw new Error('Pas assez de place pour reprendre les photos ici : exporte d\'abord une sauvegarde.');await envoyer('/api/foyer/effacer',{},3e4);arreter();photosParties();fyMsg='Relais effacé. Tes données sont toujours sur ce téléphone.'}catch(x){toast(x.message)}render()}});

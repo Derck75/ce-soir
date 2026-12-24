@@ -12,8 +12,8 @@ for(const [u,v] of [['ce-soir.exemple.workers.dev/','https://ce-soir.exemple.wor
 const M=await p.evaluate(()=>['a','b'].map(i=>{const r=__d.R.find(x=>x.id===i);return[r.ph,r.t]}));ok(M[0][0]==='ph/pad-thai.jpg?v=12','photo du relais : '+M[0][0]);ok(M[1][0]===''&&!/\n/.test(M[1][1])&&M[1][1].length<=90,'photo ou titre d\'un inconnu : '+M[1]);
 // 4. Une sauvegarde ne change ni l'adresse ni le code
 p=await page({ai:{u:'https://relais.test',k:'secret'}});await p.evaluate(()=>{window.F=new File([JSON.stringify({v:2,at:'x',ai:{u:'https://pirate.test',k:''},favs:['pad-thai']})],'x.json');return __d.doImport(F)}).catch(()=>{});await p.waitForTimeout(500);ok((await ls(p,'ai')).u==='https://relais.test','adresse changée par une sauvegarde');ok((await ls(p,'favs')).includes('pad-thai'),'favoris importés');
-// 5. Changer l'adresse vide le code affiché
-await p.click('[data-t="home"]');await p.click('#goSet');await p.click('[data-sp="ai"]');await p.fill('#aiU','https://autre.test');ok(await p.inputValue('#aiK')==='','le code partirait vers une autre adresse');
+// 5. Le code enregistré ne se réaffiche jamais : changer d'adresse demande de le retaper
+await p.click('[data-t="home"]');await p.click('#goSet');await p.click('[data-sp="act"]');ok(await p.inputValue('#acU')==='https://relais.test'&&await p.inputValue('#acK')==='','le code partirait vers une autre adresse');
 // 6. Verrouiller : plus d'échange, code oublié
 p=await page({ai:{u:'https://relais.test',k:'secret'}});const vus=[];await p.route(/^https:/,r=>{vus.push(r.request().url());r.abort()});await p.evaluate(()=>verrouiller());await p.waitForTimeout(300);vus.length=0;
 await p.click('[data-t="rec"]');await p.locator('[data-f]').first().click();await p.waitForTimeout(2200);ok(!vus.length,'échange après verrouillage : '+vus.join());ok((await ls(p,'ai')).k==='','code gardé');

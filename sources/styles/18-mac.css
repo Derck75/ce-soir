@@ -22,6 +22,7 @@ body[data-tab=home] #app .wrap,body[data-tab=week] #app .wrap,body[data-tab=cart
 .chips{flex-wrap:wrap;overflow:visible}
 #toast{left:calc(50% + var(--side)/2);bottom:28px}
 #jobPill{bottom:28px}
+#busy{align-items:center;left:var(--side)}.bz{width:460px;border-radius:26px;padding:28px 32px}
 .sh-in:has(>.sh-ph){max-width:1120px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:32px;align-items:start;padding:0 32px 48px}
 .sh-in:has(>.sh-ph)>.shbar{grid-column:1/-1;margin:0 -20px 12px;height:68px}.sh-in:has(>.sh-ph)>.shbar::before{inset:0 -100vw}
 .sh-in:has(>.sh-ph) .gb{background:var(--soft);color:var(--ink);box-shadow:none}

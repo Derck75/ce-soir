@@ -17,10 +17,11 @@ const PROT=[
  {k:/panko|chapelure|tenders|nuggets|pané/i,n:'Pané',air:{z:'haut',f:'AIR FRY',t:195,m:'9 à 12 min (nuggets) à 14 min (escalope)',g:'Un spray d\'huile sur la panure, retourne à mi-cuisson.'},pan:['Poêle avec 5 mm d\'huile bien chaude.','3 min par face, égoutte sur papier.'],ok:'Panure dorée partout, jus clair à cœur.'},
  {k:/moule|ramequin|chocolat noir|fondant|cake|crumble/i,n:'Plat ou dessert',air:{z:'bas',f:'BAKE',t:160,m:'gâteau 30 à 50 min, muffins 14 à 19 min, fondant 8 à 10 min',g:'Le tiroir du bas cuit dessus et dessous : surveille la fin.'},pan:null,ok:'Lame qui ressort sèche (ou juste humide pour un coulant).'}
 ];
-const AIRRX=/air fryer|panier/i,PANRX=/poêle|wok|sauteuse/i;
+const AIRRX=/air fryer|panier|tiroir du (?:haut|bas)/i,PANRX=/poêle|wok|sauteuse/i;
 function protOf(r){const f=[];r.i.forEach(([,,n,pa])=>{if(pa)return;const p=PROT.find(p=>p.k.test(n));if(p&&!f.includes(p))f.push(p)});return f.slice(0,3)}
+// Deuxième cuisson possible. Un plat « Un seul bac » cuit tout ensemble : il n'a pas de version à la poêle.
 function modes(r){const P=protOf(r),hasAir=r.a.includes('air'),hasPan=r.a.includes('poele');
- const canPan=hasAir&&P.some(p=>p.pan)&&r.s.some(s=>AIRRX.test(s)),canAir=hasPan&&!hasAir&&P.length&&r.s.some(s=>PANRX.test(s)&&P.some(p=>p.k.test(s)||/viande|poisson|poulet|bœuf|saumon|crevette/i.test(s)));
+ const canPan=hasAir&&!r.pan&&P.some(p=>p.pan)&&r.s.some(s=>AIRRX.test(s)),canAir=hasPan&&!hasAir&&P.length&&r.s.some(s=>PANRX.test(s)&&P.some(p=>p.k.test(s)||/viande|poisson|poulet|bœuf|saumon|crevette/i.test(s)));
  return{P,base:hasAir?'air':hasPan?'poele':'',alt:canPan?'poele':canAir?'air':''}}
 function stepsFor(r,mode){return stepsBrut(r,mode).map(x=>({...x,s:pourIci(x.s)}))}
 function stepsBrut(r,mode){const M=modes(r);if(!M.alt||mode!==M.alt)return r.s.map(s=>({s}));

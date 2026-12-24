@@ -1,4 +1,4 @@
-import { UA, cors, Refus, appel, sitePublic, octets, page, enBase64 } from './commun.js';
+import { UA, cors, Refus, appel, visiter, sitePublic, octets, page, enBase64, genreImage } from './commun.js';
 
 // ---------- lecture d'un lien (Instagram, TikTok, YouTube, site de recettes) ----------
 const dec = s => String(s || '').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ');
@@ -64,7 +64,7 @@ const jsonStr = s => { if (!s) return ''; try { return JSON.parse('"' + s.replac
 // ---------- écoute de la vidéo (reels sans légende) : Whisper chez Groq, sinon Cloudflare ----------
 export async function transcribe(env, videoUrl, raw, mime) {
   let buf = raw;
-  if (!buf) { if (!sitePublic(videoUrl)) return ''; const r = await appel(videoUrl, { headers: { 'user-agent': UA } }, 30000); if (!r.ok) return ''; buf = await octets(r, 24e6); }
+  if (!buf) { if (!videoUrl) return ''; const r = await visiter(videoUrl, { headers: { 'user-agent': UA } }, 30000); if (!r.ok) return ''; buf = await octets(r, 24e6); }
   if (!buf || buf.byteLength > 24e6) return '';
   if (env.GROQ_KEY) {
     for (const model of ['whisper-large-v3-turbo', 'whisper-large-v3']) {
@@ -86,10 +86,8 @@ export async function transcribe(env, videoUrl, raw, mime) {
 
 export async function toDataUrl(src, max = 4e6) {
   try {
-    if (!sitePublic(src)) return '';
-    const r = await appel(src, { headers: { 'user-agent': UA } });
-    const ct = r.headers.get('content-type') || 'image/jpeg';
-    if (!r.ok || !/^image\//.test(ct)) return '';
+    const r = await visiter(src, { headers: { 'user-agent': UA } }), ct = genreImage(r);
+    if (!r.ok || !ct) return '';
     const b = await octets(r, max);
     return b ? `data:${ct};base64,${enBase64(b)}` : '';
   } catch (e) { return ''; }
@@ -97,15 +95,13 @@ export async function toDataUrl(src, max = 4e6) {
 
 // Image ou vidéo d'un autre site, que le téléphone ne peut pas lire lui-même. La vidéo passe au fil de l'eau, coupée au-delà de la limite.
 export async function rawImage(u) {
-  if (!sitePublic(u, true)) throw new Refus(400, 'Lien invalide.', 'lien');
-  const r = await appel(u, { headers: { 'user-agent': UA } }), ct = r.headers.get('content-type') || '';
-  if (!r.ok || !/^image\/(jpe?g|png|webp|gif|avif)/.test(ct)) throw new Refus(400, 'Pas une image.', 'type');
+  const r = await visiter(u, { headers: { 'user-agent': UA } }, 15000, true), ct = genreImage(r);
+  if (!r.ok || !ct) throw new Refus(400, 'Pas une image.', 'type');
   const b = await octets(r, 8e6); if (!b) throw new Refus(413, 'Image trop lourde.', 'taille');
   return new Response(b, { headers: { ...cors, ...SEC, 'content-type': ct, 'cache-control': 'private, max-age=86400' } });
 }
 export async function rawVideo(u) {
-  if (!sitePublic(u, true)) throw new Refus(400, 'Lien invalide.', 'lien');
-  const r = await appel(u, { headers: { 'user-agent': UA } }, 60000), ct = r.headers.get('content-type') || '', max = 40e6;
+  const r = await visiter(u, { headers: { 'user-agent': UA } }, 60000, true), ct = r.headers.get('content-type') || '', max = 40e6;
   if (!r.ok || !/^(video\/|application\/octet-stream)/.test(ct)) throw new Refus(400, 'Pas une vidéo.', 'type');
   if (+(r.headers.get('content-length') || 0) > max) { r.body?.cancel().catch(() => {}); throw new Refus(413, 'Vidéo trop lourde.', 'taille'); }
   let n = 0;

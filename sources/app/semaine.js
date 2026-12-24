@@ -19,5 +19,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='fillW'){for(const {k} of septJours())if(!auMenu(k)){const r=pickFor(k);if(r)week[k]=r.id}weekSave();return}
  // Vider ne touche que les jours affichés ; annuler ne remplace pas ce qui aurait été prévu entre-temps
  if(t.id==='clrW'){const av={};for(const {k} of septJours())if(week[k]){av[k]=week[k];delete week[k]}weekSave();toast('',()=>{for(const k in av)if(!week[k])week[k]=av[k];weekSave()},'Annuler');return}
- if(t.id==='cartW'){const ids=[...new Set(septJours().map(x=>auMenu(x.k)?.id).filter(id=>id&&!cart.some(c=>c.id===id)))];ids.forEach(id=>cart.push({id,p:defP}));LS.set('cart',cart);render();haptic();
-  toast(ids.length?'Semaine ajoutée aux courses':'Déjà dans les courses',()=>{S.tab='cart';render();appTop()})}});
+ if(t.id==='cartW'){const n=auxCourses([...new Set(septJours().map(x=>auMenu(x.k)?.id).filter(Boolean))].map(id=>({id,p:defP})));render();haptic();
+  toast(n?'Semaine ajoutée aux courses':'Déjà dans les courses',()=>{S.tab='cart';render();appTop()})}});

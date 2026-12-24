@@ -9,7 +9,7 @@ function base(Classe,env){const db=new DatabaseSync(':memory:');
  let dedans=0;const storage={sql,transactionSync(f){if(dedans)return f();dedans=1;db.exec('BEGIN');try{const r=f();db.exec('COMMIT');return r}catch(e){db.exec('ROLLBACK');throw e}finally{dedans=0}}};
  return new Classe({storage,blockConcurrencyWhile:f=>f()},env)}
 module.exports=async({env={},sites={},code='code-de-test-assez-long',port=0}={})=>{
- const kv=new Map(),JOBS={get:async(k,t)=>{const v=kv.get(k)?.v;return v==null?null:t==='json'?JSON.parse(v):v},put:async(k,v,o={})=>{kv.set(k,{v,metadata:o.metadata})},delete:async k=>{kv.delete(k)},getWithMetadata:async k=>({value:kv.get(k)?.v??null,metadata:kv.get(k)?.metadata??null})};
+ const kv=new Map(),JOBS={get:async(k,t)=>{const v=kv.get(k)?.v;return v==null?null:t==='json'?JSON.parse(v):v},put:async(k,v,o={})=>{kv.set(k,{v,metadata:o.metadata})},delete:async k=>{kv.delete(k)},list:async({prefix='',cursor}={})=>{const L=[...kv.keys()].filter(k=>k.startsWith(prefix)).sort(),i=cursor?L.findIndex(k=>k>cursor):0,P=i<0?[]:L.slice(i,i+3);return{keys:P.map(name=>({name})),list_complete:i<0||i+3>=L.length,cursor:P.at(-1)}},getWithMetadata:async k=>({value:kv.get(k)?.v??null,metadata:kv.get(k)?.metadata??null})};
  const vrai=globalThis.fetch,appels=[];
  globalThis.fetch=async(u,o={})=>{const h=new URL(u).hostname;if(h==='localhost')return vrai(u,o);appels.push({u:String(u),o});const f=sites[h]||sites['*'];if(!f)throw new TypeError('réseau coupé pour le test : '+h);
   return new Promise((ok,ko)=>{o.signal?.addEventListener('abort',()=>ko(o.signal.reason||new DOMException('délai','TimeoutError')));Promise.resolve(f(String(u),o)).then(ok,ko)})};

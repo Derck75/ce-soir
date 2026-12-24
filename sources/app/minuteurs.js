@@ -30,7 +30,10 @@ function tmStart(min,lab){if(timers.some(t=>t.lab===lab&&t.min===min&&Date.now()
 const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&relOn()&&!!navigator.serviceWorker.controller;
 const u8k=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='==='.slice((s.length+3)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 async function pushSub(){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(sub)return sub;let k=LS.get('vapk','');if(!k){k=(await relay('/push/key')).key;LS.set('vapk',k)}return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8k(k)})}
-async function tmPush(t){if(!pushOk()||Notification.permission!=='granted'||t.paused)return false;try{const sub=await pushSub();const o=await relay('/timer',{sub:sub.toJSON(),at:t.end,title:'⏱ '+(t.r||'Minuteur'),body:(t.st?t.st+' : ':'')+'c\'est prêt !',tag:t.id});t.pid=o.id;tmSave();return true}catch(e){return false}}
+async function tmPush(t){if(!pushOk()||Notification.permission!=='granted'||t.paused)return false;const fin=t.end;try{const sub=await pushSub();const o=await relay('/timer',{sub:sub.toJSON(),at:fin,title:'⏱ '+(t.r||'Minuteur'),body:(t.st?t.st+' : ':'')+'c\'est prêt !',tag:t.id});
+  // Arrêté, mis en pause ou repris pendant l'envoi : cette alerte-là ne doit plus sonner
+  if(!timers.includes(t)||t.paused||t.end!==fin){relay('/timer/cancel',{id:o.id}).catch(()=>{});return true}
+  t.pid=o.id;tmSave();return true}catch(e){return false}}
 function tmUnpush(t){if(t.pid){relay('/timer/cancel',{id:t.pid}).catch(()=>{});t.pid=''}}
 document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(!t){if(S.tmo&&!e.target.closest('#tms')){S.tmo=null;drawTimers()}return}const d=t.dataset;

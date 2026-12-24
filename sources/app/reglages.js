@@ -16,12 +16,13 @@ function vGouts(){const i=gpI(),p=pf[i],gs=S.gs;
  const seg=`<div class="seg3 gpseg" role="group" aria-label="Personne">${pf.map((q,j)=>`<button data-gp="${j}" aria-pressed="${i===j}">${esc(q.name||'Personne '+(j+1))}</button>`).join('')}</div>`;
  if(gs==='reg')return seg+`<div class="box">${`<button class="tg" data-lf="${i}" role="switch" aria-checked="${!!p.lf}"><span class="sw"></span><span><b>Sans lactose</b><small>Crème, lait et beurre remplacés par du sans lactose</small></span></button>`}</div>
  <h3 class="glh">Allergies</h3><div class="pickg">${ALG.map(([k,n,ic])=>`<button data-alg="${k}" data-i="${i}" aria-pressed="${algDe(p).includes(k)}"><i>${ic?icImg(ic):XE[k]}</i><span>${n}</span></button>`).join('')}</div>
- <p class="sm">Ces recettes disparaissent partout. L'app lit les ingrédients, pas les traces : vérifie l'emballage.</p>
- <div class="box who"><label for="al${i}">Autre régime</label><input id="al${i}" data-k="allergy" data-i="${i}" value="${esc(p.allergy||'')}" placeholder="Ex. : enceinte, sans sel">
- <label for="lo${i}">Adore</label><textarea id="lo${i}" rows="3" data-k="love" data-i="${i}" placeholder="Plats, sauces, ingrédients préférés">${esc(p.love||'')}</textarea><p class="sm" style="margin-top:8px">L'assistant s'en sert pour ses idées.</p></div>`;
- if(gs==='excl')return seg+`<p>Touche ce que ${esc(p.name||'cette personne')} ne mange pas. Ces recettes ne seront plus proposées.</p><div class="pickg">${EXCL.filter(t=>!JAMAIS.has(t)||p.excl.includes(t)).map(t=>`<button data-x="${t}" data-i="${i}" aria-pressed="${p.excl.includes(t)}"><i>${XIC[t]?icImg(XIC[t]):XE[t]||''}</i><span>${esc(xlab(t))}</span></button>`).join('')}</div>`;
- if(gs==='cui'){const c=p.cui||[];return seg+`<p>Les cuisines choisies reviennent plus souvent dans Ce soir.</p><div class="pickg one">${GCU.map(([k,n,sm,im])=>`<button data-cu="${k}" data-i="${i}" aria-pressed="${c.includes(k)}"><i><img src="${phDepot(im)}" alt="" loading="lazy" decoding="async"></i><span><b>${n}</b><small>${sm}</small></span></button>`).join('')}</div>`}
- if(gs==='eq'){const q=LS.get('eq',{});return`<p>Pour toute la maison. Les recettes qui demandent un appareil absent ne sont plus proposées.</p><div class="pickg one">${EQL.map(([k,e,n])=>`<button data-eq="${k}" aria-pressed="${eqA(k,q)}"><i class="em">${e}</i><span><b>${n}</b></span></button>${k==='air'&&eqA('air',q)?`<button data-eq="cosori" aria-pressed="${q.cosori===1}"><i class="em">2</i><span><b>Cosori Turbo Tower</b><small>Réglages pour ses deux tiroirs</small></span></button>`:''}`).join('')}</div>`}
+ <p class="sm">Les traces ne sont pas lues : vérifie l'emballage.</p>
+ <div class="box who"><label for="al${i}">Autre régime</label><input id="al${i}" data-k="allergy" data-i="${i}" value="${esc(p.allergy||'')}" placeholder="Ex. : sans sel, peu épicé">
+ <label for="lo${i}">Adore</label><textarea id="lo${i}" rows="3" data-k="love" data-i="${i}" placeholder="Plats, sauces, ingrédients préférés">${esc(p.love||'')}</textarea><p class="sm" style="margin-top:8px">L'IA lit ces deux lignes, sans vos prénoms.</p></div>`;
+ if(gs==='excl')return seg+`<div class="pickg">${EXCL.filter(t=>!JAMAIS.has(t)||p.excl.includes(t)).map(t=>`<button data-x="${t}" data-i="${i}" aria-pressed="${p.excl.includes(t)}"><i>${XIC[t]?icImg(XIC[t]):XE[t]||''}</i><span>${esc(xlab(t))}</span></button>`).join('')}</div>`;
+ if(gs==='cui'){const c=p.cui||[];return seg+`<div class="pickg one">${GCU.map(([k,n,sm,im])=>`<button data-cu="${k}" data-i="${i}" aria-pressed="${c.includes(k)}"><i><img src="${phDepot(im)}" alt="" loading="lazy" decoding="async"></i><span><b>${n}</b><small>${sm}</small></span></button>`).join('')}</div>`}
+ if(gs==='eq'){const q=LS.get('eq',{}),li=(k,e,n,on,sm='')=>`<button class="gl int" data-eq="${k}" role="switch" aria-checked="${on}"><i class="e">${e}</i><span><b>${n}</b>${sm?`<small>${sm}</small>`:''}</span><span class="sw"></span></button>`;
+  return`<div class="glist">${EQL.map(([k,e,n])=>li(k,e,n,eqA(k,q))+(k==='air'&&eqA('air',q)?li('cosori','','Cosori Turbo Tower',q.cosori===1,'Réglages pour ses deux tiroirs'):'')).join('')}</div>`}
  const row=(k,ic,b,sm)=>`<button class="gl" data-gs="${k}"><i class="e ph">${ic}</i><span><b>${b}</b>${sm?`<small>${esc(sm)}</small>`:''}</span>${IC.chev}</button>`;
  const q=LS.get('eq',{}),eqn=EQL.filter(([k])=>q[k]!==0).map(x=>x[2]),cu=(p.cui||[]).map(k=>(GCU.find(x=>x[0]===k)||[])[1]).filter(Boolean);
  return seg+`<div class="box who"><label for="n${i}">Prénom</label><input id="n${i}" data-k="name" data-i="${i}" value="${esc(p.name)}"></div>
@@ -32,7 +33,7 @@ const SPV={
  gouts:()=>vGouts(),
  cuisine:()=>`<div class="box"><h3>Portions par défaut</h3><div class="seg3 seg4" role="group">${NP.map(n=>`<button data-dp="${n}" aria-pressed="${defP===n}">${n} pers.</button>`).join('')}</div></div>
  <div class="box">${swr('wakeT',!LS.get('wakeOff',0),'Écran toujours allumé','Pendant les étapes et en mode Cuisiner')}</div>`,
- look:()=>{const t=LS.get('theme','auto');return`<div class="box"><h3>Thème</h3><div class="seg3" role="group" aria-label="Thème">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,n])=>`<button data-th="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div><p class="sm" style="margin-top:8px">Auto suit le réglage de l'iPhone.</p></div>
+ look:()=>{const t=LS.get('theme','auto');return`<div class="box"><h3>Thème</h3><div class="seg3" role="group" aria-label="Thème">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,n])=>`<button data-th="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div></div>
  <div class="box">${swr('hapT',!LS.get('hapOff',0),'Vibrations','Petit retour quand on touche, coche ou valide')}${swr('calmT',LS.get('calm',0),'Animations réduites','Moins de mouvements à l\'écran')}</div>`},
  act:()=>`<div class="box who">${formAct('Vérifier')}</div>${LOCKH?'<button class="lnk" id="acOff" style="display:block;margin:6px auto">Verrouiller ce téléphone</button>':''}`,
  ph:()=>vPhotos(),
@@ -46,7 +47,7 @@ function vMe(){const sp=S.sp||'';
  return`<div class="wrap pg"><button class="backl" id="setBack">${IC.back} Ce soir</button><h1>Réglages</h1>
  <div class="glist">${row('profil','👤','#dbe7ff','Profil de ce téléphone',m>=0?esc(pn(m)):'Pas encore choisi')}${row('gouts','🥗','#dff3e4','Nos goûts',esc(pf.map(p=>p.name).filter(Boolean).join(' et ')||'Prénoms, allergies, équipements'))}${row('cuisine','🍳','#fff0d9','Cuisine',defP+' personnes par défaut')}</div>
  <div class="glist">${row('look','🌗','#ece6ff','Apparence',th)}</div>
- <div class="glist">${row('act','🔐','#ffe3e0','Activation',activated()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',ai.u&&ai.k?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Partage entre téléphones',esc(etatPartage().t))}${relOn()?row('ph','🖼️','#e6f0ff','Photos des recettes',phTodo().length?phTodo().length+' à refaire':'À jour'):''}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
+ <div class="glist">${row('act','🔐','#ffe3e0','Activation',relOn()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',relOn()?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Partage entre téléphones',esc(etatPartage().t))}${relOn()?row('ph','🖼️','#e6f0ff','Photos des recettes',phTodo().length?phTodo().length+' à refaire':'À jour'):''}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
  <p class="sm vrs">Version ${VERSION}</p>${swReg?.waiting?'<button class="btn s" id="majGo">Installer la nouvelle version</button>':''}</div>`}
 // ---------- Première ouverture : relier le téléphone, puis dire qui l'utilise ----------
 // L'app est d'ordinaire servie par son propre relais : le code suffit. Sur GitHub Pages, il faut aussi l'adresse du relais.
@@ -62,7 +63,7 @@ async function actGo(){const M=$('acM'),b=$('acGo'),u=$('acU')?relUrl($('acU').v
  let r;try{r=await fetch(u+'/status',{headers:{'x-app-token':k},signal:AbortSignal.timeout(15000)})}catch(e){return non(navigator.onLine===false?'Pas de connexion à Internet.':'Relais introuvable à cette adresse.')}
  if(r.status===401||r.status===429)return non((await r.json().catch(()=>({}))).error||'Code refusé.');
  if(!r.ok||!Array.isArray((await r.json().catch(()=>({}))).providers)){if(!$('acU')){S.acU=1;render();$('acK').value=k;$('acM').textContent='Le relais n\'est pas ici : donne son adresse.';return}return non('Pas de relais à cette adresse.')}
- const deja=activated();ai={u,k};LS.set('ai',ai);LS.set('lock',0);oublier('fyOff');haptic();
+ const deja=activated();ai={u,k};LS.set('ai',ai);LS.set('lock',0);if(!deja)oublier('fyOff');haptic();
  if(me()<0){M.textContent='Je récupère les données…';await Promise.race([Promise.resolve(partager({force:1})),new Promise(f=>setTimeout(f,8000))]);
   // Foyer déjà rempli : dire qui on est. Nouveau foyer : ses prénoms et ses allergies d'abord.
   S.debut=1;S.tab='me';S.gs='';S.sp=pf.some(p=>p.name)?'profil':'gouts';if(S.sp==='gouts')S.gp=0}
@@ -91,8 +92,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='acOff'){verrouiller();return}});
 // Verrouiller coupe aussi le partage et oublie le code : le téléphone ne reçoit plus rien tant qu'on ne l'a pas retapé
 function verrouiller(){ai={u:ai.u,k:''};LS.set('ai',ai);LS.set('lock',1);S.sp='';S.tab='home';render()}
-// Changer l'adresse du relais efface le code affiché : il ne part jamais vers une adresse qu'il n'a pas connue
-document.addEventListener('input',e=>{if(e.target.id==='aiU'&&$('aiK')&&relUrl(e.target.value)!==ai.u&&$('aiK').value===ai.k)$('aiK').value=''});
+
 
 // Pas de zoom (pincement, double tap) : l'app reste à sa taille comme une app native
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();zoomPh(t,e)},{passive:false}));

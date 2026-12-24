@@ -1,13 +1,13 @@
 // ---------- Partage entre téléphones : un foyer par relais (relais/foyer.js). On envoie ce qui a changé ici, on reçoit ce qui a changé ailleurs ----------
 // Rangé sur le téléphone :
 //  fy  = {ep, n, at} : le foyer rejoint, le dernier changement reçu, l'heure du dernier échange
-//  fyq = chemins changés ici et pas encore envoyés ; leur valeur est lue au moment de l'envoi
+//  fyq = chemins changés ici et pas encore envoyés, notés aussi pendant un arrêt ; leur valeur est lue au moment de l'envoi
 //  fyp = envoi en cours ; sans réponse il repart tel quel, et le relais ne l'applique jamais deux fois
 //  fyOff = partage arrêté sur ce téléphone
 const _lsSet=LS.set.bind(LS),oublier=(...L)=>L.forEach(k=>localStorage.removeItem('dinerApp.'+k));
 const partageOn=()=>ONLINE_OK&&!!(ai.u&&ai.k)&&!LS.get('fyOff',0)&&!LS.get('lock',0);
 // Chaque enregistrement note ce qui change. La note est écrite avant la donnée : un arrêt brutal ne fait jamais oublier un envoi.
-LS.set=(k,v)=>{if(!PARTAGE.includes(k)||!partageOn())return _lsSet(k,v);
+LS.set=(k,v)=>{if(!PARTAGE.includes(k)||!partageOn()&&!LS.get('fyOff',0))return _lsSet(k,v);
  const q=LS.get('fyq',[]),neufs=differences(aplat(k,LS.get(k,null)),aplat(k,v)).filter(c=>!q.includes(c));
  if(neufs.length&&!_lsSet('fyq',q.concat(neufs)))return false;
  if(!_lsSet(k,v)){if(neufs.length)_lsSet('fyq',q);return false}
@@ -57,7 +57,8 @@ function poseRecette(L,id,v){if(v==null)return L.filter(m=>m.id!==id);const m=is
  const i=L.findIndex(x=>x.id===id);if(i<0)return L.concat(m);if(!m.ph&&/^data:/.test(L[i].ph||''))m.ph=L[i].ph;return L.with?L.with(i,m):L.map((x,j)=>j===i?m:x)}
 
 // Premier contact, ou foyer recréé. Foyer vide : ce téléphone y met ses données. Sinon le foyer fait foi et ce téléphone y ajoute ce qu'il est seul à avoir :
-// ses recettes, favoris, avis, repas mangés et produits du stock. S'il vient de l'ancien partage, il y ajoute tout ce qu'il a changé depuis.
+// ses recettes, favoris, avis, repas mangés et produits du stock, et tout ce qui a changé ici sans avoir été envoyé (hors connexion, ou partage arrêté).
+// S'il vient de l'ancien partage, il y ajoute tout ce qu'il a changé depuis.
 let rouvrir=0;// « Activer le partage » après un effacement : ce téléphone remplit de nouveau le foyer
 async function rejoindre(){const demander=()=>envoyer('/api/foyer',{ep:'',n:0,ref:1},3e4),paires=M=>[...M].map(([c,x])=>[JSON.parse(c),JSON.parse(x)]),plat=L=>new Map(L.map(([p,v])=>[JSON.stringify(p),JSON.stringify(range(v))]));
  let r=await demander();if(r.ferme&&!rouvrir){fermeAilleurs();return false}
@@ -66,7 +67,7 @@ async function rejoindre(){const demander=()=>envoyer('/api/foyer',{ep:'',n:0,re
   const s=await envoyer('/api/foyer',{semis:1,ouvrir:rouvrir,ops:paires(toutAplat()),...(avant?{depart:paires(avant)}:{})},6e4);
   if(s.seme){if(!_lsSet('fy',{ep:s.ep,n:s.n,at:Date.now()}))throw souci(FULLMSG);rouvrir=0;ancienFini();return true}
   r=await demander()}
- const F=plat(r.set),ici=toutAplat(),miens=avant&&r.ref?differences(ancienneSemaine(plat(r.ref)),ici):[...ici.keys()].filter(c=>!F.has(c)&&/^\["(r|favs|vt|hist|homeX)"/.test(c));
+ const F=plat(r.set),ici=toutAplat(),seuls=avant&&r.ref?differences(ancienneSemaine(plat(r.ref)),ici).filter(c=>!dOrigine(c,ici.get(c),F)):[...ici.keys()].filter(c=>!F.has(c)&&/^\["(r|favs|vt|hist|homeX)"/.test(c)),miens=[...new Set([...seuls,...LS.get('fyq',[])])];
  miens.forEach(c=>ici.has(c)?F.set(c,ici.get(c)):F.delete(c));
  const par={},neuf={};PARTAGE.forEach(k=>par[k]=new Map());F.forEach((x,c)=>par[cleDe(JSON.parse(c))]?.set(c,x));
  for(const k of PARTAGE){if(k==='mine')neuf.mine=[...par.mine].reduce((L,[c,x])=>poseRecette(L,JSON.parse(c)[1],JSON.parse(x)),mine.filter(m=>par.mine.has(JSON.stringify(['r',m.id]))));
@@ -84,12 +85,14 @@ async function photoAuRelais(ph){const b=await (await fetch(ph)).blob(),{id}=awa
  try{await (await caches.open('ce-soir-img')).put(`${ai.u}/photo/${id}`,new Response(b,{headers:{'content-type':b.type}}))}catch(e){}return'f:'+id}
 // L'inverse, avant d'effacer le relais ou pour une sauvegarde : la photo revient dans la recette. Introuvable : la recette garde son dessin.
 const enDonnees=b=>new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=ko;f.readAsDataURL(b)});
-async function photoIci(ph){if(!/^f:/.test(ph||''))return ph;const u=phSrc(ph);try{const r=(await globalThis.caches?.match(u))||await fetch(u,{signal:AbortSignal.timeout(15000)});if(r.ok)return await enDonnees(await r.blob())}catch(e){}return ph}
+async function photoIci(ph){if(!/^(f:|ph\/)/.test(ph||''))return ph;const u=phSrc(ph);try{const r=(await globalThis.caches?.match(u))||await fetch(u,{signal:AbortSignal.timeout(15000)});if(r.ok)return await enDonnees(await r.blob())}catch(e){}return ph}
 async function reprendrePhotos(){const L=[];for(const m of mine)L.push({...m,ph:await photoIci(m.ph)});const v=L.map(cleanR);if(!_lsSet('mine',v))return false;poserMiennes(v);return true}
 
-// Arrêter : ce téléphone garde ses données et n'échange plus rien
-function arreter(){clearTimeout(minuterie);_lsSet('fyOff',1);oublier('fy','fyq','fyp');fyMsg=''}
-async function fermeAilleurs(){arreter();fyMsg='Partage effacé depuis un autre téléphone. Tes données sont toujours ici.';await reprendrePhotos();redessiner()}
+// Arrêter : ce téléphone garde ses données et n'échange plus rien. Ce qu'il change reste noté et partira si on rebranche.
+function arreter(){clearTimeout(minuterie);_lsSet('fyOff',1);_lsSet('fyq',[...new Set([...arr(LS.get('fyp',null)?.ops).map(([p])=>JSON.stringify(p)),...LS.get('fyq',[])])]);oublier('fy','fyp');fyMsg=''}
+async function fermeAilleurs(){arreter();fyMsg='Partage effacé depuis un autre téléphone. Tes données sont toujours ici.';await reprendrePhotos();photosParties();redessiner()}
+// Les photos faites par l'IA vivaient au relais : une fois celui-ci effacé, chaque plat reprend la photo de l'app
+function photosParties(){if(Object.keys(gph).length)LS.set('gph',gph={})}
 
 // L'écran ne bouge pas sous le doigt : si quelque chose est ouvert ou en train d'être touché, la suite s'affiche juste après
 let doigt=0,redT=0;['touchstart','pointerdown'].forEach(t=>addEventListener(t,()=>{doigt=1},{passive:true,capture:true}));['touchend','touchcancel','pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{doigt=0},{passive:true,capture:true}));

@@ -2,9 +2,12 @@
 const EQL=[['air','🍟','Air fryer'],['four','🔥','Four'],['plaq','🍳','Plaques et poêle'],['micro','📡','Micro-ondes'],['cuiz','🍚','Cuiseur à riz'],['mix','🥤','Mixeur']];
 // Tout est là tant qu'on n'a pas dit le contraire. Le Cosori Turbo Tower (deux tiroirs, modes et temps du fabricant) se choisit.
 const eqA=(k,q=LS.get('eq',{}))=>q[k]!==0,cosori=()=>{const q=LS.get('eq',{});return q.air!==0&&q.cosori===1};
-// Faisable ici : chaque appareil demandé est là, ou une autre cuisson existe (four et air fryer dans la même recette : l'un ou l'autre)
-function eqOk(r){const q=LS.get('eq',{});if(eqA('air',q)&&eqA('four',q)&&eqA('plaq',q))return true;const alt=modes(r).alt;
- return r.a.every(x=>x==='air'?eqA('air',q)||r.a.includes('four')&&eqA('four',q)||alt==='poele'&&eqA('plaq',q):x==='four'?eqA('four',q)||r.a.includes('air')&&eqA('air',q):x==='poele'?eqA('plaq',q)||alt==='air'&&eqA('air',q):true)}
+// Un appareil dont une étape affichée a besoin. « Grille-pain, ou air fryer » et « air fryer 8 min (four 9 min) » laissent le choix.
+const CITE={air:/(?<!\bou )(?:air fryer|tiroir du )/i,plaq:/poêle|wok|casserole|cocotte|mijot|frémir|réduire|à l'eau(?! bouillante)|œufs dans l'eau/i};
+// Faisable ici : chaque appareil demandé est là ou a un remplaçant (four et air fryer dans la même recette : l'un ou l'autre), et aucune étape n'en réclame un autre
+function eqOk(r){const q=LS.get('eq',{}),air=eqA('air',q),four=eqA('four',q),plaq=eqA('plaq',q);if(air&&four&&plaq)return true;
+ return r.a.every(x=>x==='air'?air||four&&r.a.includes('four')||plaq&&modes(r).alt==='poele':x==='four'?four||air&&r.a.includes('air'):x==='poele'?plaq:true)
+  &&!stepsBrut(r,modeDe(r)).some(({s})=>!air&&CITE.air.test(s)&&!(four&&/\bfour\b/i.test(s))||!plaq&&CITE.plaq.test(s))}
 // Cuisson affichée d'abord, et s'il y a vraiment un choix à faire
 const aPour=m=>eqA(m==='air'?'air':'plaq');
 function modeDe(r){const M=modes(r);return M.alt&&!aPour(M.base)&&aPour(M.alt)?M.alt:M.base}

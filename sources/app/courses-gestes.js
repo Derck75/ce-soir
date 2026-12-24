@@ -33,9 +33,14 @@ function itemSwipe(el,c,key,del,v){LS.set('swHint',1);const W=el.offsetWidth;el.
    else if(key.startsWith('need:')){delete need[key.slice(5)];LS.set('need',need)}
    else LS.set('skip',{...LS.get('skip',{}),[key]:it?it.dish:[]})});
   toast('',()=>morph(undo),'Annuler')}),130)}
-// Un plat quitte la liste, avec les articles qu'on avait écartés pour lui : remis plus tard, il revient entier. Rend de quoi annuler.
-function sortDesCourses(id){return defaisable(['cart','skip'],()=>{cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
- const n={};for(const [k,L] of Object.entries(LS.get('skip',{}))){const r=L.filter(x=>x!==id);if(r.length)n[k]=r}LS.set('skip',n)})}
+// Un plat quitte la liste, avec les articles écartés pour lui et les coches qui ne servaient qu'à lui : remis plus tard, il revient entier. Rend de quoi annuler.
+function sortDesCourses(id){return defaisable(['cart','skip','chk'],()=>{cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
+ const n={};for(const [k,L] of Object.entries(LS.get('skip',{}))){const r=L.filter(x=>x!==id);if(r.length)n[k]=r}LS.set('skip',n);recocher()})}
+// Des plats entrent dans la liste. Rend le nombre de plats ajoutés.
+function auxCourses(plats){const neufs=plats.filter(x=>!cart.some(c=>c.id===x.id));if(neufs.length){cart=[...cart,...neufs];LS.set('cart',cart);recocher(neufs.map(x=>x.id))}return neufs.length}
+// Une coche vaut pour la quantité prise : elle s'efface si plus aucun plat n'a besoin de l'article, ou si un plat ajouté en demande davantage
+function recocher(ajoutes=[]){const reste=new Set(cartGroups(cart.map(c=>({...c,off:0}))).items.filter(x=>!x.dish?.some(id=>ajoutes.includes(id))).map(x=>x.key)),n=Object.fromEntries(Object.entries(chk).filter(([k,v])=>v&&reste.has(k)));
+ if(Object.keys(n).length<Object.keys(chk).length)LS.set('chk',chk=n)}
 function removeDish(el,c,id,v=0){
  const quick=matchMedia('(prefers-reduced-motion:reduce)').matches,W=el.offsetWidth;
  if(!cart.some(x=>x.id===id))return;

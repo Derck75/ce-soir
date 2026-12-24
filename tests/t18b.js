@@ -18,7 +18,7 @@ await p.route('https://relay.test/**',async rt=>{const u=new URL(rt.request().ur
 await p.route('https://img.test/**',rt=>rt.fulfill({body:Buffer.from(PNG,'base64'),contentType:'image/png',headers:{'access-control-allow-origin':'*'}}));
 await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.waitForTimeout(500);
 // settings
-await p.click('#goSet');await p.click('[data-sp="ai"]');await p.fill('#aiU','https://relay.test');await p.fill('#aiK','secret');await p.click('#aiS');await p.waitForTimeout(600);
+await p.evaluate(()=>localStorage.setItem('dinerApp.ai',JSON.stringify({u:'https://relay.test',k:'secret'})));await p.reload();await p.waitForTimeout(500);await p.click('#goSet');await p.click('[data-sp="ai"]');await p.click('#aiT');await p.waitForTimeout(600);
 console.log('test:',await p.textContent('#aiM'));await p.locator('#aiBox').screenshot({path:'/tmp/ce-soir-tests/s1.png'});
 // import link
 await p.evaluate(()=>{const b=document.createElement('button');b.id='impR';document.body.append(b);b.click()});await p.waitForTimeout(200);

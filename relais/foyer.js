@@ -16,7 +16,7 @@ export class Foyer extends DurableObject {
     ctx.blockConcurrencyWhile(async () => this.sql.exec(`
       CREATE TABLE IF NOT EXISTS e(k TEXT PRIMARY KEY, v TEXT, n INTEGER NOT NULL); -- données ; v vide = effacé
       CREATE INDEX IF NOT EXISTS e_n ON e(n);
-      CREATE TABLE IF NOT EXISTS d(dev TEXT, lot INTEGER, n INTEGER, at INTEGER, PRIMARY KEY(dev, lot)); -- envois déjà reçus
+      CREATE TABLE IF NOT EXISTS d(dev TEXT PRIMARY KEY, lot INTEGER, n INTEGER, at INTEGER); -- dernier envoi reçu de chaque téléphone
       CREATE TABLE IF NOT EXISTS s(k TEXT PRIMARY KEY, v TEXT); -- photo de départ, pour comparer au premier passage de l'autre téléphone
       CREATE TABLE IF NOT EXISTS p(id TEXT PRIMARY KEY, mime TEXT, b BLOB, at INTEGER, seule INTEGER); -- photos ; seule = sans recette depuis
       CREATE TABLE IF NOT EXISTS q(k TEXT PRIMARY KEY, c INTEGER); -- compteurs du jour
@@ -39,6 +39,7 @@ export class Foyer extends DurableObject {
   }
   // Un échange : le téléphone (dev) envoie son lot et le numéro n qu'il connaît, il reçoit la suite. Tout ou rien.
   echange({ ep = '', n = 0, dev = '', lot = 0, ops = [], semis = 0, ouvrir = 0, depart = null, ref = 0 }) {
+    dev = String(dev).slice(0, 40); lot = Math.trunc(+lot) || 0; n = +n || 0; if (!Array.isArray(ops)) ops = [];
     return this.ctx.storage.transactionSync(() => {
       const ici = this.epoque(); let c = +this.lire('n') || 0;
       if (this.lire('ferme') && !(semis && ouvrir)) return rep({ ep: ici, ferme: 1 });
@@ -52,23 +53,23 @@ export class Foyer extends DurableObject {
       if (ep !== ici) return rep({ ep: ici, n: c, autre: 1 }, c ? this.sql.exec('SELECT k, v FROM e WHERE v IS NOT NULL').toArray() : [], c && ref ? this.sql.exec('SELECT k, v FROM s').toArray() : null);
       let mien = -1, refus = [];
       if (ops.length) {
-        const vu = this.sql.exec('SELECT n FROM d WHERE dev = ? AND lot = ?', dev, lot).toArray()[0];
-        if (vu) mien = vu.n; // déjà reçu, la réponse s'était perdue
+        const vu = this.sql.exec('SELECT lot, n FROM d WHERE dev = ?', dev).toArray()[0];
+        if (vu && lot <= vu.lot) mien = lot === vu.lot ? vu.n : -1; // déjà reçu : la réponse s'était perdue, ou une copie arrive en retard
         else {
           const f = this.ecrire(ops.slice(0, OPS_MAX), c + 1); refus = f.refus;
           if (f.faits) { mien = ++c; this.noter('n', c); }
-          this.sql.exec('INSERT INTO d(dev, lot, n, at) VALUES (?, ?, ?, ?)', dev, lot, mien, Date.now());
+          this.sql.exec('INSERT INTO d(dev, lot, n, at) VALUES (?, ?, ?, ?) ON CONFLICT(dev) DO UPDATE SET lot = excluded.lot, n = excluded.n, at = excluded.at', dev, lot, mien, Date.now());
           this.menage();
         }
       }
       return rep({ ep: ici, n: c, lot, refus }, this.sql.exec('SELECT k, v FROM e WHERE n > ? AND n <> ?', n, mien).toArray());
     });
   }
-  // Une fois par jour : envois de plus de 30 jours, photos qu'aucune recette n'utilise depuis 30 jours, vieux compteurs
+  // Une fois par jour : téléphones silencieux depuis un an, photos qu'aucune recette n'utilise depuis 30 jours, vieux compteurs
   menage(t = Date.now()) {
     if (+this.lire('menage') > t - JOUR) return;
     this.noter('menage', t);
-    this.sql.exec('DELETE FROM d WHERE at < ?', t - 30 * JOUR);
+    this.sql.exec('DELETE FROM d WHERE at < ?', t - 365 * JOUR);
     this.sql.exec(`UPDATE p SET seule = CASE WHEN EXISTS (SELECT 1 FROM e WHERE v IS NOT NULL AND k LIKE '["r",%' AND instr(v, p.id)) THEN NULL ELSE coalesce(seule, ?) END`, t);
     this.sql.exec('DELETE FROM p WHERE seule < ?', t - 30 * JOUR);
     this.sql.exec('DELETE FROM q WHERE k < ?', new Date(t - 2 * JOUR).toISOString().slice(0, 10));

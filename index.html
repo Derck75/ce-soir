@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24Pzdj+REOSDSnNWeT07rcCWGUNIY8qFkt260RNGg7I=' 'sha256-AbnolqM3z49diVHd7TyQM3BmnZAoWJ8adA5JeBekyjM='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24Pzdj+REOSDSnNWeT07rcCWGUNIY8qFkt260RNGg7I=' 'sha256-OF2M3oDqvCr+YUJvvUyQnFvwKbvGvsAO5IY3aRUfGw8='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="version" content="ce-soir-v31">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -205,9 +205,8 @@ svg{display:block}
 .tg3{display:flex;flex-wrap:wrap;gap:6px}.tg3 span{font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:#1f1a16;border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}.tg3 .ok{background:#2f9e6a;color:#fff}
 .pact{display:grid;grid-template-columns:52px 1fr auto;gap:8px;margin-top:12px}.pact .btn{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px}.pact .ic{padding:0}
 .hint{text-align:center;font-size:13px;color:var(--ink3);margin:8px 0 0;font-weight:500}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 8px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:20px;padding:14px;min-height:96px}
-.tile svg{width:22px;height:22px;color:var(--acc);margin-bottom:6px}.tile b{font-size:15px;font-weight:700}.tile span{font-size:13px;color:var(--mut);font-weight:500;line-height:1.3}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}
+.tile{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:16px;padding:8px 14px;min-height:52px}.tile b{font-size:15px;font-weight:700}
 /* pages */
 .pgh{display:flex;align-items:center;justify-content:space-between;gap:12px}.pgh h1{margin-bottom:8px}
 .pg .srch{margin:6px 0 4px;background:var(--card);border:1px solid var(--line)}
@@ -266,7 +265,7 @@ svg{display:block}
 .ex button,.ex.pick button{gap:6px}
 .lnk{display:block;margin:14px auto 0;font-size:13px;font-weight:600;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;min-height:36px}
 .bx{background:#1f8a55!important;color:#fff!important}
-.tile .te{font-size:26px;line-height:1;margin-bottom:6px;font-style:normal}
+.tile .te{font-size:22px;line-height:1;font-style:normal}
 body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .tabs{transition:opacity var(--t2),transform var(--t2) var(--ease)}
 #toast{cursor:pointer}
@@ -280,7 +279,7 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .ckb::before{content:'';float:left;width:1px;margin-left:-1px;height:calc(100% + 1px)}.ckb{flex:1;overflow-y:auto;overscroll-behavior-y:auto;padding:6px var(--g) 24px;-webkit-overflow-scrolling:touch}
 .cks{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 4px;border-radius:20px;transition:background var(--t2),padding var(--t2);cursor:pointer}
 .cks p{margin:0;font-size:15px;line-height:1.45;color:var(--ink3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cks.done p{opacity:.55}
+.cks.done p{color:var(--mut)}
 .ckn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:750;background:var(--bg);color:var(--ink3)}.ckn svg{width:16px;height:16px}
 .cks.done .ckn{background:var(--accsoft);color:var(--acc)}
 .cks.cur{background:var(--bg);padding:18px 16px;margin:6px 0;cursor:default;box-shadow:inset 0 0 0 1px var(--line)}
@@ -343,8 +342,9 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .cr.on .ck2{background:var(--grn);border-color:var(--grn);transform:scale(1.08)}
 .cr.on span{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--ink3)}.cr.on b{color:var(--ink3)}
 .ry.dn{opacity:.75}
-.ry.hm summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:12px 2px;font-weight:700;font-size:15px;cursor:pointer}.ry.hm summary::-webkit-details-marker{display:none}
-.ry.hm summary svg{width:18px;height:18px;color:var(--ink3);transition:transform var(--t2)}.ry.hm[open] summary svg{transform:rotate(90deg)}
+/* Bloc replié : le titre s'ouvre au toucher */
+.pli summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:600;font-size:16px;cursor:pointer}.pli summary::-webkit-details-marker{display:none}
+.pli summary svg{width:16px;height:16px;color:var(--ink3);transition:transform var(--t2)}.pli[open] summary svg{transform:rotate(90deg)}
 .addx{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;box-shadow:var(--sh),inset 0 0 0 .5px var(--line);padding:4px 14px;margin:14px 0}
 .addx span{color:var(--acc);font-weight:800;font-size:20px}.addx input{flex:1;border:0;background:none;min-height:46px;font-size:16px;padding:0;outline:none;box-shadow:none}
 .empty2{text-align:center;padding:38px 16px 10px}.empty2 span{font-size:46px}.empty2 b{display:block;font-size:20px;margin:8px 0 4px}.empty2 p{margin:0 auto;max-width:300px;color:var(--ink3);font-size:15px}
@@ -384,6 +384,7 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .gl+.gl::before{content:'';position:absolute;left:60px;right:0;top:0;height:1px;background:var(--line)}
 .gl .e{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:18px}
 .gl span{display:flex;flex-direction:column;gap:1px;min-width:0}.gl b{font-size:16px;font-weight:600}.gl small{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl.int{grid-template-columns:34px 1fr 50px}.gl.int .e{background:var(--soft)}.gl.int .e:empty{background:none!important}.gl .sw{display:block}
 .gl svg{width:16px;height:16px;color:var(--ink3)}.gl:active{background:var(--soft)}
 .glist>button:active{transform:none!important}.glist>:first-child{border-top-left-radius:19px;border-top-right-radius:19px}.glist>:last-child{border-bottom-left-radius:19px;border-bottom-right-radius:19px}.glist{isolation:isolate}
 :root[data-theme=dark] .gl .e,:root:not([data-theme=light]) .gl .e{filter:saturate(.9)}
@@ -487,7 +488,7 @@ body.locked #tabmask,body.kb #tabmask{display:none}
 .cdt .th{width:48px;height:48px;flex:none;border-radius:12px;overflow:hidden;background:var(--soft)}.cdt .th img,.cdt .th svg{width:100%;height:100%;object-fit:cover}
 .cdx{min-width:0;flex:1}.cdx b{display:block;font-size:15px;font-weight:650;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cdx small{display:block;margin-top:2px;font-size:13px;color:var(--ink3);font-weight:550}
-.cdw.off .cd{opacity:.55}.cdx .evite{color:var(--acc);font-weight:600}
+.cdw.off .th{opacity:.5}.cdw.off .cdx b{color:var(--mut)}.cdx .evite{color:var(--acc);font-weight:600}
 .cfor{display:block;margin-top:1px;font-size:12px;font-weight:550;color:var(--ink3);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cr span{min-width:0}
 .cbuy{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border-radius:999px;background:var(--soft2,var(--soft));font-size:13px;font-weight:700;color:var(--ink3);margin-left:6px}
@@ -517,7 +518,6 @@ body.locked #tabmask,body.kb #tabmask{display:none}
 .soc{display:flex;flex:none}.soc i{width:20px;height:20px;border-radius:7px;border:2px solid var(--card)}.soc i+i{margin-left:-6px}
 .htiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .ht{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;border-radius:18px;background:rgba(0,0,0,.16);color:#fff;font-size:13px;font-weight:700;cursor:pointer}.ht svg{width:24px;height:24px}.ht.off{opacity:.5}
-.hnote{margin:10px 2px 0!important;font-size:13px!important}
 .hcard.chef{background:light-dark(#fbeee6,#2a1d16)}.hcard.chef .hk{background:var(--card);color:var(--acc)}.hcard.chef p{color:var(--mut)}
 .hgo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:999px;background:var(--acc);color:var(--onacc);font-size:16px;font-weight:700;margin-top:6px}.hgo svg{width:20px;height:20px}
 .hqh{margin:22px 2px 10px;font-size:17px;font-weight:650;color:var(--ink3)}
@@ -866,6 +866,7 @@ body[data-tab=home] #app .wrap,body[data-tab=week] #app .wrap,body[data-tab=cart
 .chips{flex-wrap:wrap;overflow:visible}
 #toast{left:calc(50% + var(--side)/2);bottom:28px}
 #jobPill{bottom:28px}
+#busy{align-items:center;left:var(--side)}.bz{width:460px;border-radius:26px;padding:28px 32px}
 .sh-in:has(>.sh-ph){max-width:1120px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:32px;align-items:start;padding:0 32px 48px}
 .sh-in:has(>.sh-ph)>.shbar{grid-column:1/-1;margin:0 -20px 12px;height:68px}.sh-in:has(>.sh-ph)>.shbar::before{inset:0 -100vw}
 .sh-in:has(>.sh-ph) .gb{background:var(--soft);color:var(--ink);box-shadow:none}
@@ -1136,7 +1137,7 @@ R.push(
  s:['Tranches de baguette, rondelle de chèvre, filet de miel.','Air fryer 190 °C, 5 min.','Salade, betterave en dés, riz tiède, vinaigrette balsamique.','Toasts dessus, encore un peu de miel.'],tip:'Des noix concassées si tu en as.'},
 {id:'cabillaud-chorizo',t:'Cabillaud au chorizo et pommes de terre rôties',l:1,a:['air'],cu:'fr',tm:25,d:'Le chorizo parfume le poisson et les pommes de terre. Tout à l\'air fryer.',x:['poisson','porc','piquant'],img:{b:'',m:[['fillet','#f7f1e3',20,-15],['pota','#e8b04b',-50,25]],g:['#c4402c','#3a7d44']},
  i:[[2,'pc','dos de cabillaud (congélo)'],[400,'g','pommes de terre rissolées (congélo)'],[50,'g','chorizo en tranches'],[2,'cs','huile d\'olive',1],[1,'cc','paprika fumé',1],[0.5,'pc','citron']],
- s:['Pommes de terre, huile, paprika à l\'air fryer 200 °C, 12 min.','Cabillaud dessus, rondelles de chorizo par-dessus. 190 °C, 12 min.','L\'huile du chorizo coule sur le poisson. Citron, persil.'],tip:'Remplace le cabillaud par le bar pour changer.'},
+ s:['Pommes de terre, huile, paprika à l\'air fryer 200 °C, 12 min.','Cabillaud dessus, rondelles de chorizo par-dessus.','Encore 12 min à l\'air fryer, 190 °C.','L\'huile du chorizo coule sur le poisson. Citron, persil.'],tip:'Remplace le cabillaud par le bar pour changer.'},
 {id:'wrap-croustillant',t:'Wrap pliage croustillant poulet-pesto-mozza',l:1,a:['poele'],cu:'street',tm:10,d:'La tortilla pliée en quatre quartiers garnis, puis grillée. Plus fun qu\'un sandwich.',x:['fromage','gluten'],img:{b:'',m:[['wedge','#e4a548',0,0]],g:['#3a7d44','#ffffff']},
  i:[[2,'pc','grandes tortillas'],[150,'g','poulet rôti ou aiguillettes (congélo)'],[2,'cs','pesto',1],[125,'g','mozzarella'],[1,'pc','poignée de salade'],[6,'pc','tomates cerises']],
  s:['Une fente du centre au bord de la tortilla.','4 quarts : pesto, poulet, mozzarella, salade-tomates.','Replie quart sur quart en triangle.','Poêle 2 min par face, pressé.'],tip:'Autre version : jambon, emmental, ketchup.'},
@@ -1272,7 +1273,7 @@ R.push(
  s:['Frites 200 °C, 8 min.','Bar huilé, parmesan + chapelure dessus, posé sur les frites.','190 °C, 12 min. Citron.'],tip:'Sauce tartare express : mayo, cornichons, câpres.'},
 {id:'poulet-coreen-air',t:'Poulet croustillant sucré-épicé à la coréenne',l:1,a:['air'],cu:'asie',tm:20,d:'Aiguillettes croustillantes enrobées d\'une sauce miel-sriracha-soja.',x:['piquant','gluten'],img:{b:'#fbf8f0',m:[['chunks','#c4402c',0,0]],g:['#f6e7b8','#3a7d44']},
  i:[[350,'g','aiguillettes de poulet (congélo)'],[2,'cs','maïzena',1],[2,'cs','miel',1],[1,'cs','sriracha ou harissa',1],[2,'cs','sauce soja',1],[250,'g','riz express'],[1,'cs','sésame',1]],
- s:['Décongèle le poulet 4 min au micro-ondes (mode décongélation), sèche-le au papier absorbant.','Roule-le dans la maïzena, 1 cs d\'huile en spray.','Tiroir du haut, AIR FRY 200 °C, 12 min. Secoue à 6 min.','Pendant ce temps, dans une petite poêle : miel, sriracha, soja. Feu moyen 1 min, jusqu\'à ce que ça fasse des bulles.','Verse le poulet dans la poêle, feu coupé, mélange 30 s pour enrober. Pas besoin de le remettre à l\'air fryer.','Riz express 2 min au micro-ondes. Sésame sur le poulet.'],tip:'Dose la sriracha dans chaque assiette.'},
+ s:['Décongèle le poulet 4 min au micro-ondes (mode décongélation), sèche-le au papier absorbant.','Roule-le dans la maïzena, 1 cs d\'huile en spray.','Tiroir du haut, AIR FRY 200 °C, 12 min. Secoue à 6 min.','Pendant ce temps, dans une petite poêle : miel, sriracha, soja. Feu moyen 1 min, jusqu\'à ce que ça fasse des bulles.','Verse le poulet dans la poêle, feu coupé, mélange 30 s pour enrober.','Riz express 2 min au micro-ondes. Sésame sur le poulet.'],tip:'Dose la sriracha dans chaque assiette.'},
 {id:'courgettes-farcies',t:'Courgettes farcies au steak haché',l:1,a:['air'],cu:'fr',tm:25,bx:1,d:'Courgettes creusées, farce bœuf-parmesan, gratinées au panier.',x:['fromage'],img:{b:'',m:[['avo','#6aa84f',0,0],['crumble','#7a3b22',0,0]],g:['#f6e7b8']},
  i:[[2,'pc','courgettes'],[2,'pc','steaks hachés (congélo)'],[30,'g','parmesan'],[2,'cs','sauce tomate'],[1,'cc','herbes de Provence',1],[150,'g','riz ou semoule']],
  s:['Coupe les courgettes en deux, creuse à la cuillère.','Farce : steak émietté, chair de courgette hachée, sauce tomate, herbes.','Garnis, parmesan, air fryer 190 °C, 18 min.','Avec riz ou semoule.'],tip:'La chair de courgette évite de jeter quoi que ce soit.'},
@@ -1355,7 +1356,7 @@ R.push(
  s:['Saumon décongelé 3 min au micro-ondes, émiette-le.','Mélange avec flocons, œuf, sel. Forme 8 galettes, roule dans la chapelure.','Air fryer 200 °C, 10 min, retourne à mi-cuisson.','Riz à côté, sauce Maggi-citron pour tremper.'],tip:'Elles se réchauffent très bien pour la gamelle.'},
 {id:'poulet-miel-moutarde',t:'Poulet miel-moutarde et patates douces, tout à l\'air fryer',l:1,a:['air'],cu:'fr',tm:25,fz:1,bx:1,d:'Aiguillettes laquées miel-moutarde et cubes de patate douce du congélo, un seul panier.',x:[],img:{b:'',m:[['tender','#d9963b',20,-10],['cubes','#e07a4a',-40,20]],g:['#3a7d44']},
  i:[[300,'g','aiguillettes de poulet'],[400,'g','patate douce en cubes (surgelé Picard)'],[1,'cs','moutarde à l\'ancienne',1],[1,'cs','miel',1],[1,'cs','huile d\'olive',1]],
- s:['Patate douce + huile + sel au panier, 200 °C, 10 min.','Poulet mélangé à miel et moutarde, dans le tiroir du haut.','Tiroir du haut AIR FRY 200 °C 12 min, en même temps que la patate douce : appuie sur SYNC pour que les deux finissent ensemble.','Rien d\'autre à faire.'],tip:'Brocolis du congélo à côté pour le vert.'},
+ s:['Mélange le poulet avec le miel et la moutarde.','Patate douce + huile + sel au panier, 200 °C, 10 min.','Poulet : tiroir du haut, AIR FRY 200 °C, 12 min, en même temps que la patate douce : appuie sur SYNC pour que les deux finissent ensemble.'],tip:'Brocolis du congélo à côté pour le vert.'},
 {id:'riz-ananas-crevettes',t:'Riz frit à l\'ananas et aux crevettes',l:1,a:['poele'],cu:'asie',tm:15,bx:1,d:'Riz sauté sucré-salé, crevettes, ananas, œuf, sauce soja et Maggi.',x:['fruits de mer','œufs'],img:{b:'',m:[['cubes','#f6c443',0,0],['shrimp','#f08a5d',10,-10]],g:['#7fb069','#1d1a16']},
  i:[[250,'g','riz cuit (sachet ou de la veille)'],[200,'g','crevettes décortiquées'],[150,'g','ananas en morceaux (boîte)'],[2,'pc','œufs'],[100,'g','petits pois (congélo)'],[2,'cs','sauce soja + Maggi',1]],
  s:['Poêle très chaude, crevettes 2 min, réserve.','Œufs brouillés 1 min, puis riz et petits pois 4 min.','Ananas, crevettes, sauces, 2 min.','Sers bien chaud.'],tip:'Un trait de sriracha pour celle qui aime piquant.'},
@@ -1370,7 +1371,7 @@ R.push(
  s:['Grille le pain : grille-pain, ou tiroir du haut GRILL 220 °C, 3 min.','Écrase les sardines avec citron et poivre.','Tartine, tomates cerises coupées, ciboulette.'],tip:'Avec une salade de riz à côté pour caler.'},
 {id:'wedges-poulet-cajun',t:'Wedges de patate douce, poulet cajun et sauce skyr',l:1,a:['air'],cu:'mex',tm:25,bx:1,d:'Poulet épicé cajun, wedges caramélisées, sauce skyr-citron-ail.',x:['piquant'],img:{b:'',m:[['wedge','#e07a4a',-30,10],['tender','#b8642a',30,-10]],g:['#3a7d44']},
  i:[[300,'g','aiguillettes de poulet'],[2,'pc','patates douces (ou wedges surgelées)'],[2,'cc','épices cajun',1],[150,'g','skyr nature'],[1,'pc','citron'],[2,'cs','huile d\'olive',1]],
- s:['Wedges + huile + sel, air fryer 200 °C, 10 min.','Poulet + cajun + huile : tiroir du haut, AIR FRY 200 °C, 12 min, retourne à mi-cuisson. Lance-le avec SYNC pour qu\'il finisse avec les wedges.','Sauce : skyr, citron, ail, sel.'],tip:'Le cajun piquant se dose : 1 cc pour doux, 2 pour relevé.'},
+ s:['Mélange le poulet avec les épices cajun et un filet d\'huile.','Wedges + huile + sel, air fryer 200 °C, 10 min.','Poulet : tiroir du haut, AIR FRY 200 °C, 12 min, retourne à mi-cuisson. Lance-le avec SYNC pour qu\'il finisse avec les wedges.','Sauce : skyr, citron, ail, sel.'],tip:'Le cajun piquant se dose : 1 cc pour doux, 2 pour relevé.'},
 {id:'one-pot-riz-poulet',t:'One pot riz au poulet, sauce Maggi et petits pois',l:1,a:['poele'],cu:'asie',tm:25,bx:1,d:'Tout cuit dans une seule sauteuse : le riz boit le jus du poulet et la sauce Maggi.',x:[],img:{b:'',m:[['chunks','#c98a4a',0,0],['peas','#7fb069',0,0]],g:['#f6d365']},
  i:[[300,'g','aiguillettes de poulet'],[180,'g','riz long'],[45,'cl','eau + 1 cube volaille'],[150,'g','petits pois-carottes (congélo)'],[3,'cs','sauce Maggi',1],[1,'cs','oignon haché surgelé',1]],
  s:['Dore poulet et oignon haché 4 min.','Riz, 1 min pour l\'enrober.','Bouillon, légumes, Maggi. Couvre, feu doux 15 min.','Repos 3 min couvert.'],tip:'Une seule casserole à laver.'},
@@ -1572,10 +1573,11 @@ const PROT=[
  {k:/panko|chapelure|tenders|nuggets|pané/i,n:'Pané',air:{z:'haut',f:'AIR FRY',t:195,m:'9 à 12 min (nuggets) à 14 min (escalope)',g:'Un spray d\'huile sur la panure, retourne à mi-cuisson.'},pan:['Poêle avec 5 mm d\'huile bien chaude.','3 min par face, égoutte sur papier.'],ok:'Panure dorée partout, jus clair à cœur.'},
  {k:/moule|ramequin|chocolat noir|fondant|cake|crumble/i,n:'Plat ou dessert',air:{z:'bas',f:'BAKE',t:160,m:'gâteau 30 à 50 min, muffins 14 à 19 min, fondant 8 à 10 min',g:'Le tiroir du bas cuit dessus et dessous : surveille la fin.'},pan:null,ok:'Lame qui ressort sèche (ou juste humide pour un coulant).'}
 ];
-const AIRRX=/air fryer|panier/i,PANRX=/poêle|wok|sauteuse/i;
+const AIRRX=/air fryer|panier|tiroir du (?:haut|bas)/i,PANRX=/poêle|wok|sauteuse/i;
 function protOf(r){const f=[];r.i.forEach(([,,n,pa])=>{if(pa)return;const p=PROT.find(p=>p.k.test(n));if(p&&!f.includes(p))f.push(p)});return f.slice(0,3)}
+// Deuxième cuisson possible. Un plat « Un seul bac » cuit tout ensemble : il n'a pas de version à la poêle.
 function modes(r){const P=protOf(r),hasAir=r.a.includes('air'),hasPan=r.a.includes('poele');
- const canPan=hasAir&&P.some(p=>p.pan)&&r.s.some(s=>AIRRX.test(s)),canAir=hasPan&&!hasAir&&P.length&&r.s.some(s=>PANRX.test(s)&&P.some(p=>p.k.test(s)||/viande|poisson|poulet|bœuf|saumon|crevette/i.test(s)));
+ const canPan=hasAir&&!r.pan&&P.some(p=>p.pan)&&r.s.some(s=>AIRRX.test(s)),canAir=hasPan&&!hasAir&&P.length&&r.s.some(s=>PANRX.test(s)&&P.some(p=>p.k.test(s)||/viande|poisson|poulet|bœuf|saumon|crevette/i.test(s)));
  return{P,base:hasAir?'air':hasPan?'poele':'',alt:canPan?'poele':canAir?'air':''}}
 function stepsFor(r,mode){return stepsBrut(r,mode).map(x=>({...x,s:pourIci(x.s)}))}
 function stepsBrut(r,mode){const M=modes(r);if(!M.alt||mode!==M.alt)return r.s.map(s=>({s}));
@@ -1593,9 +1595,12 @@ function cuesFor(r){const P=modes(r).P;return P.length?`<div class="cue"><b>C'es
 const EQL=[['air','🍟','Air fryer'],['four','🔥','Four'],['plaq','🍳','Plaques et poêle'],['micro','📡','Micro-ondes'],['cuiz','🍚','Cuiseur à riz'],['mix','🥤','Mixeur']];
 // Tout est là tant qu'on n'a pas dit le contraire. Le Cosori Turbo Tower (deux tiroirs, modes et temps du fabricant) se choisit.
 const eqA=(k,q=LS.get('eq',{}))=>q[k]!==0,cosori=()=>{const q=LS.get('eq',{});return q.air!==0&&q.cosori===1};
-// Faisable ici : chaque appareil demandé est là, ou une autre cuisson existe (four et air fryer dans la même recette : l'un ou l'autre)
-function eqOk(r){const q=LS.get('eq',{});if(eqA('air',q)&&eqA('four',q)&&eqA('plaq',q))return true;const alt=modes(r).alt;
- return r.a.every(x=>x==='air'?eqA('air',q)||r.a.includes('four')&&eqA('four',q)||alt==='poele'&&eqA('plaq',q):x==='four'?eqA('four',q)||r.a.includes('air')&&eqA('air',q):x==='poele'?eqA('plaq',q)||alt==='air'&&eqA('air',q):true)}
+// Un appareil dont une étape affichée a besoin. « Grille-pain, ou air fryer » et « air fryer 8 min (four 9 min) » laissent le choix.
+const CITE={air:/(?<!\bou )(?:air fryer|tiroir du )/i,plaq:/poêle|wok|casserole|cocotte|mijot|frémir|réduire|à l'eau(?! bouillante)|œufs dans l'eau/i};
+// Faisable ici : chaque appareil demandé est là ou a un remplaçant (four et air fryer dans la même recette : l'un ou l'autre), et aucune étape n'en réclame un autre
+function eqOk(r){const q=LS.get('eq',{}),air=eqA('air',q),four=eqA('four',q),plaq=eqA('plaq',q);if(air&&four&&plaq)return true;
+ return r.a.every(x=>x==='air'?air||four&&r.a.includes('four')||plaq&&modes(r).alt==='poele':x==='four'?four||air&&r.a.includes('air'):x==='poele'?plaq:true)
+  &&!stepsBrut(r,modeDe(r)).some(({s})=>!air&&CITE.air.test(s)&&!(four&&/\bfour\b/i.test(s))||!plaq&&CITE.plaq.test(s))}
 // Cuisson affichée d'abord, et s'il y a vraiment un choix à faire
 const aPour=m=>eqA(m==='air'?'air':'plaq');
 function modeDe(r){const M=modes(r);return M.alt&&!aPour(M.base)&&aPour(M.alt)?M.alt:M.base}
@@ -1665,20 +1670,20 @@ let hist=LS.get('hist',[]),hidden=LS.get('hidden',[]),mine=LS.get('mine',[]),gk=
 CU.perso='Perso';
 const DEFIMG={b:'',m:[['chunks','#c98a4a',0,0]],g:['#3a7d44','#f6d365']};
 // Toute recette venue d'un fichier, de la synchro ou du stockage passe ici : types vérifiés, rien qui puisse s'exécuter
-const PHOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|img\/[\w.-]+(\?v=\w+)?|ph\/[\w-]+\.jpg(\?v=[\w.-]+)?|f:[0-9a-f]{64})$/i,URLOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|https?:\/\/[^\s"'<>`]+)$/i,IDOK=/^[\w-]{1,80}$/;
+const PHOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|img\/[\w.-]+(\?v=\w+)?|ph\/[\w-]+\.jpg(\?v=[\w.-]+)?|f:[0-9a-f]{64})$/i,URLOK=/^(data:image\/(jpe?g|png|webp|gif);base64,[\w+/=]+|https?:\/\/[^\s"'<>`]+)$/i,idOk=x=>typeof x==='string'&&/^[\w-]{1,80}$/.test(x);
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),arr=x=>Array.isArray(x)?x:[],txt=(v,n=4000)=>typeof v==='string'?v.slice(0,n):typeof v==='number'?String(v):'';
 // Un titre tient sur une ligne : il repart dans les demandes faites à l'IA
 const titre=t=>txt(t,300).replace(/\s+/g,' ').trim().slice(0,90)||'Sans titre';
-function cleanR(m){if(!isObj(m)||!IDOK.test(m.id))return null;const num=(v,a,b)=>+v>=a&&+v<=b?+v:undefined;
+function cleanR(m){if(!isObj(m)||!idOk(m.id))return null;const num=(v,a,b)=>+v>=a&&+v<=b?+v:undefined;
  const o={...m,t:titre(m.t),d:txt(m.d),l:[1,2,3].includes(+m.l)?+m.l:1,a:arr(m.a).filter(a=>Object.hasOwn(AP,a)),cu:Object.hasOwn(CU,m.cu)?m.cu:'perso',tm:num(m.tm,1,2880)||20,bx:m.bx?1:0,x:arr(m.x).filter(t=>Object.hasOwn(XE,t)),img:DEFIMG,
   i:arr(m.i).filter(x=>Array.isArray(x)&&txt(x[2])).map(x=>[num(x[0],0,1e6)||0,/^[\p{L}. ]{0,20}$/u.test(x[1])?txt(x[1]):'',txt(x[2],200),x[3]?1:0]),s:arr(m.s).map(s=>txt(s)).filter(Boolean),tip:txt(m.tip),own:1};
  if(!o.a.length)o.a=['poele'];
  const opt=(k,v)=>{if(!(k in m))return;if(v===undefined)delete o[k];else o[k]=v};
- const ph=txt(m.ph,3e6).replace(/^https?:\/\/[^/]+(?=\/ph\/[\w-]+\.jpg)\//i,'');opt('ph',PHOK.test(ph)?ph:'');opt('src',txt(m.src,2000));opt('vid',txt(m.vid,2000));opt('q',txt(m.q,200));opt('est',arr(m.est).map(x=>txt(x,200)));opt('by',m.by===0||m.by===1?m.by:undefined);opt('from',IDOK.test(m.from)?m.from:undefined);opt('ta',num(m.ta,1,2880));opt('v',num(m.v,0,50));opt('fz',m.fz?1:0);opt('fixed',m.fixed?1:0);opt('pan',m.pan?1:0);opt('at',num(m.at,0,1e14));opt('alts',arr(m.alts).filter(x=>isObj(x)&&URLOK.test(x.thumb)&&URLOK.test(x.full)));return o}
+ const ph=txt(m.ph,3e6).replace(/^https?:\/\/[^/]+(?=\/ph\/[\w-]+\.jpg)\//i,'');opt('ph',PHOK.test(ph)?ph:'');opt('src',txt(m.src,2000));opt('vid',txt(m.vid,2000));opt('q',txt(m.q,200));opt('est',arr(m.est).map(x=>txt(x,200)));opt('by',m.by===0||m.by===1?m.by:undefined);opt('from',idOk(m.from)?m.from:undefined);opt('ta',num(m.ta,1,2880));opt('v',num(m.v,0,50));opt('fz',m.fz?1:0);opt('fixed',m.fixed?1:0);opt('pan',m.pan?1:0);opt('at',num(m.at,0,1e14));opt('alts',arr(m.alts).filter(x=>isObj(x)&&URLOK.test(x.thumb)&&URLOK.test(x.full)));return o}
 // Réponse de l'assistant : listes toujours en listes, textes toujours en textes
-const cleanMsg=m=>{if(!isObj(m))return null;const ids=x=>arr(x).filter(y=>isObj(y)&&IDOK.test(y.id)),names=x=>arr(x).map(y=>txt(y,80).trim()).filter(Boolean);if(m.role==='u')return{role:'u',text:txt(m.text)};
+const cleanMsg=m=>{if(!isObj(m))return null;const ids=x=>arr(x).filter(y=>isObj(y)&&idOk(y.id)),names=x=>arr(x).map(y=>txt(y,80).trim()).filter(Boolean);if(m.role==='u')return{role:'u',text:txt(m.text)};
  return{role:'a',text:txt(m.text),picks:ids(m.picks).map(x=>({id:x.id,why:txt(x.why,200)})),plan:ids(m.plan).filter(x=>[0,1,2,3,4,5,6].includes(+x.day)).map(x=>({day:+x.day,id:x.id})),cart:names(m.cart),finished:names(m.finished),recipe:isObj(m.recipe)?m.recipe:null,done:isObj(m.done)?m.done:{},...(m.err?{err:1}:{})}};
-const cleanChats=C=>arr(C).filter(c=>isObj(c)&&IDOK.test(c.id)).map(c=>({id:c.id,ts:+c.ts||0,msgs:arr(c.msgs).map(cleanMsg).filter(Boolean)}));
+const cleanChats=C=>arr(C).filter(c=>isObj(c)&&idOk(c.id)).map(c=>({id:c.id,ts:+c.ts||0,msgs:arr(c.msgs).map(cleanMsg).filter(Boolean)}));
 mine=arr(mine).map(cleanR).filter(Boolean);
 // Ajoute une recette perso. Faux si elle est vide ou si le téléphone n'a plus de place : rien n'est alors gardé.
 function addMine(r){if(!r.i.length||!r.s.length){toast('Cette recette est incomplète, redemande-la');return false}const old=mine;mine=mine.concat(r);if(!LS.set('mine',mine)){mine=old;return false}R.push(r);return true}
@@ -1733,7 +1738,7 @@ const aiOn=()=>!!((ai.u&&ai.k)||gk);
 const GMODELS=['gemini-3.5-flash-lite','gemini-3.8-flash'];
 // Chaque demande a une fin : 20 s, ou 90 s quand une IA travaille derrière
 const LENT=/^\/(ai|link|gen|test|img|import)\b/;
-async function relay(path,body){let r;const base=ai.u;try{r=await fetch(base+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(LENT.test(path)?9e4:2e4)})}catch(e){if(e.name==='TimeoutError')throw new Error('Le relais ne répond pas, réessaie.');if(e instanceof TypeError&&navigator.onLine!==false){let h=base;try{h=new URL(base).host}catch(_){}throw new Error('Relais introuvable à l\'adresse « '+h+' ». Vérifie l\'adresse dans Réglages > IA et import (elle finit souvent par .workers.dev).')}throw netErr(e)}
+async function relay(path,body){let r;const base=ai.u;try{r=await fetch(base+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(LENT.test(path)?9e4:2e4)})}catch(e){if(e.name==='TimeoutError')throw new Error('Le relais ne répond pas, réessaie.');if(e instanceof TypeError&&navigator.onLine!==false){let h=base;try{h=new URL(base).host}catch(_){}throw new Error('Relais introuvable à l\'adresse « '+h+' ». Vérifie l\'adresse dans Réglages > Activation (elle finit souvent par .workers.dev).')}throw netErr(e)}
  const j=await r.json().catch(()=>({error:'Réponse illisible du relais ('+r.status+').'}));if(r.status===401)throw new Error('Relais trouvé, mais code refusé : le secret APP_TOKEN manque sur Cloudflare ou ne correspond pas au code saisi.');
  // Un import raté répond normalement, avec sa cause : c'est une réponse, pas une panne à réessayer
  if(!r.ok||j.error&&!j.status)throw new Error(j.error||('Relais : erreur '+r.status));return j}
@@ -1742,11 +1747,11 @@ async function gemDirect(parts,json){const errs=[];const ms=gmodel?[gmodel,...GM
   const j=await r.json().catch(()=>({}));if(r.ok&&!j.error){gmodel=m;LS.set('gmodel',m);return j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||''}
   const msg=j.error?.message||('erreur '+r.status);errs.push(m+' : '+(/quota|limit: 0|exceeded/i.test(msg)?'quota épuisé':msg.slice(0,90)));if(r.status===400||r.status===401||r.status===403)break}
  throw new Error(errs.join(' · '))}
-async function gAsk(parts,json=true){if(!aiOn())throw new Error('Configure l\'IA dans Réglages > IA et import.');if(!ONLINE_OK)throw new Error(OFFMSG);
+async function gAsk(parts,json=true){if(!aiOn())throw new Error('Branche d\'abord le relais dans Réglages > Activation.');if(!ONLINE_OK)throw new Error(OFFMSG);
  const errs=[];const parse=t=>json?JSON.parse(String(t).trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'')):t;
- if(ai.u&&ai.k){try{const o=await relay('/ai',{parts,json});aiLast=o.provider+' · '+o.model;LS.set('aiLast',aiLast);return parse(o.text)}catch(e){errs.push('Relais : '+e.message)}}
- if(gk&&!/^sk-/.test(gk)){try{const t=await gemDirect(parts,json);aiLast='gemini · '+gmodel;LS.set('aiLast',aiLast);return parse(t)}catch(e){errs.push('Gemini : '+e.message)}}
- throw new Error(errs.join(' — ')||'Aucune IA disponible.')}
+ if(ai.u&&ai.k){try{const o=await relay('/ai',{parts,json});aiLast=o.provider+' · '+o.model;LS.set('aiLast',aiLast);return parse(o.text)}catch(e){errs.push(['Relais',e.message])}}
+ if(gk&&!/^sk-/.test(gk)){try{const t=await gemDirect(parts,json);aiLast='gemini · '+gmodel;LS.set('aiLast',aiLast);return parse(t)}catch(e){errs.push(['Gemini',e.message])}}
+ throw new Error(errs.length>1?errs.map(x=>x.join(' : ')).join(' · '):errs[0]?.[1]||'Aucune IA disponible.')}
 // photos libres : relais (Pexels, Openverse, Wikimedia) sinon Wikimedia directement
 async function findPhotos(q){if(ai.u&&ai.k){try{const j=await relay('/img?q='+encodeURIComponent(q));if(j.images?.length)return j.images}catch(e){}}
  let r;try{r=await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&gsrsearch='+encodeURIComponent(q+' food'))}catch(e){throw netErr(e)}
@@ -1759,25 +1764,35 @@ const RSCHEMA=`Réponds en JSON strict : {"t":titre court en français,"d":descr
 function ctxTastes(cuisiner=true){return'Profils : '+pf.map((p,i)=>{const A=algDe(p);return`personne ${i+1} : ${A.length?'ALLERGIE, aucune trace de '+A.join(', ')+' ; ':''}${p.allergy?'régime : '+p.allergy+' ; ':''}${p.lf?'sans lactose ; ':''}ne mange pas ${p.excl.join(', ')||'rien'}${p.love?' ; adore '+p.love:''}`}).join(' | ')+(cuisiner?'. Cuisine : '+(equipIA()||'équipement courant'):'')}
 const deNom=s=>String(s).replace(/\b(la )?personne ([12])\b/gi,(m,a,i)=>pn(i-1));
 // ---------- vide-frigo sans IA ----------
-const STARCH=[[/riz/i,'Riz','Riz express 2 min au micro-ondes, ou riz cuit 11 min à l\'eau salée.'],[/pâtes|spaghetti|penne|fusilli/i,'Pâtes','Pâtes dans l\'eau bouillante salée, temps du paquet.'],[/nouilles/i,'Nouilles','Nouilles 3 à 4 min dans l\'eau bouillante, égoutte, un filet d\'huile.'],[/semoule/i,'Semoule','Semoule : même volume d\'eau bouillante salée, couvre 5 min, égrène à la fourchette.'],[/frites/i,'Frites','Frites : tiroir du bas, AIR FRY 200 °C, 18 à 22 min, secoue 3 fois.'],[/rissolées|pommes de terre/i,'Pommes de terre','Rissolées : tiroir du bas, AIR FRY 200 °C, 18 à 20 min, 1 cs d\'huile, secoue 3 fois.'],[/patate douce/i,'Patate douce','Patate douce en cubes : tiroir du bas, AIR FRY 190 °C, 15 à 18 min, secoue 2 fois.'],[/gratin/i,'Gratin dauphinois','Gratin : tiroir du bas, BAKE 180 °C, 25 à 30 min.'],[/tortilla|wrap/i,'Tortillas','Tortillas : 20 s par face à la poêle sèche.'],[/pain|pita/i,'Pain','Pain : tiroir du haut, GRILL 220 °C, 2 à 4 min.']];
-const FLAV=[[/sauce soja|maggi/i,/miel/i,'asie','Sauce : 2 cs de sauce soja (ou Maggi) + 1 cs de miel, 1 min à la poêle, enrobe.'],[/lait de coco/i,/curry/i,'inde','Sauce : 20 cl de lait de coco + 2 cc de curry + sel, 4 min à frémir.'],[/pesto/i,null,'it','Sauce : 2 cs de pesto mélangées hors du feu.'],[/tomates concassées|coulis/i,null,'it','Sauce : coulis + 1 cc d\'origan + sel, 8 min à feu doux.'],[/skyr/i,/citron/i,'orient','Sauce : 150 g de skyr + jus de ½ citron + ail en poudre + sel.'],[/ketchup/i,null,'street','Sauce : ketchup et un trait de sauce soja.']];
+// Féculent : ce qu'on cherche, son nom, l'étape, et celle d'une maison sans air fryer
+const STARCH=[[/riz/i,'Riz','Riz express 2 min au micro-ondes, ou riz cuit 11 min à l\'eau salée.'],[/pâtes|spaghetti|penne|fusilli/i,'Pâtes','Pâtes dans l\'eau bouillante salée, temps du paquet.'],[/nouilles/i,'Nouilles','Nouilles 3 à 4 min dans l\'eau bouillante, égoutte, un filet d\'huile.'],[/semoule/i,'Semoule','Semoule : même volume d\'eau bouillante salée, couvre 5 min, égrène à la fourchette.'],[/frites/i,'Frites','Frites : tiroir du bas, AIR FRY 200 °C, 18 à 22 min, secoue 3 fois.','Frites : au four, 220 °C, 25 min, retourne à mi-cuisson.'],[/rissolées|pommes de terre/i,'Pommes de terre','Rissolées : tiroir du bas, AIR FRY 200 °C, 18 à 20 min, 1 cs d\'huile, secoue 3 fois.','Rissolées : à la poêle avec 2 cs d\'huile, 5 min à couvert puis 12 à 15 min en remuant.'],[/patate douce/i,'Patate douce','Patate douce en cubes : tiroir du bas, AIR FRY 190 °C, 15 à 18 min, secoue 2 fois.','Patate douce en cubes : à la poêle avec 1 cs d\'huile, 10 min à couvert puis 5 min pour dorer.'],[/gratin/i,'Gratin dauphinois','Gratin : tiroir du bas, BAKE 180 °C, 25 à 30 min.','Gratin : au four, 200 °C, 35 min.'],[/tortilla|wrap/i,'Tortillas','Tortillas : 20 s par face à la poêle sèche.'],[/pain|pita/i,'Pain','Pain : tiroir du haut, GRILL 220 °C, 2 à 4 min.','Pain : 1 min par face à la poêle sèche.']];
+// Sauce : ce qu'il faut à la maison, son style, l'étape, et tout ce qu'elle contient. Les allergies lisent cette liste, la recette gardée la reprend.
+const FLAV=[[/sauce soja|maggi/i,/miel/i,'asie','Sauce : 2 cs de sauce soja (ou Maggi) + 1 cs de miel, 1 min à la poêle, enrobe.',[[2,'cs','sauce soja',1],[1,'cs','miel',1]]],
+ [/lait de coco/i,/curry/i,'inde','Sauce : 20 cl de lait de coco + 2 cc de curry + sel, 4 min à frémir.',[[20,'cl','lait de coco',0],[2,'cc','curry en poudre',1]]],
+ [/pesto/i,null,'it','Sauce : 2 cs de pesto mélangées hors du feu.',[[2,'cs','pesto',0]]],
+ [/tomates concassées|coulis/i,null,'it','Sauce : coulis + 1 cc d\'origan + sel, 8 min à feu doux.',[[200,'g','coulis de tomate',0],[1,'cc','origan',1]]],
+ [/skyr/i,/citron/i,'orient','Sauce : 150 g de skyr + jus de ½ citron + ail en poudre + sel.',[[150,'g','skyr',0],[.5,'pc','citron',0],[1,'cc','ail en poudre',1]]],
+ [/ketchup/i,null,'street','Sauce : ketchup et un trait de sauce soja.',[[2,'cs','ketchup',1],[1,'cc','sauce soja',1]]]];
+const SANS_SAUCE=[null,null,'fr','Assaisonnement : huile d\'olive, sel, poivre, un trait de citron ou de vinaigre balsamique.',[]];
 function homeHas(rx){return homeItems().some(([n,k])=>home[n]&&(rx.test(n)||k.source&&rx.test(k.source)))}
 // Étape lisible : « SAUMON » en titre, puis une phrase par ligne
 function vfStep(s){const m=/^([^:.]{2,40})\s*:\s*(.+)$/.exec(s);const lines=t=>t.split(/(?<=\.)\s+(?=[A-ZÀ-Ü0-9])/).map(esc).join('<br>');return m?`<b class="cmpk">${emi(m[1])||''} ${esc(m[1].toUpperCase())}</b><br>${lines(m[2])}`:lines(s)}
-function vfCompose(sel){const has=rx=>sel.some(n=>rx.test(n));
+function vfCompose(sel){const has=rx=>sel.some(n=>rx.test(n)),air=eqA('air');
  const P=PROT.filter(p=>!/Frites|Pommes de terre|Patate douce|Gratin|Légumes|Plat ou dessert|Gnocchis/.test(p.n)&&sel.some(n=>p.k.test(n)));
  const V=PROT.find(p=>p.n==='Légumes'&&sel.some(n=>p.k.test(n)));
- const S0=STARCH.find(([k])=>has(k));
- const pref=S0&&/Riz|Nouilles/.test(S0[1])?['asie','inde']:S0&&/Pâtes|Pain/.test(S0[1])?['it','street']:S0&&/Semoule|Tortillas/.test(S0[1])?['orient','street']:['asie','it','orient','street','inde'];const FL=FLAV.filter(([a,b])=>homeHas(a)&&(!b||homeHas(b))).sort((x,y)=>(pref.indexOf(x[2])+9)%99-(pref.indexOf(y[2])+9)%99);const F=FL.sort((x,y)=>{const ix=pref.indexOf(x[2]),iy=pref.indexOf(y[2]);return(ix<0?99:ix)-(iy<0?99:iy)})[0]||[null,null,'fr','Assaisonnement : huile d\'olive, sel, poivre, un trait de citron ou de vinaigre balsamique.'];
+ const S0=STARCH.find(([k,,,sans])=>has(k)&&(air||!/au four/.test(sans)||eqA('four'))),cuire=S0&&(air?pourIci(S0[2]):S0[3]||S0[2]);
+ const pref=S0&&/Riz|Nouilles/.test(S0[1])?['asie','inde']:S0&&/Pâtes|Pain/.test(S0[1])?['it','street']:S0&&/Semoule|Tortillas/.test(S0[1])?['orient','street']:['asie','it','orient','street','inde'];
+ // Une sauce que quelqu'un ne peut pas manger n'est jamais proposée. Parmi les autres, celle qui va le mieux avec le féculent.
+ const rang=F=>{const i=pref.indexOf(F[2]);return i<0?99:i},F=FLAV.filter(([a,b,,,dans])=>homeHas(a)&&(!b||homeHas(b))&&!dans.some(x=>evite(x[2]))).sort((x,y)=>rang(x)-rang(y))[0]||SANS_SAUCE;
  if(!P.length&&!S0)return null;
  const p=P[0],name=[p?.n,S0?.[1]?.toLowerCase(),V?'légumes':''].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase());
- const s=[];if(S0&&/micro|eau|semoule/.test(S0[2]))s.push(S0[2]);
- const air=eqA('air'),poele=(x,nom)=>`${nom} à la poêle : ${x.pan.join(' ')}`;
+ const s=[];if(S0&&/micro|eau|semoule/.test(S0[2]))s.push(cuire);
+ const poele=(x,nom)=>`${nom} à la poêle : ${x.pan.join(' ')}`;
  if(p)s.push(air||!p.pan?`${p.n} : ${auAir(p.air)}. ${conseilIci(p.air.g)}`.trim():poele(p,p.n));
  if(V)s.push(!air?poele(V,'Légumes'):`Légumes : ${auAir({...V.air,z:p&&p.air.z==='haut'?'bas':'haut'})}.${!p?'':cosori()?' Lance avec SYNC pour finir en même temps.':' Fais-les juste avant et garde-les au chaud.'}`);
- if(S0&&!/micro|eau|semoule/.test(S0[2]))s.push(S0[2]+(p&&air?` Si ${cosori()?'le tiroir':'l\'air fryer'} est pris, fais-le avant et garde au chaud.`:''));
+ if(S0&&!/micro|eau|semoule/.test(S0[2]))s.push(cuire+(p&&air?` Si ${cosori()?'le tiroir':'l\'air fryer'} est pris, fais-le avant et garde au chaud.`:''));
  s.push(F[3]);s.push('Assemble dans les assiettes.');
- return{id:'vf-'+Date.now().toString(36),t:name+(F[2]==='asie'?' façon teriyaki':F[2]==='inde'?' au curry coco':F[2]==='it'?' à l\'italienne':F[2]==='orient'?', sauce skyr citron':''),l:1,a:[air?'air':'poele'],cu:F[2],tm:25,d:'Composé avec ce qui reste à la maison.',x:[],img:DEFIMG,i:sel.map(n=>[0,'',n,0]),s,tip:p?`C'est cuit quand… ${p.ok}`:'',own:1,vf:1}}
+ return{id:'vf-'+Date.now().toString(36),t:name+(F[2]==='asie'?' façon teriyaki':F[2]==='inde'?' au curry coco':F[2]==='it'?' à l\'italienne':F[2]==='orient'?', sauce skyr citron':''),l:1,a:[air?'air':'poele'],cu:F[2],tm:25,d:'Composé avec ce qui reste à la maison.',x:[],img:DEFIMG,i:[...sel.map(n=>[0,'',n,0]),...F[4].filter(x=>!sel.some(n=>canonIng(n)===canonIng(x[2])))],s,tip:p?`C'est cuit quand… ${p.ok}`:'',own:1,vf:1}}
 // ---------- vues ----------
 function vEdit(){const e=S.edit||{};const v=k=>esc(e[k]??'');
  return`<div class="sh-in"><div class="sh-bd" style="margin-top:0;padding-top:calc(16px + var(--sat))"><button class="backl" id="edX">${IC.back} Annuler</button>
@@ -1785,7 +1800,7 @@ function vEdit(){const e=S.edit||{};const v=k=>esc(e[k]??'');
  ${!S.imp&&e.est&&e.est.length?`<p class="note">≈ Quantités estimées par l'IA : ${esc(e.est.join(', '))}. Vérifie-les avant d'enregistrer.</p>`:''}
  ${S.imp?vImport():''}
  ${S.imp?'':`<form id="edF" class="who">
- <label>Photo</label><div class="edph">${e.ph?`<img src="${esc(phSrc(e.ph))}" alt="">`:''}<label class="btn s">${e.ph?'Changer':'Ajouter'} une photo<input type="file" id="edPh" accept="image/*" hidden></label><button type="button" class="btn s" id="edFind">${S.impVid?'Photos de la vidéo':'Trouver une photo'}</button></div>${S.phs?`<div class="phg">${S.phs.length?S.phs.map((x,k)=>`<button type="button" data-php="${k}"><img src="${x.v?x.thumb:esc(x.thumb)}" alt="" loading="lazy"${x.v?'':' crossorigin="anonymous"'}>${x.v?'<small class="vt">Vidéo</small>':''}</button>`).join(''):'<p class="sm">Recherche…</p>'}</div>`:''}<p id="phM" class="sm" aria-live="polite"></p>
+ <label>Photo</label><div class="edph">${e.ph?`<img src="${esc(phSrc(e.ph))}" alt="">`:''}<label class="btn s">${e.ph?'Changer':'Ajouter'} une photo<input type="file" id="edPh" accept="image/*" hidden></label><button type="button" class="btn s" id="edFind">${S.impVid?'Photos de la vidéo':'Trouver une photo'}</button></div>${S.phs?`<div class="phg">${S.phs.length?S.phs.map((x,k)=>`<button type="button" data-php="${k}"><img src="${esc(x.thumb)}" alt="" loading="lazy"${x.v?'':' crossorigin="anonymous"'}>${x.v?'<small class="vt">Vidéo</small>':''}</button>`).join(''):'<p class="sm">Recherche…</p>'}</div>`:''}<p id="phM" class="sm" aria-live="polite"></p>
  <label for="eT">Titre</label><input id="eT" value="${v('t')}" required>
  <label for="eD">En une phrase</label><input id="eD" value="${v('d')}">
  <label>Niveau</label><div class="ex pick">${[1,2,3].map(l=>`<button type="button" data-el="${l}" aria-pressed="${(e.l||1)===l}">${LV[l].n}</button>`).join('')}</div>
@@ -1822,39 +1837,40 @@ function vFridge(){const items=homeItems().filter(([n])=>home[n]).map(([n])=>n);
  ${(S.ideas||[]).map((x,k)=>`<div class="idea"><span class="kd">${esc(x.kind||'idée')}</span><b>${esc(x.t)}</b><span class="sm">${esc(x.d||'')} · ${x.tm} min</span>${algNote({...x,own:1})}<button class="btn s" data-idea="${k}">Garder et ouvrir</button></div>`).join('')}</div>`:''}</div></div>`}
 function openFridge(){S.vfOn=true;S.vf=S.vf||[];const sh=$('sheet');window.swipeReset&&swipeReset();sh.classList.add('on');sh.innerHTML=vFridge();$('cta').innerHTML=''}
 function vHidden(){const L=R.filter(r=>isHidden(r)&&!replaced(r));return L.length?`<div class="box"><h3>Recettes retirées (${L.length})</h3>${L.map(r=>`<div class="hr"><span style="flex:1;padding:10px 2px">${esc(r.t)}</span><button class="btn s" data-unh="${r.id}" style="min-height:36px">Remettre</button></div>`).join('')}</div>`:''}
-function vAI(){return`<div class="box who" id="aiBox"><h3>Intelligence artificielle</h3><p class="sm">L'IA importe les recettes (liens, captures, texte), invente des plats avec ce qui reste et répond aux questions. Si une IA est saturée, l'app passe toute seule à la suivante.</p>
- ${ONLINE_OK?'':'<p class="note warn">'+OFFMSG+'</p>'}
- <h4>Relais IA (recommandé)</h4><p class="sm">Ton relais Cloudflare garde tes clés Groq, Gemini, NVIDIA et Cloudflare, et lit les liens Instagram, TikTok et sites de recettes. Une fois réglé ici, il passe sur l'autre téléphone avec la synchro.</p>
- <label for="aiU">Adresse du relais</label><input id="aiU" value="${esc(ai.u||'')}" placeholder="https://ce-soir-ia.xxx.workers.dev" inputmode="url" autocomplete="off">
- <label for="aiK">Code du relais</label><input id="aiK" type="password" value="${esc(ai.k||'')}" autocomplete="off" placeholder="Le mot de passe APP_TOKEN">
- <h4>Gemini direct (secours)</h4><label for="gkI">Clé API Gemini</label><input id="gkI" type="password" value="${esc(gk)}" autocomplete="off" placeholder="Facultatif, reste sur ce téléphone">
- <div class="rw"><button class="btn" id="aiS">Enregistrer</button>${aiOn()?'<button class="btn s" id="aiT">Tester</button>':''}${gk||ai.u?'<button class="btn s" id="aiD">Effacer</button>':''}</div>
- <div id="aiM" class="sm" aria-live="polite">${aiLast?'Dernière IA utilisée : '+esc(aiLast):''}</div></div>`}
+// Le relais et son code se règlent dans Activation. Ici : quelles IA répondent, et une clé Gemini pour qui n'a pas de relais.
+function vAI(){const rel=relOn();return`<div class="box who" id="aiBox"><h3>${rel?'Relais branché':'Relais non branché'}</h3>${ONLINE_OK?'':'<p class="note warn">'+OFFMSG+'</p>'}
+ <div class="rw">${aiOn()?'<button class="btn" id="aiT">Tester</button>':''}<button class="btn${aiOn()?' s':''}" data-sp="act">${rel?'Changer de relais':'Brancher le relais'}</button></div>
+ <div id="aiM" class="sm" aria-live="polite">${aiLast?'Dernière IA utilisée : '+esc(aiLast):''}</div></div>
+ <details class="box who pli"${gk?' open':''}><summary>Gemini sans relais${IC.chev}</summary><label for="gkI">Clé API Gemini</label><input id="gkI" type="password" value="${esc(gk)}" autocomplete="off" placeholder="Reste sur ce téléphone"><button class="btn s" id="gkS" style="margin-top:12px">Enregistrer</button></details>`}
 // État public du relais ; un relais d'avant cette version ne répond qu'à la racine
 async function etatRelais(){for(const c of ['/api/','/']){const r=await fetch(ai.u+c,{signal:AbortSignal.timeout(15000)});if(r.ok)return r.json()}throw new Error('muet')}
 async function aiTest(){const m=$('aiM');m.textContent='Test en cours…';const out=[];
- if(ai.u){try{const j=await etatRelais();const pv=j.providers||[];const miss=['groq','gemini','nvidia'].filter(x=>!pv.includes(x));out.push(`<div><b>Relais</b> : trouvé ✓ · IA actives : ${esc(pv.join(', ')||'aucune')}${miss.length?' · clés absentes sur Cloudflare : '+miss.map(x=>({groq:'GROQ_KEY',gemini:'GEMINI_KEY',nvidia:'NVIDIA_KEY'})[x]).join(', '):''}</div>`);if(j.token===false){out.push('<div><b>Code</b> : le secret APP_TOKEN n\'existe pas sur Cloudflare. Ajoute-le dans Settings > Variables and Secrets.</div>');m.innerHTML=out.join('');return}if(j.court)out.push('<div><b>Code</b> : trop court. Prends au moins 16 caractères au hasard, sinon il peut être deviné.</div>')}catch(e){out.push('<div><b>Relais</b> : introuvable. Vérifie l\'adresse (elle finit par .workers.dev).</div>');m.innerHTML=out.join('');return}}
+ if(ai.u){try{const j=await etatRelais();const pv=j.providers||[];const miss=['groq','gemini','nvidia'].filter(x=>!pv.includes(x));out.push(`<div><b>Relais</b> : trouvé ✓ · IA actives : ${esc(pv.join(', ')||'aucune')}${miss.length?' · clés absentes sur Cloudflare : '+miss.map(x=>({groq:'GROQ_KEY',gemini:'GEMINI_KEY',nvidia:'NVIDIA_KEY'})[x]).join(', '):''}</div>`);if(j.token===false){out.push('<div><b>Code</b> : le secret APP_TOKEN n\'existe pas sur Cloudflare. Ajoute-le dans Settings > Variables and Secrets.</div>');m.innerHTML=out.join('');return}if(ai.k&&ai.k.length<16)out.push('<div><b>Code</b> : trop court. Prends au moins 16 caractères au hasard, sinon il peut être deviné.</div>')}catch(e){out.push('<div><b>Relais</b> : introuvable. Vérifie l\'adresse (elle finit par .workers.dev).</div>');m.innerHTML=out.join('');return}}
  if(ai.u&&ai.k){try{const j=await relay('/test');Object.entries(j).forEach(([p,v])=>out.push(`<div><b>${esc(p)}</b> : ${esc(v)}</div>`))}catch(e){out.push('<div><b>Relais</b> : '+esc(e.message)+'</div>')}}
  if(gk){try{await gemDirect([{text:'Réponds juste OK'}],false);out.push('<div><b>Gemini direct</b> : OK ('+esc(gmodel)+')</div>')}catch(e){out.push('<div><b>Gemini direct</b> : '+esc(e.message)+'</div>')}}
  m.innerHTML=out.join('')}
-function vBackup(){return`<div class="box"><h3>Un fichier avec tout dedans</h3><p class="sm">Recettes et leurs photos, stock, courses, semaine, goûts et conversations. À garder, ou à ouvrir dans l'app sur un autre téléphone.</p><div class="rw"><button class="btn" id="bkE">Exporter</button><label class="btn s" style="display:inline-flex;align-items:center">Importer<input type="file" id="bkI" accept="application/json,.json" hidden></label><span id="bkM" class="sm" aria-live="polite" style="align-self:center"></span></div></div>`}
+function vBackup(){return`<div class="box"><h3>Tout dans un fichier</h3><p class="sm">Recettes, photos, stock, courses, semaine, goûts et conversations.</p><div class="rw"><button class="btn" id="bkE">Exporter</button><label class="btn s" style="display:inline-flex;align-items:center">Importer<input type="file" id="bkI" accept="application/json,.json" hidden></label><span id="bkM" class="sm" aria-live="polite" style="align-self:center"></span></div></div>`}
 // Chaque donnée exportée a son contrôle à l'import : ce qui n'a pas la bonne forme est écarté, rien n'est écrit si le fichier n'est pas une sauvegarde
 const nameOk=n=>typeof n==='string'&&!!n.trim()&&n.length<=120,mapOf=(o,ok,f)=>isObj(o)?Object.fromEntries(Object.entries(o).filter(([k,v])=>ok(k,v)).map(([k,v])=>[k,f(v)])):null;
-const flags=o=>mapOf(o,(k,v)=>nameOk(k)&&!!v,()=>1),names=o=>Array.isArray(o)?[...new Set(o.filter(nameOk))]:null,idList=o=>Array.isArray(o)?[...new Set(o.filter(x=>IDOK.test(x)))]:null;
+const flags=o=>mapOf(o,(k,v)=>nameOk(k)&&!!v,()=>1),names=o=>Array.isArray(o)?[...new Set(o.filter(nameOk))]:null,idList=o=>Array.isArray(o)?[...new Set(o.filter(x=>idOk(x)))]:null;
 const uniqBy=(L,f)=>[...new Map(L.map(x=>[f(x),x])).values()],join2=(a,b)=>[...new Set([...arr(a),...b])],merge=(a,b)=>({...(isObj(a)?a:{}),...b});
+// Une sauvegarde complète ce téléphone, elle n'y remplace rien : l'autre téléphone recevrait la perte aussi.
+// Courses et semaine s'ajoutent (en double, la version d'ici reste). Stock et coches, qui datent vite, ne reviennent que si rien n'est noté ici. Les allergies des deux s'additionnent.
+const vide=o=>!o||!Object.keys(o).length,ici=(a,b)=>merge(b,a);
+const gouts=(a,b)=>!arr(a).length?b:b.map((p,i)=>{if(JSON.stringify(a[i])===JSON.stringify(DEF_PF[i]))return p;const L=join2(algDe(a[i]),algDe(p));return L.length>algDe(a[i]).length?{...a[i],alg:L}:a[i]});
 const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphone]
  mine:[o=>Array.isArray(o)?o.map(cleanR).filter(Boolean):null,(a,b)=>uniqBy([...b,...arr(a)],x=>x.id)],// en double : la version du téléphone gagne
- hist:[o=>Array.isArray(o)?o.filter(x=>isObj(x)&&IDOK.test(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.d)).map(x=>({id:x.id,d:x.d})):null,(a,b)=>uniqBy([...arr(a),...b],x=>x.id+x.d).sort((x,y)=>x.d<y.d?1:-1).slice(0,60)],
+ hist:[o=>Array.isArray(o)?o.filter(x=>isObj(x)&&idOk(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.d)).map(x=>({id:x.id,d:x.d})):null,(a,b)=>uniqBy([...arr(a),...b],x=>x.id+x.d).sort((x,y)=>x.d<y.d?1:-1).slice(0,60)],
  favs:[idList,join2],hidden:[idList,join2],homeX:[names,join2],xtra:[names,join2],
- home:[flags,merge],need:[flags,merge],chk:[flags],
- cart:[o=>Array.isArray(o)?uniqBy(o.filter(x=>isObj(x)&&IDOK.test(x.id)).map(x=>({id:x.id,p:Math.max(1,Math.min(12,Math.round(+x.p)||2)),...(x.off?{off:1}:{})})),x=>x.id):null],
- week:[o=>isObj(o)?mapOf(semaineIso(o),(k,v)=>IDOK.test(v),v=>v):null],
- skip:[o=>mapOf(o,(k,v)=>nameOk(k)&&Array.isArray(v),idList)],
- vt:[o=>mapOf(o,(k,v)=>IDOK.test(k)&&isObj(v),v=>mapOf(v,(p,x)=>/^[01]$/.test(p)&&(x===1||x===-1),x=>x)),merge],
- gph:[o=>mapOf(o,(k,v)=>IDOK.test(k)&&/^[\w.-]{1,40}$/.test(v),v=>v),merge],
- eq:[o=>mapOf(o,(k,v)=>/^\w{1,20}$/.test(k)&&(v===0||v===1),v=>v)],
- defPortions:[o=>NP.includes(o)?o:null],
- pf3:[o=>Array.isArray(o)&&o.length===2&&o.every(isObj)?o.map((p,i)=>({...DEF_PF[i],name:txt(p.name,40),love:txt(p.love,600),allergy:txt(p.allergy,300),excl:arr(p.excl).filter(x=>Object.hasOwn(XE,x)),lf:!!p.lf,...(Array.isArray(p.alg)?{alg:p.alg.filter(x=>ALGK.has(x))}:{}),...(Array.isArray(p.cui)?{cui:p.cui.filter(x=>/^\w{1,20}$/.test(x))}:{})})):null],
+ home:[flags,(a,b)=>vide(home)?b:home],need:[flags,(a,b)=>vide(home)?ici(need,b):need],chk:[flags,(a,b)=>cart.length||xtra.length?chk:b],
+ cart:[o=>Array.isArray(o)?uniqBy(o.filter(x=>isObj(x)&&idOk(x.id)).map(x=>({id:x.id,p:Math.max(1,Math.min(12,Math.round(+x.p)||2)),...(x.off?{off:1}:{})})),x=>x.id):null,(a,b)=>[...cart,...b.filter(x=>!cart.some(c=>c.id===x.id))]],
+ week:[o=>isObj(o)?mapOf(semaineIso(o),(k,v)=>idOk(v),v=>v):null,ici],
+ skip:[o=>mapOf(o,(k,v)=>nameOk(k)&&Array.isArray(v),idList),(a,b)=>{const o={...a};for(const k in b){const L=b[k].filter(id=>!cart.some(c=>c.id===id));if(L.length)o[k]=join2(o[k],L)}return o}],
+ vt:[o=>mapOf(o,(k,v)=>idOk(k)&&isObj(v),v=>mapOf(v,(p,x)=>/^[01]$/.test(p)&&(x===1||x===-1),x=>x)),merge],
+ gph:[o=>mapOf(o,(k,v)=>idOk(k)&&/^[\w.-]{1,40}$/.test(v),v=>v),merge],
+ eq:[o=>mapOf(o,(k,v)=>/^\w{1,20}$/.test(k)&&(v===0||v===1),v=>v),ici],
+ defPortions:[o=>NP.includes(o)?o:null,(a,b)=>a??b],
+ pf3:[o=>Array.isArray(o)&&o.length===2&&o.every(isObj)?o.map((p,i)=>({...DEF_PF[i],name:txt(p.name,40),love:txt(p.love,600),allergy:txt(p.allergy,300),excl:arr(p.excl).filter(x=>Object.hasOwn(XE,x)),lf:!!p.lf,...(Array.isArray(p.alg)?{alg:p.alg.filter(x=>ALGK.has(x))}:{}),...(Array.isArray(p.cui)?{cui:p.cui.filter(x=>/^\w{1,20}$/.test(x))}:{})})):null,gouts],
  chats:[cleanChats,(a,b)=>uniqBy([...b,...arr(a)],x=>x.id).sort((x,y)=>y.ts-x.ts).slice(0,20)]};
 function bkData(){const o={v:2,at:new Date().toISOString()};Object.keys(BK).forEach(k=>o[k]=LS.get(k,null));return o}
 // Le fichier est prêt avant qu'on touche Exporter : iOS n'ouvre le partage que dans la foulée du geste. Les photos gardées au relais y reviennent.
@@ -1876,10 +1892,9 @@ function keepEdit(){if(!$('eT'))return;const e=S.edit=S.edit||{};const base=+$('
  Object.assign(e,{t:$('eT').value,d:$('eD').value,tm:+$('eM').value||20,base:2,i:editIng(e,base),s:$('eS').value.split('\n').map(s=>s.trim()).filter(Boolean),tip:$('eP').value,src:$('eU').value})}
 function fromAI(o){return{t:titre(o.t),d:txt(o.d),l:[1,2,3].includes(+o.l)?+o.l:1,a:arr(o.a).filter(a=>AP[a]),cu:CU[o.cu]?o.cu:'perso',tm:+o.tm||20,bx:o.bx?1:0,i:arr(o.i).map(normIng).filter(Boolean),s:arr(o.s).map(s=>txt(s)).filter(Boolean),tip:txt(o.tip)}}
 function vImport(){const on=aiOn(),rel=!!(ai.u&&ai.k);return`<div class="imp">
- <p class="sm">Colle le lien d'un post Instagram, d'un TikTok, d'une vidéo YouTube ou d'un site de recettes. L'IA remplit tout : temps, quantités pour 2, étapes et photo.</p>
  <button class="btn big" id="impPaste" ${rel?'':'disabled'}>Coller le lien copié</button>
  <div class="rw"><input id="impU" placeholder="https://www.instagram.com/reel/…" inputmode="url" autocomplete="off" style="flex:1"><button class="btn s" id="impLink" ${rel?'':'disabled'}>Importer</button></div>
- ${rel?'':`<p class="sm">${on?'Pour lire les liens, ajoute le relais IA dans Réglages > IA et import. En attendant, utilise une capture ou le texte.':'Pour importer avec l\'IA, configure-la dans Réglages > IA et import.'}</p>`}
+ ${rel?'':'<button type="button" class="lnk" data-sp="act">Brancher le relais pour lire les liens</button>'}
  <div class="or"><span>ou</span></div>
  <label class="btn s big" ${on?'':'aria-disabled="true"'}>Depuis des captures d'écran<input type="file" id="impImg" accept="image/*" multiple hidden ${on?'':'disabled'}></label>
  <div class="or"><span>ou</span></div>
@@ -1895,13 +1910,13 @@ async function importLink(u){u=(u||'').trim().match(/https?:\/\/\S+/)?.[0];if(!u
  try{const d=await relay('/link',{url:u});S.impVid=d.video||'';S.vfr=null;k=1;prog(st,1);
   const parts=[{text:`Source : ${u}\nTitre : ${d.title||''}\nTexte du post :\n${d.text||'(pas de légende)'}${d.transcript?'\nCe qui est dit dans la vidéo :\n'+d.transcript:''}`}];
   if(d.image)parts.push({inline_data:{mime_type:'image/jpeg',data:(await compress(await (await fetch(d.image)).blob(),900)).split(',')[1]}});
-  await aiImport(parts,{src:u,image:d.image,st,noText:!d.text&&!d.transcript})}catch(e){prog(st,k,e.message)}}
+  await aiImport(parts,{src:u,image:d.image,st,noText:!d.text&&!d.transcript})}catch(e){prog(st,k,e.message,()=>importLink(u))}}
 async function aiImport(parts,o={}){if(relOn()&&!o.st){const imgs=parts.filter(x=>x.inline_data).map(x=>x.inline_data.data).slice(0,3),text=parts.filter(x=>x.text).map(x=>x.text).join('\n');return bgImport({text,imgs})}S.edit=S.edit||{l:1,a:['air'],base:2};const st=o.st||['L\'IA lit la recette','Recherche de la photo'];const k0=o.st?1:0;prog(st,k0);
  try{keepEdit();const r=await gAsk([...parts,{text:'Extrait la recette de ce contenu (post Instagram, TikTok, capture, page web ou texte). '+RSCHEMA+' '+ctxTastes()+'. Garde la recette d\'origine, n\'invente pas un autre plat. Si le temps total manque, estime-le. Si des quantités manquent, estime-les pour 2 personnes et liste ces ingrédients dans "est". Si les étapes manquent, écris-les de façon précise.'+(o.noText?' Il n\'y a pas de légende : déduis la recette du titre et de l\'image, et mets tous les ingrédients dans "est".':'')}]);
   const src=o.src||S.edit.src;Object.assign(S.edit,fromAI(r),{est:arr(r.est).map(x=>txt(x)),q:txt(r.q),src});S.edSig='';
   prog(st,k0+1);
   if(o.image)S.edit.ph=await urlToPh(o.image);else if(r.q){try{const L=await findPhotos(r.q);S.phs=L;if(L[0])S.edit.ph=await urlToPh(L[0].full)}catch(e){}}
-  S.imp=false;jobEnd(()=>renderSheetEdit())}catch(e){prog(st,k0,e.message)}}
+  S.imp=false;jobEnd(()=>renderSheetEdit())}catch(e){prog(st,k0,e.message,()=>aiImport(parts,o))}}
 async function edFind(){keepEdit();const e=S.edit;S.phs=[];renderSheetEdit();let fr=[],web=[],err='';const upd=()=>{S.phs=[...fr,...web];renderSheetEdit()};
  if(e.alts?.length){web=e.alts.slice();upd()}
  const pv=S.impVid&&ai.u&&ai.k?vidFrames(S.impVid).then(L=>{fr=L;upd()}).catch(()=>{}):null;
@@ -1919,8 +1934,8 @@ async function vidFrames(u){if(S.vfr)return S.vfr;const r=await fetch(ai.u+'/vid
    const du=c.toDataURL('image/jpeg',.84);out.push({thumb:du,full:du,v:1})}
   S.vfr=out;return out}finally{URL.revokeObjectURL(url)}}
 async function aiFridge(){const st=['L\'IA regarde tes ingrédients','Elle invente 3 recettes'];prog(st,0);S.ideas=null;
- try{setTimeout(()=>S.job&&S.job.cur===0&&prog(st,1),1500);const o=await gAsk([{text:`Ingrédients que j'ai : ${S.vf.join(', ')}. Placard : sel, poivre, huile d'olive, épices courantes, sauce soja, sauce Maggi, miel, ketchup. Propose 3 recettes du soir qui utilisent surtout ces ingrédients et rien d'autre à acheter (au pire 1 produit du petit supermarché) : 1) un plat classique qui existe vraiment, 2) une variante maligne, 3) une création originale et un peu folle mais qui reste bonne et cohérente. Pour chacune ajoute "kind":"classique"|"variante"|"création". JSON : {"ideas":[recette,recette,recette]} où chaque recette suit ce format : ${RSCHEMA} ${ctxTastes()}.`}]);
-  S.ideas=(o.ideas||[]).map(x=>Object.assign(fromAI(x),{kind:x.kind||'',q:x.q||'',est:x.est||[]}));jobEnd(()=>openFridge())}catch(e){prog(st,0,e.message)}}
+ try{setTimeout(()=>S.job&&S.job.cur===0&&prog(st,1),1500);const o=await gAsk([{text:`Ingrédients que j'ai : ${S.vf.join(', ')}. Placard : sel, poivre, huile d'olive, épices courantes${['sauce soja','sauce Maggi','miel','ketchup'].filter(n=>!evite(n)).map(n=>', '+n).join('')}. Propose 3 recettes du soir qui utilisent surtout ces ingrédients et rien d'autre à acheter (au pire 1 produit du petit supermarché) : 1) un plat classique qui existe vraiment, 2) une variante maligne, 3) une création originale et un peu folle mais qui reste bonne et cohérente. Pour chacune ajoute "kind":"classique"|"variante"|"création". JSON : {"ideas":[recette,recette,recette]} où chaque recette suit ce format : ${RSCHEMA} ${ctxTastes()}.`}]);
+  S.ideas=(o.ideas||[]).map(x=>Object.assign(fromAI(x),{kind:x.kind||'',q:x.q||'',est:x.est||[]}));jobEnd(()=>openFridge())}catch(e){prog(st,0,e.message,aiFridge)}}
 async function keepIdea(k){const x=S.ideas[k];const r=Object.assign({},x,{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});delete r.kind;
  if(r.q){try{const L=await findPhotos(r.q);if(L[0])r.ph=await urlToPh(L[0].full)}catch(e){}}
  if(!addMine(r)){openFridge();return}S.vfOn=false;openR(r.id)}
@@ -1931,9 +1946,8 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(t.id==='edFind'){edFind();return}
  if(t.dataset.php!=null){const x=S.phs[+t.dataset.php];keepEdit();if(x.v){S.edit.ph=await compress(await (await fetch(x.full)).blob(),900);renderSheetEdit();return}$('phM').textContent='Chargement…';try{S.edit.ph=await urlToPh(x.full);renderSheetEdit()}catch(err){try{S.edit.ph=await urlToPh(x.thumb);renderSheetEdit()}catch(e2){$('phM').textContent='Cette photo ne se charge pas, choisis-en une autre.'}}return}
  if(t.dataset.idea!=null){t.disabled=true;t.textContent='…';keepIdea(+t.dataset.idea);return}
- if(t.id==='aiS'){const u=relUrl($('aiU').value);if($('aiU').value.trim()&&!u){$('aiM').textContent='Cette adresse n\'est pas valable.';return}ai={u,k:$('aiK').value.trim()};LS.set('ai',ai);gk=$('gkI').value.trim();gmodel='';LS.set('gk',gk);LS.set('gmodel','');render();setTimeout(()=>{$('aiBox')?.scrollIntoView({block:'center'});aiOn()&&aiTest()},60);return}
+ if(t.id==='gkS'){gk=$('gkI').value.trim();gmodel='';LS.set('gk',gk);LS.set('gmodel','');haptic();render();if(gk)aiTest();return}
  if(t.id==='aiT'){aiTest();return}
- if(t.id==='aiD'){ai={u:'',k:''};gk='';LS.set('ai',ai);LS.set('gk','');render();return}
 });
 document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='edPh'&&t.files[0]){keepEdit();S.edit.ph=await compress(t.files[0]);renderSheetEdit()}
@@ -1949,19 +1963,19 @@ const IMPST=['Je lis la recette','Je la mets au propre et je vérifie les quanti
 const impSteps=J=>J.url?IMPST:IMPST.slice(1);
 let impT=0,impErr=0;
 async function bgImport(p,rid,auto){if(S.impBusy||LS.get('impJob',null)){toast('Un import est déjà en cours, attends qu\'il finisse');return}S.impBusy=1;impErr=0;const st=p.url?IMPST:IMPST.slice(1);S.job=null;prog(st,0);if(auto){S.jobBg=true;drawBusy();drawPill()}
- try{const {id}=await relay('/import',{...p,tastes:ctxTastes()});LS.set('impJob',{id,at:Date.now(),url:p.url?1:0,rid:rid||'',auto:auto?1:0});S.imp=false;pollImp()}
+ try{const {id}=await relay('/import',{...p,tastes:ctxTastes()});LS.set('impJob',{id,at:Date.now(),url:p.url?1:0,lien:p.url||'',rid:rid||'',auto:auto?1:0});S.impP=p;S.imp=false;pollImp()}
  catch(e){if(/Chemin inconnu|arrière-plan/.test(e.message)){S.noBg=1;S.impBusy=0;S.job=null;if(p.url)return importLink(p.url);
   const parts=[...(p.imgs||[]).map(d=>({inline_data:{mime_type:'image/jpeg',data:d}})),...(p.text?[{text:p.text}]:[])];S.edit=S.edit||{l:1,a:['air'],base:2};return aiImport(parts,{st:['Préparation','L\'IA lit la recette','Recherche de la photo']})}
-  prog(st,0,e.message)}finally{S.impBusy=0}}
-async function pollImp(){clearTimeout(impT);const J=LS.get('impJob',null);if(!J||!relOn())return;const st=impSteps(J);
+  prog(st,0,e.message,()=>bgImport(p,rid,auto))}finally{S.impBusy=0}}
+async function pollImp(){clearTimeout(impT);const J=LS.get('impJob',null);if(!J||!relOn())return;const st=impSteps(J),p=S.impP||J.lien&&{url:J.lien},encore=p&&(()=>bgImport(p,J.rid,J.auto));
  if(!S.job||S.job.done||S.job.err){S.job=null;prog(st,0);if(S.impResume){S.jobBg=true;drawBusy();drawPill()}}S.impResume=false;
- if(S.impPoll)return;S.impPoll=1;let s;try{s=await relay('/import?id='+J.id)}catch(e){S.impPoll=0;impErr++;const stop=/code refusé/.test(e.message)||Date.now()-J.at>(/connexion|introuvable/i.test(e.message)?24*60:15)*60e3;if(stop){LS.set('impJob',null);prog(st,S.job?.cur||0,e.message);return}if(impErr===5)toast('Import en attente : '+e.message);impT=setTimeout(pollImp,4000);return}S.impPoll=0;impErr=0;if(LS.get('impJob',null)?.id!==J.id)return;
- if(s.status==='complete'&&s.output){let r;try{r=await impSave(s.output,J.rid,J.id)}catch(e){LS.set('impJob',null);prog(st,st.length-1,e.message);return}
+ if(S.impPoll)return;S.impPoll=1;let s;try{s=await relay('/import?id='+J.id)}catch(e){S.impPoll=0;impErr++;const stop=/code refusé/.test(e.message)||Date.now()-J.at>(/connexion|introuvable/i.test(e.message)?24*60:15)*60e3;if(stop){LS.set('impJob',null);prog(st,S.job?.cur||0,e.message,encore);return}if(impErr===5)toast('Import en attente : '+e.message);impT=setTimeout(pollImp,4000);return}S.impPoll=0;impErr=0;if(LS.get('impJob',null)?.id!==J.id)return;
+ if(s.status==='complete'&&s.output){let r;try{r=await impSave(s.output,J.rid,J.id)}catch(e){LS.set('impJob',null);prog(st,st.length-1,e.message,encore);return}
   LS.set('impJob',null);haptic();
   if(J.auto)jobEnd(()=>{render();toast('« '+r.t+' » a été relue et corrigée',()=>openR(r.id))});
   else if($('eT'))jobEnd(()=>toast('« '+r.t+' » est ajoutée',()=>{closeR();S.tab='rec';render();openR(r.id)}));
   else jobEnd(()=>{S.tab='rec';S.rf='mine';render();openR(r.id)});return}
- if(/errored|terminated/.test(s.status)||Date.now()-J.at>15*60e3){LS.set('impJob',null);prog(st,S.job?.cur||0,(s.error||'L\'import n\'a pas abouti.').replace(/^Error:\s*/,''));return}
+ if(/errored|terminated/.test(s.status)||Date.now()-J.at>15*60e3){LS.set('impJob',null);prog(st,S.job?.cur||0,(s.error||'L\'import n\'a pas abouti.').replace(/^Error:\s*/,''),encore);return}
  const cur=Math.max(0,Math.min(st.length-1,J.url?s.k:s.k-1));if(S.job&&cur!==S.job.cur)prog(st,cur);
  impT=setTimeout(pollImp,1500)}
 // tache : numéro de l'import. L'app fermée au mauvais moment refait l'enregistrement, sans créer de deuxième recette.
@@ -1991,7 +2005,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#vfCam'))return;let 
 // On n'échange que l'élément touché : deux téléphones qui changent deux choses différentes ne s'effacent jamais l'un l'autre.
 // Restent sur le téléphone : le relais et son code, le profil choisi, les conversations, l'apparence.
 const PARTAGE=['mine','favs','hidden','homeX','xtra','home','need','chk','gph','eq','week','skip','vt','cart','hist','pf3','defPortions'];
-const LISTES=new Set(['favs','hidden','homeX','xtra']),CHPF=['name','love','excl','allergy','lf','cui','alg'];
+const LISTES=new Set(['favs','hidden','homeX','xtra']),CHPF=['name','love','excl','allergy','lf','cui','alg'],CHLI=new Set(['excl','alg','cui']);
 const cleDe=p=>p[0]==='r'?'mine':p[0];
 // Même contenu, même écriture : l'ordre des champs ne compte pas
 const range=x=>Array.isArray(x)?x.map(range):isObj(x)?Object.fromEntries(Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>[k,range(x[k])])):x;
@@ -2005,7 +2019,8 @@ function aplat(k,v,M=new Map()){const met=(p,x)=>M.set(JSON.stringify(p),JSON.st
  else if(k==='cart')arr(v).forEach(x=>met([k,x.id],{p:x.p,...(x.off?{off:1}:{})}));
  else if(k==='hist')arr(v).forEach(x=>met([k,x.d+'|'+x.id],1));
  else if(k==='vt')Object.entries(v).forEach(([id,o])=>Object.entries(o||{}).forEach(([p,x])=>met([k,id,p],x)));
- else if(k==='pf3')arr(v).forEach((o,i)=>CHPF.forEach(c=>{if(o[c]!==undefined)met([k,String(i),c],o[c])}));
+ // Goûts : chaque allergie, aliment écarté ou cuisine est un élément à part, deux choix faits au même moment s'additionnent. La liste elle-même est notée aussi : vide veut dire « aucune ».
+ else if(k==='pf3')arr(v).forEach((o,i)=>CHPF.forEach(c=>{if(o[c]===undefined)return;met([k,String(i),c],CHLI.has(c)?1:o[c]);if(CHLI.has(c))arr(o[c]).forEach(x=>met([k,String(i),c+'|'+x],1))}));
  else if(k==='defPortions')met([k],v);
  else Object.entries(v).forEach(([c,x])=>{if(x||k==='eq')met([k,c],x)});// équipement à 0 : « on n'en a pas »
  return M}
@@ -2017,7 +2032,7 @@ function rebati(k,M){const E=[...M].map(([c,x])=>[JSON.parse(c).slice(1),JSON.pa
  else if(k==='cart')v=E.map(([[id],o])=>({...o,id}));
  else if(k==='hist')v=E.map(([[x]])=>({d:x.slice(0,10),id:x.slice(11)})).sort((a,b)=>a.d<b.d?1:-1).slice(0,60);
  else if(k==='vt'){v=Object.create(null);E.forEach(([[id,p],x])=>{(v[id]=v[id]||Object.create(null))[p]=x})}
- else if(k==='pf3'){v=[{},{}];E.forEach(([[i,c],x])=>{if(CHPF.includes(c))v[+i===1?1:0][c]=x})}
+ else if(k==='pf3'){v=[{},{}];E.forEach(([[i,c],x])=>{const o=v[+i===1?1:0],[n,choix]=c.split('|');if(!CHPF.includes(n))return;if(!CHLI.has(n))o[n]=x;else{o[n]=arr(o[n]);if(choix)o[n].push(choix)}})}
  else if(k==='defPortions')v=E.length?E[0][1]:2;
  else v=Object.fromEntries(E.map(([[c],x])=>[c,x]));
  return BK[k][0](v)}
@@ -2044,13 +2059,13 @@ function poserMiennes(L){const avant=new Map(mine.map(m=>[m.id,m])),apres=new Ma
 // ---------- Partage entre téléphones : un foyer par relais (relais/foyer.js). On envoie ce qui a changé ici, on reçoit ce qui a changé ailleurs ----------
 // Rangé sur le téléphone :
 //  fy  = {ep, n, at} : le foyer rejoint, le dernier changement reçu, l'heure du dernier échange
-//  fyq = chemins changés ici et pas encore envoyés ; leur valeur est lue au moment de l'envoi
+//  fyq = chemins changés ici et pas encore envoyés, notés aussi pendant un arrêt ; leur valeur est lue au moment de l'envoi
 //  fyp = envoi en cours ; sans réponse il repart tel quel, et le relais ne l'applique jamais deux fois
 //  fyOff = partage arrêté sur ce téléphone
 const _lsSet=LS.set.bind(LS),oublier=(...L)=>L.forEach(k=>localStorage.removeItem('dinerApp.'+k));
 const partageOn=()=>ONLINE_OK&&!!(ai.u&&ai.k)&&!LS.get('fyOff',0)&&!LS.get('lock',0);
 // Chaque enregistrement note ce qui change. La note est écrite avant la donnée : un arrêt brutal ne fait jamais oublier un envoi.
-LS.set=(k,v)=>{if(!PARTAGE.includes(k)||!partageOn())return _lsSet(k,v);
+LS.set=(k,v)=>{if(!PARTAGE.includes(k)||!partageOn()&&!LS.get('fyOff',0))return _lsSet(k,v);
  const q=LS.get('fyq',[]),neufs=differences(aplat(k,LS.get(k,null)),aplat(k,v)).filter(c=>!q.includes(c));
  if(neufs.length&&!_lsSet('fyq',q.concat(neufs)))return false;
  if(!_lsSet(k,v)){if(neufs.length)_lsSet('fyq',q);return false}
@@ -2100,7 +2115,8 @@ function poseRecette(L,id,v){if(v==null)return L.filter(m=>m.id!==id);const m=is
  const i=L.findIndex(x=>x.id===id);if(i<0)return L.concat(m);if(!m.ph&&/^data:/.test(L[i].ph||''))m.ph=L[i].ph;return L.with?L.with(i,m):L.map((x,j)=>j===i?m:x)}
 
 // Premier contact, ou foyer recréé. Foyer vide : ce téléphone y met ses données. Sinon le foyer fait foi et ce téléphone y ajoute ce qu'il est seul à avoir :
-// ses recettes, favoris, avis, repas mangés et produits du stock. S'il vient de l'ancien partage, il y ajoute tout ce qu'il a changé depuis.
+// ses recettes, favoris, avis, repas mangés et produits du stock, et tout ce qui a changé ici sans avoir été envoyé (hors connexion, ou partage arrêté).
+// S'il vient de l'ancien partage, il y ajoute tout ce qu'il a changé depuis.
 let rouvrir=0;// « Activer le partage » après un effacement : ce téléphone remplit de nouveau le foyer
 async function rejoindre(){const demander=()=>envoyer('/api/foyer',{ep:'',n:0,ref:1},3e4),paires=M=>[...M].map(([c,x])=>[JSON.parse(c),JSON.parse(x)]),plat=L=>new Map(L.map(([p,v])=>[JSON.stringify(p),JSON.stringify(range(v))]));
  let r=await demander();if(r.ferme&&!rouvrir){fermeAilleurs();return false}
@@ -2109,7 +2125,7 @@ async function rejoindre(){const demander=()=>envoyer('/api/foyer',{ep:'',n:0,re
   const s=await envoyer('/api/foyer',{semis:1,ouvrir:rouvrir,ops:paires(toutAplat()),...(avant?{depart:paires(avant)}:{})},6e4);
   if(s.seme){if(!_lsSet('fy',{ep:s.ep,n:s.n,at:Date.now()}))throw souci(FULLMSG);rouvrir=0;ancienFini();return true}
   r=await demander()}
- const F=plat(r.set),ici=toutAplat(),miens=avant&&r.ref?differences(ancienneSemaine(plat(r.ref)),ici):[...ici.keys()].filter(c=>!F.has(c)&&/^\["(r|favs|vt|hist|homeX)"/.test(c));
+ const F=plat(r.set),ici=toutAplat(),seuls=avant&&r.ref?differences(ancienneSemaine(plat(r.ref)),ici).filter(c=>!dOrigine(c,ici.get(c),F)):[...ici.keys()].filter(c=>!F.has(c)&&/^\["(r|favs|vt|hist|homeX)"/.test(c)),miens=[...new Set([...seuls,...LS.get('fyq',[])])];
  miens.forEach(c=>ici.has(c)?F.set(c,ici.get(c)):F.delete(c));
  const par={},neuf={};PARTAGE.forEach(k=>par[k]=new Map());F.forEach((x,c)=>par[cleDe(JSON.parse(c))]?.set(c,x));
  for(const k of PARTAGE){if(k==='mine')neuf.mine=[...par.mine].reduce((L,[c,x])=>poseRecette(L,JSON.parse(c)[1],JSON.parse(x)),mine.filter(m=>par.mine.has(JSON.stringify(['r',m.id]))));
@@ -2127,12 +2143,14 @@ async function photoAuRelais(ph){const b=await (await fetch(ph)).blob(),{id}=awa
  try{await (await caches.open('ce-soir-img')).put(`${ai.u}/photo/${id}`,new Response(b,{headers:{'content-type':b.type}}))}catch(e){}return'f:'+id}
 // L'inverse, avant d'effacer le relais ou pour une sauvegarde : la photo revient dans la recette. Introuvable : la recette garde son dessin.
 const enDonnees=b=>new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=ko;f.readAsDataURL(b)});
-async function photoIci(ph){if(!/^f:/.test(ph||''))return ph;const u=phSrc(ph);try{const r=(await globalThis.caches?.match(u))||await fetch(u,{signal:AbortSignal.timeout(15000)});if(r.ok)return await enDonnees(await r.blob())}catch(e){}return ph}
+async function photoIci(ph){if(!/^(f:|ph\/)/.test(ph||''))return ph;const u=phSrc(ph);try{const r=(await globalThis.caches?.match(u))||await fetch(u,{signal:AbortSignal.timeout(15000)});if(r.ok)return await enDonnees(await r.blob())}catch(e){}return ph}
 async function reprendrePhotos(){const L=[];for(const m of mine)L.push({...m,ph:await photoIci(m.ph)});const v=L.map(cleanR);if(!_lsSet('mine',v))return false;poserMiennes(v);return true}
 
-// Arrêter : ce téléphone garde ses données et n'échange plus rien
-function arreter(){clearTimeout(minuterie);_lsSet('fyOff',1);oublier('fy','fyq','fyp');fyMsg=''}
-async function fermeAilleurs(){arreter();fyMsg='Partage effacé depuis un autre téléphone. Tes données sont toujours ici.';await reprendrePhotos();redessiner()}
+// Arrêter : ce téléphone garde ses données et n'échange plus rien. Ce qu'il change reste noté et partira si on rebranche.
+function arreter(){clearTimeout(minuterie);_lsSet('fyOff',1);_lsSet('fyq',[...new Set([...arr(LS.get('fyp',null)?.ops).map(([p])=>JSON.stringify(p)),...LS.get('fyq',[])])]);oublier('fy','fyp');fyMsg=''}
+async function fermeAilleurs(){arreter();fyMsg='Partage effacé depuis un autre téléphone. Tes données sont toujours ici.';await reprendrePhotos();photosParties();redessiner()}
+// Les photos faites par l'IA vivaient au relais : une fois celui-ci effacé, chaque plat reprend la photo de l'app
+function photosParties(){if(Object.keys(gph).length)LS.set('gph',gph={})}
 
 // L'écran ne bouge pas sous le doigt : si quelque chose est ouvert ou en train d'être touché, la suite s'affiche juste après
 let doigt=0,redT=0;['touchstart','pointerdown'].forEach(t=>addEventListener(t,()=>{doigt=1},{passive:true,capture:true}));['touchend','touchcancel','pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{doigt=0},{passive:true,capture:true}));
@@ -2150,12 +2168,16 @@ setTimeout(()=>partager(),500);
 // À retirer à la prochaine version, avec « /sync/cfg » dans relais/worker.js et l'appel dans partage.js : tous les téléphones seront passés au nouveau.
 if(LS.get('syNoAuto',0)){_lsSet('fyOff',1);oublier('syNoAuto')}
 // Les réglages d'origine étaient ceux d'une seule maison. Un téléphone d'avant qui ne les a jamais changés les garde ; l'air fryer à deux tiroirs aussi.
-if(!LS.get('ne',0)){if(!LS.get('pf3',null)){pf=[{name:'Lui',love:'Ketchup, huile d\'olive et balsamique, magret, maïs-thon, pâtes, riz',excl:['poivron'],allergy:'Sans lactose (lait et crème sans lactose)',lf:true},{name:'Elle',love:'Cuisine asiatique, sauce Maggi, teriyaki, phở, riz coco, chocolat',excl:['grosse pièce rouge'],allergy:'',lf:false}];LS.set('pf3',pf)}
- const q=LS.get('eq',{});if(q.cosori===undefined)LS.set('eq',{...q,cosori:1})}
+// Ils ne sont pas notés comme un changement : au premier contact ils ne remplacent jamais ce que le foyer a choisi.
+const PF_ORIGINE=[{name:'Lui',love:'Ketchup, huile d\'olive et balsamique, magret, maïs-thon, pâtes, riz',excl:['poivron'],allergy:'Sans lactose (lait et crème sans lactose)',lf:true},{name:'Elle',love:'Cuisine asiatique, sauce Maggi, teriyaki, phở, riz coco, chocolat',excl:['grosse pièce rouge'],allergy:'',lf:false}];
+if(!LS.get('ne',0)){if(!LS.get('pf3',null))_lsSet('pf3',pf=structuredClone(PF_ORIGINE));
+ const q=LS.get('eq',{});if(q.cosori===undefined)_lsSet('eq',{...q,cosori:1})}
+const ORIGINE=new Map([...aplat('pf3',PF_ORIGINE),...aplat('eq',{cosori:1})]);
+function dOrigine(c,x,F){const k=JSON.parse(c)[0];return ORIGINE.has(c)&&ORIGINE.get(c)===x&&[...F.keys()].some(y=>JSON.parse(y)[0]===k)}
 // Photos refaites par l'IA puis rangées dans l'app le 24 décembre : celle de l'app, trois fois plus légère et lisible hors connexion, remplace celle du relais. Les neuf écartées ce jour-là (infidèles au plat) laissent aussi la place. Une photo refaite depuis reste.
 const RANGEES=new Set('quiche-sans-pate moules-marinieres tartare-boeuf chevre-chaud-flemme couscous foie-gras-poele tajine-poulet shawarma-poulet pastilla-poulet bao-poulet bar-four bar-parmesan-frites bar-sauce-vierge blanquette bo-bun boeuf-sauce-soja boeuf-stroganoff bourguignon bowl-crevettes-riz bowl-riz-steak brunch-soir burrito-bowl cabillaud-beurre-blanc cabillaud-chorizo cabillaud-miso carbonade ceviche-bar chirashi chorba coq-au-vin croque-serrano croquettes-saumon curry-saumon-coco entrecote-poivre fajitas-poulet fish-tacos fondant-choco-air gambas-coco-mangue gigot gnocchis-tomates gratin-bar-flemme jacket-potato-thon kebab-maison kefta-air-flemme kefta-semoule koulibiac-saumon linguine-gambas magret-miel moules-coco nouilles-instant-pimpees nouilles-saumon-flemme oeufs-cocotte-air ojja-merguez panier-cabillaud-legumes panier-poulet-frites panier-saumon-patate panier-steak-rissolees patate-douce-chili pates-ketchup-serrano pates-popeye-serrano pita-pizza pizza-tortilla poke-chaud-saumon poke-saumon poulet-champignons poulet-citron-miel poulet-curry-coco-flemme poulet-miel-moutarde poulet-roti poulet-tandoori-air poulet-teriyaki-air poulet-tikka ramen-poulet repas-flemme risotto-cepes riz-cantonais-crevettes rosti-oeuf-saumon saint-jacques-panais salade-riz-thon-mais salmon-bites saltimbocca-poulet saumon-croute-pesto saumon-papillote saumon-sesame saumon-teriyaki-coco smash-burger smash-tacos soupe-miso-saumon steak-bulgogi tataki-saumon tenders-frites tiramisu-fruits-rouges wrap-croustillant'.split(' '));
 function sansRangees(o){return Object.fromEntries(Object.entries(o).filter(([id,v])=>!(RANGEES.has(id)&&parseInt(String(v).split('.')[1],36)<Date.UTC(2026,11,24,20,10))))}
-{const g=sansRangees(gph);if(Object.keys(g).length<Object.keys(gph).length)LS.set('gph',gph=g)}
+{const g=sansRangees(gph);if(Object.keys(g).length<Object.keys(gph).length)_lsSet('gph',gph=g)}
 // Plus ancien encore : des articles « à la maison » rangés dans une liste cachée (hav) reviennent dans le stock visible
 {const K=Object.keys(LS.get('hav',null)||{});if(K.length){K.forEach(k=>{const b=k.replace(/^m:/,'').split('|')[0];let raw='';R.some(r=>r.i.some(x=>canonIng(x[2])===b&&(raw=x[2])));if(raw&&!haveOf(raw))toStock({raw})});LS.set('home',home);LS.set('need',need);LS.set('hav',{})}}
 // Rend l'état laissé dans l'ancien partage (mis à plat), après l'avoir fondu dans ce téléphone. Rien si la maison n'en avait pas.
@@ -2170,14 +2192,16 @@ async function ancienPartage(vide){let c=LS.get('sync',null);
  if(!id)return null;
  const docs=async d=>{const L=[];let t='';do{const j=await lire(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.p)}/databases/(default)/documents/foyers/${encodeURIComponent(c.f)}/${d}?pageSize=100${t?'&pageToken='+encodeURIComponent(t):''}`,{headers:{authorization:'Bearer '+id}});if(!j)return null;L.push(...j.documents||[]);t=j.nextPageToken||''}while(t);return L.map(x=>({id:x.name.split('/').pop(),t:+x.fields?.t?.integerValue||0,v:x.fields?.v?.stringValue||'',del:!!x.fields?.del?.booleanValue}))};
  const K=await docs('k'),Rr=await docs('r');if(!K||!Rr)return null;
- const lu=x=>{try{return JSON.parse(x.v||'null')}catch(e){return null}},F={},neuf={},vus=LS.get('syncSent',{}),aEnvoyer=LS.get('syncD',{});
+ const lu=x=>{try{return JSON.parse(x.v||'null')}catch(e){return null}},F={},neuf={},vus=LS.get('syncSent',{}),aEnvoyer=LS.get('syncD',{}),notes=LS.get('fyq',[]);
+ // Ce qui a changé ici depuis la mise à jour, avant ce premier contact, est remis par-dessus ce qui est reçu
+ const remis=(k,v)=>{const L=notes.filter(c=>cleDe(JSON.parse(c))===k);if(!L.length)return v;const M=aplat(k,v),ici=aplat(k,LS.get(k,null));L.forEach(c=>ici.has(c)?M.set(c,ici.get(c)):M.delete(c));return rebati(k,M)};
  for(const d of K){if(!PARTAGE.includes(d.id)||!BK[d.id])continue;const v=lu(d);if(v==null)continue;let x=BK[d.id][0](v);if(x==null)continue;if(d.id==='gph')x=sansRangees(x);F[d.id]=x;
-  if(d.t>(vus[d.id]||0)){const y=BK[d.id][0](ancienReste(d.id,v,aEnvoyer[d.id]));if(y!=null)neuf[d.id]=d.id==='gph'?sansRangees(y):y}}
+  if(d.t>(vus[d.id]||0)){const y=BK[d.id][0](ancienReste(d.id,v,aEnvoyer[d.id]));if(y!=null)neuf[d.id]=remis(d.id,d.id==='gph'?sansRangees(y):y)}}
  const vuR=LS.get('syncR',{}),empr=LS.get('syncRH',{}),hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h+':'+s.length},brut=new Map(arr(LS.get('mine',[])).map(m=>[m?.id,JSON.stringify(m)]));
  let L=mine;F.mine=[];
  for(const d of Rr){const m=d.del?null:cleanR(lu(d));if(!d.del&&!m)continue;if(m)F.mine.push(m);
-  // Déjà reçue, ou modifiée ici depuis : la nôtre reste
-  if(d.t<=(vuR[d.id]||0)||brut.has(d.id)&&empr[d.id]&&empr[d.id]!==hash(brut.get(d.id)))continue;
+  // Déjà reçue, ou modifiée ou retirée ici depuis : la nôtre reste
+  if(d.t<=(vuR[d.id]||0)||notes.includes(JSON.stringify(['r',d.id]))||brut.has(d.id)&&empr[d.id]&&empr[d.id]!==hash(brut.get(d.id)))continue;
   L=poseRecette(L,d.id,m)}
  if(L!==mine)neuf.mine=L;
  if(!ecrireTout(neuf,_lsSet))throw souci(FULLMSG);for(const k in neuf)RELIRE[k]?.(neuf[k]);
@@ -2204,8 +2228,7 @@ function etatMaj(){const e=etatPartage(),c=document.querySelector('[data-fy]');i
 const etatHtml=()=>{const e=etatPartage();return`${e.ok?'✓ ':''}${esc(e.t)}${e.ok&&e.at?` <small>${new Date(e.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</small>`:''}`};
 function vSync(){const on=partageOn(),relie=!!(ai.u&&ai.k);
  return`<div class="box"><h3 id="fyE" aria-live="polite">${etatHtml()}</h3>${ONLINE_OK?'':`<p class="note warn">${OFFMSG}</p>`}
- <p class="sm">${relie?'Courses, stock, semaine, recettes et avis sont les mêmes sur tous les téléphones activés avec cette adresse et ce code.':'Branche d\'abord le relais dans Activation.'}</p>
- ${relie?`<div class="rw">${on?'<button class="btn" id="fyNow">Synchroniser</button><button class="btn s" id="fyStop">Arrêter sur ce téléphone</button>':'<button class="btn" id="fyGo">Activer le partage</button>'}</div>`:''}</div>
+ ${relie?`<div class="rw">${on?'<button class="btn" id="fyNow">Synchroniser</button><button class="btn s" id="fyStop">Arrêter sur ce téléphone</button>':'<button class="btn" id="fyGo">Activer le partage</button>'}</div>`:'<div class="rw"><button class="btn" data-sp="act">Brancher le relais</button></div>'}</div>
  ${on?'<button class="lnk" id="fyDel" style="display:block;margin:6px auto">Tout effacer du relais</button>':''}`}
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
  if(t.id==='fyNow'){haptic();t.disabled=true;await enCours;await partager({force:1});if(t.isConnected)t.disabled=false;return}
@@ -2213,7 +2236,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(t.id==='fyGo'){haptic();oublier('fyOff');fyMsg='';rouvrir=1;render();await partager({force:1});if(S.sp==='sync')render();return}
  // Deux touches pour effacer : la première demande confirmation sur le bouton même
  if(t.id==='fyDel'){haptic();if(!t.dataset.ok){t.dataset.ok=1;t.textContent='Toucher encore pour effacer';setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.textContent='Tout effacer du relais'}},4000);return}
-  t.disabled=true;t.textContent='Effacement…';try{if(!await reprendrePhotos())throw new Error('Pas assez de place pour reprendre les photos ici : exporte d\'abord une sauvegarde.');await envoyer('/api/foyer/effacer',{},15000);arreter();fyMsg='Relais effacé. Tes données sont toujours sur ce téléphone.'}catch(x){toast(x.message)}render()}});
+  t.disabled=true;t.textContent='Effacement…';try{if(!await reprendrePhotos())throw new Error('Pas assez de place pour reprendre les photos ici : exporte d\'abord une sauvegarde.');await envoyer('/api/foyer/effacer',{},3e4);arreter();photosParties();fyMsg='Relais effacé. Tes données sont toujours sur ce téléphone.'}catch(x){toast(x.message)}render()}});
 
 Object.keys(need).forEach(k=>{if(/^\d+:\d+$/.test(k))delete need[k]});
 S.pp=defP;
@@ -2288,6 +2311,7 @@ const ecarts=()=>{const M=new Map();pf.forEach(p=>{p.excl.forEach(t=>M.set(t,M.g
 // Ce qu'une recette contient et que quelqu'un évite. Vide : on peut la proposer.
 const conflit=r=>ecarts().filter(([t,s])=>contient(r,t,s)).map(x=>x[0]);
 const algNote=r=>{const L=conflit(r);return L.length?`<div class="note warn">Contient : ${esc(L.join(', '))}</div>`:''};
+const evite=n=>ecarts().some(([t])=>porte(n,t));
 const algNom=n=>ecarts().some(([t,s])=>s&&porte(n,t));
 // ---------- filtres ----------
 function visible(r){return!ecarts().some(([t,s])=>contient(r,t,s))}
@@ -2319,9 +2343,9 @@ function vCart(){
  const G=cartGroups(C),buy=G.items.filter(x=>!x.on),inb=G.items.filter(x=>x.on),N=G.items.length,act=C.filter(c=>!c.off).length;
  return`<div class="wrap pg"><div class="pgh"><h1>Courses</h1>${hacts}</div>${lignePartage()}${seg}
  ${C.length||N||G.home.length?`${N?`<div class="cprog"><span><b>${inb.length}</b> / ${N} dans le panier</span><i><u style="width:${Math.round(inb.length/N*100)}%"></u></i></div>`:''}`:''}
- ${C.length?`<h2 class="csec">Plats</h2><div class="cdl">${C.map(c=>{const r=R.find(x=>x.id===c.id),m=G.per[c.id]||0,evite=conflit(r);return`<div class="cdw${c.off?' off':''}" data-sw="${c.id}"><div class="cdb l"><div class="cbi"><i>${IC.pause}</i><span>${c.off?'Remettre':'En attente'}</span></div></div><div class="cdb r"><div class="cbi"><i>${IC.trash}</i><span>Retirer</span></div></div><div class="cd"><div class="cdt"><button class="th" data-o="${r.id}" aria-label="${esc(r.t)}">${pic(r)}</button><div class="cdx"><button class="cdn" data-o="${r.id}"><b>${esc(r.t)}</b>${evite.length?`<small class="evite">Contient ${esc(evite.join(', '))}</small>`:''}</button><div class="cdm"><span class="cpp"><button data-cpp="${r.id}" data-dv="-1" aria-label="Une personne de moins"${c.p<=1?' disabled':''}>−</button><b>${c.p} personne${c.p>1?'s':''}</b><button data-cpp="${r.id}" data-dv="1" aria-label="Une personne de plus"${c.p>=12?' disabled':''}>+</button></span>${c.off?'<span class="cst2 wt">En attente</span>':m?`<span class="cst2 buy">${m} à acheter</span>`:'<span class="cst2 hm">✓ À la maison</span>'}</div></div></div></div></div>`}).join('')}</div>`:''}
+ ${C.length?`<h2 class="csec">Plats</h2><div class="cdl">${C.map(c=>{const r=R.find(x=>x.id===c.id),m=G.per[c.id],evite=conflit(r);return`<div class="cdw${c.off?' off':''}" data-sw="${c.id}"><div class="cdb l"><div class="cbi"><i>${IC.pause}</i><span>${c.off?'Remettre':'En attente'}</span></div></div><div class="cdb r"><div class="cbi"><i>${IC.trash}</i><span>Retirer</span></div></div><div class="cd"><div class="cdt"><button class="th" data-o="${r.id}" aria-label="${esc(r.t)}">${pic(r)}</button><div class="cdx"><button class="cdn" data-o="${r.id}"><b>${esc(r.t)}</b>${evite.length?`<small class="evite">Contient ${esc(evite.join(', '))}</small>`:''}</button><div class="cdm"><span class="cpp"><button data-cpp="${r.id}" data-dv="-1" aria-label="Une personne de moins"${c.p<=1?' disabled':''}>−</button><b>${c.p} personne${c.p>1?'s':''}</b><button data-cpp="${r.id}" data-dv="1" aria-label="Une personne de plus"${c.p>=12?' disabled':''}>+</button></span>${c.off?'<span class="cst2 wt">En attente</span>':m.reste?`<span class="cst2 buy">${m.reste} à acheter</span>`:`<span class="cst2 hm">✓ ${m.pris?'Dans le panier':'À la maison'}</span>`}</div></div></div></div></div>`}).join('')}</div>`:''}
  ${!C.length&&!N?`<div class="empty2"><span>🛒</span><b>Liste vide</b><button class="btn" data-t="rec">Choisir une recette</button></div>`:''}
- ${buy.length||C.length||N?`<h2 class="csec">À acheter${buy.length?` · ${buy.length}`:''}</h2>${buy.length&&(!LS.get('swHint',0)||S.swKeep)&&(S.swKeep=1)?`<p class="swh">Glisse un article : à droite, tu l'as déjà ; à gauche, tu le retires.<button id="swHintX">OK</button></p>`:''}${buy.length?G.rayons.map(([ry,L])=>{const T=L.filter(x=>!x.on);return T.length?`<div class="ry"><h3>${ry}</h3>${T.map(cartRow).join('')}</div>`:''}).join(''):`<div class="ry ok"><p>Rien à acheter : tout est à la maison.</p></div>`}`:''}
+ ${buy.length||C.length||N?`<h2 class="csec">À acheter${buy.length?` · ${buy.length}`:''}</h2>${buy.length&&(!LS.get('swHint',0)||S.swKeep)&&(S.swKeep=1)?`<p class="swh">Glisse un article à droite si tu l'as déjà, à gauche pour le retirer.<button id="swHintX">OK</button></p>`:''}${buy.length?G.rayons.map(([ry,L])=>{const T=L.filter(x=>!x.on);return T.length?`<div class="ry"><h3>${ry}</h3>${T.map(cartRow).join('')}</div>`:''}).join(''):`<div class="ry ok"><p>Rien à acheter : tout est à la maison.</p></div>`}`:''}
  <form id="addX" class="addx"><span>＋</span><input id="xIn" placeholder="Ajouter un article" aria-label="Ajouter un article" autocomplete="off" enterkeyhint="done"></form>
  ${G.home.length?`<button class="csec hsec hstg" id="hmTg" aria-expanded="${!!S.hmOpen}">Déjà à la maison · ${G.home.length}<i>${S.hmOpen?'Masquer':'Voir'}</i></button>${S.hmOpen?`<div class="ry hm2">${G.home.map(x=>`<div class="crw"><div class="cr hmr"><i class="em">${x.e}</i><span>${x.q?`<b>${esc(x.q)}</b> `:''}${esc(x.n)}${x.for?`<small class="cfor">${esc(x.for)}</small>`:''}</span></div><button class="cbuy" data-buy="${esc(x.key)}" aria-label="On n'en a pas : à acheter">＋ Acheter</button></div>`).join('')}</div>`:''}`:''}
  ${inb.length?`<h2 class="csec">Dans le panier · ${inb.length}</h2><div class="ry dn">${inb.map(cartRow).join('')}<button class="cdone" id="cartDone">Courses finies : ranger à la maison</button></div>`:''}
@@ -2341,11 +2365,13 @@ function toStock(it){let n=it.hv;if(!n){n=homeX.find(x=>wordsRx(x).test(it.raw||
 // Produit à racheter : s'il est noté « à la maison », il en sort, sinon il n'apparaîtrait pas dans la liste
 function toBuy(n){n=String(n).trim();if(!n)return;const k=homeItems().map(x=>x[0]).find(x=>x.toLowerCase()===n.toLowerCase())||n;delete home[k];need[k]=1}
 function cartGroups(C){const M=new Map(),H=new Map(),per={};const short=t=>t.length>26?t.slice(0,24).replace(/\s+\S*$/,'')+'…':t;
- C.forEach(c=>{if(c.off)return;const r=R.find(x=>x.id===c.id);if(!r)return;per[c.id]=0;r.i.forEach((x,k)=>{if(x[3])return;const n=nm(x[2]),u=x[1]||'',base=canonIng(x[2])||n.toLowerCase(),key='m:'+base+'|'+UCL(u);const v=(x[0]?(r.fixed&&k===0?x[0]:x[0]*c.p/2):0)*uBase(u);const hv=haveOf(x[2]);
+ C.forEach(c=>{if(c.off)return;const r=R.find(x=>x.id===c.id);if(!r)return;per[c.id]={reste:0,pris:0};r.i.forEach((x,k)=>{if(x[3])return;const n=nm(x[2]),u=x[1]||'',base=canonIng(x[2])||n.toLowerCase(),key='m:'+base+'|'+UCL(u);const v=(x[0]?(r.fixed&&k===0?x[0]:x[0]*c.p/2):0)*uBase(u);const hv=haveOf(x[2]);
   const have=!!hv&&!!home[hv.name];const T=have?H:M;
-  const o=T.get(key)||{key,n:n.replace(/\s*\((surgel|congélo|picard)[^)]*\)/i,'').replace(/\s*\(.*?\)/g,''),u,v:0,e:emi(n)||'•',src:n,raw:x[2],hv:hv?.name||'',dish:[]};o.v+=v;if(!o.dish.includes(r.id))o.dish.push(r.id);T.set(key,o);if(!have)per[c.id]++})});
+  const o=T.get(key)||{key,n:n.replace(/\s*\((surgel|congélo|picard)[^)]*\)/i,'').replace(/\s*\(.*?\)/g,''),u,v:0,e:emi(n)||'•',src:n,raw:x[2],hv:hv?.name||'',dish:[]};o.v+=v;if(!o.dish.includes(r.id))o.dish.push(r.id);T.set(key,o)})});
  const nd=C.filter(c=>!c.off).length,fin=o=>({...o,q:qtySum(o.v,o.u),for:'',th:nd>1?o.dish:[]});
  const sk=LS.get('skip',{}),items=[...M.values()].filter(o=>!(sk[o.key]&&o.dish.every(id=>sk[o.key].includes(id)))).map(o=>({...fin(o),on:!!chk[o.key]}));
+ // Par plat : ce qu'il reste à acheter, sans les articles écartés ni ceux déjà dans le panier
+ items.forEach(o=>o.dish.forEach(id=>per[id][o.on?'pris':'reste']++));
  Object.keys(need).forEach(n=>{if(home[n])return;if(items.some(it=>it.hv===n))return;items.push({key:'need:'+n,n,q:'',e:emi(n)||'•',src:n,need:1,hv:n,for:'À racheter',on:!!chk['need:'+n]})});
  xtra.forEach(n=>items.push({key:'x:'+n,n,q:'',e:emi(n)||'🛒',src:n,x:1,for:'',on:!!chk['x:'+n]}));
  const rayons=RAYONS.map(([t])=>[t,[]]);items.forEach(it=>{const k=RAYONS.findIndex(([,rx])=>rx.test(it.src));rayons[k][1].push(it)});
@@ -2353,11 +2379,13 @@ function cartGroups(C){const M=new Map(),H=new Map(),per={};const short=t=>t.len
 function cartRow(x){const row=cartRow0(x);return x.on?row:`<div class="cdw cisw" data-swi="${esc(x.key)}"><div class="cdb l"><div class="cbi"><i>${IC.homeS.replace(/<span>.*<\/span>/,'')}</i><span>On l'a</span></div></div><div class="cdb r"><div class="cbi"><i>${IC.trash}</i><span>Supprimer</span></div></div><div class="cd">${row}</div></div>`}
 function cartRow0(x){const sub=[x.q?`<b>${esc(x.q)}</b>`:'',x.for?esc(x.for):''].filter(Boolean).join(' · ');return`<div class="crw${x.on?' in':''}"><button class="cr${x.on?' on':''}" data-k="${esc(x.key)}" role="checkbox" aria-checked="${x.on}"><i class="ck2">${x.on?IC.check:''}</i><i class="em">${x.e}</i><span class="cnm"><em>${esc(x.n)}</em>${sub?`<small>${sub}</small>`:''}</span>${x.th&&x.th.length?`<span class="dth" aria-hidden="true">${x.th.slice(0,3).map(id=>{const r=R.find(y=>y.id===id);return r?`<i>${pic(r)}</i>`:''}).join('')}</span>`:''}</button>${x.x?`<button class="crx s" data-xx="${esc(x.n)}" aria-label="Supprimer">×</button>`:''}</div>`}
 
+// Fin d'un repas : les produits de la recette qui étaient à la maison, pour noter ceux qui sont finis
+function finRepas(r){S.ate=r?r.id:'';S.ateL=r?[...new Set(r.i.filter(x=>!x[3]).map(x=>haveOf(x[2])).filter(x=>x?.have).map(x=>x.name))]:[]}
 function vSheet(){
  const r=R.find(x=>x.id===S.open);if(!r)return'';const f=favs.includes(r.id),p=S.pp;
  const hasLF=lf()&&r.i.some(x=>LFRX.test(x[2]));
  return`<div class="sh-in"><div class="shbar" id="shbar"><button class="gb" id="back" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span class="sbt">${esc(r.t)}</span><span class="sbr"><button class="gb" id="shareR" aria-label="Partager">${IC.share}</button><button class="gb fv" data-f="${r.id}" aria-pressed="${f}" aria-label="Favori"><svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.3s-7.8-4.9-7.8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 7.8 2.7c0 5.7-7.8 10.6-7.8 10.6z"/></svg></button></span></div><div class="sh-ph">${pic(r,1)}</div>
- <div class="sh-bd"><div class="pills"><span class="pill l${r.l}">${LV[r.l].n}</span> <span class="pill">${CU[r.cu]}</span>${likedBy(r).map(p=>` <span class="pill pp${p}">${esc(pn(p))}</span>`).join('')}${r.pan?` <span class="pill pan">Un seul bac</span>`:''}${r.bx?' <span class="pill" style="background:var(--grn);color:var(--onacc)">Gamelle</span>':''}${r.l===1&&(r.fz||FZ.has(r.id))?' <span class="pill" style="background:var(--ink);color:var(--bg)">Zéro effort</span>':''}</div>
+ <div class="sh-bd"><div class="pills"><span class="pill l${r.l}">${LV[r.l].n}</span> <span class="pill">${CU[r.cu]}</span>${likedBy(r).map(p=>` <span class="pill pp${p}">${esc(pn(p))}</span>`).join('')}${r.pan?` <span class="pill pan">Un seul bac</span>`:''}${r.bx?' <span class="pill" style="background:var(--grn);color:var(--onacc)">Gamelle</span>':''}${r.l===1&&(r.fz||FZ.has(r.id))?' <span class="pill">Zéro effort</span>':''}</div>
  <h2 class="sht">${esc(r.t)}</h2><p class="shd">${esc(r.d)}</p>
  <div class="acts2"><button class="btn cook" id="ckGo">${IC.play} Cuisiner</button><button class="btn crb${cart.find(c=>c.id===r.id)?' on':''}" id="addC" aria-label="${cart.find(c=>c.id===r.id)?'Retirer des courses':'Ajouter aux courses'}">${cart.find(c=>c.id===r.id)?IC.ok+'Ajouté':IC.cart+'Courses'}</button><button class="ib${S.planOn?' on':''}" id="planT" aria-label="Planifier" aria-expanded="${!!S.planOn}">${IC.week}</button></div>
  ${S.planOn?`<div class="planbox"><span class="sm">Planifier pour</span><div class="plan">${septJours().map(({k,j})=>`<button data-pl="${k}" aria-pressed="${week[k]===r.id}">${DSHORT[j]}</button>`).join('')}</div></div>`:''}
@@ -2371,7 +2399,7 @@ function vSheet(){
  ${reglagesAir(r,md)}
  <ol class="sl"><li data-n="0" class="mep"><b>Avant de commencer</b><br>Sors tout : ${esc(r.i.filter(x=>!x[3]).map(x=>nm(x[2]).replace(/\s*\(.*?\)/g,'')).join(', '))}.${miss.length?` Remplacements : ${esc(miss.map(([x,o])=>nm(x[2]).replace(/\s*\(.*?\)/g,'')+' → '+(o.n==='Sans'?'sans':(o.full||o.n))).join(' ; '))}.`:''}${r.i.some(x=>/surgel|congélo|picard/i.test(x[2]))?' Pas besoin de décongeler les surgelés, sauf si l\'étape le dit.':''}</li>${ST.map(({s,g,h},k)=>{const m=s.match(/(\d+)(?:\s*(?:à|-)\s*\d+)?\s*min/);return`<li data-n="${k+1}"${g?' class="gen"':''}>${h?`<b>${esc(h)}</b><br>`:''}${esc(s)}${m?`<br><button class="tmb" data-tm="${m[1]}" data-tl="${esc(r.t.slice(0,40))} · étape ${k+1}">⏱ Minuteur ${m[1]} min</button>`:''}</li>`}).join('')}</ol>${cuesFor(r)}`})()}
  ${r.tip?`<div class="tip"><b>Astuce · </b>${esc(r.tip)}</div>`:''}${/^https?:/i.test(r.src||'')?`<p class="sm" style="margin-top:12px"><a href="${esc(r.src)}" target="_blank" rel="noopener">Recette d'origine</a></p>`:''}
- ${S.ate===r.id?`<div class="box" id="ateB"><h3>Bon appétit !</h3><p class="sm">Touche ce qui est fini : ça part dans les courses.</p><div class="ex pick">${r.i.filter(x=>!x[3]).map(x=>haveOf(x[2])).filter((x,i,a)=>x&&a.findIndex(y=>y&&y.name===x.name)===i).map(x=>`<button data-fin="${esc(x.name)}" aria-pressed="${!home[x.name]}">${esc(x.name)}${!home[x.name]?' · fini':''}</button>`).join('')||'<span class="sm">Rien à mettre à jour.</span>'}</div></div>`:''}
+ ${S.ate===r.id&&S.ateL.length?`<div class="box" id="ateB"><h3>Qu'est-ce qui est fini&nbsp;?</h3><div class="ex pick">${S.ateL.map(n=>`<button data-fin="${esc(n)}" aria-pressed="${!home[n]}">${esc(n)}${home[n]?'':' · à racheter'}</button>`).join('')}</div></div>`:''}
  <div class="rw" style="margin-top:18px"><button class="btn" data-ate="${r.id}">${hist.some(x=>x.id===r.id&&x.d===today())?'✓ Mangé aujourd\'hui':'On l\'a mangé'}</button><button class="btn s" data-ed="${r.id}">Modifier</button>${r.own&&/^https?:/.test(r.src||'')&&relOn()?`<button class="btn s" data-reimp="${r.id}">Réimporter</button>`:''}<span class="hidw">${relOn()?`<button class="hidb" data-gph="${r.id}" aria-label="Nouvelle photo">${IC.cam}Photo</button>`:''}${r.own?'':`<button class="hidb" data-hide="${r.id}" aria-label="Retirer cette recette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.3 9.5 6a14 14 0 0 1-2.9 3.4M6.5 7.6C4.6 8.9 3.2 10.7 2.5 12c1 1.7 4.5 6 9.5 6a9.5 9.5 0 0 0 4.2-1M9.9 10a3 3 0 0 0 4.1 4.1"/></svg>Retirer</button>`}</span></div></div></div>`}
 
 // ---------- Semaine : les dîners d'aujourd'hui à dans six jours ----------
@@ -2395,8 +2423,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='fillW'){for(const {k} of septJours())if(!auMenu(k)){const r=pickFor(k);if(r)week[k]=r.id}weekSave();return}
  // Vider ne touche que les jours affichés ; annuler ne remplace pas ce qui aurait été prévu entre-temps
  if(t.id==='clrW'){const av={};for(const {k} of septJours())if(week[k]){av[k]=week[k];delete week[k]}weekSave();toast('',()=>{for(const k in av)if(!week[k])week[k]=av[k];weekSave()},'Annuler');return}
- if(t.id==='cartW'){const ids=[...new Set(septJours().map(x=>auMenu(x.k)?.id).filter(id=>id&&!cart.some(c=>c.id===id)))];ids.forEach(id=>cart.push({id,p:defP}));LS.set('cart',cart);render();haptic();
-  toast(ids.length?'Semaine ajoutée aux courses':'Déjà dans les courses',()=>{S.tab='cart';render();appTop()})}});
+ if(t.id==='cartW'){const n=auxCourses([...new Set(septJours().map(x=>auMenu(x.k)?.id).filter(Boolean))].map(id=>({id,p:defP})));render();haptic();
+  toast(n?'Semaine ajoutée aux courses':'Déjà dans les courses',()=>{S.tab='cart';render();appTop()})}});
 function render(){if(S.hold)return;
  const ae=document.activeElement,wasQ=ae&&ae.id==='q',pos=wasQ?ae.selectionStart:0;
  document.body.classList.toggle('locked',!activated()||!!S.debut);$('app').innerHTML=!activated()?vLock():S.tab==='home'?vHome():S.tab==='rec'?vRecipes():S.tab==='ai'?vAssistant():S.tab==='week'?vWeek():S.tab==='cart'?vCart():vMe();
@@ -2547,7 +2575,8 @@ function getDeck(){const CL=cuiLike(),k=deckKey();
  if(k!==deckK){const L=homeL().filter(eqOk),seen=LS.get('seenD',[]),pos=new Map(seen.map((id,i)=>[id,i]));const min=isoJ(jourPlus(-14)),ate=new Set(hist.filter(x=>x.d>=min).map(x=>x.id));
   const w=r=>Math.random()+.35*Math.min(stockScore(r).miss.length,2)+(pos.has(r.id)?1.2+pos.get(r.id)/Math.max(seen.length,1)*.8:0)+(ate.has(r.id)?3:0)-(CL.has(r.cu)?.3:0);
   deck=L.map(r=>[r,w(r)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);deckK=k;S.pi=0;seenAdd(deck[0])}
- return deck}
+ // Une recette perso modifiée depuis, ici ou sur l'autre téléphone, s'affiche à jour sans rebattre le paquet
+ return deck=deck.map(r=>r.own&&R.find(x=>x.id===r.id)||r)}
 // Prépare en avance le paquet des autres niveaux et charge leurs premières photos : changer de niveau devient instantané
 function deckWarm(){const o={lv:S.lv,fz:S.fz,pi:S.pi},k0=deckK,d0=deck;
  for(const l of [1,2,3]){if(l===o.lv&&!o.fz)continue;S.lv=l;S.fz='';const k=deckKey();if(deckM[k])continue;deckK='';const sa=seenAdd;seenAdd=()=>{};try{getDeck()}finally{seenAdd=sa}deckM[k]=deck;
@@ -2570,7 +2599,7 @@ function vHome(){const D=getDeck(),n=D.length,i=((S.pi||0)%Math.max(n,1)+n)%Math
  ${showInst()?`<div class="inst"><span>Pour l'avoir comme une vraie app : bouton Partager, puis « Sur l'écran d'accueil ».</span><button id="instX" aria-label="Masquer">×</button></div>`:''}
  ${r?`<div class="deck" id="deck">${[3,2,1,0].filter(k=>k<n).map(k=>deckCard(D[deckIdx(k)],k)).join('')}</div>
  <div class="pact"><button class="btn s dz" id="pNext"><i class="die" aria-hidden="true">${IC.die}</i>Autre idée</button><button class="btn" data-o="${r.id}" id="pGo">${IC.play} Cuisiner ça</button></div>`:`<div class="empty">Aucune recette de ce niveau ne va avec les goûts notés.<button class="btn s" data-sp="gouts">Nos goûts</button></div>`}
- <div class="tiles"><button class="tile" id="vfGo"><i class="te">🥕</i><b>J'ai que ça</b><span>Un plat avec ce qui reste</span></button><button class="tile" id="wkGo"><i class="te">🗓️</i><b>La semaine</b><span>Planifier les dîners</span></button></div>
+ <div class="tiles"><button class="tile" id="vfGo"><i class="te">🥕</i><b>J'ai que ça</b></button><button class="tile" id="wkGo"><i class="te">🗓️</i><b>La semaine</b></button></div>
  </div>`}
 // ---------- pile de cartes façon Tinder : la suivante est déjà chargée dessous ----------
 function deckIdx(d){const n=getDeck().length||1;return((((S.pi||0)+d)%n)+n)%n}
@@ -2624,15 +2653,15 @@ function vAssistant(){const on=aiOn(),rel=!!(ai.u&&ai.k),CV=chatsList();
  return`<div class="wrap pg hub">
  <section class="hcard add"><small class="hk">${IC.rec}Mes recettes</small><h2>Ajouter une recette</h2>
  <form class="hlf${rel?'':' off'}" id="hubLF" autocomplete="off"><span class="lki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></span><input id="hubLI" type="url" inputmode="url" placeholder="Lien Instagram, TikTok…" aria-label="Lien de la recette" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"${rel?'':' disabled'}><button type="button" class="hlb" id="hubLink"${rel?'':' disabled'}>Coller</button></form>
- <div class="htiles"><label class="ht${on?'':' off'}">${IC.pics}<span>Photos</span><input type="file" id="hubPh" accept="image/*" multiple hidden${on?'':' disabled'}></label><button class="ht" id="impR">${IC.txt}<span>Texte</span></button><button class="ht" id="newR">${IC.pen}<span>À la main</span></button></div>
- ${on?'':'<p class="hnote">Pour importer avec l\'IA, branche-la dans Réglages > IA et import.</p>'}</section>
+ <div class="htiles"><label class="ht${on?'':' off'}">${IC.pics}<span>Photos</span><input type="file" id="hubPh" accept="image/*" multiple hidden${on?'':' disabled'}></label><button class="ht" id="impR">${IC.txt}<span>Texte</span></button><button class="ht" id="newR">${IC.pen}<span>À la main</span></button></div></section>
  <section class="hcard chef"><small class="hk">${IC.ai}Assistant</small><h2>Demande à ton chef</h2>
- ${on?`<button class="hgo" id="chatNew">${IC.plus}Nouvelle conversation</button>${CV.length?`<div class="cvl">${CV.slice(0,6).map(c=>`<div class="cvw" data-cvw="${c.id}"><div class="cvdel" aria-hidden="true"><i>${IC.trash}</i><span>Supprimer</span></div><button class="cvr" data-cv="${c.id}"><span><b>${esc(cvTitle(c))}</b><small>${esc(cvSub(c))}</small></span>${IC.chev}</button></div>`).join('')}</div>`:''}`:'<button class="hgo" id="goAdv">Régler l\'IA</button>'}</section>
+ ${on?`<button class="hgo" id="chatNew">${IC.plus}Nouvelle conversation</button>${CV.length?`<div class="cvl">${CV.slice(0,6).map(c=>`<div class="cvw" data-cvw="${c.id}"><div class="cvdel" aria-hidden="true"><i>${IC.trash}</i><span>Supprimer</span></div><button class="cvr" data-cv="${c.id}"><span><b>${esc(cvTitle(c))}</b><small>${esc(cvSub(c))}</small></span>${IC.chev}</button></div>`).join('')}</div>`:''}`:'<button class="hgo" data-sp="act">Brancher l\'IA</button>'}</section>
  <h3 class="hqh">Actions rapides</h3>
  <div class="hqa">${QA.filter(([k])=>on||k==='fridge').map(([k,e,t])=>`<button class="hq" data-qa="${k}"><i>${e}</i><b>${t}</b></button>`).join('')}</div></div>`}
 // ---------- chargement premium (import, idées IA) ----------
 let JT={t0:0,k:-1,p:0,raf:0};const TAU=[8,10,5,5];
-function prog(steps,cur,err){if(!S.job||S.job.done){JT={t0:performance.now(),k:cur,p:0,raf:0};S.jobBg=false}S.job={steps,cur,err};if(err)S.jobBg=false;drawBusy();drawPill();jobTick()}
+// encore : ce que « Réessayer » relance après un échec
+function prog(steps,cur,err,encore){if(!S.job||S.job.done){JT={t0:performance.now(),k:cur,p:0,raf:0};S.jobBg=false}S.job={steps,cur,err,encore};if(err)S.jobBg=false;drawBusy();drawPill();jobTick()}
 function jobPct(){const j=S.job;if(!j)return 0;if(j.done||j.err)return 1;const N=j.steps.length;if(JT.k!==j.cur){JT.k=j.cur;JT.t0=performance.now()}
  const lo=j.cur/N,hi=(j.cur+1)/N,t=(performance.now()-JT.t0)/1000,tau=TAU[j.cur]||6;JT.p=Math.max(JT.p,lo+(hi-lo)*.93*(1-Math.exp(-t/tau)));return JT.p}
 function jobTick(){cancelAnimationFrame(JT.raf);const f=()=>{const j=S.job;if(!j)return;const p=jobPct();
@@ -2646,8 +2675,7 @@ function drawBusy(){let b=$('busy');if(!b){b=document.createElement('div');b.id=
  const p=Math.round(jobPct()*100);
  b.querySelector('.bz').innerHTML=`<div class="ring${j.err?' ko':j.done?' ok':''}"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle class="arc" cx="24" cy="24" r="20"/></svg><span>${j.err?'!':j.done?'✓':IC.ai}</span></div>
  <h3>${j.err?'Ça n\'a pas marché':j.done?'C\'est prêt':'La recette arrive'}</h3>${j.err?`<p class="sm">${esc(j.err)}</p>`:`<div class="bar"><i style="width:${p}%"></i></div><div class="pct" aria-hidden="true">${p} %</div>`}
- <ol class="bst">${j.steps.map((t,k)=>`<li class="${k<j.cur?'ok':k===j.cur?(j.err?'ko':'on'):''}">${esc(t)}</li>`).join('')}</ol>
- ${j.done?'':`<button class="btn s big" id="${j.err?'jobX':'jobBg'}">${j.err?'Fermer':'Continuer à utiliser l\'app'}</button>`}`}
+ ${j.err?`${j.encore?'<button class="btn big" id="jobRe">Réessayer</button>':''}<button class="btn s big" id="jobX">Fermer</button>`:`<ol class="bst">${j.steps.map((t,k)=>`<li class="${k<j.cur?'ok':k===j.cur?'on':''}">${esc(t)}</li>`).join('')}</ol>${j.done?'':'<button class="btn s big" id="jobBg">Continuer à utiliser l\'app</button>'}`}`}
 function drawPill(){let b=$('jobPill');const j=S.job,show=!!j&&!!S.jobBg;
  if(!b){b=document.createElement('button');b.id='jobPill';b.setAttribute('aria-label','Import en cours');b.innerHTML='<svg viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="19"/><circle class="pr" cx="22" cy="22" r="19"/></svg><span></span>';document.body.append(b)}
  b.classList.toggle('on',show);if(!j)return;if(j.done&&show&&!b._t)b._t=setTimeout(()=>{b._t=0;if(S.job?.done&&S.jobBg){S.job=null;S.jobBg=false;b.classList.remove('on')}},7000);if(!j.done)b._t=0;b.classList.toggle('done',!!j.done);b.classList.toggle('ko',!!j.err);
@@ -2660,6 +2688,7 @@ addEventListener('pointerdown',e=>{const t=$('toast');if(t&&t.classList.contains
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='jobBg'){S.jobBg=true;drawBusy();drawPill();haptic();return}
  if(b.id==='jobPill'){jobOpen();haptic();return}
+ if(b.id==='jobRe'){const f=S.job?.encore;S.job=null;haptic();f&&f();return}
  if(b.id==='jobX'){S.job=null;S.jobBg=false;drawBusy();drawPill();return}
  if(b.id==='toastGo'){const t=$('toast');t.classList.remove('on');t._go&&t._go();return}});
 
@@ -2689,7 +2718,6 @@ function shareR(r){const txt=`${r.t}\n\nIngrédients (2 pers.) :\n${r.i.map(([q,
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(t.id==='goSet'){S.tab='me';S.sp='';render();appTop();pgIn();return}
  if(t.id==='setBack'){S.tab='home';render();appTop();return}
- if(t.id==='goAdv'){S.tab='me';S.sp='ai';render();appTop();return}
  if(t.id==='pNext'){t.classList.remove('roll');void t.offsetWidth;t.classList.add('roll');deckGo(1);return}
  if(d.rf){S.rf=d.rf;render();return}
  if(t.id==='planT'){S.planOn=!S.planOn;renderSheet();return}
@@ -2698,7 +2726,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.ckm){S.mode=t.dataset.ckm;S.ckPick=false;haptic();drawCook('now');renderSheet();return}
  if(t.id==='ckX'){closeCook();return}
  if(t.id==='ckP'){ckGo(S.ck-1);return}
- if(t.id==='ckN'){const n=ckSteps(R.find(x=>x.id===S.open)).length;if(S.ck>=n-1){closeCook();mange(S.open,true);S.ate=S.open;renderSheet();haptic();$('ateB')?.scrollIntoView({block:'center'})}else ckGo(S.ck+1);return}});
+ if(t.id==='ckN'){const n=ckSteps(R.find(x=>x.id===S.open)).length;if(S.ck>=n-1){closeCook();mange(S.open,true);finRepas(R.find(x=>x.id===S.open));renderSheet();haptic();($('ateB')||document.querySelector('[data-ate]'))?.scrollIntoView({block:'center'})}else ckGo(S.ck+1);return}});
 
 // ---------- clavier iOS : la barre d'onglets ne doit pas rester en l'air ----------
 function isTyping(){const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|file|button|submit)$/.test(a.type||'')}
@@ -2772,12 +2800,13 @@ function vGouts(){const i=gpI(),p=pf[i],gs=S.gs;
  const seg=`<div class="seg3 gpseg" role="group" aria-label="Personne">${pf.map((q,j)=>`<button data-gp="${j}" aria-pressed="${i===j}">${esc(q.name||'Personne '+(j+1))}</button>`).join('')}</div>`;
  if(gs==='reg')return seg+`<div class="box">${`<button class="tg" data-lf="${i}" role="switch" aria-checked="${!!p.lf}"><span class="sw"></span><span><b>Sans lactose</b><small>Crème, lait et beurre remplacés par du sans lactose</small></span></button>`}</div>
  <h3 class="glh">Allergies</h3><div class="pickg">${ALG.map(([k,n,ic])=>`<button data-alg="${k}" data-i="${i}" aria-pressed="${algDe(p).includes(k)}"><i>${ic?icImg(ic):XE[k]}</i><span>${n}</span></button>`).join('')}</div>
- <p class="sm">Ces recettes disparaissent partout. L'app lit les ingrédients, pas les traces : vérifie l'emballage.</p>
- <div class="box who"><label for="al${i}">Autre régime</label><input id="al${i}" data-k="allergy" data-i="${i}" value="${esc(p.allergy||'')}" placeholder="Ex. : enceinte, sans sel">
- <label for="lo${i}">Adore</label><textarea id="lo${i}" rows="3" data-k="love" data-i="${i}" placeholder="Plats, sauces, ingrédients préférés">${esc(p.love||'')}</textarea><p class="sm" style="margin-top:8px">L'assistant s'en sert pour ses idées.</p></div>`;
- if(gs==='excl')return seg+`<p>Touche ce que ${esc(p.name||'cette personne')} ne mange pas. Ces recettes ne seront plus proposées.</p><div class="pickg">${EXCL.filter(t=>!JAMAIS.has(t)||p.excl.includes(t)).map(t=>`<button data-x="${t}" data-i="${i}" aria-pressed="${p.excl.includes(t)}"><i>${XIC[t]?icImg(XIC[t]):XE[t]||''}</i><span>${esc(xlab(t))}</span></button>`).join('')}</div>`;
- if(gs==='cui'){const c=p.cui||[];return seg+`<p>Les cuisines choisies reviennent plus souvent dans Ce soir.</p><div class="pickg one">${GCU.map(([k,n,sm,im])=>`<button data-cu="${k}" data-i="${i}" aria-pressed="${c.includes(k)}"><i><img src="${phDepot(im)}" alt="" loading="lazy" decoding="async"></i><span><b>${n}</b><small>${sm}</small></span></button>`).join('')}</div>`}
- if(gs==='eq'){const q=LS.get('eq',{});return`<p>Pour toute la maison. Les recettes qui demandent un appareil absent ne sont plus proposées.</p><div class="pickg one">${EQL.map(([k,e,n])=>`<button data-eq="${k}" aria-pressed="${eqA(k,q)}"><i class="em">${e}</i><span><b>${n}</b></span></button>${k==='air'&&eqA('air',q)?`<button data-eq="cosori" aria-pressed="${q.cosori===1}"><i class="em">2</i><span><b>Cosori Turbo Tower</b><small>Réglages pour ses deux tiroirs</small></span></button>`:''}`).join('')}</div>`}
+ <p class="sm">Les traces ne sont pas lues : vérifie l'emballage.</p>
+ <div class="box who"><label for="al${i}">Autre régime</label><input id="al${i}" data-k="allergy" data-i="${i}" value="${esc(p.allergy||'')}" placeholder="Ex. : sans sel, peu épicé">
+ <label for="lo${i}">Adore</label><textarea id="lo${i}" rows="3" data-k="love" data-i="${i}" placeholder="Plats, sauces, ingrédients préférés">${esc(p.love||'')}</textarea><p class="sm" style="margin-top:8px">L'IA lit ces deux lignes, sans vos prénoms.</p></div>`;
+ if(gs==='excl')return seg+`<div class="pickg">${EXCL.filter(t=>!JAMAIS.has(t)||p.excl.includes(t)).map(t=>`<button data-x="${t}" data-i="${i}" aria-pressed="${p.excl.includes(t)}"><i>${XIC[t]?icImg(XIC[t]):XE[t]||''}</i><span>${esc(xlab(t))}</span></button>`).join('')}</div>`;
+ if(gs==='cui'){const c=p.cui||[];return seg+`<div class="pickg one">${GCU.map(([k,n,sm,im])=>`<button data-cu="${k}" data-i="${i}" aria-pressed="${c.includes(k)}"><i><img src="${phDepot(im)}" alt="" loading="lazy" decoding="async"></i><span><b>${n}</b><small>${sm}</small></span></button>`).join('')}</div>`}
+ if(gs==='eq'){const q=LS.get('eq',{}),li=(k,e,n,on,sm='')=>`<button class="gl int" data-eq="${k}" role="switch" aria-checked="${on}"><i class="e">${e}</i><span><b>${n}</b>${sm?`<small>${sm}</small>`:''}</span><span class="sw"></span></button>`;
+  return`<div class="glist">${EQL.map(([k,e,n])=>li(k,e,n,eqA(k,q))+(k==='air'&&eqA('air',q)?li('cosori','','Cosori Turbo Tower',q.cosori===1,'Réglages pour ses deux tiroirs'):'')).join('')}</div>`}
  const row=(k,ic,b,sm)=>`<button class="gl" data-gs="${k}"><i class="e ph">${ic}</i><span><b>${b}</b>${sm?`<small>${esc(sm)}</small>`:''}</span>${IC.chev}</button>`;
  const q=LS.get('eq',{}),eqn=EQL.filter(([k])=>q[k]!==0).map(x=>x[2]),cu=(p.cui||[]).map(k=>(GCU.find(x=>x[0]===k)||[])[1]).filter(Boolean);
  return seg+`<div class="box who"><label for="n${i}">Prénom</label><input id="n${i}" data-k="name" data-i="${i}" value="${esc(p.name)}"></div>
@@ -2788,7 +2817,7 @@ const SPV={
  gouts:()=>vGouts(),
  cuisine:()=>`<div class="box"><h3>Portions par défaut</h3><div class="seg3 seg4" role="group">${NP.map(n=>`<button data-dp="${n}" aria-pressed="${defP===n}">${n} pers.</button>`).join('')}</div></div>
  <div class="box">${swr('wakeT',!LS.get('wakeOff',0),'Écran toujours allumé','Pendant les étapes et en mode Cuisiner')}</div>`,
- look:()=>{const t=LS.get('theme','auto');return`<div class="box"><h3>Thème</h3><div class="seg3" role="group" aria-label="Thème">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,n])=>`<button data-th="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div><p class="sm" style="margin-top:8px">Auto suit le réglage de l'iPhone.</p></div>
+ look:()=>{const t=LS.get('theme','auto');return`<div class="box"><h3>Thème</h3><div class="seg3" role="group" aria-label="Thème">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,n])=>`<button data-th="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div></div>
  <div class="box">${swr('hapT',!LS.get('hapOff',0),'Vibrations','Petit retour quand on touche, coche ou valide')}${swr('calmT',LS.get('calm',0),'Animations réduites','Moins de mouvements à l\'écran')}</div>`},
  act:()=>`<div class="box who">${formAct('Vérifier')}</div>${LOCKH?'<button class="lnk" id="acOff" style="display:block;margin:6px auto">Verrouiller ce téléphone</button>':''}`,
  ph:()=>vPhotos(),
@@ -2802,7 +2831,7 @@ function vMe(){const sp=S.sp||'';
  return`<div class="wrap pg"><button class="backl" id="setBack">${IC.back} Ce soir</button><h1>Réglages</h1>
  <div class="glist">${row('profil','👤','#dbe7ff','Profil de ce téléphone',m>=0?esc(pn(m)):'Pas encore choisi')}${row('gouts','🥗','#dff3e4','Nos goûts',esc(pf.map(p=>p.name).filter(Boolean).join(' et ')||'Prénoms, allergies, équipements'))}${row('cuisine','🍳','#fff0d9','Cuisine',defP+' personnes par défaut')}</div>
  <div class="glist">${row('look','🌗','#ece6ff','Apparence',th)}</div>
- <div class="glist">${row('act','🔐','#ffe3e0','Activation',activated()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',ai.u&&ai.k?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Partage entre téléphones',esc(etatPartage().t))}${relOn()?row('ph','🖼️','#e6f0ff','Photos des recettes',phTodo().length?phTodo().length+' à refaire':'À jour'):''}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
+ <div class="glist">${row('act','🔐','#ffe3e0','Activation',relOn()?'Activée':'À activer')}${row('ai','✨','#fff4cc','IA et import',relOn()?'Relais branché':'À configurer')}${row('sync','🔄','#dcf3f7','Partage entre téléphones',esc(etatPartage().t))}${relOn()?row('ph','🖼️','#e6f0ff','Photos des recettes',phTodo().length?phTodo().length+' à refaire':'À jour'):''}${row('save','💾','#e9edf2','Sauvegarde','Exporter, importer')}${row('hid','🙈','#f1e9e2','Recettes retirées',nh?nh+' recette'+(nh>1?'s':''):'Aucune')}</div>
  <p class="sm vrs">Version ${VERSION}</p>${swReg?.waiting?'<button class="btn s" id="majGo">Installer la nouvelle version</button>':''}</div>`}
 // ---------- Première ouverture : relier le téléphone, puis dire qui l'utilise ----------
 // L'app est d'ordinaire servie par son propre relais : le code suffit. Sur GitHub Pages, il faut aussi l'adresse du relais.
@@ -2818,7 +2847,7 @@ async function actGo(){const M=$('acM'),b=$('acGo'),u=$('acU')?relUrl($('acU').v
  let r;try{r=await fetch(u+'/status',{headers:{'x-app-token':k},signal:AbortSignal.timeout(15000)})}catch(e){return non(navigator.onLine===false?'Pas de connexion à Internet.':'Relais introuvable à cette adresse.')}
  if(r.status===401||r.status===429)return non((await r.json().catch(()=>({}))).error||'Code refusé.');
  if(!r.ok||!Array.isArray((await r.json().catch(()=>({}))).providers)){if(!$('acU')){S.acU=1;render();$('acK').value=k;$('acM').textContent='Le relais n\'est pas ici : donne son adresse.';return}return non('Pas de relais à cette adresse.')}
- const deja=activated();ai={u,k};LS.set('ai',ai);LS.set('lock',0);oublier('fyOff');haptic();
+ const deja=activated();ai={u,k};LS.set('ai',ai);LS.set('lock',0);if(!deja)oublier('fyOff');haptic();
  if(me()<0){M.textContent='Je récupère les données…';await Promise.race([Promise.resolve(partager({force:1})),new Promise(f=>setTimeout(f,8000))]);
   // Foyer déjà rempli : dire qui on est. Nouveau foyer : ses prénoms et ses allergies d'abord.
   S.debut=1;S.tab='me';S.gs='';S.sp=pf.some(p=>p.name)?'profil':'gouts';if(S.sp==='gouts')S.gp=0}
@@ -2847,8 +2876,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='acOff'){verrouiller();return}});
 // Verrouiller coupe aussi le partage et oublie le code : le téléphone ne reçoit plus rien tant qu'on ne l'a pas retapé
 function verrouiller(){ai={u:ai.u,k:''};LS.set('ai',ai);LS.set('lock',1);S.sp='';S.tab='home';render()}
-// Changer l'adresse du relais efface le code affiché : il ne part jamais vers une adresse qu'il n'a pas connue
-document.addEventListener('input',e=>{if(e.target.id==='aiU'&&$('aiK')&&relUrl(e.target.value)!==ai.u&&$('aiK').value===ai.k)$('aiK').value=''});
+
 
 // Pas de zoom (pincement, double tap) : l'app reste à sa taille comme une app native
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();zoomPh(t,e)},{passive:false}));
@@ -2962,9 +2990,14 @@ function itemSwipe(el,c,key,del,v){LS.set('swHint',1);const W=el.offsetWidth;el.
    else if(key.startsWith('need:')){delete need[key.slice(5)];LS.set('need',need)}
    else LS.set('skip',{...LS.get('skip',{}),[key]:it?it.dish:[]})});
   toast('',()=>morph(undo),'Annuler')}),130)}
-// Un plat quitte la liste, avec les articles qu'on avait écartés pour lui : remis plus tard, il revient entier. Rend de quoi annuler.
-function sortDesCourses(id){return defaisable(['cart','skip'],()=>{cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
- const n={};for(const [k,L] of Object.entries(LS.get('skip',{}))){const r=L.filter(x=>x!==id);if(r.length)n[k]=r}LS.set('skip',n)})}
+// Un plat quitte la liste, avec les articles écartés pour lui et les coches qui ne servaient qu'à lui : remis plus tard, il revient entier. Rend de quoi annuler.
+function sortDesCourses(id){return defaisable(['cart','skip','chk'],()=>{cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
+ const n={};for(const [k,L] of Object.entries(LS.get('skip',{}))){const r=L.filter(x=>x!==id);if(r.length)n[k]=r}LS.set('skip',n);recocher()})}
+// Des plats entrent dans la liste. Rend le nombre de plats ajoutés.
+function auxCourses(plats){const neufs=plats.filter(x=>!cart.some(c=>c.id===x.id));if(neufs.length){cart=[...cart,...neufs];LS.set('cart',cart);recocher(neufs.map(x=>x.id))}return neufs.length}
+// Une coche vaut pour la quantité prise : elle s'efface si plus aucun plat n'a besoin de l'article, ou si un plat ajouté en demande davantage
+function recocher(ajoutes=[]){const reste=new Set(cartGroups(cart.map(c=>({...c,off:0}))).items.filter(x=>!x.dish?.some(id=>ajoutes.includes(id))).map(x=>x.key)),n=Object.fromEntries(Object.entries(chk).filter(([k,v])=>v&&reste.has(k)));
+ if(Object.keys(n).length<Object.keys(chk).length)LS.set('chk',chk=n)}
 function removeDish(el,c,id,v=0){
  const quick=matchMedia('(prefers-reduced-motion:reduce)').matches,W=el.offsetWidth;
  if(!cart.some(x=>x.id===id))return;
@@ -3017,7 +3050,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');const b
 const PHZ={frigo:'Frigo',congelo:'Congélo',placard:'Placard'};
 // ---------- Photos du stock : on mitraille le frigo, les placards, le sac ou le ticket ; rien ne change avant validation ----------
 const XSV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-function phOpen(){if(!aiOn()){toast('Branche d\'abord l\'IA dans Réglages > IA et import');return}
+function phOpen(){if(!aiOn()){toast('Branche d\'abord le relais dans Réglages > Activation');return}
  if(S.ph&&S.ph.st)pcStop();S.ph={step:'cam',shots:[],full:false};let c=$('phc');if(!c){c=document.createElement('div');c.id='phc';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-label','Photos du stock');document.body.append(c)}
  c.className='';c.innerHTML=`<div class="pchd"><button class="pcx" id="pcX" aria-label="Fermer">${XSV}</button><b>Mettre à jour le stock</b><span></span></div>
  <div class="pcv"><video id="pcVid" playsinline muted autoplay></video><button class="pcz" id="pcZ" aria-label="Zoom">1×</button><button class="pcopen" id="pcOpen">${IC.cam}<b>Ouvrir l'appareil photo</b></button><div class="pctip" id="pcTip"><i>${IC.cam}</i><p><b>Photographie tout ce que tu veux</b>Frigo, placard, sac, ticket. Rien ne change avant que tu valides.</p></div><div class="pcfl" id="pcFl"></div></div>
@@ -3115,10 +3148,12 @@ function chatClose(){const c=$('chat');if(!c)return;c.classList.remove('on');doc
 function chatFit(){const c=$('chat'),v=window.visualViewport;if(!c||!v)return;c.style.height=v.height+'px';c.style.top=v.offsetTop+'px'}
 window.visualViewport&&['resize','scroll'].forEach(ev=>visualViewport.addEventListener(ev,chatFit));
 function chatDraw(scroll=true){const l=$('chl');if(!l)return;const n2=$('chatNew2');if(n2)n2.hidden=!S.chat.length;
- l.innerHTML=S.chat.length?S.chat.map((m,i)=>m.role==='u'?`<div class="msg u"><p>${esc(m.text)}</p></div>`:chatA(m,i)).join('')+(S.chatBusy?'<div class="msg a typing"><i></i><i></i><i></i></div>':'')
+ l.innerHTML=S.chat.length?S.chat.map((m,i)=>m.role==='u'?`<div class="msg u"><p>${esc(m.text)}</p></div>`:chatA(m,i)).join('')+(S.chatBusy===S.cv?'<div class="msg a typing"><i></i><i></i><i></i></div>':'')
  :`<div class="che"><span>👋</span><h2>Tu cherches une idée&nbsp;?</h2><div class="hqa">${QA.map(([k,e,t])=>`<button class="hq" data-qa="${k}"><i>${e}</i><b>${t}</b></button>`).join('')}</div></div>`;
  if(scroll)requestAnimationFrame(()=>{l.scrollTop=l.scrollHeight})}
-function chatA(m,i){const ok=id=>R.find(r=>r.id===id&&visible(r)),D=m.done||{};let h=`<div class="msg a" data-mi="${i}">${m.text?`<p>${esc(deNom(m.text))}</p>`:''}${m.err&&i===S.chat.length-1&&!S.chatBusy?'<button class="mbtn" id="chatEnc">Réessayer</button>':''}`;
+// Un plat proposé par l'IA n'est montré, et rangé dans la semaine, que s'il convient à tout le monde
+const platOk=id=>R.find(r=>r.id===id&&visible(r)&&!isHidden(r));
+function chatA(m,i){const ok=platOk,D=m.done||{};let h=`<div class="msg a" data-mi="${i}">${m.text?`<p>${esc(deNom(m.text))}</p>`:''}${m.err&&i===S.chat.length-1&&!S.chatBusy?'<button class="mbtn" id="chatEnc">Réessayer</button>':''}`;
  const P=(m.picks||[]).filter(x=>ok(x.id));
  if(P.length)h+=`<div class="mpk">${P.map(x=>{const r=ok(x.id),st=D['p'+r.id]||'';return`<div class="mp"><button class="mpo" data-o="${r.id}"><span class="th">${pic(r)}</span><span class="mpt"><b>${esc(r.t)}</b><small>${fmtT(r.tm)}${x.why?' · '+esc(x.why):''}</small></span></button>
   <div class="mpa"><button data-ct="${i}|${r.id}"${st==='soir'?' class="on"':''}>${st==='soir'?'✓ Ce soir':'Ce soir'}</button><button data-cw="${i}|${r.id}"${/^j/.test(st)?' class="on"':''}>${/^j/.test(st)?'✓ '+DSHORT[+st.slice(1)]:'Planifier'}</button><button data-cc="${i}|${r.id}"${D['c'+r.id]?' class="on"':''}>${D['c'+r.id]?'✓ Courses':'Courses'}</button></div>
@@ -3134,7 +3169,9 @@ function catalogueIA(q){const min=isoJ(jourPlus(-14)),mange=new Set(hist.filter(
  const L=R.filter(r=>visible(r)&&!isHidden(r)&&eqOk(r)).map(r=>{const foin=NORM(r.t+' '+(CU[r.cu]||'')+' '+r.i.map(x=>x[2]).join(' ')),mots=W.filter(w=>foin.includes(w)).length,m=stockScore(r).miss.length;
   return{r,m,mots,note:9*mots+(favs.includes(r.id)?4:0)+(CL.has(r.cu)?1:0)-Math.min(m,4)-(mange.has(r.id)?6:0)}}).sort((a,b)=>b.note-a.note);
  let mots=20;return L.filter(x=>x.mots&&mots-->0||n[x.r.l]-->0).map(({r,m})=>`${r.id}${r.own?' '+r.t:''}|${r.l}|${r.tm}|${m}${favs.includes(r.id)?'|★':''}`).join('\n')}
-async function chatSend(q){q=String(q||'').trim();if(!q||S.chatBusy)return;if(!$('chat'))chatOpen();S.chat.push({role:'u',text:q});S.chatBusy=true;chatSave();chatDraw();
+async function chatSend(q){q=String(q||'').trim();if(!q)return;if(S.chatBusy){toast('Attends la fin de la réponse');return}if(!$('chat'))chatOpen();S.chat.push({role:'u',text:q});chatSave();S.chatBusy=S.cv;chatDraw();
+ // La réponse va dans la conversation qui l'a demandée, même si une autre est ouverte entre-temps
+ const cv=S.cvs.find(c=>c.id===S.cv),repond=m=>{if(S.cv===cv.id)S.chat.push(m);else if(S.cvs.includes(cv)){cv.msgs.push(m);cv.ts=Date.now()}};
  try{const now=new Date(),day=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),court=(t,n)=>t.length>n?t.slice(0,n)+'…':t;
   const hst=S.chat.slice(0,-1).filter(m=>!m.err).slice(-6).map(m=>(m.role==='u'?'Toi : ':'Assistant : ')+court(m.text||'',300)+((m.picks||[]).length?' (propositions : '+m.picks.map(x=>x.id).join(', ')+')':'')).join('\n');
   // La forme d'une recette, longue à lire pour l'IA, ne part que si on parle d'en créer une
@@ -3148,9 +3185,9 @@ ${hst?'Conversation :\n'+hst+'\n':''}Nouveau message : « ${court(q,1500)} »
 Réponds en JSON : {"reply":"réponse naturelle, courte, en français, sans liste à puces","picks":[{"id":"id du catalogue","why":"raison en 6 mots max"}],"plan":[{"day":0-6,"id":"id"}],"cart":["produit à acheter"],"finished":["produit À la maison qui est fini"],"recipe":${creer?'null, ou une nouvelle recette si on te demande d\'en créer une':'null'}}.
 Règles : champs vides si inutiles, 3 picks maximum, seulement des id du catalogue. "plan" seulement si on te demande de remplir la semaine : un plat par jour libre. Pour ce soir : des picks, pas de plan. En semaine plutôt niveau 1, le week-end 2 ou 3.${creer?' Forme de recipe : '+RSCHEMA:''}`}]);
   const seen=new Set();o.plan=arr(o.plan).filter(x=>x&&x.day>=0&&x.day<7&&!seen.has(+x.day)&&seen.add(+x.day)).sort((a,b)=>a.day-b.day);if(!/semaine|planning|planifi|jours|demain|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|week-end/i.test(q))o.plan=[];
-  S.chat.push(cleanMsg({role:'a',text:o.reply,picks:arr(o.picks).slice(0,4),plan:o.plan,cart:o.cart,finished:o.finished,recipe:o.recipe}))}
- catch(e){S.chat.push({role:'a',text:'Je n\'ai pas pu répondre : '+e.message,err:1,done:{}})}
- S.chatBusy=false;chatSave();chatDraw();haptic()}
+  repond(cleanMsg({role:'a',text:o.reply,picks:arr(o.picks).slice(0,4),plan:o.plan,cart:o.cart,finished:o.finished,recipe:o.recipe}))}
+ catch(e){repond({role:'a',text:'Je n\'ai pas pu répondre : '+e.message,err:1,done:{}})}
+ S.chatBusy='';chatSave();chatDraw();haptic()}
 function chatMark(i,k,v){const m=S.chat[i];if(!m)return;m.done=m.done||{};m.done[k]=v;chatSave();const l=$('chl'),y=l?.scrollTop;chatDraw(false);if(l)l.scrollTop=y}
 document.addEventListener('submit',e=>{if(e.target.id==='chatF'){e.preventDefault();if(S.chatBusy){toast('Attends la fin de la réponse');return}const t=$('chatI');const q=t.value;t.value='';t.style.height='';chatSend(q)}});
 document.addEventListener('input',e=>{if(e.target.id==='chatI'){const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,120)+'px'}});
@@ -3167,8 +3204,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.ct){const[i,id]=ap(d.ct);week[today()]=id;LS.set('week',week);chatMark(+i,'p'+id,'soir');toast('Prévu pour ce soir');return}
  if(d.cw){S.cwOpen=S.cwOpen===d.cw?'':d.cw;const l=$('chl'),y=l.scrollTop;chatDraw(false);l.scrollTop=y;return}
  if(d.cd){const[i,id,k]=ap(d.cd);week[k]=id;LS.set('week',week);S.cwOpen='';const j=numJour(jourDe(k));chatMark(+i,'p'+id,'j'+j);toast('Prévu '+DAYS[j].toLowerCase());return}
- if(d.cc){const[i,id]=ap(d.cc);if(!cart.some(x=>x.id===id)){cart.push({id,p:defP});LS.set('cart',cart)}chatMark(+i,'c'+id,1);toast('Ajouté aux courses');return}
- if(d.cpl){const m=S.chat[+d.cpl];(m.plan||[]).forEach(x=>{if(R.find(r=>r.id===x.id))week[dateDuJour(x.day)]=x.id});LS.set('week',week);chatMark(+d.cpl,'plan',1);toast('Planning mis à jour');return}
+ if(d.cc){const[i,id]=ap(d.cc);auxCourses([{id,p:defP}]);chatMark(+i,'c'+id,1);toast('Ajouté aux courses');return}
+ if(d.cpl){const m=S.chat[+d.cpl];(m.plan||[]).forEach(x=>{if(platOk(x.id))week[dateDuJour(x.day)]=x.id});LS.set('week',week);chatMark(+d.cpl,'plan',1);toast('Planning mis à jour');return}
  if(d.ccart){const m=S.chat[+d.ccart];m.cart.forEach(toBuy);LS.set('home',home);LS.set('need',need);chatMark(+d.ccart,'cart',1);return}
  if(d.cfin){const m=S.chat[+d.cfin];(m.finished||[]).forEach(n=>{if(home[n]){delete home[n];need[n]=1}});LS.set('home',home);LS.set('need',need);chatMark(+d.cfin,'fin',1);return}
  if(d.crec){const m=S.chat[+d.crec];if(m.done?.rec)return;const r=Object.assign(fromAI(m.recipe),{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});if(!addMine(r))return;chatMark(+d.crec,'rec',1);toast('Gardée dans Mes recettes');return}
@@ -3212,7 +3249,10 @@ function tmStart(min,lab){if(timers.some(t=>t.lab===lab&&t.min===min&&Date.now()
 const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&relOn()&&!!navigator.serviceWorker.controller;
 const u8k=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='==='.slice((s.length+3)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 async function pushSub(){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(sub)return sub;let k=LS.get('vapk','');if(!k){k=(await relay('/push/key')).key;LS.set('vapk',k)}return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8k(k)})}
-async function tmPush(t){if(!pushOk()||Notification.permission!=='granted'||t.paused)return false;try{const sub=await pushSub();const o=await relay('/timer',{sub:sub.toJSON(),at:t.end,title:'⏱ '+(t.r||'Minuteur'),body:(t.st?t.st+' : ':'')+'c\'est prêt !',tag:t.id});t.pid=o.id;tmSave();return true}catch(e){return false}}
+async function tmPush(t){if(!pushOk()||Notification.permission!=='granted'||t.paused)return false;const fin=t.end;try{const sub=await pushSub();const o=await relay('/timer',{sub:sub.toJSON(),at:fin,title:'⏱ '+(t.r||'Minuteur'),body:(t.st?t.st+' : ':'')+'c\'est prêt !',tag:t.id});
+  // Arrêté, mis en pause ou repris pendant l'envoi : cette alerte-là ne doit plus sonner
+  if(!timers.includes(t)||t.paused||t.end!==fin){relay('/timer/cancel',{id:o.id}).catch(()=>{});return true}
+  t.pid=o.id;tmSave();return true}catch(e){return false}}
 function tmUnpush(t){if(t.pid){relay('/timer/cancel',{id:t.pid}).catch(()=>{});t.pid=''}}
 document.addEventListener('click',e=>{const t=e.target.closest('button');
  if(!t){if(S.tmo&&!e.target.closest('#tms')){S.tmo=null;drawTimers()}return}const d=t.dataset;
@@ -3349,7 +3389,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.mi!==undefined){subPop(+d.mi);return}
  if(d.md){S.mode=d.md;renderSheet();return}
  if(d.cs){S.cs=d.cs;render();return}
- if(d.ate){const oui=!hist.some(x=>x.id===d.ate&&x.d===today());mange(d.ate,oui);S.ate=oui?d.ate:'';haptic();renderSheet();return}
+ if(d.ate){const oui=!hist.some(x=>x.id===d.ate&&x.d===today());mange(d.ate,oui);finRepas(oui&&R.find(x=>x.id===d.ate));haptic();renderSheet();return}
  if(d.fin!==undefined){const n=d.fin;if(home[n]){delete home[n];need[n]=1}else{home[n]=1;delete need[n]}LS.set('home',home);LS.set('need',need);renderSheet();return}
  if(d.hide){const undo=defaisable(['hidden'],()=>{if(!hidden.includes(d.hide))hidden.push(d.hide);LS.set('hidden',hidden)});closeR();render();toast('',()=>{undo();render()},'Annuler');return}
  if(d.unh){hidden=hidden.filter(x=>x!==d.unh);LS.set('hidden',hidden);if(vt[d.unh]){Object.keys(vt[d.unh]).forEach(p=>{if(vt[d.unh][p]===-1)delete vt[d.unh][p]});LS.set('vt',vt)}render();return}
@@ -3379,7 +3419,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='back'){closeR();return}
  if(t.id==='pm'||t.id==='pp'){const n=t.id==='pp'?NP.find(x=>x>S.pp):NP.findLast(x=>x<S.pp);if(n){S.pp=n;const c=cart.find(x=>x.id===S.open);if(c){c.p=n;LS.set('cart',cart)}renderSheet();snap()}return}
  if(d.v){S.view=d.v;renderSheet();snap();return}
- if(t.id==='addC'){if(cart.some(x=>x.id===S.open))sortDesCourses(S.open);else{cart=[...cart,{id:S.open,p:S.pp}];LS.set('cart',cart);toast('Ajouté aux courses',()=>{closeR();S.tab='cart';S.cs='list';render();appTop()})}render();return}
+ if(t.id==='addC'){if(cart.some(x=>x.id===S.open))sortDesCourses(S.open);else{auxCourses([{id:S.open,p:S.pp}]);toast('Ajouté aux courses',()=>{closeR();S.tab='cart';S.cs='list';render();appTop()})}render();return}
  if(d.n){need[d.n]?delete need[d.n]:need[d.n]=1;LS.set('need',need);render();return}
  if(d.k){chk[d.k]=!chk[d.k];LS.set('chk',chk);haptic();if(t.classList.contains('cr')){t.classList.toggle('on',chk[d.k]);t.setAttribute('aria-checked',chk[d.k]);t.querySelector('.ck2').innerHTML=chk[d.k]?IC.check:'';setTimeout(()=>{if(S.tab==='cart')render()},380)}else{t.setAttribute('aria-checked',chk[d.k]);t.querySelector('i').innerHTML=chk[d.k]?IC.check:''}return}
  if(d.xx!==undefined){const undo=defaisable(['xtra','chk'],()=>{xtra=xtra.filter(n=>n!==d.xx);delete chk['x:'+d.xx];LS.set('xtra',xtra);LS.set('chk',chk)});render();toast('',()=>morph(undo),'Annuler');return}

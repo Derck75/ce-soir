@@ -7,7 +7,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.mi!==undefined){subPop(+d.mi);return}
  if(d.md){S.mode=d.md;renderSheet();return}
  if(d.cs){S.cs=d.cs;render();return}
- if(d.ate){const oui=!hist.some(x=>x.id===d.ate&&x.d===today());mange(d.ate,oui);S.ate=oui?d.ate:'';haptic();renderSheet();return}
+ if(d.ate){const oui=!hist.some(x=>x.id===d.ate&&x.d===today());mange(d.ate,oui);finRepas(oui&&R.find(x=>x.id===d.ate));haptic();renderSheet();return}
  if(d.fin!==undefined){const n=d.fin;if(home[n]){delete home[n];need[n]=1}else{home[n]=1;delete need[n]}LS.set('home',home);LS.set('need',need);renderSheet();return}
  if(d.hide){const undo=defaisable(['hidden'],()=>{if(!hidden.includes(d.hide))hidden.push(d.hide);LS.set('hidden',hidden)});closeR();render();toast('',()=>{undo();render()},'Annuler');return}
  if(d.unh){hidden=hidden.filter(x=>x!==d.unh);LS.set('hidden',hidden);if(vt[d.unh]){Object.keys(vt[d.unh]).forEach(p=>{if(vt[d.unh][p]===-1)delete vt[d.unh][p]});LS.set('vt',vt)}render();return}
@@ -37,7 +37,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='back'){closeR();return}
  if(t.id==='pm'||t.id==='pp'){const n=t.id==='pp'?NP.find(x=>x>S.pp):NP.findLast(x=>x<S.pp);if(n){S.pp=n;const c=cart.find(x=>x.id===S.open);if(c){c.p=n;LS.set('cart',cart)}renderSheet();snap()}return}
  if(d.v){S.view=d.v;renderSheet();snap();return}
- if(t.id==='addC'){if(cart.some(x=>x.id===S.open))sortDesCourses(S.open);else{cart=[...cart,{id:S.open,p:S.pp}];LS.set('cart',cart);toast('Ajouté aux courses',()=>{closeR();S.tab='cart';S.cs='list';render();appTop()})}render();return}
+ if(t.id==='addC'){if(cart.some(x=>x.id===S.open))sortDesCourses(S.open);else{auxCourses([{id:S.open,p:S.pp}]);toast('Ajouté aux courses',()=>{closeR();S.tab='cart';S.cs='list';render();appTop()})}render();return}
  if(d.n){need[d.n]?delete need[d.n]:need[d.n]=1;LS.set('need',need);render();return}
  if(d.k){chk[d.k]=!chk[d.k];LS.set('chk',chk);haptic();if(t.classList.contains('cr')){t.classList.toggle('on',chk[d.k]);t.setAttribute('aria-checked',chk[d.k]);t.querySelector('.ck2').innerHTML=chk[d.k]?IC.check:'';setTimeout(()=>{if(S.tab==='cart')render()},380)}else{t.setAttribute('aria-checked',chk[d.k]);t.querySelector('i').innerHTML=chk[d.k]?IC.check:''}return}
  if(d.xx!==undefined){const undo=defaisable(['xtra','chk'],()=>{xtra=xtra.filter(n=>n!==d.xx);delete chk['x:'+d.xx];LS.set('xtra',xtra);LS.set('chk',chk)});render();toast('',()=>morph(undo),'Annuler');return}

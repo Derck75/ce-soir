@@ -12,7 +12,7 @@
 .ex button,.ex.pick button{gap:6px}
 .lnk{display:block;margin:14px auto 0;font-size:13px;font-weight:600;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;min-height:36px}
 .bx{background:#1f8a55!important;color:#fff!important}
-.tile .te{font-size:26px;line-height:1;margin-bottom:6px;font-style:normal}
+.tile .te{font-size:22px;line-height:1;font-style:normal}
 body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .tabs{transition:opacity var(--t2),transform var(--t2) var(--ease)}
 #toast{cursor:pointer}
@@ -26,7 +26,7 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .ckb::before{content:'';float:left;width:1px;margin-left:-1px;height:calc(100% + 1px)}.ckb{flex:1;overflow-y:auto;overscroll-behavior-y:auto;padding:6px var(--g) 24px;-webkit-overflow-scrolling:touch}
 .cks{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 4px;border-radius:20px;transition:background var(--t2),padding var(--t2);cursor:pointer}
 .cks p{margin:0;font-size:15px;line-height:1.45;color:var(--ink3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cks.done p{opacity:.55}
+.cks.done p{color:var(--mut)}
 .ckn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:750;background:var(--bg);color:var(--ink3)}.ckn svg{width:16px;height:16px}
 .cks.done .ckn{background:var(--accsoft);color:var(--acc)}
 .cks.cur{background:var(--bg);padding:18px 16px;margin:6px 0;cursor:default;box-shadow:inset 0 0 0 1px var(--line)}
@@ -89,8 +89,9 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .cr.on .ck2{background:var(--grn);border-color:var(--grn);transform:scale(1.08)}
 .cr.on span{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--ink3)}.cr.on b{color:var(--ink3)}
 .ry.dn{opacity:.75}
-.ry.hm summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:12px 2px;font-weight:700;font-size:15px;cursor:pointer}.ry.hm summary::-webkit-details-marker{display:none}
-.ry.hm summary svg{width:18px;height:18px;color:var(--ink3);transition:transform var(--t2)}.ry.hm[open] summary svg{transform:rotate(90deg)}
+/* Bloc replié : le titre s'ouvre au toucher */
+.pli summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:600;font-size:16px;cursor:pointer}.pli summary::-webkit-details-marker{display:none}
+.pli summary svg{width:16px;height:16px;color:var(--ink3);transition:transform var(--t2)}.pli[open] summary svg{transform:rotate(90deg)}
 .addx{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;box-shadow:var(--sh),inset 0 0 0 .5px var(--line);padding:4px 14px;margin:14px 0}
 .addx span{color:var(--acc);font-weight:800;font-size:20px}.addx input{flex:1;border:0;background:none;min-height:46px;font-size:16px;padding:0;outline:none;box-shadow:none}
 .empty2{text-align:center;padding:38px 16px 10px}.empty2 span{font-size:46px}.empty2 b{display:block;font-size:20px;margin:8px 0 4px}.empty2 p{margin:0 auto;max-width:300px;color:var(--ink3);font-size:15px}
@@ -130,6 +131,7 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .gl+.gl::before{content:'';position:absolute;left:60px;right:0;top:0;height:1px;background:var(--line)}
 .gl .e{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:18px}
 .gl span{display:flex;flex-direction:column;gap:1px;min-width:0}.gl b{font-size:16px;font-weight:600}.gl small{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl.int{grid-template-columns:34px 1fr 50px}.gl.int .e{background:var(--soft)}.gl.int .e:empty{background:none!important}.gl .sw{display:block}
 .gl svg{width:16px;height:16px;color:var(--ink3)}.gl:active{background:var(--soft)}
 .glist>button:active{transform:none!important}.glist>:first-child{border-top-left-radius:19px;border-top-right-radius:19px}.glist>:last-child{border-bottom-left-radius:19px;border-bottom-right-radius:19px}.glist{isolation:isolate}
 :root[data-theme=dark] .gl .e,:root:not([data-theme=light]) .gl .e{filter:saturate(.9)}

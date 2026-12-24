@@ -40,7 +40,7 @@ const ROUTES = {
   'POST /timer': async (env, req) => startTimer(env, await corps(req), new URL(req.url).origin),
   'POST /timer/cancel': async (env, req) => cancelTimer(env, await corps(req)),
   'POST /foyer': (env, req) => echanger(env, req),
-  'POST /foyer/effacer': async env => { await env.JOBS?.delete('synccfg'); return foyer(env).effacer(); },
+  'POST /foyer/effacer': async env => { const r = await foyer(env).effacer(); await viderDepots(env); return r; },
   'POST /photo': (env, req) => deposerPhoto(env, req),
   // Ancien partage (Firebase) : lu une dernière fois par les téléphones qui passent au nouveau. À retirer avec sources/app/ancien-partage.js.
   'GET /sync/cfg': async env => ({ code: (await env.JOBS?.get('synccfg')) || '' }),
@@ -51,13 +51,23 @@ const ROUTES = {
   },
 };
 
+// Ce que le relais garde hors du foyer : photos de plats faites par l'IA, imports des trois derniers jours, adresse de l'ancien partage
+async function viderDepots(env) {
+  await env.JOBS?.delete('synccfg');
+  for (const prefix of ['ph:', 'j:']) for (let cursor, suite = !!env.JOBS; suite;) {
+    const l = await env.JOBS.list({ prefix, cursor });
+    await Promise.all(l.keys.map(k => env.JOBS.delete(k.name)));
+    suite = !l.list_complete; cursor = l.cursor;
+  }
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const url = new URL(req.url), chemin = url.pathname.replace(/^\/api(?=\/|$)/, '').replace(/\/+$/, '') || '/';
     try {
-      // Public : l'état du relais (sans rien de secret) et les photos, dont l'adresse ne se devine pas
-      if (chemin === '/') return J({ ok: true, app: 'ce-soir', token: !!env.APP_TOKEN, court: (env.APP_TOKEN || '').length < 16, providers: available(env), partage: !!env.FOYER });
+      // Public : l'état du relais (sans rien de secret), les photos de plats faites par l'IA, et celles des recettes du foyer, dont l'adresse ne se devine pas
+      if (chemin === '/') return J({ ok: true, app: 'ce-soir', token: !!env.APP_TOKEN, providers: available(env), partage: !!env.FOYER });
       if (chemin.startsWith('/ph/')) return await servePhoto(env, chemin.slice(4).replace(/\.jpg$/, ''), url.searchParams.get('v'));
       if (/^\/photo\/./.test(chemin)) return await photoFoyer(env, chemin.slice(7));
       const refus = await verifierCode(req, env); if (refus) return refus;

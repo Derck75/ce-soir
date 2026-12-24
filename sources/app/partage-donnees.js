@@ -2,7 +2,7 @@
 // On n'échange que l'élément touché : deux téléphones qui changent deux choses différentes ne s'effacent jamais l'un l'autre.
 // Restent sur le téléphone : le relais et son code, le profil choisi, les conversations, l'apparence.
 const PARTAGE=['mine','favs','hidden','homeX','xtra','home','need','chk','gph','eq','week','skip','vt','cart','hist','pf3','defPortions'];
-const LISTES=new Set(['favs','hidden','homeX','xtra']),CHPF=['name','love','excl','allergy','lf','cui','alg'];
+const LISTES=new Set(['favs','hidden','homeX','xtra']),CHPF=['name','love','excl','allergy','lf','cui','alg'],CHLI=new Set(['excl','alg','cui']);
 const cleDe=p=>p[0]==='r'?'mine':p[0];
 // Même contenu, même écriture : l'ordre des champs ne compte pas
 const range=x=>Array.isArray(x)?x.map(range):isObj(x)?Object.fromEntries(Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>[k,range(x[k])])):x;
@@ -16,7 +16,8 @@ function aplat(k,v,M=new Map()){const met=(p,x)=>M.set(JSON.stringify(p),JSON.st
  else if(k==='cart')arr(v).forEach(x=>met([k,x.id],{p:x.p,...(x.off?{off:1}:{})}));
  else if(k==='hist')arr(v).forEach(x=>met([k,x.d+'|'+x.id],1));
  else if(k==='vt')Object.entries(v).forEach(([id,o])=>Object.entries(o||{}).forEach(([p,x])=>met([k,id,p],x)));
- else if(k==='pf3')arr(v).forEach((o,i)=>CHPF.forEach(c=>{if(o[c]!==undefined)met([k,String(i),c],o[c])}));
+ // Goûts : chaque allergie, aliment écarté ou cuisine est un élément à part, deux choix faits au même moment s'additionnent. La liste elle-même est notée aussi : vide veut dire « aucune ».
+ else if(k==='pf3')arr(v).forEach((o,i)=>CHPF.forEach(c=>{if(o[c]===undefined)return;met([k,String(i),c],CHLI.has(c)?1:o[c]);if(CHLI.has(c))arr(o[c]).forEach(x=>met([k,String(i),c+'|'+x],1))}));
  else if(k==='defPortions')met([k],v);
  else Object.entries(v).forEach(([c,x])=>{if(x||k==='eq')met([k,c],x)});// équipement à 0 : « on n'en a pas »
  return M}
@@ -28,7 +29,7 @@ function rebati(k,M){const E=[...M].map(([c,x])=>[JSON.parse(c).slice(1),JSON.pa
  else if(k==='cart')v=E.map(([[id],o])=>({...o,id}));
  else if(k==='hist')v=E.map(([[x]])=>({d:x.slice(0,10),id:x.slice(11)})).sort((a,b)=>a.d<b.d?1:-1).slice(0,60);
  else if(k==='vt'){v=Object.create(null);E.forEach(([[id,p],x])=>{(v[id]=v[id]||Object.create(null))[p]=x})}
- else if(k==='pf3'){v=[{},{}];E.forEach(([[i,c],x])=>{if(CHPF.includes(c))v[+i===1?1:0][c]=x})}
+ else if(k==='pf3'){v=[{},{}];E.forEach(([[i,c],x])=>{const o=v[+i===1?1:0],[n,choix]=c.split('|');if(!CHPF.includes(n))return;if(!CHLI.has(n))o[n]=x;else{o[n]=arr(o[n]);if(choix)o[n].push(choix)}})}
  else if(k==='defPortions')v=E.length?E[0][1]:2;
  else v=Object.fromEntries(E.map(([[c],x])=>[c,x]));
  return BK[k][0](v)}

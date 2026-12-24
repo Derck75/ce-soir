@@ -42,4 +42,5 @@ const ecarts=()=>{const M=new Map();pf.forEach(p=>{p.excl.forEach(t=>M.set(t,M.g
 // Ce qu'une recette contient et que quelqu'un évite. Vide : on peut la proposer.
 const conflit=r=>ecarts().filter(([t,s])=>contient(r,t,s)).map(x=>x[0]);
 const algNote=r=>{const L=conflit(r);return L.length?`<div class="note warn">Contient : ${esc(L.join(', '))}</div>`:''};
+const evite=n=>ecarts().some(([t])=>porte(n,t));
 const algNom=n=>ecarts().some(([t,s])=>s&&porte(n,t));

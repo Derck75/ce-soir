@@ -2,7 +2,7 @@
 const PHZ={frigo:'Frigo',congelo:'Congélo',placard:'Placard'};
 // ---------- Photos du stock : on mitraille le frigo, les placards, le sac ou le ticket ; rien ne change avant validation ----------
 const XSV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-function phOpen(){if(!aiOn()){toast('Branche d\'abord l\'IA dans Réglages > IA et import');return}
+function phOpen(){if(!aiOn()){toast('Branche d\'abord le relais dans Réglages > Activation');return}
  if(S.ph&&S.ph.st)pcStop();S.ph={step:'cam',shots:[],full:false};let c=$('phc');if(!c){c=document.createElement('div');c.id='phc';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-label','Photos du stock');document.body.append(c)}
  c.className='';c.innerHTML=`<div class="pchd"><button class="pcx" id="pcX" aria-label="Fermer">${XSV}</button><b>Mettre à jour le stock</b><span></span></div>
  <div class="pcv"><video id="pcVid" playsinline muted autoplay></video><button class="pcz" id="pcZ" aria-label="Zoom">1×</button><button class="pcopen" id="pcOpen">${IC.cam}<b>Ouvrir l'appareil photo</b></button><div class="pctip" id="pcTip"><i>${IC.cam}</i><p><b>Photographie tout ce que tu veux</b>Frigo, placard, sac, ticket. Rien ne change avant que tu valides.</p></div><div class="pcfl" id="pcFl"></div></div>

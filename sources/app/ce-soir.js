@@ -10,7 +10,8 @@ function getDeck(){const CL=cuiLike(),k=deckKey();
  if(k!==deckK){const L=homeL().filter(eqOk),seen=LS.get('seenD',[]),pos=new Map(seen.map((id,i)=>[id,i]));const min=isoJ(jourPlus(-14)),ate=new Set(hist.filter(x=>x.d>=min).map(x=>x.id));
   const w=r=>Math.random()+.35*Math.min(stockScore(r).miss.length,2)+(pos.has(r.id)?1.2+pos.get(r.id)/Math.max(seen.length,1)*.8:0)+(ate.has(r.id)?3:0)-(CL.has(r.cu)?.3:0);
   deck=L.map(r=>[r,w(r)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);deckK=k;S.pi=0;seenAdd(deck[0])}
- return deck}
+ // Une recette perso modifiée depuis, ici ou sur l'autre téléphone, s'affiche à jour sans rebattre le paquet
+ return deck=deck.map(r=>r.own&&R.find(x=>x.id===r.id)||r)}
 // Prépare en avance le paquet des autres niveaux et charge leurs premières photos : changer de niveau devient instantané
 function deckWarm(){const o={lv:S.lv,fz:S.fz,pi:S.pi},k0=deckK,d0=deck;
  for(const l of [1,2,3]){if(l===o.lv&&!o.fz)continue;S.lv=l;S.fz='';const k=deckKey();if(deckM[k])continue;deckK='';const sa=seenAdd;seenAdd=()=>{};try{getDeck()}finally{seenAdd=sa}deckM[k]=deck;
@@ -33,5 +34,5 @@ function vHome(){const D=getDeck(),n=D.length,i=((S.pi||0)%Math.max(n,1)+n)%Math
  ${showInst()?`<div class="inst"><span>Pour l'avoir comme une vraie app : bouton Partager, puis « Sur l'écran d'accueil ».</span><button id="instX" aria-label="Masquer">×</button></div>`:''}
  ${r?`<div class="deck" id="deck">${[3,2,1,0].filter(k=>k<n).map(k=>deckCard(D[deckIdx(k)],k)).join('')}</div>
  <div class="pact"><button class="btn s dz" id="pNext"><i class="die" aria-hidden="true">${IC.die}</i>Autre idée</button><button class="btn" data-o="${r.id}" id="pGo">${IC.play} Cuisiner ça</button></div>`:`<div class="empty">Aucune recette de ce niveau ne va avec les goûts notés.<button class="btn s" data-sp="gouts">Nos goûts</button></div>`}
- <div class="tiles"><button class="tile" id="vfGo"><i class="te">🥕</i><b>J'ai que ça</b><span>Un plat avec ce qui reste</span></button><button class="tile" id="wkGo"><i class="te">🗓️</i><b>La semaine</b><span>Planifier les dîners</span></button></div>
+ <div class="tiles"><button class="tile" id="vfGo"><i class="te">🥕</i><b>J'ai que ça</b></button><button class="tile" id="wkGo"><i class="te">🗓️</i><b>La semaine</b></button></div>
  </div>`}

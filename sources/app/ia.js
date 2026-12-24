@@ -12,7 +12,7 @@ const aiOn=()=>!!((ai.u&&ai.k)||gk);
 const GMODELS=['gemini-3.5-flash-lite','gemini-3.8-flash'];
 // Chaque demande a une fin : 20 s, ou 90 s quand une IA travaille derrière
 const LENT=/^\/(ai|link|gen|test|img|import)\b/;
-async function relay(path,body){let r;const base=ai.u;try{r=await fetch(base+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(LENT.test(path)?9e4:2e4)})}catch(e){if(e.name==='TimeoutError')throw new Error('Le relais ne répond pas, réessaie.');if(e instanceof TypeError&&navigator.onLine!==false){let h=base;try{h=new URL(base).host}catch(_){}throw new Error('Relais introuvable à l\'adresse « '+h+' ». Vérifie l\'adresse dans Réglages > IA et import (elle finit souvent par .workers.dev).')}throw netErr(e)}
+async function relay(path,body){let r;const base=ai.u;try{r=await fetch(base+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-app-token':ai.k},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(LENT.test(path)?9e4:2e4)})}catch(e){if(e.name==='TimeoutError')throw new Error('Le relais ne répond pas, réessaie.');if(e instanceof TypeError&&navigator.onLine!==false){let h=base;try{h=new URL(base).host}catch(_){}throw new Error('Relais introuvable à l\'adresse « '+h+' ». Vérifie l\'adresse dans Réglages > Activation (elle finit souvent par .workers.dev).')}throw netErr(e)}
  const j=await r.json().catch(()=>({error:'Réponse illisible du relais ('+r.status+').'}));if(r.status===401)throw new Error('Relais trouvé, mais code refusé : le secret APP_TOKEN manque sur Cloudflare ou ne correspond pas au code saisi.');
  // Un import raté répond normalement, avec sa cause : c'est une réponse, pas une panne à réessayer
  if(!r.ok||j.error&&!j.status)throw new Error(j.error||('Relais : erreur '+r.status));return j}
@@ -21,11 +21,11 @@ async function gemDirect(parts,json){const errs=[];const ms=gmodel?[gmodel,...GM
   const j=await r.json().catch(()=>({}));if(r.ok&&!j.error){gmodel=m;LS.set('gmodel',m);return j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||''}
   const msg=j.error?.message||('erreur '+r.status);errs.push(m+' : '+(/quota|limit: 0|exceeded/i.test(msg)?'quota épuisé':msg.slice(0,90)));if(r.status===400||r.status===401||r.status===403)break}
  throw new Error(errs.join(' · '))}
-async function gAsk(parts,json=true){if(!aiOn())throw new Error('Configure l\'IA dans Réglages > IA et import.');if(!ONLINE_OK)throw new Error(OFFMSG);
+async function gAsk(parts,json=true){if(!aiOn())throw new Error('Branche d\'abord le relais dans Réglages > Activation.');if(!ONLINE_OK)throw new Error(OFFMSG);
  const errs=[];const parse=t=>json?JSON.parse(String(t).trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'')):t;
- if(ai.u&&ai.k){try{const o=await relay('/ai',{parts,json});aiLast=o.provider+' · '+o.model;LS.set('aiLast',aiLast);return parse(o.text)}catch(e){errs.push('Relais : '+e.message)}}
- if(gk&&!/^sk-/.test(gk)){try{const t=await gemDirect(parts,json);aiLast='gemini · '+gmodel;LS.set('aiLast',aiLast);return parse(t)}catch(e){errs.push('Gemini : '+e.message)}}
- throw new Error(errs.join(' — ')||'Aucune IA disponible.')}
+ if(ai.u&&ai.k){try{const o=await relay('/ai',{parts,json});aiLast=o.provider+' · '+o.model;LS.set('aiLast',aiLast);return parse(o.text)}catch(e){errs.push(['Relais',e.message])}}
+ if(gk&&!/^sk-/.test(gk)){try{const t=await gemDirect(parts,json);aiLast='gemini · '+gmodel;LS.set('aiLast',aiLast);return parse(t)}catch(e){errs.push(['Gemini',e.message])}}
+ throw new Error(errs.length>1?errs.map(x=>x.join(' : ')).join(' · '):errs[0]?.[1]||'Aucune IA disponible.')}
 // photos libres : relais (Pexels, Openverse, Wikimedia) sinon Wikimedia directement
 async function findPhotos(q){if(ai.u&&ai.k){try{const j=await relay('/img?q='+encodeURIComponent(q));if(j.images?.length)return j.images}catch(e){}}
  let r;try{r=await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&gsrsearch='+encodeURIComponent(q+' food'))}catch(e){throw netErr(e)}
