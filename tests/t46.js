@@ -28,7 +28,7 @@ ok(await p.$('#hubLI'),'champ lien');
 const sw=await p.evaluate(()=>{const tg=document.querySelector('.cvw .cvr');const r=tg.getBoundingClientRect();const y=r.top+r.height/2;const T=x=>new Touch({identifier:1,target:tg,clientX:x,clientY:y});const f=(t,x)=>tg.dispatchEvent(new TouchEvent(t,{bubbles:true,cancelable:true,touches:t==='touchend'?[]:[T(x)],changedTouches:[T(x)]}));f('touchstart',300);for(let i=1;i<=10;i++){f('touchmove',300-25*i)}f('touchend',50);return 1});
 await p.waitForTimeout(800);ok(await p.locator('.cvw').count()===1,'conversation supprimée par glissement');
 // Choix cuisson
-await p.click('[data-t="home"]');await p.waitForTimeout(300);await p.evaluate(()=>openR(window.__d.R.find(r=>r.id==='repas-flemme').id));await p.waitForTimeout(500);
+await p.click('[data-t="home"]');await p.waitForTimeout(300);await p.evaluate(()=>openR(window.__d.R.find(r=>r.id==='saumon-miel-soja').id));await p.waitForTimeout(500);
 await p.click('.cook');await p.waitForTimeout(500);ok(await p.locator('[data-ckm]').count()===2,'page choix air fryer/poêle');await p.screenshot({path:`/tmp/ce-soir-tests/t46-ck${dark}.png`});
 await p.click('[data-ckm]');await p.waitForTimeout(400);ok(await p.$('#ckN'),'étapes après choix');
 console.log('dark',dark,'errs',errs);if(errs)bad.push('erreurs JS');await c.close()}

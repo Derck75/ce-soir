@@ -70,14 +70,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.cv){if(Date.now()-(S.cvSw||0)>400)cvOpen(t.dataset.cv);return}
  if(!$('chat')?.contains(t))return;
  const ap=s=>s.split('|');
- if(d.ct){const[i,id]=ap(d.ct);week[today()]=id;LS.set('week',week);chatMark(+i,'p'+id,'soir');toast('Prévu pour ce soir');return}
+ if(d.ct){const[i,id]=ap(d.ct);week[today()]=id;LS.set('week',week);chatMark(+i,'p'+id,'soir');return}
  if(d.cw){S.cwOpen=S.cwOpen===d.cw?'':d.cw;const l=$('chl'),y=l.scrollTop;chatDraw(false);l.scrollTop=y;return}
- if(d.cd){const[i,id,k]=ap(d.cd);week[k]=id;LS.set('week',week);S.cwOpen='';const j=numJour(jourDe(k));chatMark(+i,'p'+id,'j'+j);toast('Prévu '+DAYS[j].toLowerCase());return}
- if(d.cc){const[i,id]=ap(d.cc);auxCourses([{id,p:defP}]);chatMark(+i,'c'+id,1);toast('Ajouté aux courses');return}
- if(d.cpl){const m=S.chat[+d.cpl];(m.plan||[]).forEach(x=>{if(platOk(x.id))week[dateDuJour(x.day)]=x.id});LS.set('week',week);chatMark(+d.cpl,'plan',1);toast('Planning mis à jour');return}
+ if(d.cd){const[i,id,k]=ap(d.cd);week[k]=id;LS.set('week',week);S.cwOpen='';chatMark(+i,'p'+id,'j'+numJour(jourDe(k)));return}
+ if(d.cc){const[i,id]=ap(d.cc);auxCourses([{id,p:defP}]);chatMark(+i,'c'+id,1);return}
+ if(d.cpl){const m=S.chat[+d.cpl];(m.plan||[]).forEach(x=>{if(platOk(x.id))week[dateDuJour(x.day)]=x.id});LS.set('week',week);chatMark(+d.cpl,'plan',1);return}
  if(d.ccart){const m=S.chat[+d.ccart];m.cart.forEach(toBuy);LS.set('home',home);LS.set('need',need);chatMark(+d.ccart,'cart',1);return}
  if(d.cfin){const m=S.chat[+d.cfin];(m.finished||[]).forEach(n=>{if(home[n]){delete home[n];need[n]=1}});LS.set('home',home);LS.set('need',need);chatMark(+d.cfin,'fin',1);return}
- if(d.crec){const m=S.chat[+d.crec];if(m.done?.rec)return;const r=Object.assign(fromAI(m.recipe),{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});if(!addMine(r))return;chatMark(+d.crec,'rec',1);toast('Gardée dans Mes recettes');return}
+ if(d.crec){const m=S.chat[+d.crec];if(m.done?.rec)return;const r=Object.assign(fromAI(m.recipe),{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});if(!addMine(r))return;chatMark(+d.crec,'rec',1);return}
  if(t.classList.contains('mpo')){chatClose()}});
 document.addEventListener('change',async e=>{const t=e.target;if(t.id==='hubPh'&&t.files.length){const fs=[...t.files].slice(0,6);t.value='';const parts=[];for(const f of fs){const d=await compress(f,relOn()?1000:1400);parts.push({inline_data:{mime_type:'image/jpeg',data:d.split(',')[1]}})}aiImport(parts)}});
 

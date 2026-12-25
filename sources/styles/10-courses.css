@@ -59,5 +59,5 @@
 /* Partage en panne ou hors connexion : une ligne discrète sous le titre, rien quand tout va bien */
 .fyl{margin:-2px 0 12px;font-size:13px;color:var(--ink3)}
 .fyl[hidden]{display:none}
-.fyl::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--warn,#b45309);vertical-align:1px}
+.fyl::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--bad);vertical-align:1px}
 #fyE small{font-size:13px;font-weight:400;color:var(--ink3)}

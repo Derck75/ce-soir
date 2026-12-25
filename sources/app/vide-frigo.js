@@ -21,7 +21,7 @@ const FLAV=[[/sauce soja|maggi/i,/miel/i,'asie','Sauce : 2 cs de sauce soja (ou 
 const SANS_SAUCE=[null,null,'fr','Assaisonnement : huile d\'olive, sel, poivre, un trait de citron ou de vinaigre balsamique.',[]];
 function homeHas(rx){return homeItems().some(([n,k])=>home[n]&&(rx.test(n)||k.source&&rx.test(k.source)))}
 // Étape lisible : « SAUMON » en titre, puis une phrase par ligne
-function vfStep(s){const m=/^([^:.]{2,40})\s*:\s*(.+)$/.exec(s);const lines=t=>t.split(/(?<=\.)\s+(?=[A-ZÀ-Ü0-9])/).map(esc).join('<br>');return m?`<b class="cmpk">${emi(m[1])||''} ${esc(m[1].toUpperCase())}</b><br>${lines(m[2])}`:lines(s)}
+function vfStep(s){const m=/^([^:.]{2,40})\s*:\s*(.+)$/.exec(s);const lines=t=>t.split(/(?<=\.)\s+(?=[A-ZÀ-Ü0-9])/).map(esc).join('<br>');return m?`<b class="cmpk">${emi(m[1])||''} ${esc(m[1].toUpperCase())}</b><br>${lines(m[2].replace(/^./,c=>c.toUpperCase()))}`:lines(s)}
 function vfCompose(sel){const has=rx=>sel.some(n=>rx.test(n)),eq=LS.get('eq',{}),dispo=x=>!x||x.split(' ').every(k=>eqA(k,eq)),air=dispo('air'),plaq=dispo('plaq');
  const cuit=x=>air||plaq&&x.pan,prot=sel=>PROT.filter(p=>!/Frites|Pommes de terre|Patate douce|Gratin|Légumes|Plat ou dessert|Gnocchis/.test(p.n)&&sel.some(n=>p.k.test(n)));
  // Rien n'est composé avec un ingrédient choisi qu'on ne peut pas cuire ici

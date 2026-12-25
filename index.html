@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24Pzdj+REOSDSnNWeT07rcCWGUNIY8qFkt260RNGg7I=' 'sha256-jIGWurqLZ17eX0Cax+iU61h4CUW3PB9uDS0NeK7Gjms='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24Pzdj+REOSDSnNWeT07rcCWGUNIY8qFkt260RNGg7I=' 'sha256-SWF1Kd6mqcpTYm3+7CogbR63W0vJl9hKtcyF3YAUoZ0='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="version" content="ce-soir-v31">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <title>Ce soir on mange quoi</title>
 <meta name="claude:search" content="Application de recettes du soir pour un couple, pensée pour iPhone, avec trois niveaux d'effort (flemme, intermédiaire, élaboré), des filtres par appareil (air fryer, four, poêle) et par cuisine. Chaque fiche a une photo, un sélecteur de portions de 2 à 6 personnes, une option gamelle du lendemain et une liste de courses cochable. Un profil de goûts écarte ce qu'on ne mange pas.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f8f5f1,#12100e);--card:light-dark(#fff,#1c1916);--raise:light-dark(#fff,#27221e);--soft:light-dark(#f4efe9,#26211d);--soft2:light-dark(#ece6de,#332d28);--ink:light-dark(#1f1a16,#f2ede7);--mut:light-dark(#655c53,#ada399);--ink3:light-dark(#6b6158,#a79c92);--line:light-dark(#ebe5dd,#332d28);--acc:light-dark(#c2410c,#ff8a4c);--onacc:light-dark(#fff,#12100e);--accsoft:light-dark(#fdece3,#3a2216);--sh:light-dark(0 1px 2px rgba(46,34,22,.04),0 2px 10px rgba(46,34,22,.035),0 0 0 1px rgba(255,255,255,.03));--shr:light-dark(0 1px 2px rgba(46,34,22,.05),0 12px 32px -10px rgba(46,34,22,.14),0 12px 32px -10px rgba(0,0,0,.6));--cor:var(--acc);--grn:light-dark(#177245,#3fb27f);--home:light-dark(#08756f,#35c2bb);--homesoft:light-dark(#e1f3f2,#11302f);--ease:var(--in);--in:cubic-bezier(.2,.8,.2,1);--io:cubic-bezier(.4,0,.2,1);--t1:.15s;--t2:.25s;--t3:.35s;--t4:.45s;--bad:light-dark(#c0392b,#ff6b6b);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--g:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+:root{color-scheme:light dark;--bg:light-dark(#f8f5f1,#12100e);--card:light-dark(#fff,#1c1916);--raise:light-dark(#fff,#27221e);--soft:light-dark(#f4efe9,#26211d);--soft2:light-dark(#ece6de,#332d28);--ink:light-dark(#1f1a16,#f2ede7);--mut:light-dark(#655c53,#ada399);--ink3:light-dark(#6b6158,#a79c92);--line:light-dark(#ebe5dd,#332d28);--acc:light-dark(#c2410c,#ff8a4c);--onacc:light-dark(#fff,#12100e);--accsoft:light-dark(#fdece3,#3a2216);--sh:light-dark(0 1px 2px rgba(46,34,22,.04),0 2px 10px rgba(46,34,22,.035),0 0 0 1px rgba(255,255,255,.03));--shr:light-dark(0 1px 2px rgba(46,34,22,.05),0 12px 32px -10px rgba(46,34,22,.14),0 12px 32px -10px rgba(0,0,0,.6));--grn:light-dark(#177245,#3fb27f);--home:light-dark(#08756f,#35c2bb);--homesoft:light-dark(#e1f3f2,#11302f);--ease:var(--in);--in:cubic-bezier(.2,.8,.2,1);--io:cubic-bezier(.4,0,.2,1);--t1:.15s;--t2:.25s;--t3:.35s;--t4:.45s;--bad:light-dark(#c0392b,#ff6b6b);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--g:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{font-synthesis:none;scroll-padding-top:120px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -526,7 +526,7 @@ body.locked #tabmask,body.kb #tabmask{display:none}
 /* Partage en panne ou hors connexion : une ligne discrète sous le titre, rien quand tout va bien */
 .fyl{margin:-2px 0 12px;font-size:13px;color:var(--ink3)}
 .fyl[hidden]{display:none}
-.fyl::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--warn,#b45309);vertical-align:1px}
+.fyl::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--bad);vertical-align:1px}
 #fyE small{font-size:13px;font-weight:400;color:var(--ink3)}
 /* conversation */
 #chat{position:fixed;left:0;right:0;top:0;height:100%;z-index:85;display:flex;flex-direction:column;background:var(--bg);opacity:0;transform:translateY(24px);transition:opacity var(--t2) ease,transform var(--t3) var(--in);pointer-events:none}
@@ -925,22 +925,22 @@ const R=[
  i:[[250,'g','pâtes (penne, fusilli…)'],[4,'pc','tranches de jambon serrano'],[40,'g','parmesan râpé'],[5,'cs','ketchup',1],[1,'cs','huile d\'olive',1],[0,'','poivre, basilic',1]],
  s:['Cuis les pâtes dans l\'eau bien salée.','Poêle sans matière grasse : serrano 1 min par face, il devient croustillant. Casse-le en morceaux.','Mélange les pâtes égouttées avec ketchup, huile d\'olive et 2 c.s. d\'eau de cuisson.','Serrano et parmesan par-dessus.'],tip:'Le parmesan affiné contient très peu de lactose, on peut en mettre sans souci.'},
 {id:'bowl-riz-steak',t:'Bowl riz, steak haché et haricots verts',l:1,a:['poele','air'],cu:'fr',tm:15,bx:1,d:'Le riz-steak, avec des haricots verts rôtis pour l\'équilibre.',x:[],img:{b:'#fbf8f0',m:[['crumble','#7a3b22',25,-10],['beans','#4f8a3c',-40,20]],g:['#e2402c','#f6e7b8']},
- i:[[2,'pc','steaks hachés 5 %'],[250,'g','riz express (1 sachet) ou 150 g de riz'],[300,'g','haricots verts (surgelé Picard)'],[1,'cs','huile d\'olive',1],[1,'cc','ail en poudre',1],[0,'','ketchup, sauce Maggi',1]],
+ i:[[2,'pc','steaks hachés 5 %'],[250,'g','riz express ou riz déjà cuit'],[300,'g','haricots verts (surgelé Picard)'],[1,'cs','huile d\'olive',1],[1,'cc','ail en poudre',1],[0,'','ketchup, sauce Maggi',1]],
  s:['Haricots verts à l\'air fryer avec huile, ail, sel : 200 °C, 12 min.','Steaks à la poêle bien chaude, 2-3 min par face, puis émiette-les.','Riz chaud, viande, haricots. Chacun sa sauce : ketchup ou Maggi.'],tip:'Un œuf au plat par-dessus : +7 g de protéines en 3 minutes.'},
 {id:'poulet-teriyaki-air',t:'Aiguillettes teriyaki, brocolis au cumin et riz',l:1,a:['air'],cu:'asie',tm:20,bx:1,d:'Aiguillettes Picard laquées teriyaki maison. Parfait pour la gamelle du lendemain.',x:['gluten'],img:{b:'#fbf8f0',m:[['tender','#b5652a',25,-15],['florets','#3f7d3a',-50,25]],g:['#f3ead2','#1d1a16']},
- i:[[350,'g','aiguillettes de poulet (surgelé Picard)'],[300,'g','brocolis (surgelé Picard)'],[250,'g','riz express ou 150 g de riz'],[3,'cs','sauce soja',1],[1,'cs','miel',1],[1,'cc','gingembre en poudre',1],[1,'cs','graines de sésame',1]],
+ i:[[350,'g','aiguillettes de poulet (surgelé Picard)'],[300,'g','brocolis (surgelé Picard)'],[250,'g','riz express ou riz déjà cuit'],[3,'cs','sauce soja',1],[1,'cs','miel',1],[1,'cc','gingembre en poudre',1],[1,'cs','graines de sésame',1]],
  s:['Air fryer 200 °C : aiguillettes 8 min.','Ajoute les brocolis avec un filet d\'huile et du cumin, encore 8 min.','Pendant ce temps, chauffe soja, miel et gingembre 1 min dans une poêle jusqu\'à ce que ça nappe.','Enrobe le poulet de sauce, sésame, riz.'],tip:'Double la sauce : elle se garde une semaine au frigo.'},
 {id:'saumon-miel-soja',t:'Saumon miel-soja, riz et brocolis',l:1,a:['air'],cu:'asie',tm:15,bx:1,d:'Pavés de saumon laqués en 10 minutes. Riz en sachet micro-ondes.',x:['poisson','gluten'],img:{b:'#fbf8f0',m:[['fillet','#f08a5d',25,-10],['florets','#3f7d3a',-55,25]],g:['#1d1a16','#f4efe6']},
- i:[[2,'pc','pavés de saumon (frais ou Picard)'],[250,'g','riz express (1 sachet)'],[200,'g','brocolis (surgelé Picard)'],[2,'cs','sauce soja',1],[1,'cs','miel',1],[1,'cc','graines de sésame',1]],
+ i:[[2,'pc','pavés de saumon (frais ou Picard)'],[250,'g','riz express (sachet)'],[200,'g','brocolis (surgelé Picard)'],[2,'cs','sauce soja',1],[1,'cs','miel',1],[1,'cc','graines de sésame',1]],
  s:['Mélange soja et miel, badigeonne les pavés.','Air fryer 200 °C, 10 min (14 min si surgelé), brocolis à côté.','Chauffe le riz 2 min au micro-ondes. Sésame dessus.'],tip:'Un trait de Maggi dans la sauce.'},
 {id:'bowl-crevettes-riz',t:'Bowl crevettes, betterave, mozza et avocat',l:1,a:['zero'],cu:'fr',tm:10,bx:1,d:'La salade de crevettes, en version riz pour caler.',x:['fruits de mer','fromage'],img:{b:'#fbf8f0',m:[['shrimp','#f08a5d',0,-15],['beet','#8e2043',0,0],['mozza','#ffffff',0,0],['avo','#9bc25b',0,0]],g:['#3a7d44']},
  i:[[200,'g','crevettes cuites décortiquées'],[250,'g','riz express ou salade verte'],[1,'pc','betterave cuite (sous vide)'],[125,'g','mozzarella ou burrata'],[1,'pc','avocat'],[3,'cs','huile d\'olive + balsamique',1]],
  s:['Riz tiède (ou salade) dans les bols.','Betterave en cubes, avocat en tranches, mozzarella déchirée, crevettes.','Huile d\'olive généreuse, balsamique, sel, poivre.'],tip:'Moitié salade moitié riz, ou tout riz : chacun compose le sien.'},
 {id:'salade-riz-thon-mais',t:'Salade riz, thon et maïs',l:1,a:['zero'],cu:'fr',tm:10,bx:1,d:'La salade classique, consistante, qui se garde parfaitement pour la gamelle.',x:['poisson','œufs'],img:{b:'#fbf8f0',m:[['corn','#f6c443',0,0],['tuna','#c9a27a',0,0],['cherry','#e2402c',0,0]],g:['#3a7d44']},
- i:[[250,'g','riz cuit (ou 1 sachet express)'],[2,'pc','boîtes de thon au naturel'],[1,'pc','boîte de maïs (285 g)'],[2,'pc','œufs'],[10,'pc','tomates cerises'],[3,'cs','huile d\'olive ou mayo',1]],
+ i:[[250,'g','riz cuit (ou express)'],[2,'pc','boîtes de thon au naturel'],[1,'pc','boîte de maïs (285 g)'],[2,'pc','œufs'],[10,'pc','tomates cerises'],[3,'cs','huile d\'olive ou mayo',1]],
  s:['Œufs dans l\'eau bouillante 9 min, refroidis, écale.','Mélange riz, thon émietté, maïs égoutté, tomates cerises coupées.','Huile d\'olive, vinaigre, sel, poivre. Œufs en quartiers.'],tip:'Prépare-en 3 portions : une pour la gamelle de demain midi.'},
 {id:'gnocchis-tomates',t:'Gnocchis croustillants, tomates cerises et mozza',l:1,a:['air'],cu:'it',tm:15,d:'Les gnocchis du rayon frais deviennent dorés comme des frites. Zéro casserole.',x:['fromage','gluten'],img:{b:'',m:[['gnocchi','#efc66b',0,0],['cherry','#e2402c',0,0],['mozza','#ffffff',0,0]],g:['#3a7d44']},
- i:[[500,'g','gnocchis frais'],[250,'g','tomates cerises'],[125,'g','mozzarella (1 boule)'],[1,'cs','huile d\'olive',1],[1,'cc','origan',1],[2,'cs','pesto (facultatif)']],
+ i:[[500,'g','gnocchis frais'],[250,'g','tomates cerises'],[125,'g','mozzarella'],[1,'cs','huile d\'olive',1],[1,'cc','origan',1],[2,'cs','pesto (facultatif)']],
  s:['Mélange gnocchis, tomates, huile, origan, sel.','Air fryer 200 °C, 12 min en secouant deux fois.','Mozzarella déchirée dessus les 2 dernières minutes, pesto à la fin.'],tip:'Une burrata à la place de la mozzarella et c\'est un plat de restaurant.'},
 {id:'quesadillas-poulet',t:'Quesadillas poulet, maïs et cheddar',l:1,a:['air'],cu:'mex',tm:12,d:'Tortillas, poulet rôti en barquette, fromage : croustillant en 6 minutes.',x:['fromage','gluten'],img:{b:'',m:[['wedge','#e4a548',0,0]],g:['#3a7d44','#f6c443']},
  i:[[4,'pc','tortillas de blé'],[200,'g','poulet rôti en lamelles'],[120,'g','cheddar râpé'],[100,'g','maïs'],[1,'pc','avocat'],[2,'cs','salsa ou ketchup',1]],
@@ -970,7 +970,7 @@ const R=[
  i:[[4,'pc','œufs'],[4,'pc','tranches de pain de campagne'],[1,'pc','avocat'],[1,'pc','boîte de haricots à la tomate (beans)'],[1,'cs','huile d\'olive',1],[0,'','sel, piment, citron',1]],
  s:['Chauffe les beans dans une petite casserole.','Toaste le pain, écrase l\'avocat dessus avec sel et citron.','Œufs au plat dans l\'huile d\'olive, jaunes coulants.'],tip:'Un pavé de saumon (pas fumé) émietté sur la tartine.'},
 {id:'smash-burger',t:'Smash burgers maison',l:1,a:['poele'],cu:'street',tm:20,d:'Steak haché écrasé dans la poêle brûlante : bords croustillants, cheddar fondu.',x:['fromage','gluten'],img:{b:'',m:[['burger','#d99a3e',0,0],['fries','#f2c14e',-70,30]],g:['#e2402c']},
- i:[[4,'pc','steaks hachés (ou 400 g de viande hachée)'],[2,'pc','pains burger briochés'],[4,'pc','tranches de cheddar'],[2,'pc','cornichons'],[2,'cs','ketchup + moutarde',1],[0,'','salade, sel',1]],
+ i:[[4,'pc','steaks hachés (ou viande hachée)'],[2,'pc','pains burger briochés'],[4,'pc','tranches de cheddar'],[2,'pc','cornichons'],[2,'cs','ketchup + moutarde',1],[0,'','salade, sel',1]],
  s:['Poêle en fonte très chaude, sans matière grasse.','Boule de viande, écrase-la très fine avec une spatule. Sel, 2 min.','Retourne, cheddar, 1 min. Deux steaks par burger.','Pain toasté, sauce, cornichons.'],tip:'Avec des frites Picard à l\'air fryer pendant que la poêle chauffe.'},
 
 // ================= INTERMÉDIAIRE =================
@@ -990,7 +990,7 @@ const R=[
  i:[[400,'g','hauts de cuisse de poulet désossés'],[125,'g','yaourt ou skyr'],[2,'cc','garam masala',1],[1,'cc','curcuma et piment',1],[1,'cc','gingembre frais'],[150,'g','riz basmati'],[0.5,'pc','citron']],
  s:['Marine le poulet en morceaux : yaourt, épices, gingembre, citron, sel (30 min à une nuit).','Four 230 °C, 20 min, puis 2 min de gril.','Riz : 1 volume de riz, 1,5 d\'eau, 12 min à couvert.'],tip:'Marinade le matin, cuisson le soir : ça devient presque du niveau flemme.'},
 {id:'pad-thai',t:'Pad thaï aux crevettes',l:2,a:['poele'],cu:'asie',tm:30,d:'Nouilles de riz sautées, sauce tamarin-soja, cacahuètes et citron vert.',x:['fruits de mer','œufs','arachides'],img:{b:'',m:[['noodles','#e8c27a',0,0],['shrimp','#f08a5d',0,-10]],g:['#3a7d44','#c4875a']},
- i:[[150,'g','nouilles de riz plates'],[200,'g','crevettes crues décortiquées'],[2,'pc','œufs'],[150,'g','pousses de soja'],[3,'cs','sauce soja + 1 c.s. nuoc-mâm',1],[1,'cs','sucre roux + 1 c.s. pâte de tamarin',1],[40,'g','cacahuètes'],[1,'pc','citron vert']],
+ i:[[150,'g','nouilles de riz plates'],[200,'g','crevettes crues décortiquées'],[2,'pc','œufs'],[150,'g','pousses de soja'],[3,'cs','sauce soja',1],[1,'cs','nuoc-mâm',1],[1,'cs','sucre roux',1],[1,'cs','pâte de tamarin',1],[40,'g','cacahuètes'],[1,'pc','citron vert']],
  s:['Nouilles 8 min dans l\'eau chaude (pas bouillante), égoutte.','Wok très chaud : crevettes 2 min, pousse-les sur le côté, brouille les œufs.','Nouilles et sauce, mélange 2 min.','Pousses de soja, cacahuètes concassées, citron vert, coriandre.'],tip:'Sans tamarin : 1 c.s. de ketchup et un trait de citron vert.'},
 {id:'boeuf-basilic',t:'Bœuf sauté au basilic thaï, riz jasmin',l:2,a:['poele'],cu:'asie',tm:20,d:'Bœuf haché ou en fines lamelles, basilic, sauce soja-huître, œuf frit.',x:['piquant','œufs'],img:{b:'#fbf8f0',m:[['crumble','#6b3a1f',15,-10],['eggs','#ffffff',-45,25]],g:['#2f6b2a','#e2402c']},
  i:[[300,'g','bœuf haché ou bavette en fines lamelles'],[1,'pc','bouquet de basilic thaï'],[2,'cs','sauce d\'huître',1],[1,'cs','sauce soja',1],[1,'cs','ail surgelé',1],[1,'pc','petit piment (facultatif)'],[150,'g','riz jasmin'],[2,'pc','œufs']],
@@ -1005,7 +1005,7 @@ const R=[
  i:[[1.5,'kg','moules'],[40,'cl','lait de coco'],[1,'pc','tige de citronnelle'],[1,'cs','pâte de curry rouge',1],[1,'cs','ail-gingembre surgelés'],[1,'pc','citron vert'],[1,'cs','coriandre',1]],
  s:['Rince les moules, jette celles qui restent ouvertes.','Grande casserole : ail-gingembre, curry, citronnelle écrasée 1 min. Lait de coco, frémis 3 min.','Moules, couvre, 5-6 min en secouant.','Citron vert, coriandre.'],tip:'Version marinière : vin blanc, échalote et persil à la place du coco.'},
 {id:'carbonara-volaille',t:'Carbonara aux lardons de volaille',l:2,a:['poele'],cu:'it',tm:20,d:'La vraie méthode : jaunes d\'œuf et parmesan, sans crème, donc presque sans lactose.',x:['œufs','fromage','gluten'],img:{b:'',m:[['pasta','#f1d58a',0,0],['bacon','#d98a6a',0,0]],g:['#1d1a16','#f6e7b8']},
- i:[[250,'g','spaghetti'],[150,'g','lardons de volaille'],[3,'pc','jaunes d\'œufs + 1 œuf entier'],[50,'g','parmesan râpé'],[0,'','poivre noir',1]],
+ i:[[250,'g','spaghetti'],[150,'g','lardons de volaille'],[3,'pc','jaunes d\'œufs'],[1,'pc','œuf entier'],[50,'g','parmesan râpé'],[0,'','poivre noir',1]],
  s:['Mélange jaunes, œuf, parmesan et beaucoup de poivre.','Dore les lardons sans matière grasse.','Pâtes égouttées (garde un verre d\'eau) dans la poêle hors du feu.','Verse le mélange en remuant vite, détends avec l\'eau de cuisson.'],tip:'Hors du feu, sinon les œufs brouillent.'},
 {id:'saumon-sesame',t:'Saumon croûte sésame et nouilles sautées',l:2,a:['poele'],cu:'asie',tm:25,d:'Un pavé épais, croûté au sésame, sur des nouilles aux légumes.',x:['poisson','gluten'],img:{b:'',m:[['noodles','#e8c27a',0,0],['fillet','#f08a5d',25,-25]],g:['#3a7d44','#1d1a16']},
  i:[[2,'pc','pavés de saumon frais'],[3,'cs','graines de sésame',1],[200,'g','nouilles de blé'],[1,'pc','carotte'],[150,'g','pois gourmands'],[3,'cs','sauce soja',1],[1,'cc','huile de sésame',1]],
@@ -1023,7 +1023,7 @@ const R=[
  i:[[400,'g','bœuf ou agneau haché'],[1,'cs','oignon surgelé mixé fin'],[1,'cs','coriandre et persil',1],[1,'cc','cumin et paprika',1],[150,'g','semoule'],[125,'g','skyr nature'],[1,'pc','concombre']],
  s:['Mélange viande, oignon mixé, herbes, épices, sel. Forme des boudins.','Air fryer 200 °C, 10 min.','Semoule : même volume d\'eau bouillante salée, 5 min, égrène à l\'huile d\'olive.','Sauce : skyr, concombre râpé, sel, menthe.'],tip:'Tout au bœuf haché si on n\'aime pas l\'agneau.'},
 {id:'poke-saumon',t:'Poké bowl saumon',l:2,a:['zero'],cu:'asie',tm:25,d:'Saumon cru qualité sashimi, riz vinaigré, avocat, edamame, mangue.',x:['poisson'],img:{b:'#fbf8f0',m:[['sashimi','#f08a5d',20,-20],['avo','#9bc25b',0,0],['peas','#7fb069',0,0]],g:['#1d1a16','#f6c443']},
- i:[[250,'g','saumon qualité sashimi'],[150,'g','riz à sushi'],[1,'pc','avocat'],[100,'g','edamame (surgelé Picard)'],[0.5,'pc','mangue'],[3,'cs','sauce soja + 1 c.c. huile de sésame',1],[2,'cs','vinaigre de riz + 1 c.c. sucre',1]],
+ i:[[250,'g','saumon qualité sashimi'],[150,'g','riz à sushi'],[1,'pc','avocat'],[100,'g','edamame (surgelé Picard)'],[0.5,'pc','mangue'],[3,'cs','sauce soja',1],[1,'cc','huile de sésame',1],[2,'cs','vinaigre de riz',1],[1,'cc','sucre',1]],
  s:['Riz à sushi rincé, cuit, assaisonné de vinaigre sucré salé. Laisse tiédir.','Saumon en cubes, mariné 10 min dans soja et sésame.','Bols : riz, saumon, avocat, edamame, mangue, sésame.'],tip:'Dis au poissonnier que c\'est pour manger cru.'},
 {id:'bar-four',t:'Bar entier au four, citron et fenouil',l:2,a:['four'],cu:'fr',tm:35,d:'Le poisson entier, simplement rôti : spectaculaire et facile.',x:['poisson'],img:{b:'#cfe3b4',m:[['fish','#b8c4c9',0,0]],g:['#f6d365','#3a7d44']},
  i:[[2,'pc','bars ou dorades vidés et écaillés'],[1,'pc','bulbe de fenouil'],[1,'pc','citron'],[3,'cs','huile d\'olive',1],[1,'cc','ail',1],[0,'','thym, sel',1]],
@@ -1043,7 +1043,7 @@ const R=[
  i:[[600,'g','joue ou paleron de bœuf en cubes'],[40,'cl','lait de coco'],[3,'cs','pâte de curry massaman',1],[300,'g','pommes de terre en cubes (surgelé)'],[50,'g','cacahuètes grillées'],[1,'cs','pâte de tamarin',1],[1,'cs','sucre de palme ou cassonade',1],[1,'cs','nuoc-mâm',1]],
  s:['Fais chauffer la crème épaisse du dessus du lait de coco jusqu\'à ce que l\'huile se sépare. Ajoute la pâte de curry 2 min.','Bœuf, enrobe bien, puis le reste du lait de coco et 30 cl d\'eau. Frémis 1 h 30 à couvert.','Pommes de terre et cacahuètes, 30 min.','Équilibre : tamarin (acide), sucre (doux), nuoc-mâm (salé). Goûte, ajuste.'],tip:'Les deux erreurs classiques : pas assez long, et oublier le tamarin.'},
 {id:'pho',t:'Phở bò, soupe vietnamienne au bœuf',l:3,a:['poele'],cu:'asie',tm:180,d:'Bouillon clair parfumé à l\'anis et à la cannelle, nouilles, bœuf fin, herbes.',x:['coriandre'],img:{b:'',m:[['soup','#c98a45',0,0]],g:['#3a7d44','#f08a5d','#ffffff']},
- i:[[1,'kg','os à moelle et plat de côtes'],[200,'g','bœuf (rumsteck) très fin'],[200,'g','nouilles de riz (bánh phở)'],[3,'pc','anis étoilé',1],[1,'pc','bâton de cannelle',1],[1,'pc','oignon + 5 cm gingembre (grillés)'],[3,'cs','nuoc-mâm',1],[1,'pc','bouquet de basilic thaï, coriandre, citron vert']],
+ i:[[1,'kg','os à moelle et plat de côtes'],[200,'g','bœuf (rumsteck) très fin'],[200,'g','nouilles de riz (bánh phở)'],[3,'pc','anis étoilé',1],[1,'pc','bâton de cannelle',1],[1,'pc','oignon'],[5,'cm','gingembre (grillés)'],[3,'cs','nuoc-mâm',1],[1,'pc','bouquet de basilic thaï, coriandre, citron vert']],
  s:['Blanchis les os 5 min, rince.','Grille oignon et gingembre coupés en deux à la poêle à sec jusqu\'à noircir.','Os, oignon, gingembre, épices dans 3 l d\'eau : frémis 2 h 30, écume.','Filtre, sale au nuoc-mâm. Bol : nouilles, bœuf cru tranché fin, bouillon brûlant dessus, herbes.'],tip:'Mets le bœuf 20 min au congélateur avant de le trancher : il se coupe très fin.'},
 {id:'chorba',t:'Chorba tunisienne',l:3,a:['poele'],cu:'orient',tm:75,bx:1,d:'La soupe de ton enfance : tomate, épices, frik ou langues d\'oiseau, beaucoup d\'huile d\'olive.',x:['gluten','piquant'],img:{b:'',m:[['soup','#c4402c',0,0]],g:['#3a7d44','#f6e7b8']},
  i:[[400,'g','agneau ou poulet en morceaux'],[100,'g','frik ou langues d\'oiseau'],[2,'cs','concentré de tomate',1],[1,'cs','harissa',1],[1,'cs','oignon surgelé mixé'],[1,'cc','tabil ou carvi + coriandre moulue',1],[1,'pc','boîte de pois chiches'],[5,'cs','huile d\'olive',1]],
@@ -1095,7 +1095,7 @@ R.push(
  i:[[2,'pc','pavés de saumon (congélo, décongelés)'],[40,'cl','lait de coco'],[1,'cs','curry en poudre ou pâte de curry',1],[200,'g','haricots verts ou brocolis (congélo)'],[150,'g','riz'],[1,'cs','oignon émincé surgelé, mixé'],[1,'cs','sauce soja ou nuoc-mâm',1],[0.5,'pc','citron vert ou jaune']],
  s:['Lance le riz.','Oignon mixé et curry 1 min dans un filet d\'huile. Lait de coco et légumes, 6 min.','Saumon en cubes, 4 min à frémissement.','Soja et citron. Sers sur le riz.'],tip:'Le coco remplace la crème : sans lactose.'},
 {id:'chou-fleur-curry-poischiches',t:'Chou-fleur rôti au curry, pois chiches et sauce skyr',l:1,a:['air'],cu:'inde',tm:20,d:'Le chou-fleur du congélo devient doré et épicé. Sauce skyr-citron, naan ou riz.',x:[],img:{b:'',m:[['florets','#f3ead2',0,0],['peas','#d9b26f',0,0]],g:['#e8a33b','#3a7d44']},
- i:[[500,'g','chou-fleur (congélo)'],[1,'pc','boîte de pois chiches'],[2,'cs','huile d\'olive',1],[2,'cc','curry en poudre',1],[150,'g','skyr nature'],[0.5,'pc','citron'],[2,'pc','naans ou 250 g de riz']],
+ i:[[500,'g','chou-fleur (congélo)'],[1,'pc','boîte de pois chiches'],[2,'cs','huile d\'olive',1],[2,'cc','curry en poudre',1],[150,'g','skyr nature'],[0.5,'pc','citron'],[2,'pc','naans (ou du riz)']],
  s:['Mélange chou-fleur, pois chiches égouttés, huile, curry, sel.','Air fryer 200 °C, 18 min en secouant.','Sauce : skyr, citron, sel, ail.','Avec naans chauds ou riz.'],tip:'Ajoute des aiguillettes de poulet au panier pour plus de protéines.'},
 {id:'steak-frites-poivre',t:'Steak-frites graisse de canard, sauce poivre minute',l:1,a:['air','poele'],cu:'fr',tm:20,d:'Steak haché bio, frites à la graisse de canard, et une vraie sauce poivre en 2 minutes.',x:['lactose'],img:{b:'',m:[['steak','#6b3a1f',20,-5],['fries','#f2c14e',-60,15]],g:['#1d1a16']},
  i:[[2,'pc','steaks hachés bio (congélo)'],[400,'g','frites à la graisse de canard (congélo)'],[10,'cl','crème'],[1,'cs','poivre concassé',1],[1,'cs','sauce soja ou fond de veau',1],[0,'','sel',1]],
@@ -1201,7 +1201,7 @@ R.push(
 
 // ===== ÉLABORÉ =====
 {id:'blanquette',t:'Blanquette de veau',l:3,a:['poele'],cu:'fr',tm:120,bx:1,d:'Veau fondant, sauce blanche liée, champignons. Le dimanche à la française.',x:['champignons','lactose','œufs'],img:{b:'#f3ead2',m:[['stew','#efe2c4',0,0]],g:['#ef8a3b','#8a5a30']},
- i:[[800,'g','épaule et tendron de veau'],[2,'pc','carottes'],[200,'g','champignons'],[1,'pc','bouquet garni',1],[20,'cl','crème'],[1,'pc','jaune d\'œuf'],[30,'g','beurre + 30 g farine'],[150,'g','riz']],
+ i:[[800,'g','épaule et tendron de veau'],[2,'pc','carottes'],[200,'g','champignons'],[1,'pc','bouquet garni',1],[20,'cl','crème'],[1,'pc','jaune d\'œuf'],[30,'g','beurre'],[30,'g','farine'],[150,'g','riz']],
  s:['Veau à l\'eau froide, porte à ébullition, écume. Carottes, bouquet garni, sel. Frémis 1 h 30.','Roux : beurre, farine, puis 50 cl du bouillon en fouettant.','Champignons sautés, viande, carottes dans la sauce.','Hors du feu : crème + jaune d\'œuf, citron. Riz.'],tip:'Crème et beurre sans lactose : la blanquette reste parfaite.'},
 {id:'chirashi',t:'Chirashi saumon et avocat',l:3,a:['zero'],cu:'asie',tm:45,d:'Riz vinaigré, saumon cru tranché, avocat, concombre, sésame. Le resto japonais à la maison.',x:['poisson'],img:{b:'#fbf8f0',m:[['sashimi','#f08a5d',0,-20],['avo','#9bc25b',0,0]],g:['#1d1a16','#f4efe6']},
  i:[[300,'g','saumon qualité sashimi'],[200,'g','riz à sushi'],[4,'cs','vinaigre de riz',1],[1,'cs','sucre',1],[1,'pc','avocat'],[0.5,'pc','concombre'],[1,'cs','sésame',1],[0,'','sauce soja, wasabi, gingembre',1]],
@@ -1222,7 +1222,7 @@ R.push(
  i:[[250,'g','mascarpone'],[3,'pc','œufs'],[70,'g','sucre'],[200,'g','biscuits roses ou boudoirs'],[300,'g','fruits rouges (congélo)'],[10,'cl','sirop de fruits rouges + eau']],
  s:['Jaunes + sucre fouettés, mascarpone. Blancs en neige incorporés.','Biscuits trempés rapidement dans le sirop.','Couches : biscuits, crème, fruits rouges.','4 h au frais minimum.'],tip:'Mascarpone sans lactose existe, ou moitié skyr.'},
 {id:'panna-cotta',t:'Panna cotta coco, coulis fruits rouges',l:3,a:['poele'],cu:'dessert',tm:20,d:'Version lait de coco : sans lactose et délicieuse, avec un coulis acidulé.',x:[],img:{b:'#ffffff',m:[['pannacotta','#fbf6ea',0,0]],g:['#b0203a']},
- i:[[40,'cl','lait de coco'],[10,'cl','lait (ou sans lactose)'],[50,'g','sucre'],[2,'g','agar-agar (ou 3 feuilles de gélatine)'],[200,'g','fruits rouges (congélo)'],[1,'cs','sucre',1]],
+ i:[[40,'cl','lait de coco'],[10,'cl','lait (ou sans lactose)'],[50,'g','sucre'],[2,'g','agar-agar (ou gélatine)'],[200,'g','fruits rouges (congélo)'],[1,'cs','sucre',1]],
  s:['Lait de coco, lait, sucre, agar-agar : bouillir 2 min en fouettant.','Dans 4 verres, 3 h au frais.','Coulis : fruits rouges + sucre 3 min, mixe.','Coulis sur la panna cotta.'],tip:'Le coulis se remplace par du chocolat fondu.'}
 );
 R.push(
@@ -1230,7 +1230,7 @@ R.push(
  i:[[350,'g','aiguillettes de poulet (congélo)'],[400,'g','frites à la graisse de canard (congélo)'],[250,'g','brocolis (congélo)'],[1,'cs','huile d\'olive',1],[1,'cc','paprika + cumin',1],[0,'','ketchup, Maggi',1]],
  s:['Frites au fond du panier, 200 °C, 6 min.','Ajoute poulet et brocolis directement du congélo, filet d\'huile, paprika, cumin. 12-14 min en secouant une fois.','Sers avec ketchup ou Maggi.'],tip:'Avec un bac séparateur, chaque aliment reste à sa place.'},
 {id:'panier-saumon-patate',t:'Tout dans le panier : saumon, patate douce et haricots verts',l:1,a:['air'],cu:'asie',tm:22,fz:1,bx:1,d:'Patate douce en cubes, haricots verts, saumon : un seul panier et une sauce versée à la fin.',x:['poisson','gluten'],img:{b:'',m:[['cubes','#ef8a3b',-40,20],['fillet','#f08a5d',30,-20],['beans','#4f8a3c',40,40]],g:['#1d1a16']},
- i:[[2,'pc','pavés de saumon (congélo)'],[400,'g','patate douce en cubes (congélo)'],[250,'g','haricots verts (congélo)'],[1,'cs','huile d\'olive',1],[2,'cs','sauce soja + 1 c.s. miel',1]],
+ i:[[2,'pc','pavés de saumon (congélo)'],[400,'g','patate douce en cubes (congélo)'],[250,'g','haricots verts (congélo)'],[1,'cs','huile d\'olive',1],[2,'cs','sauce soja',1],[1,'cs','miel',1]],
  s:['Patate douce et haricots verts huilés et salés, 200 °C, 8 min.','Ajoute le saumon (surgelé), 190 °C, 14 min.','Verse soja-miel sur le saumon dans l\'assiette.'],tip:'Rien à couper, rien à laver à part le panier.'},
 {id:'panier-steak-rissolees',t:'Tout dans le panier : steak haché, rissolées et haricots verts',l:1,a:['air'],cu:'fr',tm:20,fz:1,d:'Les steaks hachés bio cuisent directement surgelés à l\'air fryer, avec leurs accompagnements.',x:[],img:{b:'',m:[['steak','#6b3a1f',25,-15],['pota','#e8b04b',-50,15],['beans','#4f8a3c',30,40]],g:['#e2402c']},
  i:[[2,'pc','steaks hachés bio (congélo)'],[400,'g','pommes de terre rissolées (congélo)'],[250,'g','haricots verts (congélo)'],[1,'cs','huile d\'olive',1],[1,'cc','ail en poudre',1],[0,'','ketchup, moutarde',1]],
@@ -1288,7 +1288,7 @@ R.push(
  i:[[300,'g','aiguillettes panées (congélo)'],[6,'pc','petites tortillas'],[1,'pc','sachet de salade'],[125,'g','skyr'],[1,'cc','ail + citron',1],[0,'','ketchup, Maggi',1]],
  s:['Aiguillettes à l\'air fryer 200 °C, 12 min.','Sauce : skyr, ail, citron, sel.','Tortillas tièdes, salade, poulet, sauce.'],tip:'Avec maïs et cheddar si tu en as.'},
 {id:'poke-chaud-saumon',t:'Poké chaud : saumon rôti, riz, edamame, mangue',l:1,a:['air'],cu:'asie',tm:15,fz:1,bx:1,d:'Tout l\'esprit poké, avec le saumon du congélo cuit au panier.',x:['poisson','gluten','sésame'],img:{b:'#fbf8f0',m:[['fillet','#f08a5d',20,-20],['peas','#7fb069',0,0],['cubes','#f6b82a',0,0]],g:['#1d1a16']},
- i:[[2,'pc','pavés de saumon (congélo)'],[250,'g','riz express'],[150,'g','edamame (congélo)'],[150,'g','mangue en dés (congélo, décongelée)'],[1,'pc','avocat'],[3,'cs','soja + 1 c.c. miel',1]],
+ i:[[2,'pc','pavés de saumon (congélo)'],[250,'g','riz express'],[150,'g','edamame (congélo)'],[150,'g','mangue en dés (congélo, décongelée)'],[1,'pc','avocat'],[3,'cs','sauce soja',1],[1,'cc','miel',1]],
  s:['Saumon et edamame à l\'air fryer 190 °C, 14 min.','Riz chaud dans les bols.','Saumon émietté, edamame, mangue, avocat, sauce soja-miel.'],tip:'Sésame et oignon nouveau pour la touche finale.'},
 {id:'kefta-air-flemme',t:'Kefta de steak haché, semoule et skyr à l\'ail',l:1,a:['air'],cu:'orient',tm:20,bx:1,d:'Les steaks hachés du congélo assaisonnés façon kefta, en 15 minutes.',x:['gluten'],img:{b:'#f2d48f',m:[['kefta','#8a4a2a',0,0]],g:['#3a7d44','#ffffff']},
  i:[[3,'pc','steaks hachés (décongelés)'],[1,'cc','cumin + paprika + coriandre moulue',1],[1,'cs','persil',1],[150,'g','semoule'],[125,'g','skyr'],[1,'cc','ail',1]],
@@ -1362,7 +1362,7 @@ R.push(
  i:[[250,'g','riz cuit (sachet ou de la veille)'],[200,'g','crevettes décortiquées'],[150,'g','ananas en morceaux (boîte)'],[2,'pc','œufs'],[100,'g','petits pois (congélo)'],[2,'cs','sauce soja + Maggi',1]],
  s:['Poêle très chaude, crevettes 2 min, réserve.','Œufs brouillés 1 min, puis riz et petits pois 4 min.','Ananas, crevettes, sauces, 2 min.','Sers bien chaud.'],tip:'Un trait de sriracha pour celle qui aime piquant.'},
 {id:'soupe-nouilles-express',t:'Soupe de nouilles express au poulet, bouillon gingembre-Maggi',l:1,a:['poele'],cu:'asie',tm:15,d:'Une soupe façon phở en 15 min : bouillon parfumé, nouilles de riz, poulet tranché fin.',x:[],img:{b:'',m:[['soup','#e8c27a',0,0],['noodles','#f2e2b8',0,0]],g:['#3a7d44','#e2402c']},
- i:[[150,'g','nouilles de riz'],[250,'g','aiguillettes de poulet'],[1,'l','eau + 2 cubes de bouillon de volaille'],[1,'cc','gingembre en poudre',1],[2,'cs','sauce Maggi',1],[1,'pc','citron vert'],[0,'','coriandre ou basilic (facultatif)',1]],
+ i:[[150,'g','nouilles de riz'],[250,'g','aiguillettes de poulet'],[1,'l','eau',1],[2,'pc','cubes de bouillon de volaille'],[1,'cc','gingembre en poudre',1],[2,'cs','sauce Maggi',1],[1,'pc','citron vert'],[0,'','coriandre ou basilic (facultatif)',1]],
  s:['Bouillon, gingembre, Maggi : porte à frémissement.','Poulet tranché fin, 6 min dans le bouillon.','Nouilles 4 min dedans.','Citron vert et herbes au bol.'],tip:'Doublée, elle fait la soupe gamelle du lendemain (nouilles à part).'},
 {id:'tartines-burrata',t:'Tartines chaudes burrata, tomates cerises rôties et serrano',l:1,a:['air'],cu:'it',tm:10,d:'Pain grillé à l\'air fryer, tomates cerises confites, burrata crémeuse et serrano.',x:['gluten','fromage','porc'],img:{b:'',m:[['toast','#d9a55a',0,0],['mozza','#fbf8f0',10,-5],['cherry','#e2402c',-30,15]],g:['#3a7d44']},
  i:[[4,'pc','grandes tranches de pain de campagne'],[250,'g','tomates cerises'],[1,'pc','burrata'],[4,'pc','tranches de serrano'],[2,'cs','huile d\'olive + balsamique',1]],
@@ -1374,7 +1374,7 @@ R.push(
  i:[[300,'g','aiguillettes de poulet'],[2,'pc','patates douces (ou wedges surgelées)'],[2,'cc','épices cajun',1],[150,'g','skyr nature'],[1,'pc','citron'],[2,'cs','huile d\'olive',1]],
  s:['Mélange le poulet avec les épices cajun et un filet d\'huile.','Wedges + huile + sel, air fryer 200 °C, 10 min.','Poulet : tiroir du haut, AIR FRY 200 °C, 12 min, retourne à mi-cuisson. Lance-le avec SYNC pour qu\'il finisse avec les wedges.','Sauce : skyr, citron, ail, sel.'],tip:'Le cajun piquant se dose : 1 cc pour doux, 2 pour relevé.'},
 {id:'one-pot-riz-poulet',t:'One pot riz au poulet, sauce Maggi et petits pois',l:1,a:['poele'],cu:'asie',tm:25,bx:1,d:'Tout cuit dans une seule sauteuse : le riz boit le jus du poulet et la sauce Maggi.',x:[],img:{b:'',m:[['chunks','#c98a4a',0,0],['peas','#7fb069',0,0]],g:['#f6d365']},
- i:[[300,'g','aiguillettes de poulet'],[180,'g','riz long'],[45,'cl','eau + 1 cube volaille'],[150,'g','petits pois-carottes (congélo)'],[3,'cs','sauce Maggi',1],[1,'cs','oignon haché surgelé',1]],
+ i:[[300,'g','aiguillettes de poulet'],[180,'g','riz long'],[45,'cl','eau',1],[1,'pc','cube de bouillon de volaille'],[150,'g','petits pois-carottes (congélo)'],[3,'cs','sauce Maggi',1],[1,'cs','oignon haché surgelé',1]],
  s:['Dore poulet et oignon haché 4 min.','Riz, 1 min pour l\'enrober.','Bouillon, légumes, Maggi. Couvre, feu doux 15 min.','Repos 3 min couvert.'],tip:'Une seule casserole à laver.'},
 {id:'poulet-pane-curry',t:'Poulet pané à l\'air fryer, riz et sauce curry-coco minute',l:1,a:['air'],cu:'asie',tm:20,bx:1,d:'L\'esprit katsu curry sans friture : panure croustillante, sauce curry onctueuse.',x:['gluten','œufs'],img:{b:'',m:[['tender','#e8a63b',20,-10]],g:['#e8b04b','#3a7d44']},
  i:[[2,'pc','escalopes de poulet'],[50,'g','panko'],[1,'pc','œuf'],[150,'g','riz'],[20,'cl','lait de coco'],[2,'cc','curry',1],[1,'cs','sauce soja + miel',1]],
@@ -1787,7 +1787,7 @@ const FLAV=[[/sauce soja|maggi/i,/miel/i,'asie','Sauce : 2 cs de sauce soja (ou 
 const SANS_SAUCE=[null,null,'fr','Assaisonnement : huile d\'olive, sel, poivre, un trait de citron ou de vinaigre balsamique.',[]];
 function homeHas(rx){return homeItems().some(([n,k])=>home[n]&&(rx.test(n)||k.source&&rx.test(k.source)))}
 // Étape lisible : « SAUMON » en titre, puis une phrase par ligne
-function vfStep(s){const m=/^([^:.]{2,40})\s*:\s*(.+)$/.exec(s);const lines=t=>t.split(/(?<=\.)\s+(?=[A-ZÀ-Ü0-9])/).map(esc).join('<br>');return m?`<b class="cmpk">${emi(m[1])||''} ${esc(m[1].toUpperCase())}</b><br>${lines(m[2])}`:lines(s)}
+function vfStep(s){const m=/^([^:.]{2,40})\s*:\s*(.+)$/.exec(s);const lines=t=>t.split(/(?<=\.)\s+(?=[A-ZÀ-Ü0-9])/).map(esc).join('<br>');return m?`<b class="cmpk">${emi(m[1])||''} ${esc(m[1].toUpperCase())}</b><br>${lines(m[2].replace(/^./,c=>c.toUpperCase()))}`:lines(s)}
 function vfCompose(sel){const has=rx=>sel.some(n=>rx.test(n)),eq=LS.get('eq',{}),dispo=x=>!x||x.split(' ').every(k=>eqA(k,eq)),air=dispo('air'),plaq=dispo('plaq');
  const cuit=x=>air||plaq&&x.pan,prot=sel=>PROT.filter(p=>!/Frites|Pommes de terre|Patate douce|Gratin|Légumes|Plat ou dessert|Gnocchis/.test(p.n)&&sel.some(n=>p.k.test(n)));
  // Rien n'est composé avec un ingrédient choisi qu'on ne peut pas cuire ici
@@ -3227,14 +3227,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.cv){if(Date.now()-(S.cvSw||0)>400)cvOpen(t.dataset.cv);return}
  if(!$('chat')?.contains(t))return;
  const ap=s=>s.split('|');
- if(d.ct){const[i,id]=ap(d.ct);week[today()]=id;LS.set('week',week);chatMark(+i,'p'+id,'soir');toast('Prévu pour ce soir');return}
+ if(d.ct){const[i,id]=ap(d.ct);week[today()]=id;LS.set('week',week);chatMark(+i,'p'+id,'soir');return}
  if(d.cw){S.cwOpen=S.cwOpen===d.cw?'':d.cw;const l=$('chl'),y=l.scrollTop;chatDraw(false);l.scrollTop=y;return}
- if(d.cd){const[i,id,k]=ap(d.cd);week[k]=id;LS.set('week',week);S.cwOpen='';const j=numJour(jourDe(k));chatMark(+i,'p'+id,'j'+j);toast('Prévu '+DAYS[j].toLowerCase());return}
- if(d.cc){const[i,id]=ap(d.cc);auxCourses([{id,p:defP}]);chatMark(+i,'c'+id,1);toast('Ajouté aux courses');return}
- if(d.cpl){const m=S.chat[+d.cpl];(m.plan||[]).forEach(x=>{if(platOk(x.id))week[dateDuJour(x.day)]=x.id});LS.set('week',week);chatMark(+d.cpl,'plan',1);toast('Planning mis à jour');return}
+ if(d.cd){const[i,id,k]=ap(d.cd);week[k]=id;LS.set('week',week);S.cwOpen='';chatMark(+i,'p'+id,'j'+numJour(jourDe(k)));return}
+ if(d.cc){const[i,id]=ap(d.cc);auxCourses([{id,p:defP}]);chatMark(+i,'c'+id,1);return}
+ if(d.cpl){const m=S.chat[+d.cpl];(m.plan||[]).forEach(x=>{if(platOk(x.id))week[dateDuJour(x.day)]=x.id});LS.set('week',week);chatMark(+d.cpl,'plan',1);return}
  if(d.ccart){const m=S.chat[+d.ccart];m.cart.forEach(toBuy);LS.set('home',home);LS.set('need',need);chatMark(+d.ccart,'cart',1);return}
  if(d.cfin){const m=S.chat[+d.cfin];(m.finished||[]).forEach(n=>{if(home[n]){delete home[n];need[n]=1}});LS.set('home',home);LS.set('need',need);chatMark(+d.cfin,'fin',1);return}
- if(d.crec){const m=S.chat[+d.crec];if(m.done?.rec)return;const r=Object.assign(fromAI(m.recipe),{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});if(!addMine(r))return;chatMark(+d.crec,'rec',1);toast('Gardée dans Mes recettes');return}
+ if(d.crec){const m=S.chat[+d.crec];if(m.done?.rec)return;const r=Object.assign(fromAI(m.recipe),{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});if(!addMine(r))return;chatMark(+d.crec,'rec',1);return}
  if(t.classList.contains('mpo')){chatClose()}});
 document.addEventListener('change',async e=>{const t=e.target;if(t.id==='hubPh'&&t.files.length){const fs=[...t.files].slice(0,6);t.value='';const parts=[];for(const f of fs){const d=await compress(f,relOn()?1000:1400);parts.push({inline_data:{mime_type:'image/jpeg',data:d.split(',')[1]}})}aiImport(parts)}});
 

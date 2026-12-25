@@ -14,7 +14,7 @@
  let rel=await nouveau();
  const A=await tel(rel,{favs:['bo-bun'],cart:[{id:'pad-thai',p:2}],xtra:['Pain'],home:{Riz:1}});await pret(A);await attendre(A,async()=>(await ls(A,'fy'))?.n===1,'le premier téléphone ne crée pas le foyer');
  const B=await tel(rel,{favs:['ramen'],cart:[{id:'couscous',p:4}],mine:[rec('perso-b',[[100,'g','Riz',0]],{a:[]})]});await pret(B);await attendre(B,async()=>(await ls(B,'fy'))?.n===2,'le second ne rejoint pas');
- ok(egal(await ls(B,'favs'),['bo-bun','ramen'])&&egal(await ls(B,'cart'),[{id:'pad-thai',p:2}]),'second téléphone : favoris réunis, courses du foyer '+JSON.stringify([await ls(B,'favs'),await ls(B,'cart')]));
+ ok(egal(await ls(B,'favs'),['bo-bun','ramen'])&&egal(await ls(B,'cart'),[{id:'pad-thai',p:2},{id:'couscous',p:4}]),'second téléphone : favoris et plats réunis '+JSON.stringify([await ls(B,'favs'),await ls(B,'cart')]));
  await echange(A);ok((await ls(A,'mine'))?.[0]?.id==='perso-b','la recette du second arrive chez le premier');ok(await A.evaluate(()=>__d.R.some(r=>r.id==='perso-b')),'et dans la liste des recettes');
 
  // 2. Changements croisés au même instant, sans attendre : l'ancien partage en perdait 2 sur 12

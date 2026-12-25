@@ -12,3 +12,14 @@
 - 2026-12-23 : gris bleutés remplacés par des neutres chauds, moins de blocs pleins (demande : « trop gris partout »).
 - 2026-12-23 : étirement de la photo piloté par le doigt (`sheet` sans rebond du système), car le rebond d'iOS arrivait une image avant la photo et la faisait trembler. Exception à la charte (« jamais imité en JavaScript »).
 - 2026-12-23 : pas de barre de navigation dans la fiche sur iPhone : elle prendrait 10 % de l'écran et couvrirait la recette ; le retour se fait en un geste. Sur Mac elle reste visible.
+- 2026-12-24 : les sources sont découpées, un fichier par écran ou par sujet ; toujours un seul index.html, sans outil de construction en plus.
+- 2026-12-24 : le partage passe de Firebase au relais. Chaque téléphone n'envoie et ne reçoit que ce qui a changé ; le dernier changement arrivé gagne, élément par élément. Remplace : synchro Firebase complète toutes les 20 s.
+- 2026-12-24 : « Arrêter sur ce téléphone » est une pause. Le téléphone garde sa place dans le foyer : à la reprise il reçoit les suppressions et envoie ce qu'il a changé. Seul l'effacement du relais fait quitter le foyer.
+- 2026-12-24 : un téléphone qui rejoint un foyer y ajoute ce qu'il est seul à avoir (recettes, favoris, avis, plats, articles, semaine, allergies). Pour un même élément, le foyer gagne ; le stock et les coches sont toujours ceux du foyer.
+- 2026-12-24 : allergies = douze allergènes à cocher par personne, lus dans les ingrédients et appliqués par l'app, jamais laissés à l'IA. Différent des goûts, qui écartent sans bloquer.
+- 2026-12-24 : une recette infaisable avec les appareils de la maison n'est pas proposée. Tout est considéré présent tant qu'on n'a pas dit le contraire. Le Cosori n'est plus supposé : il se choisit.
+- 2026-12-24 : l'app s'ouvre depuis le téléphone, la nouvelle version se prépare derrière et s'applique au retour dans l'app quand rien n'est en cours. L'animation d'ouverture ne joue qu'une fois.
+- 2026-12-24 : la semaine est rangée par date et non par jour : un plat de lundi dernier ne réapparaît plus lundi prochain.
+- 2026-12-24 : une sauvegarde importée complète le téléphone, elle n'y remplace rien. Une coche retient la quantité prise.
+- 2026-12-24 : règle de sécurité (CSP) dans la page, avec l'empreinte du script : aucun autre script ne s'exécute. L'adresse et le code du relais ne sont plus partagés ni exportés.
+- 2026-12-24 : écartés : WebSocket (iOS coupe les connexions en arrière-plan), React ou un outil de construction, base de données externe.
