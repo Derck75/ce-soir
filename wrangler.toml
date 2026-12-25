@@ -1,8 +1,15 @@
-# Relais IA (Cloudflare Worker « ce-soir-ia »). Le site lui-même est servi par GitHub Pages, pas par Cloudflare.
+# Relais de Ce soir (Cloudflare Worker), qui sert aussi l'app à la même adresse. Installer chez soi : INSTALLER.md.
 name = "ce-soir-ia"
 main = "relais/worker.js"
 compatibility_date = "2026-12-01"
 keep_vars = true
+# Une seule adresse : celle de la version en ligne.
+preview_urls = false
+# Pas de bloc « previews » : un aperçu de branche réussi ferait publier l'adresse du relais dans la pull request.
+
+# L'app elle-même. Fichiers envoyés : .assetsignore ; le reste des adresses va au relais.
+[assets]
+directory = "."
 
 [ai]
 binding = "AI"
@@ -22,9 +29,19 @@ name = "ce-soir-minuteur"
 binding = "TIMER"
 class_name = "TimerFlow"
 
+# Suivi des imports, photos des IA, clés des notifications. Ailleurs que sur le compte d'origine : enlever la ligne « id », Cloudflare crée le sien.
 [[kv_namespaces]]
 binding = "JOBS"
 id = "481d2398fe784fb1b8152177fa2f4f7a"
+
+# Données partagées par les téléphones de la maison (relais/foyer.js)
+[[durable_objects.bindings]]
+name = "FOYER"
+class_name = "Foyer"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Foyer"]
 
 # Essais de code du relais : au-delà de 20 codes faux par minute, l'adresse est bloquée (voir verifierCode)
 [[ratelimits]]

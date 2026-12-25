@@ -1,7 +1,8 @@
 // Audit avant mise en ligne : erreurs JS, débordements, textes cassés, images cassées, champs < 16 px, éléments qui bougent
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch({});const bad=[];let errs=0;
-for(const w of [360,390,430])for(const cs of ['light','dark']){
+// Six réglages (3 largeurs, clair et sombre), trois à la fois
+const un=async([w,cs])=>{
  const c=await b.newContext({viewport:{width:w,height:w>400?932:844},deviceScaleFactor:1,colorScheme:cs,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1'});
  const p=await c.newPage();p.on('pageerror',e=>{errs++;bad.push(`JS ${e.message} @${w}/${cs}`)});
  await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');
@@ -21,9 +22,9 @@ for(const w of [360,390,430])for(const cs of ['light','dark']){
  // semaine : ajouter / retirer un plat ne doit rien déplacer
  await click('[data-t="week"]');await p.waitForTimeout(300);
  const pos=()=>p.evaluate(()=>[...document.querySelectorAll('.day')].map(d=>Math.round(d.getBoundingClientRect().top)).join(','));
- const before=await pos();await click('[data-rw="2"]','semaine ↻');await p.waitForTimeout(500);const after=await pos();if(before!==after)bad.push(`semaine @${w}/${cs} : les jours bougent quand on ajoute un plat`);
- await click('[data-wp="3"]','semaine choisir');await audit('fenêtre choisir un plat');await p.keyboard.press('Escape');await p.evaluate(()=>wkClose&&wkClose());await p.waitForTimeout(300);
- const b2=await pos();await click('[data-xw="2"]','semaine ×');await p.waitForTimeout(400);if(b2!==await pos())bad.push(`semaine @${w}/${cs} : les jours bougent quand on retire un plat`);
+ const before=await pos();await click('.day:nth-of-type(4) [data-rw]','semaine ✦');await p.waitForTimeout(500);const after=await pos();if(before!==after)bad.push(`semaine @${w}/${cs} : les jours bougent quand on ajoute un plat`);
+ await click('.day:nth-of-type(5) [data-wp]','semaine choisir');await audit('fenêtre choisir un plat');await p.keyboard.press('Escape');await p.evaluate(()=>wkClose&&wkClose());await p.waitForTimeout(300);
+ const b2=await pos();await click('[data-wm]','semaine ⋯');await audit('menu du jour');await click('#wkDel','semaine retirer');await p.waitForTimeout(400);if(b2!==await pos())bad.push(`semaine @${w}/${cs} : les jours bougent quand on retire un plat`);
  // courses
  await click('[data-t="cart"]');await audit('courses');await click('[data-cs="home"]');await audit('stock maison');await click('[data-cs="list"]');
  await click('#cartMenu');await audit('menu courses');await click('#menuX');await p.waitForTimeout(300);
@@ -39,5 +40,7 @@ for(const w of [360,390,430])for(const cs of ['light','dark']){
  await click('[data-t="ai"]');await click('#impR');await audit('import');await click('#edX');await p.waitForTimeout(300);
  await click('[data-t="home"]');await click('[data-t="ai"]');await click('#newR');await audit('éditeur');await click('#edX');await p.waitForTimeout(300);
  await click('[data-t="home"]');await click('#vfGo');await audit('j\'ai que ça');
- await c.close()}
+ await c.close()};
+const reste=[360,390,430].flatMap(w=>['light','dark'].map(cs=>[w,cs]));
+await Promise.all([1,2,3].map(async()=>{while(reste.length)await un(reste.shift())}));
 console.log(bad.length?'PROBLÈMES ('+bad.length+')\n'+[...new Set(bad)].slice(0,60).join('\n'):'AUDIT OK');console.log('errs',errs);await b.close();process.exit(bad.length?1:0)})();

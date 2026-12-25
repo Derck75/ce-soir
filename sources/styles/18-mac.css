@@ -1,0 +1,34 @@
+/* ---------- Mac : barre latérale, largeur de lecture, fiche en deux colonnes ---------- */
+@media(min-width:900px){
+:root{--side:208px}
+#app{left:var(--side);padding-bottom:40px}body.locked #app{left:0}body.locked{--side:0px}
+#tabmask,#topmask{display:none}
+.tabs,body.kb .tabs,body.chaton .tabs{left:0;top:0;bottom:0;width:var(--side);transform:none;opacity:1;pointer-events:auto;display:flex;flex-direction:column;gap:4px;padding:20px 12px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabs .tind{display:none}
+.tabs button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:0 14px;border-radius:14px}
+.tabs button[aria-current=page]{background:var(--accsoft)!important}
+.tabs button[aria-current=page] .tic{transform:none}
+.tabs svg{width:22px;height:22px}.tabs .tl{font-size:15px;letter-spacing:0}
+.tabs .tplus{order:-1;margin-bottom:12px;background:var(--acc)!important;color:var(--onacc)}
+.tabs .tplus[aria-current=page]{background:var(--acc)!important;color:var(--onacc);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+.tabs .tplus .tl{display:block}.tabs .tplus i svg{width:22px;height:22px}
+.tabs .tplus i,.tabs .tplus[aria-current=page] i{width:22px;height:22px;margin:0;background:none;box-shadow:none;color:inherit;transform:none;animation:none}
+.tabs .badge{position:static;margin-left:auto}
+body[data-tab=home] #app .wrap,body[data-tab=week] #app .wrap,body[data-tab=cart] #app .wrap,body[data-tab=ai] #app .wrap,body[data-tab=me] #app .wrap{max-width:800px}
+.deck{max-height:56vh}
+#ovl,#chat,#tri{left:var(--side)}#menu{padding-left:calc(var(--side) + 10px)}
+#chat>*,#cook>*{padding-inline:max(var(--g),calc((100% - 800px)/2))}
+.trh,.trd,.trd~*{width:100%;max-width:520px;margin-inline:auto}
+.chips{flex-wrap:wrap;overflow:visible}
+#toast{left:calc(50% + var(--side)/2);bottom:28px}
+#jobPill{bottom:28px}
+#busy{align-items:center;left:var(--side)}.bz{width:460px;border-radius:26px;padding:28px 32px}
+.sh-in:has(>.sh-ph){max-width:1120px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:32px;align-items:start;padding:0 32px 48px}
+.sh-in:has(>.sh-ph)>.shbar{grid-column:1/-1;margin:0 -20px 12px;height:68px}.sh-in:has(>.sh-ph)>.shbar::before{inset:0 -100vw}
+.sh-in:has(>.sh-ph) .gb{background:var(--soft);color:var(--ink);box-shadow:none}.sh-in:has(>.sh-ph) .gb.fv[aria-pressed=true]{color:var(--acc)}
+.sh-in>.sh-ph{position:sticky;top:80px;max-height:calc(100vh - 128px);aspect-ratio:4/4.4;border-radius:24px}
+.sh-ph+.sh-bd{margin:0;padding:0;border-radius:0}.sh-ph+.sh-bd::before{display:none}
+.sh-ph+.sh-bd .pills{justify-content:flex-start}.sh-ph+.sh-bd .sht,.sh-ph+.sh-bd .shd{text-align:left;margin-inline:0;max-width:none}
+}
+@media(min-width:900px) and (max-width:1099px){.sh-bd .plan{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:900px) and (hover:hover){.tabs button:not([aria-current=page]):not(.tplus):hover{background:var(--soft)!important}}

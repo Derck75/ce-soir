@@ -1,0 +1,6 @@
+async function aiFridge(){const st=['L\'IA regarde tes ingrédients','Elle invente 3 recettes'];prog(st,0);S.ideas=null;
+ try{setTimeout(()=>S.job&&S.job.cur===0&&prog(st,1),1500);const o=await gAsk([{text:`Ingrédients que j'ai : ${S.vf.join(', ')}. Placard : sel, poivre, huile d'olive, épices courantes${['sauce soja','sauce Maggi','miel','ketchup'].filter(n=>!evite(n)).map(n=>', '+n).join('')}. Propose 3 recettes du soir qui utilisent surtout ces ingrédients et rien d'autre à acheter (au pire 1 produit du petit supermarché) : 1) un plat classique qui existe vraiment, 2) une variante maligne, 3) une création originale et un peu folle mais qui reste bonne et cohérente. Pour chacune ajoute "kind":"classique"|"variante"|"création". JSON : {"ideas":[recette,recette,recette]} où chaque recette suit ce format : ${RSCHEMA} ${ctxTastes()}.`}]);
+  S.ideas=(o.ideas||[]).map(x=>Object.assign(fromAI(x),{kind:x.kind||'',q:x.q||'',est:x.est||[]}));jobEnd(()=>openFridge())}catch(e){prog(st,0,e.message,aiFridge)}}
+async function keepIdea(k){const x=S.ideas[k];const r=Object.assign({},x,{id:'perso-'+Date.now().toString(36),img:DEFIMG,x:[],own:1});delete r.kind;
+ if(r.q){try{const L=await findPhotos(r.q);if(L[0])r.ph=await urlToPh(L[0].full)}catch(e){}}
+ if(!addMine(r)){openFridge();return}S.vfOn=false;openR(r.id)}

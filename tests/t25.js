@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch({});let errs=0;
 for(const cs of ['light','dark']){const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,colorScheme:cs,isMobile:true,hasTouch:true});const p=await c.newPage();p.on('pageerror',e=>{errs++;console.log('ERR',e.message)});
-await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.evaluate(()=>localStorage.setItem('dinerApp.instX','1'));await p.reload();await p.waitForTimeout(500);
+await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.evaluate(()=>{localStorage.setItem('dinerApp.instX','1');localStorage.setItem('dinerApp.home',JSON.stringify({'Riz':1,'Œufs':1,'Pâtes':1,'Miel':1,'Ketchup':1,'Frites':1}))});await p.reload();await p.waitForTimeout(500);
 await p.click('#pcard');await p.waitForTimeout(500);await p.evaluate(()=>document.getElementById('tsA').scrollIntoView());await p.waitForTimeout(200);await p.screenshot({path:`/tmp/ce-soir-tests/ing-${cs}.png`});
 await p.evaluate(()=>{const s=document.getElementById('sheet');s.scrollTop=s.scrollHeight});await p.waitForTimeout(200);await p.screenshot({path:`/tmp/ce-soir-tests/sheetend-${cs}.png`});
 await p.click('#back');await p.waitForTimeout(500);await p.click('#addC').catch(()=>{});

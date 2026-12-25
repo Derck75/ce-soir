@@ -7,7 +7,7 @@ await p.route('https://relais.test/**',async r=>{calls++;const body=JSON.parse(r
  const o=buy?{zones:[],items:[{n:'Pavés de saumon',q:'2',c:.95,a:true},{n:'Tofu',q:'',c:.8,a:true},{n:'Ketchup',q:'1',c:.9,a:true},{n:'Chips',q:'',c:.4,a:true}]}:{zones:['frigo'],items:[{n:'Œufs',q:'6',c:.9},{n:'Skyr',q:'',c:.8},{n:'Mozzarella',q:'',c:.7},{n:'Kimchi',q:'',c:.6}]};
  await new Promise(r=>setTimeout(r,400));r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},body:JSON.stringify({provider:'test',model:'m',text:JSON.stringify(o),imgs})})});
 await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.waitForTimeout(300);
-await p.evaluate(()=>{localStorage.setItem('dinerApp.ai',JSON.stringify({u:'https://relais.test',k:'x'}));const R=window.__d.R;localStorage.setItem('dinerApp.cart',JSON.stringify([{id:R.find(r=>/saumon/i.test(r.t)).id,p:2}]));const h=JSON.parse(localStorage.getItem('dinerApp.home')||'null');});
+await p.evaluate(()=>{localStorage.setItem('dinerApp.ai',JSON.stringify({u:'https://relais.test',k:'x'}));const R=window.__d.R;localStorage.setItem('dinerApp.cart',JSON.stringify([{id:R.find(r=>/saumon/i.test(r.t)).id,p:2}]));localStorage.setItem('dinerApp.home',JSON.stringify({'Œufs':1,'Skyr':1,'Parmesan':1,'Citrons':1,'Riz':1}))});
 await p.reload();await p.waitForTimeout(500);await p.click('[data-t="cart"]');await p.waitForTimeout(300);
 await p.click('#cartMenu');await p.waitForTimeout(300);await p.click('#phGo');await p.waitForTimeout(700);await p.screenshot({path:`/tmp/ce-soir-tests/ph${dark}_pick.png`});
 const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.click('#pcGal')]);await fc.setFiles([F,F,F,F]);
