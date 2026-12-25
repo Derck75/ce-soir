@@ -23,3 +23,4 @@
 - 2026-12-24 : une sauvegarde importée complète le téléphone, elle n'y remplace rien. Une coche retient la quantité prise.
 - 2026-12-24 : règle de sécurité (CSP) dans la page, avec l'empreinte du script : aucun autre script ne s'exécute. L'adresse et le code du relais ne sont plus partagés ni exportés.
 - 2026-12-24 : écartés : WebSocket (iOS coupe les connexions en arrière-plan), React ou un outil de construction, base de données externe.
+- 2026-12-25 : le relais n'a qu'une adresse, celle de la version en ligne (`preview_urls = false`). Les aperçus de branche Cloudflare restent en échec exprès : réussis, ils feraient publier l'adresse du relais dans les commentaires publics des pull requests. Pour enlever la croix rouge : Cloudflare > ce-soir-ia > Settings > Build > Branch control, décocher « Enable Preview Builds ».

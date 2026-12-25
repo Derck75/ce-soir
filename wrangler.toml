@@ -3,6 +3,9 @@ name = "ce-soir-ia"
 main = "relais/worker.js"
 compatibility_date = "2026-12-01"
 keep_vars = true
+# Une seule adresse : celle de la version en ligne.
+preview_urls = false
+# Pas de bloc « previews » : un aperçu de branche réussi ferait publier l'adresse du relais dans la pull request.
 
 # L'app elle-même. Fichiers envoyés : .assetsignore ; le reste des adresses va au relais.
 [assets]
