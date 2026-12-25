@@ -49,7 +49,8 @@ function defaisable(cles,geste){const lire=k=>aplat(k,LS.get(k,null)),avant=cles
    const v=rebati(k,new Map([...[...A.keys()].filter(c=>M.has(c)),...[...M.keys()].filter(c=>!A.has(c))].map(c=>[c,M.get(c)])));if(v!=null)neuf[k]=v});
   if(ecrireTout(neuf,(k,v)=>LS.set(k,v)))for(const k in neuf)RELIRE[k]?.(neuf[k])}}
 const RELIRE={favs:v=>favs=v,hidden:v=>hidden=v,homeX:v=>homeX=v,xtra:v=>xtra=v,home:v=>home=v,need:v=>need=v,chk:v=>chk=v,gph:v=>gph=v,week:v=>week=v,vt:v=>vt=v,cart:v=>cart=v,hist:v=>hist=v,pf3:v=>pf=v,defPortions:v=>defP=v,mine:poserMiennes};
-// Recettes perso : la liste générale suit (ajoutées, remplacées, retirées)
+// Recettes perso : la liste générale suit (ajoutées, remplacées, retirées). Celle qu'on est en train de lire ou de cuisiner reste jusqu'à sa fermeture.
+const horsListe=id=>{const i=R.findIndex(r=>r.id===id);if(i>=0&&R[i].own&&!mine.some(m=>m.id===id))R.splice(i,1)};
 function poserMiennes(L){const avant=new Map(mine.map(m=>[m.id,m])),apres=new Map(L.map(m=>[m.id,m]));mine=L;ingIdx=null;
- avant.forEach((m,id)=>{if(!apres.has(id)){const i=R.findIndex(r=>r.id===id);if(i>=0&&R[i].own)R.splice(i,1)}});
+ avant.forEach((m,id)=>{if(!apres.has(id)&&id!==S.open)horsListe(id)});
  apres.forEach((m,id)=>{if(avant.get(id)===m)return;panNorm(m);const i=R.findIndex(r=>r.id===id);if(i<0)R.push(m);else R[i]=m})}

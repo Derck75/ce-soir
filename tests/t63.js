@@ -55,7 +55,7 @@ async()=>{const p=await page({homeV2:1,home:{},mine:[rec('a',[[100,'g','radis',0
 
 // 7. Vieille sauvegarde : l'avis de l'autre profil et la photo refaite restent
 async()=>{const p=await page({homeV2:1,me:0,vt:{'bo-bun':{0:1}},gph:{ramen:'9.neuve'}});const vieille=J({v:2,at:'2026-12-01',vt:{'bo-bun':{0:-1,1:-1},ramen:{1:1}},gph:{ramen:'1.vieille','perso-z':'1.a'}});
- await p.evaluate(s=>{__d.doImport(new File([s],'x.json'))},vieille).catch(()=>{});await at(p,900);const v=[await ls(p,'vt'),await ls(p,'gph')];ok(J(v)===J([{'bo-bun':{0:1,1:-1},ramen:{1:1}},{ramen:'9.neuve','perso-z':'1.a'}]),'avis et photos : '+J(v))},
+ await Promise.all([p.waitForEvent('load',{timeout:15000}),p.evaluate(s=>{__d.doImport(new File([s],'x.json'))},vieille).catch(()=>{})]);await at(p,300);const v=[await ls(p,'vt'),await ls(p,'gph')];ok(J(v)===J([{'bo-bun':{0:1,1:-1},ramen:{1:1}},{ramen:'9.neuve','perso-z':'1.a'}]),'avis et photos : '+J(v))},
 
 // 8. « J'ai que ça » ne demande jamais un appareil absent
 async()=>{const noms=['Riz','Pâtes','Frites','Saumon','Aiguillettes de poulet','Brocolis','Sauce soja / Maggi','Miel','Lait de coco','Curry','Coulis de tomate','Pesto'],stock=Object.fromEntries(noms.map(x=>[x,1]));
@@ -69,6 +69,14 @@ async()=>{const noms=['Riz','Pâtes','Frites','Saumon','Aiguillettes de poulet',
 async()=>{await Promise.all([['17 Pro Max',440,956,62,34,1],['17',402,874,62,34,1],['15',393,852,59,34,1],['13 mini',375,812,50,34,1],['SE',375,667,20,0,0],['15 dans Safari',393,660,0,0,0]].map(async([n,w,h,sat,sab,tout])=>{const p=await page({homeV2:1},{viewport:{width:w,height:h}});
   await p.addStyleTag({content:`:root{--sat:${sat}px!important;--sab:${sab}px!important}`});await at(p,300);
   const m=await p.evaluate(()=>{const y=s=>document.querySelector(s).getBoundingClientRect();return{barre:y('.tabs').top,go:y('.pact').bottom,rac:y('.tiles').bottom,large:document.documentElement.scrollWidth}});
-  ok(m.go<=m.barre,n+' : « Cuisiner ça » sous la barre '+J(m));if(tout)ok(m.rac<=m.barre,n+' : raccourcis sous la barre '+J(m));ok(m.large<=w,n+' : déborde '+m.large);await p.context().close()}))}];
+  ok(m.go<=m.barre,n+' : « Cuisiner ça » sous la barre '+J(m));if(tout)ok(m.rac<=m.barre,n+' : raccourcis sous la barre '+J(m));ok(m.large<=w,n+' : déborde '+m.large);await p.context().close()}))},
+
+// 10. B a une recette ouverte, puis en cuisine, quand A la supprime : B peut finir, elle disparaît une fois refermée. Une carte restée à l'écran ne bloque rien.
+async()=>{const rel=await nouveau(),A=await tel(rel,{mine:[rec('perso-1',[[1,'','radis',0]],{t:'Radis au beurre',s:['Laver.','Trancher.','Servir.']}),rec('perso-2',[[1,'','navet',0]])]});await ech(A);const B=await tel(rel);await ech(B);const err=[];B.on('pageerror',e=>err.push(e.message));
+ await clic(B,{o:'perso-1'});await at(B,400);await A.click('[data-t=rec]');await clic(A,{ed:'perso-1'});await A.waitForSelector('#edDel');await A.click('#edDel');await ech(A,B);
+ await B.evaluate(()=>document.getElementById('pp').click());ok(/Radis au beurre/.test(await B.textContent('#sheet')),'recette ouverte devenue vide');
+ await B.evaluate(()=>document.getElementById('ckGo').click());await at(B,300);await B.evaluate(()=>document.getElementById('ckN').click());await at(B,300);ok(/Trancher/.test(await B.textContent('#cook')),'cuisine interrompue');
+ await B.evaluate(()=>{closeCook();closeR()});await at(B,500);await B.click('[data-t=rec]');await at(B,200);ok(!await B.locator('[data-o="perso-1"]').count(),'recette supprimée encore proposée');
+ await clic(B,{o:'perso-1'});await at(B,300);ok(!await B.locator('#sheet.on').count(),'fiche vide ouverte');await clic(B,{o:'perso-2'});await at(B,300);ok(/perso-2/.test(await B.textContent('#sheet')),'plus rien ne s\'ouvre');ok(!err.length,'erreur : '+err[0])}];
 const N=process.argv.slice(2).map(Number);await Promise.all(essais.filter((f,i)=>!N.length||N.includes(i+1)).map(f=>f().catch(e=>ok(0,'essai interrompu : '+e.message.split('\n')[0]+' '+(e.stack.match(/t63\.js:\d+/)||'')))));
 await T.fin()})();
