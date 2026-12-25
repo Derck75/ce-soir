@@ -15,7 +15,7 @@ LS.set=(k,v)=>{if(!PARTAGE.includes(k)||!partageOn()&&!LS.get('fyOff',0))return 
 
 const DEV=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
 let numLot=0,enCours=null,essais=0,plusTard=0,dernier=0,refuse='',fyMsg='',minuterie=0;
-const bientot=()=>{clearTimeout(minuterie);minuterie=setTimeout(()=>partager(),1000)};
+const bientot=()=>{clearTimeout(minuterie);minuterie=setTimeout(()=>partager(),600)};
 const souci=(texte,st=0)=>Object.assign(new Error(texte),{st});
 async function envoyer(chemin,corps,ms=8000,fin=0){const photo=corps instanceof Blob,b=photo?corps:JSON.stringify(corps);let r;
  try{r=await fetch(ai.u+chemin,{method:'POST',headers:{'x-app-token':ai.k,'content-type':photo?corps.type:'application/json'},body:b,signal:AbortSignal.timeout(ms),keepalive:!!fin&&b.length<6e4})}
@@ -111,8 +111,8 @@ let doigt=0,redT=0;['touchstart','pointerdown'].forEach(t=>addEventListener(t,()
 function redessiner(){clearTimeout(redT);if(doigt||S.open||S.edit||S.vfOn||S.hold||document.querySelector('.pop.on,.sht.on,#menu,#phc,#fzp')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)){redT=setTimeout(redessiner,700);return}
  const y=$('app').scrollTop;render();$('app').scrollTop=y}
 
-// Quand : à l'ouverture, au retour dans l'app ou du réseau, juste après un changement, en partant ; sinon toutes les 20 s (6 s dans Courses), app visible seulement
-setInterval(()=>{if(!document.hidden&&Date.now()-dernier>(S.tab==='cart'?6e3:2e4))partager()},3000);
+// Quand : à l'ouverture, au retour dans l'app ou du réseau, juste après un changement, en partant ; sinon toutes les 20 s (4 s dans Courses : à deux dans le magasin, la coche de l'autre se voit en moins de 5 s), app visible seulement
+setInterval(()=>{if(!document.hidden&&Date.now()-dernier>(S.tab==='cart'?3e3:19e3))partager()},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(LS.get('fyq',[]).length)partager({fin:1})}else{plusTard=0;partager()}});
 addEventListener('online',()=>{plusTard=0;partager()});addEventListener('offline',()=>etatMaj());
 // Une autre fenêtre de l'app (Mac) a changé une donnée : celle-ci la relit, sinon elle l'effacerait au prochain enregistrement
