@@ -23,8 +23,9 @@ ok(a.set.length===1&&a.set[0][1]===null,'envoi refait : la modification de l\'au
 const n0=(await F({ep,n:99})).n;a=await F({ep,n:n0,dev:'A',lot:3,ops:[[['favs','pad-thai'],1]]});ok(a.n===n0,'compteur qui bouge pour rien');
 a=await F({ep,n:n0,dev:'A',lot:4,ops:[[['__proto__','x'],1],[['ai'],{k:'x'}],[['r','gros'],'x'.repeat(1.6e6)],'rien',[['favs','omurice'],1]]});ok(a.refus.length===4&&obj((await F({})).set)['favs/omurice']===1,'refus : '+JSON.stringify(a).slice(0,200));
 ok((await F({ep:'autre',n:2})).autre===1,'autre foyer');
-// Deux téléphones en même temps, cent envois croisés : tout y est
-let nn=(await F({ep,n:0})).n;await Promise.all([...Array(100)].map((_,i)=>F({ep,n:nn,dev:i%2?'C':'D',lot:i,ops:[[['homeX','produit '+i],1]]})));ok((await F({})).set.filter(x=>x[0][0]==='homeX').length===100,'envois croisés perdus');
+// Huit téléphones en même temps, cent envois croisés, chacun ses lots l'un après l'autre : tout y est
+let nn=(await F({ep,n:0})).n;await Promise.all([...Array(8)].map(async(_,t)=>{for(let i=t;i<100;i+=8)await F({ep,n:nn,dev:'T'+t,lot:i+1,ops:[[['homeX','produit '+i],1]]})}));
+ok((await F({})).set.filter(x=>x[0][0]==='homeX').length===100,'envois croisés perdus');
 // Photos : gardées une fois, publiques mais impossibles à deviner, jamais autre chose qu'une image
 const jpg=new Uint8Array([0xff,0xd8,0xff,0xe0,...Array(200).fill(7)]),h1=await q('/api/photo',jpg),h2=await q('/api/photo',jpg);ok(/^[0-9a-f]{64}$/.test(h1.j.id)&&h1.j.id===h2.j.id,'photo : '+JSON.stringify(h1.j));
 const g=await q('/photo/'+h1.j.id,undefined,{});ok(g.s===200&&g.j.length===204&&g.h.get('content-type')==='image/jpeg'&&g.h.get('x-content-type-options')==='nosniff','photo relue');ok((await q('/photo/'+'0'.repeat(64),undefined,{})).s===404,'photo inconnue');

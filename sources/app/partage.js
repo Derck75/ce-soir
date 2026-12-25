@@ -3,7 +3,7 @@
 //  fy  = {ep, n, at} : le foyer rejoint, le dernier changement reçu, l'heure du dernier échange
 //  fyq = chemins changés ici et pas encore envoyés, notés aussi pendant un arrêt ; leur valeur est lue au moment de l'envoi
 //  fyp = envoi en cours ; sans réponse il repart tel quel, et le relais ne l'applique jamais deux fois
-//  fyOff = partage arrêté sur ce téléphone
+//  fyOff = partage en pause sur ce téléphone
 const _lsSet=LS.set.bind(LS),oublier=(...L)=>L.forEach(k=>localStorage.removeItem('dinerApp.'+k));
 const partageOn=()=>ONLINE_OK&&!!(ai.u&&ai.k)&&!LS.get('fyOff',0)&&!LS.get('lock',0);
 // Chaque enregistrement note ce qui change. La note est écrite avant la donnée : un arrêt brutal ne fait jamais oublier un envoi.
@@ -32,7 +32,7 @@ function partager({force=0,fin=0}={}){if(enCours||!partageOn()||!force&&(Date.no
  return enCours=Promise.resolve(navigator.locks?navigator.locks.request('ce-soir-partage',{ifAvailable:true},l=>l&&va()):va()).finally(()=>{enCours=null;etatMaj()})}
 async function tour(fin){if(navigator.onLine===false)throw souci('Pas de connexion Internet');
  if(!LS.get('fy',null)){if(fin)return;if(!await rejoindre())return}
- for(let k=0;k<50;k++){if(!fin)await deposerPhotos();
+ for(let k=0;k<50;k++){if(!fin)await deposerPhotos();if(!partageOn())return;// arrêté entre-temps
   const f=LS.get('fy',null),r=await envoyer('/api/foyer',{ep:f.ep,n:f.n,...prendreLot()},8000,fin);
   if(r.ferme)return fermeAilleurs();
   if(r.autre){if(!await rejoindre())return;continue}// foyer recréé, ou autre relais
@@ -56,19 +56,22 @@ function recevoir(set){const q=new Set(LS.get('fyq',[])),neuf={},M={};
 function poseRecette(L,id,v){if(v==null)return L.filter(m=>m.id!==id);const m=isObj(v)&&cleanR({...v,id});if(!m)return L;
  const i=L.findIndex(x=>x.id===id);if(i<0)return L.concat(m);if(!m.ph&&/^data:/.test(L[i].ph||''))m.ph=L[i].ph;return L.with?L.with(i,m):L.map((x,j)=>j===i?m:x)}
 
-// Premier contact, ou foyer recréé. Foyer vide : ce téléphone y met ses données. Sinon le foyer fait foi et ce téléphone y ajoute ce qu'il est seul à avoir :
-// ses recettes, favoris, avis, repas mangés et produits du stock, et tout ce qui a changé ici sans avoir été envoyé (hors connexion, ou partage arrêté).
+// Premier contact, ou foyer recréé. Foyer vide : ce téléphone y met ses données. Sinon le foyer fait foi et ce téléphone y ajoute ce qu'il est seul à avoir
+// (recettes, favoris, avis, repas mangés, produits, plats et articles des Courses, semaine, allergies) et tout ce qui a changé ici sans avoir été envoyé.
 // S'il vient de l'ancien partage, il y ajoute tout ce qu'il a changé depuis.
+const AJOUTE=/^\["(?:r|favs|vt|hist|homeX|xtra|cart|week)"|^\["pf3","[01]","alg\|/;
 let rouvrir=0;// « Activer le partage » après un effacement : ce téléphone remplit de nouveau le foyer
 async function rejoindre(){const demander=()=>envoyer('/api/foyer',{ep:'',n:0,ref:1},3e4),paires=M=>[...M].map(([c,x])=>[JSON.parse(c),JSON.parse(x)]),plat=L=>new Map(L.map(([p,v])=>[JSON.stringify(p),JSON.stringify(range(v))]));
  let r=await demander();if(r.ferme&&!rouvrir){fermeAilleurs();return false}
  const avant=typeof ancienPartage==='function'?await ancienPartage(!r.n):null;await deposerPhotos(_lsSet);// déposer une photo n'est pas modifier la recette : ailleurs elle a pu être supprimée
- if(!r.n){oublier('fyp');_lsSet('fyq',[]);// ce qui change pendant l'envoi est noté et part juste après
+ const notes=enAttente();if(!r.n){oublier('fyp');_lsSet('fyq',[]);// ce qui change pendant l'envoi est noté et part juste après
   const s=await envoyer('/api/foyer',{semis:1,ouvrir:rouvrir,ops:paires(toutAplat()),...(avant?{depart:paires(avant)}:{})},6e4);
   if(s.seme){if(!_lsSet('fy',{ep:s.ep,n:s.n,at:Date.now()}))throw souci(FULLMSG);rouvrir=0;ancienFini();return true}
   r=await demander()}
- const F=plat(r.set),ici=toutAplat(),seuls=avant&&r.ref?differences(ancienneSemaine(plat(r.ref)),ici).filter(c=>!dOrigine(c,ici.get(c),F)):[...ici.keys()].filter(c=>!F.has(c)&&/^\["(r|favs|vt|hist|homeX)"/.test(c)),miens=[...new Set([...seuls,...LS.get('fyq',[])])];
+ const F=plat(r.set),ici=toutAplat(),seuls=avant&&r.ref?differences(ancienneSemaine(plat(r.ref)),ici).filter(c=>!dOrigine(c,ici.get(c),F)):[...ici.keys()].filter(c=>!F.has(c)&&AJOUTE.test(c)),miens=[...new Set([...seuls,...notes,...enAttente()])];
  miens.forEach(c=>ici.has(c)?F.set(c,ici.get(c)):F.delete(c));
+ // Même recette des deux côtés, photo seulement ici : elle rejoint la recette du foyer
+ F.forEach((x,c)=>{const ph=c.startsWith('["r"')&&ici.has(c)&&JSON.parse(ici.get(c)).ph,o=ph&&JSON.parse(x);if(o&&!o.ph){F.set(c,JSON.stringify(range({...o,ph})));miens.push(c)}});
  const par={},neuf={};PARTAGE.forEach(k=>par[k]=new Map());F.forEach((x,c)=>par[cleDe(JSON.parse(c))]?.set(c,x));
  for(const k of PARTAGE){if(k==='mine')neuf.mine=[...par.mine].reduce((L,[c,x])=>poseRecette(L,JSON.parse(c)[1],JSON.parse(x)),mine.filter(m=>par.mine.has(JSON.stringify(['r',m.id]))));
   else if(par[k].size||!['pf3','defPortions'].includes(k)){const v=rebati(k,par[k]);if(v!=null)neuf[k]=v}}
@@ -83,14 +86,23 @@ async function deposerPhotos(ranger=LS.set){for(const {id,ph} of mine.filter(m=>
   const m=mine.find(x=>x.id===id);if(m?.ph===ph){m.ph=p;if(!ranger('mine',mine)){m.ph=ph;throw souci(FULLMSG)}}}}
 async function photoAuRelais(ph){const b=await (await fetch(ph)).blob(),{id}=await envoyer('/api/photo',b,3e4);
  try{await (await caches.open('ce-soir-img')).put(`${ai.u}/photo/${id}`,new Response(b,{headers:{'content-type':b.type}}))}catch(e){}return'f:'+id}
-// L'inverse, avant d'effacer le relais ou pour une sauvegarde : la photo revient dans la recette. Introuvable : la recette garde son dessin.
+// L'inverse, avant d'effacer le relais ou pour une sauvegarde : la photo revient dans la recette. Rend '' si le relais ne l'a plus, null s'il ne répond pas.
 const enDonnees=b=>new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=ko;f.readAsDataURL(b)});
-async function photoIci(ph){if(!/^(f:|ph\/)/.test(ph||''))return ph;const u=phSrc(ph);try{const r=(await globalThis.caches?.match(u))||await fetch(u,{signal:AbortSignal.timeout(15000)});if(r.ok)return await enDonnees(await r.blob())}catch(e){}return ph}
-async function reprendrePhotos(){const L=[];for(const m of mine)L.push({...m,ph:await photoIci(m.ph)});const v=L.map(cleanR);if(!_lsSet('mine',v))return false;poserMiennes(v);return true}
+async function photoIci(ph){if(!/^(f:|ph\/)/.test(ph))return ph;const u=phSrc(ph);
+ try{const r=(await globalThis.caches?.match(u))||await fetch(u,{signal:AbortSignal.timeout(15000)});return r.ok?await enDonnees(await r.blob()):r.status===404?'':null}catch(e){return null}}
+// Rend ce qui empêche, ou '' quand toutes les photos sont ici. Foyer déjà effacé ailleurs (force) : celles qui ne reviennent pas laissent la place au dessin.
+async function reprendrePhotos(force){const M=new Map();await Promise.all([...new Set(mine.map(m=>m.ph).filter(Boolean))].map(async ph=>M.set(ph,await photoIci(ph))));
+ if(!force&&[...M.values()].includes(null))return'Une photo n\'a pas pu revenir ici : réessaie avec du réseau.';
+ const v=mine.map(m=>M.has(m.ph)?cleanR({...m,ph:M.get(m.ph)??''}):m);
+ if(!_lsSet('mine',v))return'Pas assez de place pour reprendre les photos ici : exporte d\'abord une sauvegarde.';poserMiennes(v);return''}
 
-// Arrêter : ce téléphone garde ses données et n'échange plus rien. Ce qu'il change reste noté et partira si on rebranche.
-function arreter(){clearTimeout(minuterie);_lsSet('fyOff',1);_lsSet('fyq',[...new Set([...arr(LS.get('fyp',null)?.ops).map(([p])=>JSON.stringify(p)),...LS.get('fyq',[])])]);oublier('fy','fyp');fyMsg=''}
-async function fermeAilleurs(){arreter();fyMsg='Partage effacé depuis un autre téléphone. Tes données sont toujours ici.';await reprendrePhotos();photosParties();redessiner()}
+// Tout ce qui a changé ici et que le relais n'a pas confirmé, envoi en cours compris
+const enAttente=()=>[...new Set([...arr(LS.get('fyp',null)?.ops).map(([p])=>JSON.stringify(p)),...LS.get('fyq',[])])];
+// Arrêter est une pause : rien n'est échangé, mais ce téléphone sait où il en était. À la reprise il reçoit ce qui manque, suppressions comprises, et envoie ce qu'il a changé.
+function arreter(){clearTimeout(minuterie);_lsSet('fyOff',1);fyMsg=''}
+// Quitter le foyer (effacé) : ce qui n'est pas parti reste noté pour un prochain foyer
+function quitter(){arreter();_lsSet('fyq',enAttente());oublier('fy','fyp')}
+async function fermeAilleurs(){quitter();fyMsg='Partage effacé depuis un autre téléphone. Tes données sont toujours ici.';await reprendrePhotos(1);photosParties();redessiner()}
 // Les photos faites par l'IA vivaient au relais : une fois celui-ci effacé, chaque plat reprend la photo de l'app
 function photosParties(){if(Object.keys(gph).length)_lsSet('gph',gph={})}
 

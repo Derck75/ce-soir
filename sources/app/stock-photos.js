@@ -60,7 +60,7 @@ function phApply(){const P=S.ph;let a=0,f=0;const G=cartGroups(cart.filter(c=>R.
  for(const x of P.items){if(!x.on)continue;
   if(x.k==='miss'){delete home[x.st];need[x.st]=1;f++;continue}
   let nm=x.st;if(!nm){nm=x.n;if(!homeX.includes(nm))homeX.push(nm)}home[nm]=1;delete need[nm];a++;
-  if(x.a)G.items.forEach(it=>{if(it.hv===nm||haveOf(it.n)?.name===nm||NORM(it.n).includes(NORM(x.n)))chk[it.key]=1})}
+  if(x.a)G.items.forEach(it=>{if(it.hv===nm||haveOf(it.n)?.name===nm||NORM(it.n).includes(NORM(x.n)))cocher(it)})}
  LS.set('home',home);LS.set('need',need);LS.set('homeX',homeX);LS.set('chk',chk);popClose($('php'));S.ph=null;render();
  toast(`Stock mis à jour : ${a} produit${a>1?'s':''} ajouté${a>1?'s':''}${f?`, ${f} à racheter`:''}`)}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;

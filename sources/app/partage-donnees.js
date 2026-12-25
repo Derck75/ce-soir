@@ -7,7 +7,7 @@ const cleDe=p=>p[0]==='r'?'mine':p[0];
 // Même contenu, même écriture : l'ordre des champs ne compte pas
 const range=x=>Array.isArray(x)?x.map(range):isObj(x)?Object.fromEntries(Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>[k,range(x[k])])):x;
 // Recette telle qu'elle voyage : sans le dessin (toujours le même), ni les photos pas encore déposées au relais
-const legere=m=>{const {img,own,...o}=m;if(/^data:/.test(o.ph||''))delete o.ph;if(o.alts)o.alts=o.alts.filter(x=>!/^data:/.test(x.thumb+x.full));return range(o)};
+const legere=m=>{const {img,own,...o}=m;if(!o.ph||/^data:/.test(o.ph))delete o.ph;if(o.alts)o.alts=o.alts.filter(x=>!/^data:/.test(x.thumb+x.full));return range(o)};
 // Une donnée de l'app (clé k) vers ses chemins : Map(chemin → valeur), tout en texte pour comparer simplement
 function aplat(k,v,M=new Map()){const met=(p,x)=>M.set(JSON.stringify(p),JSON.stringify(x));
  if(v==null)return M;

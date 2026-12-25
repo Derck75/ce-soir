@@ -1,6 +1,5 @@
 // ---------- Réglages > Partage, et la ligne « Hors connexion » de Courses et de Semaine ----------
-const enAttente=()=>LS.get('fyq',[]).length+(LS.get('fyp',null)?.ops?.length||0);
-function etatPartage(){const n=enAttente(),s=n?` · ${n} changement${n>1?'s':''} à envoyer`:'';
+function etatPartage(){const n=enAttente().length,s=n?` · ${n} changement${n>1?'s':''} à envoyer`:'';
  if(!(ai.u&&ai.k))return{t:'Relais non branché'};
  if(LS.get('fyOff',0))return{t:fyMsg||'Arrêté sur ce téléphone'};
  if(navigator.onLine===false)return{t:'Hors connexion'+s,ko:1};
@@ -20,4 +19,5 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(t.id==='fyGo'){haptic();oublier('fyOff');fyMsg='';rouvrir=1;render();await partager({force:1});if(S.sp==='sync')render();return}
  // Deux touches pour effacer : la première demande confirmation sur le bouton même
  if(t.id==='fyDel'){haptic();if(!t.dataset.ok){t.dataset.ok=1;t.textContent='Toucher encore pour effacer';setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.textContent='Tout effacer du relais'}},4000);return}
-  t.disabled=true;t.textContent='Effacement…';try{if(!await reprendrePhotos())throw new Error('Pas assez de place pour reprendre les photos ici : exporte d\'abord une sauvegarde.');await envoyer('/api/foyer/effacer',{},3e4);arreter();photosParties();fyMsg='Relais effacé. Tes données sont toujours sur ce téléphone.'}catch(x){toast(x.message)}render()}});
+  t.disabled=true;t.textContent='Effacement…';arreter();await enCours;// aucun échange ne remet une photo au relais pendant qu'on l'efface
+  try{const non=await reprendrePhotos();if(non)throw new Error(non);await envoyer('/api/foyer/effacer',{},3e4);quitter();photosParties();fyMsg='Relais effacé. Tes données sont toujours sur ce téléphone.'}catch(x){oublier('fyOff');toast(x.message)}render()}});

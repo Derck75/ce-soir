@@ -19,8 +19,8 @@
   if(!arm)haptic();
   if(el.dataset.swi!==undefined){itemSwipe(el,c,el.dataset.swi,dx<0,v);return}
  if(dx<0)removeDish(el,c,id,v);
-  else{el.classList.add('arm');cart=cart.map(x=>x.id===id?{...x,off:x.off?0:1}:x);LS.set('cart',cart);const on=cart.find(x=>x.id===id)?.off;el.classList.toggle('off',!!on);
-   settle(el,c);setTimeout(()=>{render();toast(on?'Mis en attente : ses ingrédients sortent de la liste':'Remis dans la liste')},430)}};
+  else{el.classList.add('arm');const undo=defaisable(['cart'],()=>{cart=cart.map(x=>x.id===id?{...x,off:x.off?0:1}:x);LS.set('cart',cart)}),on=cart.find(x=>x.id===id)?.off;el.classList.toggle('off',!!on);
+   settle(el,c);setTimeout(()=>{render();if(on)toast('',()=>morph(undo),'Annuler')},430)}};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',end,{passive:true});
  document.addEventListener('click',e=>{if(lock===1&&e.target.closest('.cdw')){e.stopPropagation();e.preventDefault();lock=0}},true)})();
 
@@ -37,9 +37,9 @@ function itemSwipe(el,c,key,del,v){LS.set('swHint',1);const W=el.offsetWidth;el.
 function sortDesCourses(id){return defaisable(['cart','skip','chk'],()=>{cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
  const n={};for(const [k,L] of Object.entries(LS.get('skip',{}))){const r=L.filter(x=>x!==id);if(r.length)n[k]=r}LS.set('skip',n);recocher()})}
 // Des plats entrent dans la liste. Rend le nombre de plats ajoutés.
-function auxCourses(plats){const neufs=plats.filter(x=>!cart.some(c=>c.id===x.id));if(neufs.length){cart=[...cart,...neufs];LS.set('cart',cart);recocher(neufs.map(x=>x.id))}return neufs.length}
-// Une coche vaut pour la quantité prise : elle s'efface si plus aucun plat n'a besoin de l'article, ou si un plat ajouté en demande davantage
-function recocher(ajoutes=[]){const reste=new Set(cartGroups(cart.map(c=>({...c,off:0}))).items.filter(x=>!x.dish?.some(id=>ajoutes.includes(id))).map(x=>x.key)),n=Object.fromEntries(Object.entries(chk).filter(([k,v])=>v&&reste.has(k)));
+function auxCourses(plats){const neufs=plats.filter(x=>!cart.some(c=>c.id===x.id));if(neufs.length){recocher();cart=[...cart,...neufs];LS.set('cart',cart)}return neufs.length}
+// Les coches dont plus aucun plat n'a besoin s'effacent : elles ne doivent pas cocher d'avance un plat ajouté plus tard
+function recocher(){const reste=new Set(cartGroups(cart.map(c=>({...c,off:0}))).items.map(x=>x.key)),n=Object.fromEntries(Object.entries(chk).filter(([k,v])=>v&&reste.has(k)));
  if(Object.keys(n).length<Object.keys(chk).length)LS.set('chk',chk=n)}
 function removeDish(el,c,id,v=0){
  const quick=matchMedia('(prefers-reduced-motion:reduce)').matches,W=el.offsetWidth;

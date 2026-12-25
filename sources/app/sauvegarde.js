@@ -11,12 +11,12 @@ const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphon
  mine:[o=>Array.isArray(o)?o.map(cleanR).filter(Boolean):null,(a,b)=>uniqBy([...b,...arr(a)],x=>x.id)],// en double : la version du téléphone gagne
  hist:[o=>Array.isArray(o)?o.filter(x=>isObj(x)&&idOk(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.d)).map(x=>({id:x.id,d:x.d})):null,(a,b)=>uniqBy([...arr(a),...b],x=>x.id+x.d).sort((x,y)=>x.d<y.d?1:-1).slice(0,60)],
  favs:[idList,join2],hidden:[idList,join2],homeX:[names,join2],xtra:[names,join2],
- home:[flags,(a,b)=>vide(home)?b:home],need:[flags,(a,b)=>vide(home)?ici(need,b):need],chk:[flags,(a,b)=>cart.length||xtra.length?chk:b],
+ home:[flags,(a,b)=>vide(home)?b:home],need:[flags,(a,b)=>vide(home)?ici(need,b):need],chk:[o=>mapOf(o,(k,v)=>nameOk(k)&&!!v,v=>v.q>0?{q:+v.q}:1),(a,b)=>cart.length||xtra.length?chk:b],
  cart:[o=>Array.isArray(o)?uniqBy(o.filter(x=>isObj(x)&&idOk(x.id)).map(x=>({id:x.id,p:Math.max(1,Math.min(12,Math.round(+x.p)||2)),...(x.off?{off:1}:{})})),x=>x.id):null,(a,b)=>[...cart,...b.filter(x=>!cart.some(c=>c.id===x.id))]],
  week:[o=>isObj(o)?mapOf(semaineIso(o),(k,v)=>idOk(v),v=>v):null,ici],
  skip:[o=>mapOf(o,(k,v)=>nameOk(k)&&Array.isArray(v),idList),(a,b)=>{const o={...a};for(const k in b){const L=b[k].filter(id=>!cart.some(c=>c.id===id));if(L.length)o[k]=join2(o[k],L)}return o}],
- vt:[o=>mapOf(o,(k,v)=>idOk(k)&&isObj(v),v=>mapOf(v,(p,x)=>/^[01]$/.test(p)&&(x===1||x===-1),x=>x)),merge],
- gph:[o=>mapOf(o,(k,v)=>idOk(k)&&/^[\w.-]{1,40}$/.test(v),v=>v),merge],
+ vt:[o=>mapOf(o,(k,v)=>idOk(k)&&isObj(v),v=>mapOf(v,(p,x)=>/^[01]$/.test(p)&&(x===1||x===-1),x=>x)),(a,b)=>{const o={...b};for(const id in a)o[id]=ici(a[id],b[id]);return o}],// chaque profil a son avis
+ gph:[o=>mapOf(o,(k,v)=>idOk(k)&&/^[\w.-]{1,40}$/.test(v),v=>v),ici],
  eq:[o=>mapOf(o,(k,v)=>/^\w{1,20}$/.test(k)&&(v===0||v===1),v=>v),ici],
  defPortions:[o=>NP.includes(o)?o:null,(a,b)=>a??b],
  pf3:[o=>Array.isArray(o)&&o.length===2&&o.every(isObj)?o.map((p,i)=>({...DEF_PF[i],name:txt(p.name,40),love:txt(p.love,600),allergy:txt(p.allergy,300),excl:arr(p.excl).filter(x=>Object.hasOwn(XE,x)),lf:!!p.lf,...(Array.isArray(p.alg)?{alg:p.alg.filter(x=>ALGK.has(x))}:{}),...(Array.isArray(p.cui)?{cui:p.cui.filter(x=>/^\w{1,20}$/.test(x))}:{})})):null,gouts],
@@ -24,7 +24,7 @@ const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphon
 function bkData(){const o={v:2,at:new Date().toISOString()};Object.keys(BK).forEach(k=>o[k]=LS.get(k,null));return o}
 // Le fichier est prêt avant qu'on touche Exporter : iOS n'ouvre le partage que dans la foulée du geste. Les photos gardées au relais y reviennent.
 let bkF=null,bkT=0;
-async function bkPrepare(){bkF=null;const o=bkData();if(o.mine)o.mine=await Promise.all(o.mine.map(async m=>({...m,ph:await photoIci(m.ph)})));bkT=Date.now();return bkF=new File([JSON.stringify(o)],'ce-soir-sauvegarde.json',{type:'application/json'})}
+async function bkPrepare(){bkF=null;const o=bkData();if(o.mine)o.mine=await Promise.all(o.mine.map(async m=>m.ph?{...m,ph:await photoIci(m.ph)??m.ph}:m));bkT=Date.now();return bkF=new File([JSON.stringify(o)],'ce-soir-sauvegarde.json',{type:'application/json'})}
 async function doExport(){const m=$('bkM');if(m)m.textContent='';let f=bkF;if(!f||Date.now()-bkT>6e4){if(m)m.textContent='Préparation…';f=await bkPrepare();if(m)m.textContent=''}
  if(navigator.canShare?.({files:[f]}))navigator.share({files:[f],title:'Ce soir : sauvegarde'}).catch(e=>{if(e.name==='NotAllowedError'&&m)m.textContent='Le fichier est prêt, touche encore Exporter.'});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}
 async function doImport(file){let o;try{o=JSON.parse(await file.text())}catch(e){throw new Error('Ce fichier est illisible.')}

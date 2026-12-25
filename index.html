@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24Pzdj+REOSDSnNWeT07rcCWGUNIY8qFkt260RNGg7I=' 'sha256-60t/cOzwMqm2qAZSL91ygzMlFTWOwcR9+yZOs1IqSyg='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24Pzdj+REOSDSnNWeT07rcCWGUNIY8qFkt260RNGg7I=' 'sha256-jIGWurqLZ17eX0Cax+iU61h4CUW3PB9uDS0NeK7Gjms='; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src blob:; font-src data:; connect-src 'self' https: data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="version" content="ce-soir-v31">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,6 +36,7 @@ svg{display:block}
 .srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin-top:14px;min-height:48px;color:var(--ink3);box-shadow:var(--sh)}
 .srch input{border:0;outline:0;flex:1;font:inherit;font-size:16px;background:transparent;color:var(--ink);min-height:44px}
 .srch input::placeholder{color:var(--ink3)}
+input:placeholder-shown{text-overflow:ellipsis}
 .srch input:focus-visible{outline:0}
 .srch:focus-within{border-color:var(--acc)}
 /* chips */
@@ -259,7 +260,8 @@ svg{display:block}
 .ing li>span{font-size:15px;line-height:1.35}.ing li>span>b{min-width:0!important;margin-right:2px}
 .ing small.hv,.ing small.nv{display:block;margin-top:1px}
 .ing .nh{font-size:12px!important;min-height:32px!important;padding:0 11px!important}
-.em{width:34px;height:34px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:20px;line-height:1}
+/* Dessin ou photo : la même vignette blanche, en clair comme en sombre */
+.em{width:34px;height:34px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06);display:grid;place-items:center;font-style:normal;font-size:20px;line-height:1}
 .em2{margin-right:8px;font-size:18px}
 .ex button,.ex.pick button{gap:6px}
 .lnk{display:block;margin:14px auto 0;font-size:13px;font-weight:600;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;min-height:36px}
@@ -286,7 +288,7 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .cks.cur p{-webkit-line-clamp:unset;display:block;font-size:22px;line-height:1.42;color:var(--ink);font-weight:500;letter-spacing:-.01em}
 .ckhh{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);font-weight:750;margin-bottom:4px}
 .cki{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.cki li{display:flex;align-items:center;gap:10px;font-size:15px}.cki .em{background:var(--card);width:32px;height:32px;font-size:18px}.cki b{color:var(--acc);font-weight:700}
+.cki li{display:flex;align-items:center;gap:10px;font-size:15px}.cki .em{width:32px;height:32px;font-size:18px}.cki b{color:var(--acc);font-weight:700}
 .cks .tmb{margin-top:14px}
 .ckf{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;padding:10px var(--g) calc(12px + var(--sab));border-top:1px solid var(--line);background:var(--card)}
 .ckf .btn{min-height:54px;font-size:17px}
@@ -328,7 +330,7 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .pgh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .hacts{display:flex;gap:8px;margin-bottom:10px}.hb{width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--sh),inset 0 0 0 .5px var(--line);display:grid;place-items:center;color:var(--ink)}.hb svg{width:20px;height:20px}.hb:active{transform:scale(.92)}
 .crx{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--ink3);font-size:17px;flex:none;display:grid;place-items:center}.crx.s{width:28px;height:28px;margin-left:4px}
-.cprog{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font-size:13px;color:var(--ink3);font-weight:600}.cprog b{color:var(--ink)}.cprog i{flex:1;height:6px;border-radius:3px;background:var(--soft2);overflow:hidden}.cprog u{display:block;height:100%;background:var(--grn);border-radius:3px;transition:width var(--t4) var(--ease)}
+.cprog{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font-size:13px;color:var(--ink3);font-weight:600}.cprog b{color:var(--ink)}.cprog i{flex:1;height:6px;border-radius:3px;background:var(--soft2);overflow:hidden}.cprog u{display:block;height:100%;background:var(--home);border-radius:3px;transition:width var(--t4) var(--ease)}
 .ry{background:var(--card);border-radius:20px;box-shadow:var(--sh),inset 0 0 0 .5px var(--line);padding:6px 14px 4px;margin:14px 0}
 .ry h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:750;margin:10px 2px 4px}
 .crw{display:flex;align-items:center}.crw .cr{flex:1}
@@ -338,7 +340,7 @@ body.kb .tabs{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
 .cr span{flex:1;min-width:0}.cr b{color:var(--acc);font-weight:700;margin-right:2px}
 .cr small{color:var(--ink3);font-size:12px;font-weight:600}
 .ck2{width:26px;height:26px;border-radius:50%;border:1.75px solid var(--ink3);flex:none;display:grid;place-items:center;transition:background var(--t2),border-color var(--t2),transform var(--t2) var(--spring)}
-.cr.on .ck2{background:var(--grn);border-color:var(--grn);transform:scale(1.08)}
+.cr.on .ck2{background:var(--home);border-color:var(--home);transform:scale(1.08)}
 .cr.on span{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--ink3)}.cr.on b{color:var(--ink3)}
 .ry.dn{opacity:.75}
 /* Bloc replié : le titre s'ouvre au toucher */
@@ -1763,34 +1765,45 @@ const RSCHEMA=`Réponds en JSON strict : {"t":titre court en français,"d":descr
 function ctxTastes(cuisiner=true){return'Profils : '+pf.map((p,i)=>{const A=algDe(p);return`personne ${i+1} : ${A.length?'ALLERGIE, aucune trace de '+A.join(', ')+' ; ':''}${p.allergy?'régime : '+p.allergy+' ; ':''}${p.lf?'sans lactose ; ':''}ne mange pas ${p.excl.join(', ')||'rien'}${p.love?' ; adore '+p.love:''}`}).join(' | ')+(cuisiner?'. Cuisine : '+(equipIA()||'équipement courant'):'')}
 const deNom=s=>String(s).replace(/\b(la )?personne ([12])\b/gi,(m,a,i)=>pn(i-1));
 // ---------- vide-frigo sans IA ----------
-// Féculent : ce qu'on cherche, son nom, l'étape, et celle d'une maison sans air fryer
-const STARCH=[[/riz/i,'Riz','Riz express 2 min au micro-ondes, ou riz cuit 11 min à l\'eau salée.'],[/pâtes|spaghetti|penne|fusilli/i,'Pâtes','Pâtes dans l\'eau bouillante salée, temps du paquet.'],[/nouilles/i,'Nouilles','Nouilles 3 à 4 min dans l\'eau bouillante, égoutte, un filet d\'huile.'],[/semoule/i,'Semoule','Semoule : même volume d\'eau bouillante salée, couvre 5 min, égrène à la fourchette.'],[/frites/i,'Frites','Frites : tiroir du bas, AIR FRY 200 °C, 18 à 22 min, secoue 3 fois.','Frites : au four, 220 °C, 25 min, retourne à mi-cuisson.'],[/rissolées|pommes de terre/i,'Pommes de terre','Rissolées : tiroir du bas, AIR FRY 200 °C, 18 à 20 min, 1 cs d\'huile, secoue 3 fois.','Rissolées : à la poêle avec 2 cs d\'huile, 5 min à couvert puis 12 à 15 min en remuant.'],[/patate douce/i,'Patate douce','Patate douce en cubes : tiroir du bas, AIR FRY 190 °C, 15 à 18 min, secoue 2 fois.','Patate douce en cubes : à la poêle avec 1 cs d\'huile, 10 min à couvert puis 5 min pour dorer.'],[/gratin/i,'Gratin dauphinois','Gratin : tiroir du bas, BAKE 180 °C, 25 à 30 min.','Gratin : au four, 200 °C, 35 min.'],[/tortilla|wrap/i,'Tortillas','Tortillas : 20 s par face à la poêle sèche.'],[/pain|pita/i,'Pain','Pain : tiroir du haut, GRILL 220 °C, 2 à 4 min.','Pain : 1 min par face à la poêle sèche.']];
-// Sauce : ce qu'il faut à la maison, son style, l'étape, et tout ce qu'elle contient. Les allergies lisent cette liste, la recette gardée la reprend.
-const FLAV=[[/sauce soja|maggi/i,/miel/i,'asie','Sauce : 2 cs de sauce soja (ou Maggi) + 1 cs de miel, 1 min à la poêle, enrobe.',[[2,'cs','sauce soja',1],[1,'cs','miel',1]]],
- [/lait de coco/i,/curry/i,'inde','Sauce : 20 cl de lait de coco + 2 cc de curry + sel, 4 min à frémir.',[[20,'cl','lait de coco',0],[2,'cc','curry en poudre',1]]],
+// Féculent : ce qu'on cherche, son nom, puis ses cuissons, la meilleure d'abord : appareils nécessaires et étape
+const STARCH=[
+ [/riz/i,'Riz',[['micro plaq','Riz express 2 min au micro-ondes, ou riz cuit 11 min à l\'eau salée.'],['plaq','Riz cuit 11 min à l\'eau salée.'],['micro','Riz express 2 min au micro-ondes.'],['cuiz','Riz au cuiseur, rincé, avec une fois et demie son volume d\'eau et du sel.']]],
+ [/pâtes|spaghetti|penne|fusilli/i,'Pâtes',[['plaq','Pâtes dans l\'eau bouillante salée, temps du paquet.']]],
+ [/nouilles/i,'Nouilles',[['','Nouilles 3 à 4 min dans l\'eau bouillante, égoutte, un filet d\'huile.']]],
+ [/semoule/i,'Semoule',[['','Semoule : même volume d\'eau bouillante salée, couvre 5 min, égrène à la fourchette.']]],
+ [/frites/i,'Frites',[['air','Frites : tiroir du bas, AIR FRY 200 °C, 18 à 22 min, secoue 3 fois.'],['four','Frites : au four, 220 °C, 25 min, retourne à mi-cuisson.']]],
+ [/rissolées|pommes de terre/i,'Pommes de terre',[['air','Rissolées : tiroir du bas, AIR FRY 200 °C, 18 à 20 min, 1 cs d\'huile, secoue 3 fois.'],['plaq','Rissolées : à la poêle avec 2 cs d\'huile, 5 min à couvert puis 12 à 15 min en remuant.']]],
+ [/patate douce/i,'Patate douce',[['air','Patate douce en cubes : tiroir du bas, AIR FRY 190 °C, 15 à 18 min, secoue 2 fois.'],['plaq','Patate douce en cubes : à la poêle avec 1 cs d\'huile, 10 min à couvert puis 5 min pour dorer.']]],
+ [/gratin/i,'Gratin dauphinois',[['air','Gratin : tiroir du bas, BAKE 180 °C, 25 à 30 min.'],['four','Gratin : au four, 200 °C, 35 min.']]],
+ [/tortilla|wrap/i,'Tortillas',[['plaq','Tortillas : 20 s par face à la poêle sèche.'],['micro','Tortillas : 20 s au micro-ondes.']]],
+ [/pain|pita/i,'Pain',[['air','Pain : tiroir du haut, GRILL 220 °C, 2 à 4 min.'],['plaq','Pain : 1 min par face à la poêle sèche.'],['four','Pain : au four, 220 °C, 4 min.']]]];
+// Sauce : ce qu'il faut à la maison, son style, l'étape, tout ce qu'elle contient (les allergies lisent cette liste, la recette gardée la reprend), et l'étape d'une maison sans plaques (vide : la sauce se cuit, on en choisit une autre)
+const FLAV=[[/sauce soja|maggi/i,/miel/i,'asie','Sauce : 2 cs de sauce soja (ou Maggi) + 1 cs de miel, 1 min à la poêle, enrobe.',[[2,'cs','sauce soja',1],[1,'cs','miel',1]],'Sauce : mélange 2 cs de sauce soja (ou Maggi) et 1 cs de miel, enrobe.'],
+ [/lait de coco/i,/curry/i,'inde','Sauce : 20 cl de lait de coco + 2 cc de curry + sel, 4 min à frémir.',[[20,'cl','lait de coco',0],[2,'cc','curry en poudre',1]],''],
  [/pesto/i,null,'it','Sauce : 2 cs de pesto mélangées hors du feu.',[[2,'cs','pesto',0]]],
- [/tomates concassées|coulis/i,null,'it','Sauce : coulis + 1 cc d\'origan + sel, 8 min à feu doux.',[[200,'g','coulis de tomate',0],[1,'cc','origan',1]]],
+ [/tomates concassées|coulis/i,null,'it','Sauce : coulis + 1 cc d\'origan + sel, 8 min à feu doux.',[[200,'g','coulis de tomate',0],[1,'cc','origan',1]],''],
  [/skyr/i,/citron/i,'orient','Sauce : 150 g de skyr + jus de ½ citron + ail en poudre + sel.',[[150,'g','skyr',0],[.5,'pc','citron',0],[1,'cc','ail en poudre',1]]],
  [/ketchup/i,null,'street','Sauce : ketchup et un trait de sauce soja.',[[2,'cs','ketchup',1],[1,'cc','sauce soja',1]]]];
 const SANS_SAUCE=[null,null,'fr','Assaisonnement : huile d\'olive, sel, poivre, un trait de citron ou de vinaigre balsamique.',[]];
 function homeHas(rx){return homeItems().some(([n,k])=>home[n]&&(rx.test(n)||k.source&&rx.test(k.source)))}
 // Étape lisible : « SAUMON » en titre, puis une phrase par ligne
 function vfStep(s){const m=/^([^:.]{2,40})\s*:\s*(.+)$/.exec(s);const lines=t=>t.split(/(?<=\.)\s+(?=[A-ZÀ-Ü0-9])/).map(esc).join('<br>');return m?`<b class="cmpk">${emi(m[1])||''} ${esc(m[1].toUpperCase())}</b><br>${lines(m[2])}`:lines(s)}
-function vfCompose(sel){const has=rx=>sel.some(n=>rx.test(n)),air=eqA('air');
- const P=PROT.filter(p=>!/Frites|Pommes de terre|Patate douce|Gratin|Légumes|Plat ou dessert|Gnocchis/.test(p.n)&&sel.some(n=>p.k.test(n)));
- const V=PROT.find(p=>p.n==='Légumes'&&sel.some(n=>p.k.test(n)));
- const S0=STARCH.find(([k,,,sans])=>has(k)&&(air||!/au four/.test(sans)||eqA('four'))),cuire=S0&&(air?pourIci(S0[2]):S0[3]||S0[2]);
+function vfCompose(sel){const has=rx=>sel.some(n=>rx.test(n)),eq=LS.get('eq',{}),dispo=x=>!x||x.split(' ').every(k=>eqA(k,eq)),air=dispo('air'),plaq=dispo('plaq');
+ const cuit=x=>air||plaq&&x.pan,prot=sel=>PROT.filter(p=>!/Frites|Pommes de terre|Patate douce|Gratin|Légumes|Plat ou dessert|Gnocchis/.test(p.n)&&sel.some(n=>p.k.test(n)));
+ // Rien n'est composé avec un ingrédient choisi qu'on ne peut pas cuire ici
+ const p=prot(sel)[0],V=PROT.find(p=>p.n==='Légumes'&&sel.some(n=>p.k.test(n)));if(p&&!cuit(p)||V&&!cuit(V))return null;
+ let feu='';const S0=STARCH.find(([k,,C])=>has(k)&&(feu=C.find(([x])=>dispo(x))?.[1])),cuire=S0&&pourIci(feu),avant=S0&&/micro|eau|semoule/i.test(feu);
+ if(!p&&!S0)return null;
  const pref=S0&&/Riz|Nouilles/.test(S0[1])?['asie','inde']:S0&&/Pâtes|Pain/.test(S0[1])?['it','street']:S0&&/Semoule|Tortillas/.test(S0[1])?['orient','street']:['asie','it','orient','street','inde'];
  // Une sauce que quelqu'un ne peut pas manger n'est jamais proposée. Parmi les autres, celle qui va le mieux avec le féculent.
- const rang=F=>{const i=pref.indexOf(F[2]);return i<0?99:i},F=FLAV.filter(([a,b,,,dans])=>homeHas(a)&&(!b||homeHas(b))&&!dans.some(x=>evite(x[2]))).sort((x,y)=>rang(x)-rang(y))[0]||SANS_SAUCE;
- if(!P.length&&!S0)return null;
- const p=P[0],name=[p?.n,S0?.[1]?.toLowerCase(),V?'légumes':''].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase());
- const s=[];if(S0&&/micro|eau|semoule/.test(S0[2]))s.push(cuire);
+ const rang=F=>{const i=pref.indexOf(F[2]);return i<0?99:i},F=FLAV.filter(([a,b,,,dans,froide])=>(plaq||froide!=='')&&homeHas(a)&&(!b||homeHas(b))&&!dans.some(x=>evite(x[2]))).sort((x,y)=>rang(x)-rang(y))[0]||SANS_SAUCE;
+ const name=[p?.n,S0?.[1]?.toLowerCase(),V?'légumes':''].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase());
+ const s=[];if(avant)s.push(cuire);
  const poele=(x,nom)=>`${nom} à la poêle : ${x.pan.join(' ')}`;
- if(p)s.push(air||!p.pan?`${p.n} : ${auAir(p.air)}. ${conseilIci(p.air.g)}`.trim():poele(p,p.n));
+ if(p)s.push(air?`${p.n} : ${auAir(p.air)}. ${conseilIci(p.air.g)}`.trim():poele(p,p.n));
  if(V)s.push(!air?poele(V,'Légumes'):`Légumes : ${auAir({...V.air,z:p&&p.air.z==='haut'?'bas':'haut'})}.${!p?'':cosori()?' Lance avec SYNC pour finir en même temps.':' Fais-les juste avant et garde-les au chaud.'}`);
- if(S0&&!/micro|eau|semoule/.test(S0[2]))s.push(cuire+(p&&air?` Si ${cosori()?'le tiroir':'l\'air fryer'} est pris, fais-le avant et garde au chaud.`:''));
- s.push(F[3]);s.push('Assemble dans les assiettes.');
+ if(S0&&!avant)s.push(cuire+(p&&air?` Si ${cosori()?'le tiroir':'l\'air fryer'} est pris, fais-le avant et garde au chaud.`:''));
+ s.push(plaq?F[3]:F[5]||F[3]);s.push('Assemble dans les assiettes.');
  return{id:'vf-'+Date.now().toString(36),t:name+(F[2]==='asie'?' façon teriyaki':F[2]==='inde'?' au curry coco':F[2]==='it'?' à l\'italienne':F[2]==='orient'?', sauce skyr citron':''),l:1,a:[air?'air':'poele'],cu:F[2],tm:25,d:'Composé avec ce qui reste à la maison.',x:[],img:DEFIMG,i:[...sel.map(n=>[0,'',n,0]),...F[4].filter(x=>!sel.some(n=>canonIng(n)===canonIng(x[2])))],s,tip:p?`C'est cuit quand… ${p.ok}`:'',own:1,vf:1}}
 // ---------- vues ----------
 function vEdit(){const e=S.edit||{};const v=k=>esc(e[k]??'');
@@ -1861,12 +1874,12 @@ const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphon
  mine:[o=>Array.isArray(o)?o.map(cleanR).filter(Boolean):null,(a,b)=>uniqBy([...b,...arr(a)],x=>x.id)],// en double : la version du téléphone gagne
  hist:[o=>Array.isArray(o)?o.filter(x=>isObj(x)&&idOk(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.d)).map(x=>({id:x.id,d:x.d})):null,(a,b)=>uniqBy([...arr(a),...b],x=>x.id+x.d).sort((x,y)=>x.d<y.d?1:-1).slice(0,60)],
  favs:[idList,join2],hidden:[idList,join2],homeX:[names,join2],xtra:[names,join2],
- home:[flags,(a,b)=>vide(home)?b:home],need:[flags,(a,b)=>vide(home)?ici(need,b):need],chk:[flags,(a,b)=>cart.length||xtra.length?chk:b],
+ home:[flags,(a,b)=>vide(home)?b:home],need:[flags,(a,b)=>vide(home)?ici(need,b):need],chk:[o=>mapOf(o,(k,v)=>nameOk(k)&&!!v,v=>v.q>0?{q:+v.q}:1),(a,b)=>cart.length||xtra.length?chk:b],
  cart:[o=>Array.isArray(o)?uniqBy(o.filter(x=>isObj(x)&&idOk(x.id)).map(x=>({id:x.id,p:Math.max(1,Math.min(12,Math.round(+x.p)||2)),...(x.off?{off:1}:{})})),x=>x.id):null,(a,b)=>[...cart,...b.filter(x=>!cart.some(c=>c.id===x.id))]],
  week:[o=>isObj(o)?mapOf(semaineIso(o),(k,v)=>idOk(v),v=>v):null,ici],
  skip:[o=>mapOf(o,(k,v)=>nameOk(k)&&Array.isArray(v),idList),(a,b)=>{const o={...a};for(const k in b){const L=b[k].filter(id=>!cart.some(c=>c.id===id));if(L.length)o[k]=join2(o[k],L)}return o}],
- vt:[o=>mapOf(o,(k,v)=>idOk(k)&&isObj(v),v=>mapOf(v,(p,x)=>/^[01]$/.test(p)&&(x===1||x===-1),x=>x)),merge],
- gph:[o=>mapOf(o,(k,v)=>idOk(k)&&/^[\w.-]{1,40}$/.test(v),v=>v),merge],
+ vt:[o=>mapOf(o,(k,v)=>idOk(k)&&isObj(v),v=>mapOf(v,(p,x)=>/^[01]$/.test(p)&&(x===1||x===-1),x=>x)),(a,b)=>{const o={...b};for(const id in a)o[id]=ici(a[id],b[id]);return o}],// chaque profil a son avis
+ gph:[o=>mapOf(o,(k,v)=>idOk(k)&&/^[\w.-]{1,40}$/.test(v),v=>v),ici],
  eq:[o=>mapOf(o,(k,v)=>/^\w{1,20}$/.test(k)&&(v===0||v===1),v=>v),ici],
  defPortions:[o=>NP.includes(o)?o:null,(a,b)=>a??b],
  pf3:[o=>Array.isArray(o)&&o.length===2&&o.every(isObj)?o.map((p,i)=>({...DEF_PF[i],name:txt(p.name,40),love:txt(p.love,600),allergy:txt(p.allergy,300),excl:arr(p.excl).filter(x=>Object.hasOwn(XE,x)),lf:!!p.lf,...(Array.isArray(p.alg)?{alg:p.alg.filter(x=>ALGK.has(x))}:{}),...(Array.isArray(p.cui)?{cui:p.cui.filter(x=>/^\w{1,20}$/.test(x))}:{})})):null,gouts],
@@ -1874,7 +1887,7 @@ const BK={ // clé : [contrôle, fusion avec ce qui est déjà sur ce téléphon
 function bkData(){const o={v:2,at:new Date().toISOString()};Object.keys(BK).forEach(k=>o[k]=LS.get(k,null));return o}
 // Le fichier est prêt avant qu'on touche Exporter : iOS n'ouvre le partage que dans la foulée du geste. Les photos gardées au relais y reviennent.
 let bkF=null,bkT=0;
-async function bkPrepare(){bkF=null;const o=bkData();if(o.mine)o.mine=await Promise.all(o.mine.map(async m=>({...m,ph:await photoIci(m.ph)})));bkT=Date.now();return bkF=new File([JSON.stringify(o)],'ce-soir-sauvegarde.json',{type:'application/json'})}
+async function bkPrepare(){bkF=null;const o=bkData();if(o.mine)o.mine=await Promise.all(o.mine.map(async m=>m.ph?{...m,ph:await photoIci(m.ph)??m.ph}:m));bkT=Date.now();return bkF=new File([JSON.stringify(o)],'ce-soir-sauvegarde.json',{type:'application/json'})}
 async function doExport(){const m=$('bkM');if(m)m.textContent='';let f=bkF;if(!f||Date.now()-bkT>6e4){if(m)m.textContent='Préparation…';f=await bkPrepare();if(m)m.textContent=''}
  if(navigator.canShare?.({files:[f]}))navigator.share({files:[f],title:'Ce soir : sauvegarde'}).catch(e=>{if(e.name==='NotAllowedError'&&m)m.textContent='Le fichier est prêt, touche encore Exporter.'});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}
 async function doImport(file){let o;try{o=JSON.parse(await file.text())}catch(e){throw new Error('Ce fichier est illisible.')}
@@ -2009,7 +2022,7 @@ const cleDe=p=>p[0]==='r'?'mine':p[0];
 // Même contenu, même écriture : l'ordre des champs ne compte pas
 const range=x=>Array.isArray(x)?x.map(range):isObj(x)?Object.fromEntries(Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>[k,range(x[k])])):x;
 // Recette telle qu'elle voyage : sans le dessin (toujours le même), ni les photos pas encore déposées au relais
-const legere=m=>{const {img,own,...o}=m;if(/^data:/.test(o.ph||''))delete o.ph;if(o.alts)o.alts=o.alts.filter(x=>!/^data:/.test(x.thumb+x.full));return range(o)};
+const legere=m=>{const {img,own,...o}=m;if(!o.ph||/^data:/.test(o.ph))delete o.ph;if(o.alts)o.alts=o.alts.filter(x=>!/^data:/.test(x.thumb+x.full));return range(o)};
 // Une donnée de l'app (clé k) vers ses chemins : Map(chemin → valeur), tout en texte pour comparer simplement
 function aplat(k,v,M=new Map()){const met=(p,x)=>M.set(JSON.stringify(p),JSON.stringify(x));
  if(v==null)return M;
@@ -2060,7 +2073,7 @@ function poserMiennes(L){const avant=new Map(mine.map(m=>[m.id,m])),apres=new Ma
 //  fy  = {ep, n, at} : le foyer rejoint, le dernier changement reçu, l'heure du dernier échange
 //  fyq = chemins changés ici et pas encore envoyés, notés aussi pendant un arrêt ; leur valeur est lue au moment de l'envoi
 //  fyp = envoi en cours ; sans réponse il repart tel quel, et le relais ne l'applique jamais deux fois
-//  fyOff = partage arrêté sur ce téléphone
+//  fyOff = partage en pause sur ce téléphone
 const _lsSet=LS.set.bind(LS),oublier=(...L)=>L.forEach(k=>localStorage.removeItem('dinerApp.'+k));
 const partageOn=()=>ONLINE_OK&&!!(ai.u&&ai.k)&&!LS.get('fyOff',0)&&!LS.get('lock',0);
 // Chaque enregistrement note ce qui change. La note est écrite avant la donnée : un arrêt brutal ne fait jamais oublier un envoi.
@@ -2089,7 +2102,7 @@ function partager({force=0,fin=0}={}){if(enCours||!partageOn()||!force&&(Date.no
  return enCours=Promise.resolve(navigator.locks?navigator.locks.request('ce-soir-partage',{ifAvailable:true},l=>l&&va()):va()).finally(()=>{enCours=null;etatMaj()})}
 async function tour(fin){if(navigator.onLine===false)throw souci('Pas de connexion Internet');
  if(!LS.get('fy',null)){if(fin)return;if(!await rejoindre())return}
- for(let k=0;k<50;k++){if(!fin)await deposerPhotos();
+ for(let k=0;k<50;k++){if(!fin)await deposerPhotos();if(!partageOn())return;// arrêté entre-temps
   const f=LS.get('fy',null),r=await envoyer('/api/foyer',{ep:f.ep,n:f.n,...prendreLot()},8000,fin);
   if(r.ferme)return fermeAilleurs();
   if(r.autre){if(!await rejoindre())return;continue}// foyer recréé, ou autre relais
@@ -2113,19 +2126,22 @@ function recevoir(set){const q=new Set(LS.get('fyq',[])),neuf={},M={};
 function poseRecette(L,id,v){if(v==null)return L.filter(m=>m.id!==id);const m=isObj(v)&&cleanR({...v,id});if(!m)return L;
  const i=L.findIndex(x=>x.id===id);if(i<0)return L.concat(m);if(!m.ph&&/^data:/.test(L[i].ph||''))m.ph=L[i].ph;return L.with?L.with(i,m):L.map((x,j)=>j===i?m:x)}
 
-// Premier contact, ou foyer recréé. Foyer vide : ce téléphone y met ses données. Sinon le foyer fait foi et ce téléphone y ajoute ce qu'il est seul à avoir :
-// ses recettes, favoris, avis, repas mangés et produits du stock, et tout ce qui a changé ici sans avoir été envoyé (hors connexion, ou partage arrêté).
+// Premier contact, ou foyer recréé. Foyer vide : ce téléphone y met ses données. Sinon le foyer fait foi et ce téléphone y ajoute ce qu'il est seul à avoir
+// (recettes, favoris, avis, repas mangés, produits, plats et articles des Courses, semaine, allergies) et tout ce qui a changé ici sans avoir été envoyé.
 // S'il vient de l'ancien partage, il y ajoute tout ce qu'il a changé depuis.
+const AJOUTE=/^\["(?:r|favs|vt|hist|homeX|xtra|cart|week)"|^\["pf3","[01]","alg\|/;
 let rouvrir=0;// « Activer le partage » après un effacement : ce téléphone remplit de nouveau le foyer
 async function rejoindre(){const demander=()=>envoyer('/api/foyer',{ep:'',n:0,ref:1},3e4),paires=M=>[...M].map(([c,x])=>[JSON.parse(c),JSON.parse(x)]),plat=L=>new Map(L.map(([p,v])=>[JSON.stringify(p),JSON.stringify(range(v))]));
  let r=await demander();if(r.ferme&&!rouvrir){fermeAilleurs();return false}
  const avant=typeof ancienPartage==='function'?await ancienPartage(!r.n):null;await deposerPhotos(_lsSet);// déposer une photo n'est pas modifier la recette : ailleurs elle a pu être supprimée
- if(!r.n){oublier('fyp');_lsSet('fyq',[]);// ce qui change pendant l'envoi est noté et part juste après
+ const notes=enAttente();if(!r.n){oublier('fyp');_lsSet('fyq',[]);// ce qui change pendant l'envoi est noté et part juste après
   const s=await envoyer('/api/foyer',{semis:1,ouvrir:rouvrir,ops:paires(toutAplat()),...(avant?{depart:paires(avant)}:{})},6e4);
   if(s.seme){if(!_lsSet('fy',{ep:s.ep,n:s.n,at:Date.now()}))throw souci(FULLMSG);rouvrir=0;ancienFini();return true}
   r=await demander()}
- const F=plat(r.set),ici=toutAplat(),seuls=avant&&r.ref?differences(ancienneSemaine(plat(r.ref)),ici).filter(c=>!dOrigine(c,ici.get(c),F)):[...ici.keys()].filter(c=>!F.has(c)&&/^\["(r|favs|vt|hist|homeX)"/.test(c)),miens=[...new Set([...seuls,...LS.get('fyq',[])])];
+ const F=plat(r.set),ici=toutAplat(),seuls=avant&&r.ref?differences(ancienneSemaine(plat(r.ref)),ici).filter(c=>!dOrigine(c,ici.get(c),F)):[...ici.keys()].filter(c=>!F.has(c)&&AJOUTE.test(c)),miens=[...new Set([...seuls,...notes,...enAttente()])];
  miens.forEach(c=>ici.has(c)?F.set(c,ici.get(c)):F.delete(c));
+ // Même recette des deux côtés, photo seulement ici : elle rejoint la recette du foyer
+ F.forEach((x,c)=>{const ph=c.startsWith('["r"')&&ici.has(c)&&JSON.parse(ici.get(c)).ph,o=ph&&JSON.parse(x);if(o&&!o.ph){F.set(c,JSON.stringify(range({...o,ph})));miens.push(c)}});
  const par={},neuf={};PARTAGE.forEach(k=>par[k]=new Map());F.forEach((x,c)=>par[cleDe(JSON.parse(c))]?.set(c,x));
  for(const k of PARTAGE){if(k==='mine')neuf.mine=[...par.mine].reduce((L,[c,x])=>poseRecette(L,JSON.parse(c)[1],JSON.parse(x)),mine.filter(m=>par.mine.has(JSON.stringify(['r',m.id]))));
   else if(par[k].size||!['pf3','defPortions'].includes(k)){const v=rebati(k,par[k]);if(v!=null)neuf[k]=v}}
@@ -2140,14 +2156,23 @@ async function deposerPhotos(ranger=LS.set){for(const {id,ph} of mine.filter(m=>
   const m=mine.find(x=>x.id===id);if(m?.ph===ph){m.ph=p;if(!ranger('mine',mine)){m.ph=ph;throw souci(FULLMSG)}}}}
 async function photoAuRelais(ph){const b=await (await fetch(ph)).blob(),{id}=await envoyer('/api/photo',b,3e4);
  try{await (await caches.open('ce-soir-img')).put(`${ai.u}/photo/${id}`,new Response(b,{headers:{'content-type':b.type}}))}catch(e){}return'f:'+id}
-// L'inverse, avant d'effacer le relais ou pour une sauvegarde : la photo revient dans la recette. Introuvable : la recette garde son dessin.
+// L'inverse, avant d'effacer le relais ou pour une sauvegarde : la photo revient dans la recette. Rend '' si le relais ne l'a plus, null s'il ne répond pas.
 const enDonnees=b=>new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=ko;f.readAsDataURL(b)});
-async function photoIci(ph){if(!/^(f:|ph\/)/.test(ph||''))return ph;const u=phSrc(ph);try{const r=(await globalThis.caches?.match(u))||await fetch(u,{signal:AbortSignal.timeout(15000)});if(r.ok)return await enDonnees(await r.blob())}catch(e){}return ph}
-async function reprendrePhotos(){const L=[];for(const m of mine)L.push({...m,ph:await photoIci(m.ph)});const v=L.map(cleanR);if(!_lsSet('mine',v))return false;poserMiennes(v);return true}
+async function photoIci(ph){if(!/^(f:|ph\/)/.test(ph))return ph;const u=phSrc(ph);
+ try{const r=(await globalThis.caches?.match(u))||await fetch(u,{signal:AbortSignal.timeout(15000)});return r.ok?await enDonnees(await r.blob()):r.status===404?'':null}catch(e){return null}}
+// Rend ce qui empêche, ou '' quand toutes les photos sont ici. Foyer déjà effacé ailleurs (force) : celles qui ne reviennent pas laissent la place au dessin.
+async function reprendrePhotos(force){const M=new Map();await Promise.all([...new Set(mine.map(m=>m.ph).filter(Boolean))].map(async ph=>M.set(ph,await photoIci(ph))));
+ if(!force&&[...M.values()].includes(null))return'Une photo n\'a pas pu revenir ici : réessaie avec du réseau.';
+ const v=mine.map(m=>M.has(m.ph)?cleanR({...m,ph:M.get(m.ph)??''}):m);
+ if(!_lsSet('mine',v))return'Pas assez de place pour reprendre les photos ici : exporte d\'abord une sauvegarde.';poserMiennes(v);return''}
 
-// Arrêter : ce téléphone garde ses données et n'échange plus rien. Ce qu'il change reste noté et partira si on rebranche.
-function arreter(){clearTimeout(minuterie);_lsSet('fyOff',1);_lsSet('fyq',[...new Set([...arr(LS.get('fyp',null)?.ops).map(([p])=>JSON.stringify(p)),...LS.get('fyq',[])])]);oublier('fy','fyp');fyMsg=''}
-async function fermeAilleurs(){arreter();fyMsg='Partage effacé depuis un autre téléphone. Tes données sont toujours ici.';await reprendrePhotos();photosParties();redessiner()}
+// Tout ce qui a changé ici et que le relais n'a pas confirmé, envoi en cours compris
+const enAttente=()=>[...new Set([...arr(LS.get('fyp',null)?.ops).map(([p])=>JSON.stringify(p)),...LS.get('fyq',[])])];
+// Arrêter est une pause : rien n'est échangé, mais ce téléphone sait où il en était. À la reprise il reçoit ce qui manque, suppressions comprises, et envoie ce qu'il a changé.
+function arreter(){clearTimeout(minuterie);_lsSet('fyOff',1);fyMsg=''}
+// Quitter le foyer (effacé) : ce qui n'est pas parti reste noté pour un prochain foyer
+function quitter(){arreter();_lsSet('fyq',enAttente());oublier('fy','fyp')}
+async function fermeAilleurs(){quitter();fyMsg='Partage effacé depuis un autre téléphone. Tes données sont toujours ici.';await reprendrePhotos(1);photosParties();redessiner()}
 // Les photos faites par l'IA vivaient au relais : une fois celui-ci effacé, chaque plat reprend la photo de l'app
 function photosParties(){if(Object.keys(gph).length)_lsSet('gph',gph={})}
 
@@ -2214,8 +2239,7 @@ function ancienReste(k,v,D){if(!D||!Object.keys(D).length)return v;if(k==='pf3')
 // Le planning de départ a pu être daté une autre semaine : on le compare jour de la semaine par jour de la semaine
 function ancienneSemaine(M){const w={};for(const c of [...M.keys()]){const p=JSON.parse(c);if(p[0]==='week'){w[numJour(jourDe(p[1]))]=JSON.parse(M.get(c));M.delete(c)}}return aplat('week',semaineIso(w),M)}
 // ---------- Réglages > Partage, et la ligne « Hors connexion » de Courses et de Semaine ----------
-const enAttente=()=>LS.get('fyq',[]).length+(LS.get('fyp',null)?.ops?.length||0);
-function etatPartage(){const n=enAttente(),s=n?` · ${n} changement${n>1?'s':''} à envoyer`:'';
+function etatPartage(){const n=enAttente().length,s=n?` · ${n} changement${n>1?'s':''} à envoyer`:'';
  if(!(ai.u&&ai.k))return{t:'Relais non branché'};
  if(LS.get('fyOff',0))return{t:fyMsg||'Arrêté sur ce téléphone'};
  if(navigator.onLine===false)return{t:'Hors connexion'+s,ko:1};
@@ -2235,7 +2259,8 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(t.id==='fyGo'){haptic();oublier('fyOff');fyMsg='';rouvrir=1;render();await partager({force:1});if(S.sp==='sync')render();return}
  // Deux touches pour effacer : la première demande confirmation sur le bouton même
  if(t.id==='fyDel'){haptic();if(!t.dataset.ok){t.dataset.ok=1;t.textContent='Toucher encore pour effacer';setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.textContent='Tout effacer du relais'}},4000);return}
-  t.disabled=true;t.textContent='Effacement…';try{if(!await reprendrePhotos())throw new Error('Pas assez de place pour reprendre les photos ici : exporte d\'abord une sauvegarde.');await envoyer('/api/foyer/effacer',{},3e4);arreter();photosParties();fyMsg='Relais effacé. Tes données sont toujours sur ce téléphone.'}catch(x){toast(x.message)}render()}});
+  t.disabled=true;t.textContent='Effacement…';arreter();await enCours;// aucun échange ne remet une photo au relais pendant qu'on l'efface
+  try{const non=await reprendrePhotos();if(non)throw new Error(non);await envoyer('/api/foyer/effacer',{},3e4);quitter();photosParties();fyMsg='Relais effacé. Tes données sont toujours sur ce téléphone.'}catch(x){oublier('fyOff');toast(x.message)}render()}});
 
 Object.keys(need).forEach(k=>{if(/^\d+:\d+$/.test(k))delete need[k]});
 S.pp=defP;
@@ -2337,14 +2362,14 @@ function vCart(){
  const seg=`<div class="mode cmode" role="group" aria-label="Vue">${[['list','À acheter',IC.bsk],['home','À la maison',IC.homeS.replace(/<span>.*<\/span>/,'')]].map(([k,n,ic])=>`<button data-cs="${k}" class="cm-${k}" aria-pressed="${(S.cs||'list')===k}"><span class="cmi">${ic}${n}${k==='list'&&S.cnB?`<em class="cmn">${S.cnB}</em>`:''}</span></button>`).join('')}</div>`;
  const hacts=`<div class="hacts"><button class="hb" id="copyAll" aria-label="Partager la liste">${IC.share}</button><button class="hb" id="cartMenu" aria-label="Plus d'options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>`;
  if(S.cs==='home')return`<div class="wrap pg"><div class="pgh"><h1>Courses</h1>${hacts}</div>${lignePartage()}${seg}
- <form id="addH" class="hadd" autocomplete="off"><label class="hfield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input id="hIn" placeholder="Chercher ou ajouter" aria-label="Chercher ou ajouter au stock" enterkeyhint="done"></label><button class="btn hab">Ajouter</button><button type="button" class="phcam" id="phGo2" aria-label="Mettre à jour le stock avec des photos">${IC.cam}</button></form>
+ <form id="addH" class="hadd" autocomplete="off"><label class="hfield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input id="hIn" placeholder="Chercher" aria-label="Chercher ou ajouter au stock" enterkeyhint="done"></label><button class="btn hab">Ajouter</button><button type="button" class="phcam" id="phGo2" aria-label="Mettre à jour le stock avec des photos">${IC.cam}</button></form>
  <div id="hList">${HOME.map(([g,L])=>`<div class="box"><h3>${g}</h3>${L.map(([n])=>hrow(n)).join('')}${homeX.filter(n=>zoneOf(n)===g).map(n=>hrow(n,1)).join('')}</div>`).join('')}</div><p class="hnone" id="hNone" hidden>Pas dans le stock. Touche Ajouter si une recette l'utilise.</p></div>`;
  const G=cartGroups(C),buy=G.items.filter(x=>!x.on),inb=G.items.filter(x=>x.on),N=G.items.length,act=C.filter(c=>!c.off).length;
  return`<div class="wrap pg"><div class="pgh"><h1>Courses</h1>${hacts}</div>${lignePartage()}${seg}
  ${C.length||N||G.home.length?`${N?`<div class="cprog"><span><b>${inb.length}</b> / ${N} dans le panier</span><i><u style="width:${Math.round(inb.length/N*100)}%"></u></i></div>`:''}`:''}
- ${C.length?`<h2 class="csec">Plats</h2><div class="cdl">${C.map(c=>{const r=R.find(x=>x.id===c.id),m=G.per[c.id],evite=conflit(r);return`<div class="cdw${c.off?' off':''}" data-sw="${c.id}"><div class="cdb l"><div class="cbi"><i>${IC.pause}</i><span>${c.off?'Remettre':'En attente'}</span></div></div><div class="cdb r"><div class="cbi"><i>${IC.trash}</i><span>Retirer</span></div></div><div class="cd"><div class="cdt"><button class="th" data-o="${r.id}" aria-label="${esc(r.t)}">${pic(r)}</button><div class="cdx"><button class="cdn" data-o="${r.id}"><b>${esc(r.t)}</b>${evite.length?`<small class="evite">Contient ${esc(evite.join(', '))}</small>`:''}</button><div class="cdm"><span class="cpp"><button data-cpp="${r.id}" data-dv="-1" aria-label="Une personne de moins"${c.p<=1?' disabled':''}>−</button><b>${c.p} personne${c.p>1?'s':''}</b><button data-cpp="${r.id}" data-dv="1" aria-label="Une personne de plus"${c.p>=12?' disabled':''}>+</button></span>${c.off?'<span class="cst2 wt">En attente</span>':m.reste?`<span class="cst2 buy">${m.reste} à acheter</span>`:`<span class="cst2 hm">✓ ${m.pris?'Dans le panier':'À la maison'}</span>`}</div></div></div></div></div>`}).join('')}</div>`:''}
+ ${C.length?`<h2 class="csec">Plats</h2><div class="cdl">${C.map(c=>{const r=R.find(x=>x.id===c.id),m=G.per[c.id],evite=conflit(r);return`<div class="cdw${c.off?' off':''}" data-sw="${c.id}"><div class="cdb l"><div class="cbi"><i>${IC.pause}</i><span>${c.off?'Remettre':'En attente'}</span></div></div><div class="cdb r"><div class="cbi"><i>${IC.trash}</i><span>Retirer</span></div></div><div class="cd"><div class="cdt"><button class="th" data-o="${r.id}" aria-label="${esc(r.t)}">${pic(r)}</button><div class="cdx"><button class="cdn" data-o="${r.id}"><b>${esc(r.t)}</b>${evite.length?`<small class="evite">Contient ${esc(evite.join(', '))}</small>`:''}</button><div class="cdm"><span class="cpp"><button data-cpp="${r.id}" data-dv="-1" aria-label="Une personne de moins"${c.p<=1?' disabled':''}>−</button><b>${c.p} pers.</b><button data-cpp="${r.id}" data-dv="1" aria-label="Une personne de plus"${c.p>=12?' disabled':''}>+</button></span>${c.off?'<span class="cst2 wt">En attente</span>':m.reste?`<span class="cst2 buy">${m.reste} à acheter</span>`:`<span class="cst2 hm">✓ ${m.pris?'Dans le panier':'À la maison'}</span>`}</div></div></div></div></div>`}).join('')}</div>`:''}
  ${!C.length&&!N?`<div class="empty2"><span>🛒</span><b>Liste vide</b><button class="btn" data-t="rec">Choisir une recette</button></div>`:''}
- ${buy.length||C.length||N?`<h2 class="csec">Articles</h2>${buy.length&&(!LS.get('swHint',0)||S.swKeep)&&(S.swKeep=1)?`<p class="swh">Glisse un article à droite si tu l'as déjà, à gauche pour le retirer.<button id="swHintX">OK</button></p>`:''}${buy.length?G.rayons.map(([ry,L])=>{const T=L.filter(x=>!x.on);return T.length?`<div class="ry"><h3>${ry}</h3>${T.map(cartRow).join('')}</div>`:''}).join(''):`<div class="ry ok"><p>Rien à acheter : tout est à la maison.</p></div>`}`:''}
+ ${buy.length||!inb.length&&C.length?`<h2 class="csec">Articles</h2>${buy.length&&(!LS.get('swHint',0)||S.swKeep)&&(S.swKeep=1)?`<p class="swh">Glisse un article à droite si tu l'as déjà, à gauche pour le retirer.<button id="swHintX">OK</button></p>`:''}${buy.length?G.rayons.map(([ry,L])=>{const T=L.filter(x=>!x.on);return T.length?`<div class="ry"><h3>${ry}</h3>${T.map(cartRow).join('')}</div>`:''}).join(''):`<div class="ry ok"><p>Rien à acheter : tout est à la maison.</p></div>`}`:''}
  <form id="addX" class="addx"><span>＋</span><input id="xIn" placeholder="Ajouter un article" aria-label="Ajouter un article" autocomplete="off" enterkeyhint="done"></form>
  ${G.home.length?`<button class="csec hsec hstg" id="hmTg" aria-expanded="${!!S.hmOpen}">Déjà à la maison · ${G.home.length}<i>${S.hmOpen?'Masquer':'Voir'}</i></button>${S.hmOpen?`<div class="ry hm2">${G.home.map(x=>`<div class="crw"><div class="cr hmr"><i class="em">${x.e}</i><span>${x.q?`<b>${esc(x.q)}</b> `:''}${esc(x.n)}${x.for?`<small class="cfor">${esc(x.for)}</small>`:''}</span></div><button class="cbuy" data-buy="${esc(x.key)}" aria-label="On n'en a pas : à acheter">＋ Acheter</button></div>`).join('')}</div>`:''}`:''}
  ${inb.length?`<h2 class="csec">Dans le panier · ${inb.length}</h2><div class="ry dn">${inb.map(cartRow).join('')}<button class="cdone" id="cartDone">Courses finies : ranger à la maison</button></div>`:''}
@@ -2363,20 +2388,22 @@ function canonIng(n){return String(n).toLowerCase().normalize('NFD').replace(/[\
 function toStock(it){let n=it.hv;if(!n){n=homeX.find(x=>wordsRx(x).test(it.raw||it.n));if(!n){n=String(it.raw||it.n).replace(/\s*\(.*?\)/g,'').trim();n=n.charAt(0).toUpperCase()+n.slice(1);homeX.push(n);LS.set('homeX',homeX)}}home[n]=1;delete need[n]}
 // Produit à racheter : s'il est noté « à la maison », il en sort, sinon il n'apparaîtrait pas dans la liste
 function toBuy(n){n=String(n).trim();if(!n)return;const k=homeItems().map(x=>x[0]).find(x=>x.toLowerCase()===n.toLowerCase())||n;delete home[k];need[k]=1}
+// Une coche retient la quantité prise : si la liste en demande davantage (portions, autre plat), l'article redevient à acheter ; si elle redescend, il est de nouveau coché
+const prise=(k,v=0)=>{const c=chk[k];return!!c&&!(c.q<v*.999)},cocher=x=>chk[x.key]=x.v?{q:x.v}:1;
 function cartGroups(C){const M=new Map(),H=new Map(),per={};const short=t=>t.length>26?t.slice(0,24).replace(/\s+\S*$/,'')+'…':t;
  C.forEach(c=>{if(c.off)return;const r=R.find(x=>x.id===c.id);if(!r)return;per[c.id]={reste:0,pris:0};r.i.forEach((x,k)=>{if(x[3])return;const n=nm(x[2]),u=x[1]||'',base=canonIng(x[2])||n.toLowerCase(),key='m:'+base+'|'+UCL(u);const v=(x[0]?(r.fixed&&k===0?x[0]:x[0]*c.p/2):0)*uBase(u);const hv=haveOf(x[2]);
   const have=!!hv&&!!home[hv.name];const T=have?H:M;
   const o=T.get(key)||{key,n:n.replace(/\s*\((surgel|congélo|picard)[^)]*\)/i,'').replace(/\s*\(.*?\)/g,''),u,v:0,e:emi(n)||'•',src:n,raw:x[2],hv:hv?.name||'',dish:[]};o.v+=v;if(!o.dish.includes(r.id))o.dish.push(r.id);T.set(key,o)})});
  const nd=C.filter(c=>!c.off).length,fin=o=>({...o,q:qtySum(o.v,o.u),for:'',th:nd>1?o.dish:[]});
- const sk=LS.get('skip',{}),items=[...M.values()].filter(o=>!(sk[o.key]&&o.dish.every(id=>sk[o.key].includes(id)))).map(o=>({...fin(o),on:!!chk[o.key]}));
+ const sk=LS.get('skip',{}),items=[...M.values()].filter(o=>!(sk[o.key]&&o.dish.every(id=>sk[o.key].includes(id)))).map(o=>({...fin(o),on:prise(o.key,o.v)}));
  // Par plat : ce qu'il reste à acheter, sans les articles écartés ni ceux déjà dans le panier
  items.forEach(o=>o.dish.forEach(id=>per[id][o.on?'pris':'reste']++));
- Object.keys(need).forEach(n=>{if(home[n])return;if(items.some(it=>it.hv===n))return;items.push({key:'need:'+n,n,q:'',e:emi(n)||'•',src:n,need:1,hv:n,for:'À racheter',on:!!chk['need:'+n]})});
- xtra.forEach(n=>items.push({key:'x:'+n,n,q:'',e:emi(n)||'🛒',src:n,x:1,for:'',on:!!chk['x:'+n]}));
+ Object.keys(need).forEach(n=>{if(home[n])return;if(items.some(it=>it.hv===n))return;items.push({key:'need:'+n,n,q:'',e:emi(n)||'•',src:n,need:1,hv:n,for:'À racheter',on:prise('need:'+n)})});
+ xtra.forEach(n=>items.push({key:'x:'+n,n,q:'',e:emi(n)||'🛒',src:n,x:1,for:'',on:prise('x:'+n)}));
  const rayons=RAYONS.map(([t])=>[t,[]]);items.forEach(it=>{const k=RAYONS.findIndex(([,rx])=>rx.test(it.src));rayons[k][1].push(it)});
  return{items,home:[...H.values()].map(fin),rayons:rayons.filter(x=>x[1].length),per}}
 function cartRow(x){const row=cartRow0(x);return x.on?row:`<div class="cdw cisw" data-swi="${esc(x.key)}"><div class="cdb l"><div class="cbi"><i>${IC.homeS.replace(/<span>.*<\/span>/,'')}</i><span>On l'a</span></div></div><div class="cdb r"><div class="cbi"><i>${IC.trash}</i><span>Supprimer</span></div></div><div class="cd">${row}</div></div>`}
-function cartRow0(x){const sub=[x.q?`<b>${esc(x.q)}</b>`:'',x.for?esc(x.for):''].filter(Boolean).join(' · ');return`<div class="crw${x.on?' in':''}"><button class="cr${x.on?' on':''}" data-k="${esc(x.key)}" role="checkbox" aria-checked="${x.on}"><i class="ck2">${x.on?IC.check:''}</i><i class="em">${x.e}</i><span class="cnm"><em>${esc(x.n)}</em>${sub?`<small>${sub}</small>`:''}</span>${x.th&&x.th.length?`<span class="dth" aria-hidden="true">${x.th.slice(0,3).map(id=>{const r=R.find(y=>y.id===id);return r?`<i>${pic(r)}</i>`:''}).join('')}</span>`:''}</button>${x.x?`<button class="crx s" data-xx="${esc(x.n)}" aria-label="Supprimer">×</button>`:''}</div>`}
+function cartRow0(x){const sub=[x.q?`<b>${/^[\d ,½¼¾]+$/.test(x.q)?'× ':''}${esc(x.q)}</b>`:'',x.for?esc(x.for):''].filter(Boolean).join(' · ');return`<div class="crw${x.on?' in':''}"><button class="cr${x.on?' on':''}" data-k="${esc(x.key)}" role="checkbox" aria-checked="${x.on}"><i class="ck2">${x.on?IC.check:''}</i><i class="em">${x.e}</i><span class="cnm"><em>${esc(x.n)}</em>${sub?`<small>${sub}</small>`:''}</span>${x.th&&x.th.length?`<span class="dth" aria-hidden="true">${x.th.slice(0,3).map(id=>{const r=R.find(y=>y.id===id);return r?`<i>${pic(r)}</i>`:''}).join('')}</span>`:''}</button>${x.x?`<button class="crx s" data-xx="${esc(x.n)}" aria-label="Supprimer">×</button>`:''}</div>`}
 
 // Fin d'un repas : les produits de la recette qui étaient à la maison, pour noter ceux qui sont finis
 function finRepas(r){S.ate=r?r.id:'';S.ateL=r?[...new Set(r.i.filter(x=>!x[3]).map(x=>haveOf(x[2])).filter(x=>x?.have).map(x=>x.name))]:[]}
@@ -2519,7 +2546,7 @@ const EMO=[[/ciboule/i,'🌿'],[/légumes secs/i,'🫘'],[/fruits secs/i,'🥜']
 function emo(n){n=(n||'').toLowerCase();for(const[r,e]of EMO)if(r.test(n))return e;return '';}
 // Icônes photo détourées (Pixabay, miniaturisées), sinon emoji
 const ICO=[[/pain d'épices/i,'pain'],[/biscuit|boudoir|spéculoos/i,'biscuit'],[/ail semoule/i,'ail'],[/steaks? hachés?|bœuf haché|viande hachée|boulettes/i,'steakhache'],[/bœuf|boeuf|bavette|entrecôte|paleron|carpaccio|rumsteck|os à moelle/i,'boeuf'],[/sweet chili/i,'piment'],[/hoisin/i,'soja'],[/saumon/i,'saumon'],[/cabillaud|colin|poisson blanc/i,'cabillaud'],[/\bbars?\b|dorade|daurade/i,'bar'],[/sardine/i,'sardine'],[/thon/i,'thon'],[/truite/i,'truite'],[/maquereau/i,'maquereau'],[/gratin dauphinois/i,'gratin'],[/patates? douces?/i,'patatedouce'],[/frites/i,'frites'],[/wedges|rissolées|grenailles|pommes? de terre|röstis|purée/i,'pdt'],[/chips/i,'chips'],[/chou-fleur/i,'choufleur'],[/brocoli/i,'brocoli'],[/mélange wok|légumes wok/i,'wok'],[/huile d'olive|^huile$|huile\b(?! de sésame)/i,'huileolive'],[/huile de sésame/i,'huilesesame'],[/olives?/i,'olive'],[/cornichon/i,'cornichon'],[/poivre/i,'poivre'],[/fleur de sel|\bsel\b/i,'sel'],[/cumin|carvi/i,'cumin'],[/paprika|piment doux/i,'paprika'],[/curry|garam masala|ras el hanout|tandoori|épices|shawarma|tabil|quatre-épices/i,'curry'],[/curcuma/i,'curcuma'],[/cannelle/i,'cannelle'],[/\banis étoilé|badiane/i,'anis'],[/safran/i,'safran'],[/sucre|cassonade/i,'sucre'],[/levure/i,'levure'],[/sauce soja|maggi|nuoc|sauce d'huître|tamari/i,'soja'],[/balsamique/i,'balsamique'],[/vinaigre|mirin/i,'vinaigre'],[/moutarde/i,'moutarde'],[/mayo/i,'mayo'],[/ketchup/i,'ketchup'],[/bouillon|fond de veau/i,'bouillon'],[/pesto/i,'pesto'],[/harissa|sriracha|gochujang|pâte de curry|piment/i,'piment'],[/gnocchi/i,'gnocchi'],[/tortellini|raviol/i,'tortellini'],[/lasagne/i,'lasagne'],[/spaghetti|linguine/i,'spaghetti'],[/tagliatelle|pâtes fraîches/i,'tagliatelle'],[/pâtes? feuilletée|brick|pâte brisée/i,'pate'],[/pâtes|penne|fusilli/i,'pates'],[/nouilles|vermicelles|ramen|udon/i,'nouilles'],[/serrano|jambon/i,'jambon'],[/lardons|bacon/i,'lardons'],[/chorizo/i,'chorizo'],[/merguez|saucisse/i,'saucisse'],[/parmesan|pecorino|grana/i,'parmesan'],[/burrata/i,'burrata'],[/mozza/i,'mozzarella'],[/cheddar/i,'cheddar'],[/emmental|gruyère|comté|fromage râpé|fromage qui fond/i,'emmental'],[/feta/i,'feta'],[/chèvre/i,'chevre'],[/mascarpone|fromage frais|ricotta|fromage blanc|fromage fondu/i,'creme'],[/skyr|yaourt/i,'yaourt'],[/crème/i,'creme'],[/lait de coco|coco/i,'coco'],[/\blait\b/i,'lait'],[/beurre de cacahuète/i,'beurrecacahuete'],[/beurre/i,'beurre'],[/(^|[^b])(œ|oe)ufs?/i,'oeuf'],[/tomates? cerises?/i,'tomatecerise'],[/tomate|passata|coulis|sauce tomate|concentré/i,'tomate'],[/steak haché|steaks hachés|bœuf haché|viande hachée|boulettes/i,'steakhache'],[/magret|canard/i,'canard'],[/agneau|gigot/i,'agneau'],[/\bveau\b/i,'veau'],[/bœuf|boeuf|bavette|entrecôte|paleron|carpaccio/i,'boeuf'],[/dinde/i,'dinde'],[/poulet|volaille|aiguillettes|escalope|cuisses?/i,'poulet'],[/riz/i,'riz'],[/semoule|couscous|boulgour/i,'semoule'],[/quinoa/i,'quinoa'],[/farine|maïzena|fécule/i,'farine'],[/flocons d'avoine/i,'avoine'],[/haricots verts/i,'haricotsverts'],[/edamame/i,'edamame'],[/petits pois/i,'petitspois'],[/pois gourmands/i,'poisgourmands'],[/pousses de soja/i,'pousses'],[/pois chiches|houmous/i,'poischiches'],[/haricots rouges|flageolets|haricots|légumes secs|lentilles/i,'haricots'],[/(^|[\s'’])ail\b|gousses? d|ail semoule/i,'ail'],[/gingembre/i,'gingembre'],[/échalote/i,'echalote'],[/oignons? nouveaux?|ciboule(?!tte)|cébette/i,'oignonnouveau'],[/oignon/i,'oignon'],[/citronnelle/i,'citronnelle'],[/citron vert/i,'citronvert'],[/citron/i,'citron'],[/orange/i,'orange'],[/miel|sirop/i,'miel'],[/cacahu|arachide/i,'cacahuete'],[/cajou/i,'cajou'],[/amande/i,'amande'],[/noisette/i,'noisette'],[/sésame/i,'sesame'],[/crevette|gambas/i,'crevette'],[/moules/i,'moules'],[/palourde/i,'palourde'],[/calamar|encornet/i,'calamar'],[/salade|laitue|roquette|cresson|mesclun/i,'salade'],[/épinard/i,'epinard'],[/chou chinois|pak|bok/i,'pakchoi'],[/chou/i,'chou'],[/fenouil/i,'fenouil'],[/poireau/i,'poireau'],[/betterave/i,'betterave'],[/panais/i,'panais'],[/carotte/i,'carotte'],[/courgette/i,'courgette'],[/concombre/i,'concombre'],[/aubergine/i,'aubergine'],[/butternut|potiron|courge(?!tte)/i,'butternut'],[/poivron/i,'poivron'],[/champignon|cèpe|forestière/i,'champignon'],[/avocat/i,'avocat'],[/maïs|corn/i,'mais'],[/mangue/i,'mangue'],[/ananas/i,'ananas'],[/pomme(?! de terre)/i,'pomme'],[/pêche/i,'peche'],[/fruits rouges|framboise|fraise|confiture/i,'fruitsrouges'],[/banane/i,'banane'],[/chocolat|cacao/i,'chocolat'],[/biscuit|boudoir|spéculoos/i,'biscuit'],[/basilic/i,'basilic'],[/coriandre/i,'coriandre'],[/menthe/i,'menthe'],[/persil/i,'persil'],[/ciboulette/i,'ciboulette'],[/aneth/i,'aneth'],[/thym|romarin|sauge|origan|herbes|bouquet garni|laurier/i,'thym'],[/tortilla|wrap/i,'tortilla'],[/naan|pita|libanais/i,'pita'],[/panko|chapelure|biscotte/i,'pain'],[/burger|brioch/i,'burger'],[/pain|baguette/i,'pain'],[/nori/i,'nori'],[/gyoza|nems?|raviolis? chinois/i,'gyoza'],[/vin\b/i,'vin'],[/bière/i,'biere'],[/(^|\s)eau\b/i,'eau'],[/légumes|poêlée|ratatouille/i,'legumes'],[/fruits/i,'fruitsrouges']];
-const NOIC=new Set(['riz','avoine','pousses','chevre']),ICA={huilesesame:'huileolive'};
+const NOIC=new Set(['riz','avoine','pousses','chevre']),ICA={huilesesame:'huileolive',semoule:'quinoa'};
 function emi(n){const s=(n||'').toLowerCase();for(const[r,k0]of ICO)if(r.test(s)){if(NOIC.has(k0))return emo(n);const k=ICA[k0]||k0;return`<img class="ic" src="img/ic/${k}.jpg?v=2" alt="" decoding="async">`}return emo(n)}
 
 // Consignes pour les photos encore à refaire par l'IA. Une photo réussie se range dans img/ et sa ligne s'enlève d'ici.
@@ -2975,8 +3002,8 @@ document.addEventListener('click',e=>{const b=$('sbp');if(!b||!b.classList.conta
   if(!arm)haptic();
   if(el.dataset.swi!==undefined){itemSwipe(el,c,el.dataset.swi,dx<0,v);return}
  if(dx<0)removeDish(el,c,id,v);
-  else{el.classList.add('arm');cart=cart.map(x=>x.id===id?{...x,off:x.off?0:1}:x);LS.set('cart',cart);const on=cart.find(x=>x.id===id)?.off;el.classList.toggle('off',!!on);
-   settle(el,c);setTimeout(()=>{render();toast(on?'Mis en attente : ses ingrédients sortent de la liste':'Remis dans la liste')},430)}};
+  else{el.classList.add('arm');const undo=defaisable(['cart'],()=>{cart=cart.map(x=>x.id===id?{...x,off:x.off?0:1}:x);LS.set('cart',cart)}),on=cart.find(x=>x.id===id)?.off;el.classList.toggle('off',!!on);
+   settle(el,c);setTimeout(()=>{render();if(on)toast('',()=>morph(undo),'Annuler')},430)}};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',end,{passive:true});
  document.addEventListener('click',e=>{if(lock===1&&e.target.closest('.cdw')){e.stopPropagation();e.preventDefault();lock=0}},true)})();
 
@@ -2993,9 +3020,9 @@ function itemSwipe(el,c,key,del,v){LS.set('swHint',1);const W=el.offsetWidth;el.
 function sortDesCourses(id){return defaisable(['cart','skip','chk'],()=>{cart=cart.filter(x=>x.id!==id);LS.set('cart',cart);
  const n={};for(const [k,L] of Object.entries(LS.get('skip',{}))){const r=L.filter(x=>x!==id);if(r.length)n[k]=r}LS.set('skip',n);recocher()})}
 // Des plats entrent dans la liste. Rend le nombre de plats ajoutés.
-function auxCourses(plats){const neufs=plats.filter(x=>!cart.some(c=>c.id===x.id));if(neufs.length){cart=[...cart,...neufs];LS.set('cart',cart);recocher(neufs.map(x=>x.id))}return neufs.length}
-// Une coche vaut pour la quantité prise : elle s'efface si plus aucun plat n'a besoin de l'article, ou si un plat ajouté en demande davantage
-function recocher(ajoutes=[]){const reste=new Set(cartGroups(cart.map(c=>({...c,off:0}))).items.filter(x=>!x.dish?.some(id=>ajoutes.includes(id))).map(x=>x.key)),n=Object.fromEntries(Object.entries(chk).filter(([k,v])=>v&&reste.has(k)));
+function auxCourses(plats){const neufs=plats.filter(x=>!cart.some(c=>c.id===x.id));if(neufs.length){recocher();cart=[...cart,...neufs];LS.set('cart',cart)}return neufs.length}
+// Les coches dont plus aucun plat n'a besoin s'effacent : elles ne doivent pas cocher d'avance un plat ajouté plus tard
+function recocher(){const reste=new Set(cartGroups(cart.map(c=>({...c,off:0}))).items.map(x=>x.key)),n=Object.fromEntries(Object.entries(chk).filter(([k,v])=>v&&reste.has(k)));
  if(Object.keys(n).length<Object.keys(chk).length)LS.set('chk',chk=n)}
 function removeDish(el,c,id,v=0){
  const quick=matchMedia('(prefers-reduced-motion:reduce)').matches,W=el.offsetWidth;
@@ -3107,7 +3134,7 @@ function phApply(){const P=S.ph;let a=0,f=0;const G=cartGroups(cart.filter(c=>R.
  for(const x of P.items){if(!x.on)continue;
   if(x.k==='miss'){delete home[x.st];need[x.st]=1;f++;continue}
   let nm=x.st;if(!nm){nm=x.n;if(!homeX.includes(nm))homeX.push(nm)}home[nm]=1;delete need[nm];a++;
-  if(x.a)G.items.forEach(it=>{if(it.hv===nm||haveOf(it.n)?.name===nm||NORM(it.n).includes(NORM(x.n)))chk[it.key]=1})}
+  if(x.a)G.items.forEach(it=>{if(it.hv===nm||haveOf(it.n)?.name===nm||NORM(it.n).includes(NORM(x.n)))cocher(it)})}
  LS.set('home',home);LS.set('need',need);LS.set('homeX',homeX);LS.set('chk',chk);popClose($('php'));S.ph=null;render();
  toast(`Stock mis à jour : ${a} produit${a>1?'s':''} ajouté${a>1?'s':''}${f?`, ${f} à racheter`:''}`)}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
@@ -3141,7 +3168,7 @@ function cvDel(id,row){const i=S.cvs.findIndex(x=>x.id===id);if(i<0)return;const
 function chatSave(){if(S.chat.length){let c=S.cvs.find(x=>x.id===S.cv);if(!c){c={id:'c'+Date.now().toString(36),ts:Date.now(),msgs:S.chat};S.cv=c.id;S.cvs.unshift(c)}c.msgs=S.chat=S.chat.slice(-40);c.ts=Date.now()}S.cvs=S.cvs.filter(x=>x.msgs.length).sort((a,b)=>b.ts-a.ts).slice(0,20);LS.set('chats',S.cvs)}
 function chatOpen(fresh){if(fresh){S.chat=[];S.cv=null}let c=$('chat');if(!c){c=document.createElement('div');c.id='chat';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');document.body.append(c)}
  c.innerHTML=`<div class="chh"><button class="ib" id="chatX" aria-label="Fermer">${IC.back}</button><b>Assistant</b><button class="chn" id="chatNew2"${S.chat.length?'':' hidden'}>${IC.plus}Nouvelle</button></div><div class="chl" id="chl"></div>
- <form class="chf" id="chatF"><textarea id="chatI" rows="1" placeholder="Demande ce que tu veux…" aria-label="Message"></textarea>${relOn()&&window.MediaRecorder?`<button type="button" class="chmic" id="chMic" aria-label="Dicter">${IC.mic}</button>`:''}<button class="chs" aria-label="Envoyer">${IC.up}</button></form>`;
+ <form class="chf" id="chatF"><textarea id="chatI" rows="1" placeholder="Message" aria-label="Message"></textarea>${relOn()&&window.MediaRecorder?`<button type="button" class="chmic" id="chMic" aria-label="Dicter">${IC.mic}</button>`:''}<button class="chs" aria-label="Envoyer">${IC.up}</button></form>`;
  chatDraw();document.body.classList.add('chaton');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('on')));chatFit();haptic()}
 function chatClose(){const c=$('chat');if(!c)return;c.classList.remove('on');document.body.classList.remove('chaton');document.activeElement?.blur?.();setTimeout(()=>{if(!c.classList.contains('on'))c.remove()},300);render()}
 function chatFit(){const c=$('chat'),v=window.visualViewport;if(!c||!v)return;c.style.height=v.height+'px';c.style.top=v.offsetTop+'px'}
@@ -3420,7 +3447,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.v){S.view=d.v;renderSheet();snap();return}
  if(t.id==='addC'){if(cart.some(x=>x.id===S.open))sortDesCourses(S.open);else{auxCourses([{id:S.open,p:S.pp}]);toast('Ajouté aux courses',()=>{closeR();S.tab='cart';S.cs='list';render();appTop()})}render();return}
  if(d.n){need[d.n]?delete need[d.n]:need[d.n]=1;LS.set('need',need);render();return}
- if(d.k){chk[d.k]=!chk[d.k];LS.set('chk',chk);haptic();if(t.classList.contains('cr')){t.classList.toggle('on',chk[d.k]);t.setAttribute('aria-checked',chk[d.k]);t.querySelector('.ck2').innerHTML=chk[d.k]?IC.check:'';setTimeout(()=>{if(S.tab==='cart')render()},380)}else{t.setAttribute('aria-checked',chk[d.k]);t.querySelector('i').innerHTML=chk[d.k]?IC.check:''}return}
+ if(t.classList.contains('cr')&&d.k){const x=cartGroups(cart).items.find(x=>x.key===d.k);if(!x)return;x.on?delete chk[d.k]:cocher(x);LS.set('chk',chk);haptic();t.classList.toggle('on',!x.on);t.setAttribute('aria-checked',!x.on);t.querySelector('.ck2').innerHTML=x.on?'':IC.check;setTimeout(()=>{if(S.tab==='cart')render()},380);return}
  if(d.xx!==undefined){const undo=defaisable(['xtra','chk'],()=>{xtra=xtra.filter(n=>n!==d.xx);delete chk['x:'+d.xx];LS.set('xtra',xtra);LS.set('chk',chk)});render();toast('',()=>morph(undo),'Annuler');return}
  if(d.hav!==undefined||d.buy!==undefined){const key=d.hav??d.buy,toHome=d.hav!==undefined;const G=cartGroups(cart.filter(c=>R.some(r=>r.id===c.id)));const it=[...G.items,...G.home].find(x=>x.key===key);if(!it)return;
   const undo=defaisable(['home','need','homeX','chk'],()=>{if(toHome)toStock(it);else toBuy(it.hv);LS.set('home',home);LS.set('need',need);delete chk[key];LS.set('chk',chk)});
